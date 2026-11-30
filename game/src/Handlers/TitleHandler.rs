@@ -30,10 +30,9 @@ impl WorldSession {
         crypt: &mut AuthCrypt,
         load: &MapLoad<'_>,
     ) {
-        let map = load.map;
         let player = load.state.player;
-        let rank = if header == GAME_CMSG_TITLE_HIDE {
-            Some(0)
+        let title = if header == GAME_CMSG_TITLE_HIDE {
+            None
         } else {
             let Some(title) = title_id(message) else {
                 self.say(
@@ -45,14 +44,11 @@ impl WorldSession {
                 );
                 return;
             };
-            self.world.titles().selectable_rank(title)
+            Some(title)
         };
-        if let Some(rank) = rank {
+        // The world decides the rank and tells the others in the copy (`World::display_title`).
+        if let Some(rank) = self.world.display_title(state.copy(), player, title) {
             let reply = [title_packets::rank_display(player as u16, rank)];
-            if let Ok(mut peers) = self.world.peers().lock() {
-                peers.set_displayed_rank(player, rank);
-                peers.broadcast(player, map.id, state.district(), &reply);
-            }
             self.send(io, peer, crypt, &reply, "the displayed title")
                 .await;
         }

@@ -26,6 +26,9 @@ pub mod instance_table;
 #[path = "Portals.rs"]
 pub mod portals;
 
+#[path = "Rules.rs"]
+pub mod rules;
+
 #[path = "Pack.rs"]
 pub mod pack;
 

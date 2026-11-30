@@ -85,6 +85,20 @@ impl WorldSession {
                     );
                     return;
                 }
+                // Trade chat exists only in outposts (`docs/game-rules.md`, R109): anywhere else a
+                // trade line is told to no one, its speaker included.
+                if speaker == '$'
+                    && self.map(state).and_then(|map| map.kind) != Some(crate::world::map_kind::OUTPOST)
+                {
+                    self.say(
+                        LogLevel::Debug,
+                        format!(
+                            "Gameplay connection from {peer}: {} spoke on the trade channel outside an outpost; there is no trade chat there, and nothing is sent.",
+                            sheet.name
+                        ),
+                    );
+                    return;
+                }
                 let channel = match speaker {
                     '#' => chat_packets::CHANNEL_GROUP,
                     '$' => chat_packets::CHANNEL_TRADE,
@@ -98,9 +112,7 @@ impl WorldSession {
                 // Everyone in the map and district, the speaker included: GWPS broadcasts the
                 // body and the tag (`GmChat.c:176-177`, `GameSrv_BroadcastChatMessage*`), and the
                 // speaker's own client shows nothing unless it is told.
-                if let Ok(peers) = self.world.peers().lock() {
-                    peers.broadcast(state.player_id(), state.map_id(), state.district(), &frames);
-                }
+                self.broadcast(state, &frames);
                 self.send(io, peer, crypt, &frames, "a spoken line").await;
                 self.say(
                     LogLevel::Debug,
@@ -119,10 +131,16 @@ impl WorldSession {
                 // world's own registry. There is no match on a command here.
                 let spoken = spoken.trim();
                 let Some((row, values)) = self.world.commands().resolve_chat(spoken) else {
-                    // `GameSrv_SendInvalidCommand`: GWPS's text is "Unknown command"
-                    // (`GmChat.c:130-140`). A command asked with the wrong shape is this answer too:
-                    // GWPS checks `argument.is_empty()` per command (`GmCommand_ToAscii`).
-                    self.answer_line(state, io, peer, crypt, "Unknown command").await;
+                    // An unknown slash command gets nothing (`docs/game-rules.md`, R111). GWPS
+                    // answers "Unknown command" here (`GmChat.c:130-140`, `GameSrv_SendInvalidCommand`);
+                    // the owner's rule is the game's, and that answer is not sent. A command asked
+                    // with the wrong shape resolves to nothing as well, and is silent with it.
+                    self.say(
+                        LogLevel::Debug,
+                        format!(
+                            "Gameplay connection from {peer}: {spoken:?} is not a command this world has; nothing is sent."
+                        ),
+                    );
                     return;
                 };
                 let Some(tag) = self.player_tag(state, peer) else {
@@ -221,7 +239,7 @@ impl WorldSession {
 
     /// This connection's player id as the chat tag carries it: `0x0061` and `0x005E` hold a `u16`
     /// (`research/OpenTyria/code/OpenTyria/GameMsg.h:591-595`, `msgdefs.info` `GAME_SMSG_0097`), and the
-    /// ids this world allocates start at one and climb per map (`Districts/Peers.rs`, `allocate`), so the
+    /// ids this world allocates start at one and climb per map (`World::allocate_player_id`), so the
     /// bound holds. A connection that ever outgrew it is refused rather than truncated.
     fn player_tag(&self, state: &Connection, peer: &str) -> Option<u16> {
         let id = state.player_id();

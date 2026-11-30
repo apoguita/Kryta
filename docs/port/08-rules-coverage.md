@@ -1,7 +1,7 @@
 # Rule coverage: where each of the owner's rules stands in this tree
 
-The owner's ledger (`docs/game-rules.md`) is what this port is measured against: 67 numbered rules
-(R1-R67, with R27b correcting R27). This
+The owner's ledger (`docs/game-rules.md`) is what this port is measured against: 130 numbered rules
+(R1-R130, with R27b correcting R27). This
 file answers, for each one, one question - what is there today? It is a statement of today, and it is
 updated in the same commit as the change that moves a rule.
 
@@ -35,7 +35,7 @@ The states are:
 | R41 PvP is in scope, built last | not started | no PvP instance rule exists in `game/Districts/` |
 | R42 a disconnect is any end without a clean shutdown; the member is held soft-disconnected | partial | `GAME_CMSG_DISCONNECT` (`0x8008`) ends the connection in every phase (`WorldSession::dispatch`, ASURA `dispatch.rs:86`), and a socket that ends without it ends it too; the two are not told apart, and with no parties no member is held soft-disconnected |
 | R32 an instance lives while a party is inside | partial | empty copies are disposed by the sweep; full party and re-entry behavior still needs implementation and verification |
-| R33 ticking is configurable | partial | `World.InstanceTick` controls the world's instance sweep; `World.SimulationTickMs` sets the session tick interval (100 ms in the distributed configuration). The session loop uses its own interval, so this setting does not establish that all instance simulation can be disabled. `World.SweepIntervalMs` sets the sweep interval |
+| R33 ticking is configurable | partial | `World.InstanceTick` controls the world's instance sweep; `World.SimulationTickMs` sets how far apart a running copy's steps are (100 ms in the distributed configuration). The world's update steps every copy somebody is inside whatever `World.InstanceTick` says, so this setting does not establish that all instance simulation can be disabled. `World.SweepIntervalMs` sets the sweep interval |
 | R20/R12 world-map travel reaches unlocked outposts; the walk sets the unlock | partial, and in conflict with R12 - open, to be resolved later (owner, 2026-11-23): R12 says unlocks gate travel and the code below never gates (`docs/game-rules.md`, "Travel gating") | `character_unlock` rows with the starting unlock written at the confirm, and the map a character **arrives in** unlocked when its players ask is answered (`ASURA/crates/asura-world/src/player.rs:442-471`: "the walk sets the bit, the bit never gates the walk", which is R12's own "a scripted/forced travel unlocks at arrival"). The server never refuses a load for an unlock - it did until 2026-11-20, and that refusal is what a doorway crossing met as the client's `007`. Proved by `a_step_through_ascalon_citys_arch_crosses_to_lakeside_county` (a walk through 148's arch redirects to 146, the arriving connection stands on map 146's arrival and unlocks it) and by `an_arrival_unlocks_the_map_it_reaches` (a load of a map outside the set proceeds and writes the bit). R20's own travel list still needs the answer's wire |
 | R47 "history" means the campaign history | not started | no campaign history is recorded; R67's per-campaign starter map is absent for the same reason |
 | R21 a portal crossing lands on the destination's arrival point | in | the arrivals are the world pack's `portals.json`, read by `game/src/Maps/Pack.rs`; `a_step_through_ascalon_citys_arch_crosses_to_lakeside_county` exercises the crossing and destination arrival |
@@ -50,7 +50,20 @@ The states are:
 | R17, R18, R19 party persistence and leadership | not started | the same |
 | R23, R24, R25, R27 (as R27b corrects it), R28 heroes and henchmen | not started | `game/Heroes/` is a stub |
 | R15 the party cap is not a constant | data | `World.PartySizeCap` (8) in `game/World/WorldConfig.rs`; no per-map cap is read at run time, and nothing applies the cap yet |
-| R26 an arrival at a smaller cap truncates the party | not started | needs parties |
+| R26, R83, R84 an arrival at a smaller cap truncates the party: each player kept with its heroes in party order, henchmen last, and every player lands | not started | needs parties; R76 confirms it for a party sent to a smaller map and for one that walks through a portal into one: the disband is to the cap |
+| R73, R74 every entry into an explorable is a new copy; two parties never share one | in, for a party of one | with no parties, one connection is one party, and each entry opens its own copy (`an_explorable_gets_a_copy_of_its_own`) |
+| R68, R69, R70, R71, R72 a portal crossing takes the whole party, at once, and lands it in formation | not started | a step through a doorway moves the one connection that made it (`game/src/Handlers/TravelHandler.rs`); `game/Parties/` is a stub |
+| R75, R76, R77, R78, R82 leader-only outpost travel with its confirmation, the refusal of a willing travel to a smaller party size, the mission's Enter button and countdown, the member asked to leave - in an outpost and in an explorable | not started | needs parties; a travel request moves the connection that sent it, whoever it is |
+| R79 an arrival from an explorable goes to the last district and language visited, lower districts first | not started | an arrival names district 0 and language 0 and takes the first district with room (`World::start_travel`, `game/src/Maps/Rules.rs`) |
+| R85 a countdown after the leader accepts, none for one real player | not started | a travel request is answered at once, with no confirmation and no countdown |
+| R86 a party is placed in one district | not started | needs parties |
+| R87 languages have their own districts | partial | a district is keyed by map and number, and the language a travel names is carried into `Districts::enter` and stored with the copy; one language's districts are not numbered apart from another's, and the login answers language 0 with one district (R16's row) |
+| R88, R89 the leader decides where the party arrives; a member who cannot travel is left behind after the leader is told | not started | needs parties |
+| R90 one connection for each account, the newer wins | in | a new login closes the connection that held the account, on the login program and on the world (`authserver/src/Server/logins.rs`, `game/src/Accounts/Logins.rs`) |
+| R91, R92, R94 a clean logout leaves the party; a network drop keeps the member until it is kicked or its disconnect times out, 15 minutes in an explorable and shorter in an outpost; the second player leads when the leader leaves | not started | needs parties; a clean logout and a dropped socket are not told apart (R42's row) |
+| R93 a login lands in the lowest district with room | in | `Districts::enter` with no named district takes the first with room, which is R22's row |
+| R80 a disconnected member reconnects into the same instance or is removed | not started | needs parties; the reconnection into a held copy is not built either |
+| R81 `/tp` travels as an outpost travel does | partial | `/tp` moves the one who typed it (`World::teleport_target`); nothing asks and nothing takes a party |
 
 ## Character creation
 
@@ -76,6 +89,17 @@ screen's conversation", is the frames.
 |---|---|---|
 | R29, R30, R31 what is in a map before anyone arrives | blocked | live initialization captures contain agent-creation observations (`docs/port/12-research-and-control-panel.md`); the map NPC population and its spawn rows are not implemented |
 | R34 the compass range gates spawns and ticks | blocked | needs agents; the range is a setting (`World.CompassRange` 10,000) |
+| R95 an arrival is seen at once | in | a join tells every player already in the copy in the same call (`RunningCopy::join`, `game/src/Districts/Running.rs`) |
+| R96 the others see the walk the walker sees | in | the others are told a walk's start, its stop, a reported position and every waypoint crossed on the way (`RunningCopy::step`; `a_step_walks_every_told_body_and_tells_everyone_the_waypoint_it_crossed`). Not judged by two clients yet |
+| R97 the server keeps every position; a player does not transmit its own | against | the server walks every body on its own clock, and it also takes the position a client reports and tells it to the others (`RunningCopy::report_position`, `game/src/Handlers/MovementHandler.rs`) |
+| R98 collision by the kind of map | not started | nothing collides: a walk is path-found over the terrain alone, and no body is in the way of another |
+| R99 a walk speed and a run speed, modified by skills or buffs | partial | every body moves at one speed; nothing walks, and nothing modifies a speed (`game/Skills/` is a stub) |
+| R100 a click on unwalkable terrain does nothing | in | a click with no path is not answered and moves nothing (`RunningCopy::walk_to`) |
+| R101 a player who leaves vanishes for the others | in | a leave tells every other player in the copy, whatever ended the connection (`RunningCopy::leave`) |
+| R102 nothing farther than 10,000 units is visible | not started | every player in a copy is told of every other, at any distance; the range is a setting (`World.CompassRange`, R34's row) |
+| R103 the others see keyboard movement as it happens | partial | a position a client reports is told to the others (`RunningCopy::report_position`); a strafe or a turn has no message of its own here, and whether the sources carry one has not been read |
+| R104 walking is a keybind; no encumbrance | not started | every body runs (R99's row) |
+| R105 a body that comes within range just appears | not started | needs R102: nothing is hidden by distance, so nothing appears by it |
 | R43 aggro is a bubble | not started | needs agents |
 | R44 death and the death penalty | not started | `game/Combat/` is a stub |
 | R46 pre-Searing level convention | not started | no levelling beyond the row's `level` 1 |
@@ -91,7 +115,14 @@ screen's conversation", is the frames.
 | rule | state | where, and what proves it |
 |---|---|---|
 | R45 items a character holds are the character's | in | `item_instance` rows written at the confirm, drawn by the load (`a_creation_confirm_writes_a_character_row`) |
-| moving, wearing and dropping an item | in for move, equip and drop; destroying not started | `0x8072`/`0x8030` move the row and answer with the change (`a_travel_record_decides_the_map_and_the_district`); a drop (`0x802C`) lowers or removes the stack and sends nothing, as ASURA does; destroying (`0x8069`) has no handler here or in ASURA; the slot a kind is worn in is content (`config/flavors/Vanilla/World/creation/worn_slots.json`, E234), not a compiled table |
+| moving, wearing and dropping an item | in for move, equip and drop; destroying not started | `0x8072`/`0x8030` move the row and answer with the change (`a_travel_record_decides_the_map_and_the_district`); a drop (`0x802C`) lowers or removes the stack and sends nothing, as ASURA does, and is refused in an outpost (R114); destroying (`0x8069`) has no handler here or in ASURA; the slot a kind is worn in is content (`config/flavors/Vanilla/World/creation/worn_slots.json`, E234), not a compiled table |
+| R114 no drop in an outpost | in | a drop (`0x802C`) in an outpost leaves the stack as it is and sends nothing (`World::drop_item`, `game/src/Items/Rules.rs`; `a_drop_in_an_outpost_is_refused`) |
+| R115, R116 a dropped item lies on the ground with no owner; the party sees it and anyone picks it up | not started | a dropped item is gone: nothing is spawned, nobody is told and nothing is picked up |
+| R117, R118 a change of equipment is seen by everyone, and is allowed anywhere | partial | an equip changes the row and answers the player who made it, in any map (`World::equip_item`); the others in the copy are not told (`game/src/Handlers/ItemHandler.rs` tells no one else) |
+| R119 a stack is split with Shift | not started | a move takes the whole stack |
+| R120 a pick-up with a full inventory is refused with a message | not started | nothing is picked up |
+| R121 the others see a player's show or hide setting | partial | the setting is kept and answered to the player who changed it (`World::change_display_mode`); the others are not told |
+| R122 destroying asks for confirmation | not started | destroying (`0x8069`) has no handler; the confirmation is the client's |
 | item definitions are world data | in | the world pack's creation files (`config/flavors/Vanilla/World/creation/*.json`), held in memory (`Creation::Tables`, `worldserver/src/main.rs:546-549`); nothing is seeded, and `item_template` is empty by design (`0013-content-is-the-pack.sql`) |
 | R54 merchant NPCs hold a fixed list | not started | `game/Trader/` is a stub |
 
@@ -102,8 +133,21 @@ screen's conversation", is the frames.
 | R52 missions are instances with success/failure | not started | |
 | R56 a mission outpost presents the Enter Mission button | data | `World.MissionButton` setting; the button is the client's |
 | R55 quests | not started | |
+| R106, R107 a whisper reaches its player anywhere, and cannot be sent to one who is offline | not started | the whisper channel (`"`) is read and ignored (`game/src/Handlers/ChatHandler.rs`) |
+| R108 Team chat works alone, with a notice that no one hears | partial | a Team line (`#`) is told to everyone in the copy, as an All line is: there are no parties, and no notice is sent |
+| R109 Trade chat only in outposts, per instance | in | a Trade line (`$`) is told to everyone in the speaker's outpost copy, and to no one outside an outpost (`game/src/Handlers/ChatHandler.rs`) |
+| R110 All chat is heard by the whole instance | in | a line is told to every player in the speaker's copy (`RunningCopy::broadcast`) |
+| R111 an unknown slash command gets nothing | in | nothing is sent; GWPS answers "Unknown command" (`GmChat.c:130-140`) and that answer is left out on this rule. `/tp` with no map name still answers that line (`game/src/Handlers/TravelHandler.rs`) |
+| R112 an emote is seen in range and writes a chat line | not started | no emote is a command here |
+| R113 five messages in close succession throttle to one every 30 seconds | not started | nothing counts a player's lines |
 | the chat and social wire | the channel rule and the commands in; guilds, friends and alliance not started | `game/Chat/` holds the reference's three commands and `/maps`' table, and the connection answers `0x8064` with the measured pair (`0x005D`, `0x0061`, `docs/decisions/0012-chat-text-is-sent.md`; the handler is ported from `ASURA/crates/asura-world/src/chat.rs`), and `worldserver/tests/end_to_end.rs` speaks a line and types the commands against the program; `game/Guilds/` is a stub |
 | guilds, friends, alliance | not started | `game/Guilds/` is a stub |
+| R123 a delete is confirmed, mostly by the client | in | the login connection deletes the character the client names (`0x8007`, `authserver/src/Server/session.rs`); the confirmation is the client's |
+| R124 a deleted name is held one week for its owner | in | a removal writes the name and its account into `character_name_hold` (`data/sql/base/db_characters/0009-character-name-hold.sql`), and a creation answers a held name as a taken one to any other account for `World.DeletedNameHoldDays` (7) days (`World::create_character`, `DatabaseCharacters::name_held_from`; `a_character_is_removed_with_its_own_records`) |
+| R126 logging out to character select needs no new login | not checked | not read against this rule when the row was written |
+| R127 a change of character is a clean logout and arrives in an outpost | partial | needs parties; a clean logout and a dropped socket are not told apart (R42's row) |
+| R128, R129 one title displayed, seen by everyone | in | one displayed title is kept for a character and told to the others in its copy (`RunningCopy::set_displayed_rank`) |
+| R130 six slots for a new account, up to 32 | in | `account.character_slots` defaults to 6 and is checked 2 to 32 (`data/sql/base/db_auth/account_character_slots.sql`), and the login tells the client the count |
 | titles and character slots | partial - the test display sends 33 captured rank-zero rows and 12 captured earned states. Metrics report zero. Character slots have not started | `titles.json` lists the vanilla IDs and custom definitions. `vanilla-title-wire.json` holds captured metadata for the stock packets. The patched client fetches the custom text from Kryta. [Title research](19-title-research.md) |
 
 ## Every number

@@ -11,6 +11,9 @@
 #[path = "WorldConfig.rs"]
 pub mod world_config;
 
+#[path = "Players.rs"]
+pub mod players;
+
 use common::logging::{Log, LogLevel};
 use std::sync::{Arc, Mutex};
 
@@ -141,10 +144,16 @@ pub struct World {
     /// The doorways this world judges a step against, one arch list per map, and the arrivals a
     /// crossing lands on (game/Maps/Portals.rs, ASURA/crates/asura-world/src/portals.rs).
     portals: std::sync::Arc<crate::maps::Portals>,
-    /// The players loaded in this world's running copies, shared by every session: a copy of a map is a
-    /// place other players can be in, and a connection is told about them (`game/Districts/Peers.rs`,
-    /// `ASURA/crates/asura-world/src/instance.rs:406-473`).
-    peers: Arc<Mutex<crate::districts::Peers>>,
+    /// The character database, once the program gave it: what a character's rows are read from and
+    /// written to by the world's own operations (`Players.rs`).
+    character_pool: std::sync::OnceLock<Arc<Mutex<database::database::DatabaseWorkerPool>>>,
+    /// The login database, once the program gave it: where a travel's hand-off is written and claimed.
+    login_pool: std::sync::OnceLock<Arc<Mutex<database::database::DatabaseWorkerPool>>>,
+    /// The log the world's stores report to.
+    log: std::sync::OnceLock<Log>,
+    /// The last player id handed out. One counter for the world, so two connections can never name
+    /// each other's player, whatever copies they are in.
+    next_player: std::sync::atomic::AtomicU32,
     /// The login each account is being served for: one login per account, so a later login closes
     /// the gameplay connections of the earlier one (`game/Accounts/Logins.rs`).
     logins: crate::accounts::logins::AccountLogins,
@@ -245,7 +254,10 @@ impl World {
             templates: Vec::new(),
             graphs: std::sync::Arc::new(crate::terrain::pathfind::PathGraphs::empty()),
             portals: std::sync::Arc::new(crate::maps::Portals::empty()),
-            peers: Arc::new(Mutex::new(crate::districts::Peers::new())),
+            character_pool: std::sync::OnceLock::new(),
+            login_pool: std::sync::OnceLock::new(),
+            log: std::sync::OnceLock::new(),
+            next_player: std::sync::atomic::AtomicU32::new(0),
             logins: crate::accounts::logins::AccountLogins::new(),
             scripts: Arc::new(Mutex::new(crate::scripting::ScriptMgr::new())),
             sweep_elapsed: Mutex::new(std::time::Duration::ZERO),
@@ -387,13 +399,14 @@ impl World {
         &self.logins
     }
 
-    /// The players loaded in this world's running copies.
+    /// The next player id, for a connection that has just begun a map load.
     ///
-    /// `ASURA/crates/asura-world/src/instance.rs:474-499`: the working implementation keeps one
-    /// `Instance` per map and every session shares it. This tree's copy of a map is a district
-    /// (`game/Districts/`), and the population is the same kind of shared state, so it lives beside it.
-    pub fn peers(&self) -> Arc<Mutex<crate::districts::Peers>> {
-        Arc::clone(&self.peers)
+    /// The working implementation reads one from its player pool; this world counts, so the first id
+    /// is `CREATION_AGENT`'s number and every connection after it gets the next.
+    pub fn allocate_player_id(&self) -> u32 {
+        self.next_player
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+            + 1
     }
 
     /// Set the item templates, after the program built them from the world pack's item definitions.
@@ -453,9 +466,15 @@ impl World {
         }
     }
 
-    /// One tick of the world: the scripts are told every tick, and the copies are swept on the
-    /// world's own slower timer - the ones that have been empty past their hold are disposed (R37,
-    /// R40) and named, so the program can say which went.
+    /// One tick of the world: the scripts are told every tick, the running copies whose own clock is
+    /// due are stepped, and the copies are swept on the world's own slower timer - the ones that have
+    /// been empty past their hold are disposed (R37, R40) and named, so the program can say which went.
+    ///
+    /// The step is the reference's `sMapMgr->Update(diff)` inside `World::Update`
+    /// (`World.cpp:1131`, `Maps/MapMgr.cpp:251`): the world's one loop decides which maps run, and a
+    /// map's own update walks what is in it (`Maps/Map.cpp:436`). Each copy runs on its own deadline
+    /// (`Districts::due`), `World.SimulationTickMs` apart, and is handed the time rather than reading
+    /// it (`game/Districts/Running.rs`).
     ///
     /// Reference: `World::Update(uint32 diff)` (`src/server/game/World/World.cpp:1131`). The program's
     /// loop calls it with how long it has been (`WorldUpdateLoop`, `Main.cpp:584-620`), its own
@@ -468,6 +487,17 @@ impl World {
     pub fn update(&self, diff: std::time::Duration) -> Vec<(u32, u32)> {
         if let Ok(mut scripts) = self.scripts.lock() {
             scripts.on_world_update(diff);
+        }
+        let now = std::time::Instant::now();
+        let tick = std::time::Duration::from_millis(u64::from(self.settings.simulation_tick_ms));
+        let due = match self.districts.lock() {
+            Ok(mut districts) => districts.due(now, tick),
+            Err(_) => Vec::new(),
+        };
+        for copy in due {
+            if let Ok(mut copy) = copy.lock() {
+                copy.step(now, &self.portals);
+            }
         }
         if !self.settings.instance_tick {
             return Vec::new();

@@ -320,8 +320,46 @@ impl DatabaseCharacters {
                 Param::Integer(1i64 << (profession & 0x1f)), Param::Integer(i64::from(campaign)),
                 Param::Integer(1), Param::Flag(campaign == 0), Param::Integer(1),
                 Param::Integer(0), Param::Integer(i64::from(start_map)), Param::Integer(0)]);
+        let written = match reply.recv() {
+            Ok(Ok(rows)) => !rows.is_empty(),
+            Ok(Err(error)) => return Err(error),
+            Err(_) => return Err("the character database is shutting down".to_string()),
+        };
+        if written {
+            // The name is a character's again, so nothing holds it any longer (R124).
+            self.one_statement(
+                "DELETE FROM \"character_name_hold\" WHERE \"name\" = $1 RETURNING 1",
+                vec![Param::Text(name.to_string())],
+            )?;
+        }
+        Ok(written)
+    }
+
+    /// Whether `name` is held from `account`: a character of another account was deleted with that
+    /// name less than `days` ago (`docs/game-rules.md`, R124). The account that owned the deleted
+    /// character is never held from its own name, and `days` of zero holds nothing.
+    pub fn name_held_from(&self, name: &str, account: &str, days: u32) -> Result<bool, String> {
+        let rows = self.one_statement(
+            "SELECT 1 FROM \"character_name_hold\" WHERE \"name\" = $1 AND \"account_uuid\" <> $2 \
+             AND \"deleted_at\" > CURRENT_TIMESTAMP - ($3::text::int * INTERVAL '1 day')",
+            vec![
+                Param::Text(name.to_string()),
+                Param::Text(account.to_string()),
+                Param::Text(days.to_string()),
+            ],
+        )?;
+        Ok(rows != 0)
+    }
+
+    /// One statement, answered with how many rows it returned.
+    fn one_statement(&self, statement: &str, params: Vec<Param>) -> Result<usize, String> {
+        let reply = self
+            .pool
+            .lock()
+            .map_err(|_| "the character database pool is poisoned".to_string())?
+            .query_reply(statement, params);
         match reply.recv() {
-            Ok(Ok(rows)) => Ok(!rows.is_empty()),
+            Ok(Ok(rows)) => Ok(rows.len()),
             Ok(Err(error)) => Err(error),
             Err(_) => Err("the character database is shutting down".to_string()),
         }
@@ -1113,9 +1151,17 @@ impl DatabaseCharacters {
     /// Reference: `CharacterDatabase.DeleteFromDB`, which deletes the character and the records that
     /// point at it together. The administration tool is the caller; neither a login's list nor a
     /// load ever deletes a row. Answers whether the character's own row was there.
+    ///
+    /// **The name is held first** (`docs/game-rules.md`, R124): the row's name and account are
+    /// copied into `character_name_hold` before the row goes, so the account that owned the
+    /// character can take the name again and nobody else can until the world's hold runs out.
     pub fn remove(&self, uuid: &str) -> Result<bool, String> {
         let mut gone = false;
         for statement in [
+            "INSERT INTO \"character_name_hold\" (\"name\", \"account_uuid\") \
+             SELECT \"name\", \"account_uuid\" FROM \"characters\" WHERE \"uuid\" = $1 \
+             ON CONFLICT (\"name\") DO UPDATE SET \"account_uuid\" = EXCLUDED.\"account_uuid\", \
+             \"deleted_at\" = CURRENT_TIMESTAMP RETURNING 1",
             "DELETE FROM \"item_instance\" WHERE \"character_uuid\" = $1 RETURNING 1",
             "DELETE FROM \"character_unlock\" WHERE \"character_uuid\" = $1 RETURNING 1",
             "DELETE FROM \"characters\" WHERE \"uuid\" = $1 RETURNING 1",
@@ -1126,7 +1172,7 @@ impl DatabaseCharacters {
             };
             match reply.recv() {
                 Ok(Ok(rows)) => {
-                    if statement.contains("\"characters\"") {
+                    if statement.starts_with("DELETE FROM \"characters\"") {
                         gone = !rows.is_empty();
                     }
                 }
@@ -1722,6 +1768,25 @@ let uuid = "00000000-0000-0000-0000-0000000000AB";
             !source.remove(uuid).expect("a second remove answers"),
             "nothing is left to remove"
         );
+
+        // R124: the name is held for the account that owned it. Another account is held from it for
+        // the hold's length, the owner never is, and a hold of no days holds nothing.
+        let other = "00000000-0000-0000-0000-00000000C10E";
+        assert!(source.name_held_from("Removable One", other, 7).expect("the hold reads"));
+        assert!(!source.name_held_from("Removable One", account, 7).expect("the hold reads"));
+        assert!(!source.name_held_from("Removable One", other, 0).expect("the hold reads"));
+        // The owner takes the name again, and then nothing holds it.
+        assert!(source
+            .insert_creation(uuid, account, "Removable One", 0, 1, 1, 148)
+            .expect("the owner's new character is written"));
+        assert!(!source.name_held_from("Removable One", other, 7).expect("the hold reads"));
+        assert!(source.remove(uuid).expect("the second character is removed"));
+        source
+            .pool
+            .lock()
+            .unwrap()
+            .query_with("DELETE FROM \"character_name_hold\" WHERE \"name\" = $1", &[&"Removable One"])
+            .expect("the test's hold is cleared");
         assert!(
             source.items_of(uuid).expect("the items are readable").is_empty(),
             "its items are gone"

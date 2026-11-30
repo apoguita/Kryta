@@ -100,9 +100,9 @@ Guild Wars in place of Azeroth.
 | the design authority | `C:\Users\Apo\Documents\GitHub\WowWarband`, `github.com/mod-playerbots/azerothcore-wotlk` at `30a36ec4d`. Where a file goes, what a program starts, how a layer is arranged, what a service owns: this tree answers it. Its measured structure is `docs/port/01-structure.md`. |
 | the game | Guild Wars. Tyria's client, protocol, nouns and content replace Azeroth's. |
 | the project this tree was ported from | `C:\Users\Apo\Documents\GitHub\ASURA` at `ca9f532`, the previous server for this client. It was the source of truth for the protocol until parity with it was reached, and `docs/port/09-parity-audit.md` records that port. Since parity it is one source among the others (Rule 0). It was never the authority for this tree's structure - where a file goes, what a program starts, how a layer is arranged - which is the reference's. Its documents describe its own function; they are not rules here. |
-| how the game works, described | **`docs/game-rules.md`** - the owner's game-rules ledger: 67 numbered rules (R1-R67, with R27b correcting R27) and 234 evidenced facts (E1-E234), by subject (travel, districts and instances; party, heroes and henchmen; items and commerce; quests and missions; characters, skills and movement; chat; death and morale; guilds; aggro and monster AI; titles; combat numbers; merchants; character creation). R1-R58 were recovered from ASURA's history; R59-R67 were asserted here on 2026-11-19. Its witnesses are mostly the research projects, Eden and Rurik first. Kept here because it is the description this port is measured against. Read the subject before porting it; `docs/port/06-world-plan.md` maps each subject to the noun that owns it. |
+| how the game works, described | **`docs/game-rules.md`** - the owner's game-rules ledger: 130 numbered rules (R1-R130, with R27b correcting R27) and 250 evidenced facts (E1-E250), by subject (travel, districts and instances; party, heroes and henchmen; items and commerce; quests and missions; characters, skills and movement; chat; death and morale; guilds; aggro and monster AI; titles; combat numbers; merchants; character creation). R1-R58 were recovered from ASURA's history; R59-R67 were asserted here on 2026-11-19, and R68-R130 on 2026-11-29. Its witnesses are mostly the research projects, Eden and Rurik first. Kept here because it is the description this port is measured against. Read the subject before porting it; `docs/port/06-world-plan.md` maps each subject to the noun that owns it. |
 | the ledger of Rule 0 | **`docs/port/09-parity-audit.md`** - the protocol audit: every packet in both directions (the 682 game rows and 100 auth rows of the table, the 36 messages ASURA handles, the 87 it emits), the wire beneath them, the sequences, and a verdict for each - ported, ported thin, missing - with its source. Scope is the protocol only, not this tree's structure. Read it before writing anything that faces the client, and update it in the same commit as any change to what it lists. |
-| the sources | **`docs/research-sources.md`** - the Guild Wars servers and clients this project ports from (ASURA and its test fork, GWPS, Preforged, OpenTyria, Headquarter, Eden, Rurik, Entice, GWLP:R, Preservation, the offline prototype, and aeratemark's fork of Kryta itself), which question goes to which source, and the packet-sequence completeness criterion that decides between them. Their copies are under `research/`, which Git ignores, so a fresh clone does not have them. Each is a source for the features it implements; none is the authority, and where they disagree the most complete protocol wins (Rule 0). `docs/port/17-research-code-feature-inventory.md` says which project implements what. The live recordings are `recordings/`. |
+| the sources | **`docs/research-sources.md`** - the Guild Wars servers and clients this project ports from (ASURA and its test fork, GWPS, Preforged, OpenTyria, Headquarter, Eden, Rurik, Entice, GWLP:R, Preservation, the offline prototype, and aeratemark's fork of Kryta itself) and gw-nav, a toolkit for the fileserver's download protocol, map files and pathing, which question goes to which source, and the packet-sequence completeness criterion that decides between them. Their copies are under `research/`, which Git ignores, so a fresh clone does not have them. Each is a source for the features it implements; none is the authority, and where they disagree the most complete protocol wins (Rule 0). `docs/port/17-research-code-feature-inventory.md` says which project implements what. The live recordings are `recordings/`. |
 
 When the reference and another source disagree about design, the reference wins. When the question
 is what the client sends or expects, the client wins, and the captures in `recordings/` are where that
@@ -220,7 +220,7 @@ avoid.
 
 ## The naming
 
-The reference names its directories after Azeroth's nouns. `game/` holds 43 here; the reference
+The reference names its directories after Azeroth's nouns. `game/` holds 44 here; the reference
 holds 50.
 
 **24 keep the reference's name:** Accounts, Achievements, Addons, Cache, Calendar, Chat, Combat,
@@ -233,10 +233,11 @@ AuctionHouse, Support <- Tickets.
 
 **3 keep their own names:** Maps, Guilds, Quests.
 
-**7 have no reference directory:** FileCheck (archive and version exchange before login), Portal
+**8 have no reference directory:** FileCheck (archive and version exchange before login), Portal
 (identity, party and storage over HTTP), Pack (the `Gw.dat` reader), Heroes, Cinematics, Characters
 (the character row, its 62-byte list record and its titles), Creation (the character-creation
-conversation and what a new character is given).
+conversation and what a new character is given), Items (what a character holds and wears; the
+reference keeps an item under `Entities/`, and the owner made it a noun of its own on 2026-11-29).
 
 **7 reference directories are dropped with a reason, not silently:** Battlegrounds,
 ArenaSpectator, Warden, Mails, Petitions, OutdoorPvP, DungeonFinding have no Tyrian counterpart.
@@ -267,7 +268,7 @@ the client is the judge rather than a test.
 | the tools: the client patch, the hosts setting, the imports, and what is still borrowed | `docs/port/05-tooling.md` |
 | porting the world: every piece, its noun, its schema and content, and the order the chain allows | `docs/port/06-world-plan.md` |
 | what to do with a real client, what the server must say, and what to send back | `docs/port/07-manual-test.md` |
-| where each of the owner's 67 rules stands in this tree, and what is blocked | `docs/port/08-rules-coverage.md` |
+| where each of the owner's 130 rules stands in this tree, and what is blocked | `docs/port/08-rules-coverage.md` |
 | the ledger of Rule 0: every packet and sequence, with its verdict | `docs/port/09-parity-audit.md` |
 | which half a piece of code belongs to: infrastructure or the Guild Wars world | `docs/port/10-separation-guide.md` |
 | world content, scripting and profiles: what is settled and what is not designed | `docs/port/11-content-and-behaviour.md` |
@@ -283,6 +284,9 @@ the client is the judge rather than a test.
 | what the code is like: its style, its design, and where it is patched | `docs/port/21-code-assessment.md` |
 | the client platform: `Kryta.dll`, its link to the server, the offsets, and what is built | `docs/port/22-client-platform.md`; the code is `tools/client-dll/`, `tools/client-link/`, `authserver/src/Server/client_link.rs`, `config/flavors/Vanilla/Client/` |
 | the control panel: what it is today, what is wrong with it, and the direction for rebuilding it | `docs/port/23-control-panel.md` |
+| the world simulation and the enemy AI: the plan, its cost estimate and the decisions it needs | `docs/port/25-world-simulation.md` |
+| the simulation contract: the rules the world simulation is built by | `docs/port/26-simulation-contract.md` |
+| the recordings the ledger is waiting for: a checklist of directed tests | `docs/port/27-recording-checklist.md` |
 | how the game works: the owner's rules and the evidence for them | `docs/game-rules.md` |
 | every other source, its local copy, and which question goes to which | `docs/research-sources.md`, `research/` |
 | the captures, and the index over them | `recordings/`, `recordings/README.md`, `recordings/index.jsonl` |

@@ -134,14 +134,33 @@ mod tests {
         let Some((pool, log)) = pool() else {
             panic!("the login database is not reachable");
         };
-        let accounts = DatabaseAccounts::new(pool, log);
+        // The row is the test's own, written and removed here, so the test passes on a machine whose
+        // table holds no particular account.
+        const NAME: &str = "kryta-test-resolve@example.invalid";
+        {
+            let mut pool = pool.lock().unwrap();
+            pool.query_with("DELETE FROM \"account\" WHERE \"username\" = $1", &[&NAME])
+                .expect("an earlier run's row is cleared");
+            pool.query_with(
+                "INSERT INTO \"account\" (\"username\", \"user_id\", \"token\") VALUES ($1, $2, $3)",
+                &[
+                    &NAME,
+                    &"7e570000-0000-4000-8000-0000000000b1",
+                    &"7e570000-0000-4000-8000-0000000000b2",
+                ],
+            )
+            .expect("the test's account is written");
+        }
+        let accounts = DatabaseAccounts::new(Arc::clone(&pool), log);
 
-        assert!(accounts.count().unwrap() >= 2);
-        let account = accounts
-            .resolve("user1@example.com")
-            .expect("the name this machine's client types is a row");
+        assert!(accounts.count().unwrap() >= 1);
+        let account = accounts.resolve(NAME).expect("the name a client types is a row");
         assert_eq!(account.user_id.len(), 36);
         assert_eq!(account.token.len(), 36);
+        let _ = pool
+            .lock()
+            .unwrap()
+            .query_with("DELETE FROM \"account\" WHERE \"username\" = $1", &[&NAME]);
         assert!(accounts.resolve("nobody@example.com").is_none());
     }
 }

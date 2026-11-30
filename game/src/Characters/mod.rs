@@ -17,6 +17,8 @@ pub mod repository;
 pub mod equipping;
 
 
+#[path = "Rules.rs"]
+pub mod rules;
 #[path = "Sheet.rs"]
 pub mod sheet;
 

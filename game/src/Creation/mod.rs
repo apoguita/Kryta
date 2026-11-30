@@ -10,6 +10,9 @@
 //! `item.rs`. The two data files are imported from its rows by `tools/import-creation-inventory.py`,
 //! so the numbers here are GWPS's and not this tree's invention.
 
+#[path = "Rules.rs"]
+pub mod rules;
+
 use common::configuration::json::Document;
 use common::logging::{Log, LogLevel};
 

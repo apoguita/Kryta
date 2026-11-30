@@ -5,11 +5,13 @@
 //! whole - `ASURA/crates/asura-world/src/agent.rs:710` (`handle_move_to_coord`), `:887`
 //! (`handle_position_update`), `:1062` (`handle_cancel_movement`) and `:1117` (`handle_last_position`).
 //!
-//! What lives here is the translation: the message's fields, the answer the handler sends, and the
-//! calls it makes into `Agents/` (the agent's own state and steps) and `Maps/Portals.rs` (the wall a
-//! step crosses). The doorway check a report can make stays the clock's business too:
-//! `WorldSession::step_map` decides it on the segment the agent's own advance walked
-//! (`ASURA/crates/asura-world/src/instance.rs:290-308`), and `cross_portal` serves it.
+//! What lives here is the translation only: the message's fields, and the answer written to the
+//! connection that sent it. What the message does is the running copy's
+//! (`game/src/Districts/Running.rs`: `walk_to`, `report_position`, `cancel_walk`, `stopping_point`),
+//! which also tells the others in the copy - so a body no connection owns walks by the same rules. The
+//! doorway check a report can make is the clock's business too: `RunningCopy::step` decides it on the
+//! segment the agent's own advance walked (`ASURA/crates/asura-world/src/instance.rs:290-308`), and
+//! `cross_portal` serves it.
 //!
 //! Each handler is an `impl WorldSession` method the session's dispatch calls by header.
 
@@ -17,7 +19,7 @@ use common::logging::LogLevel;
 use shared::cryptography::AuthCrypt;
 use shared::network::socket::SessionIo;
 
-use crate::server::packets::agent_packets;
+use crate::districts::WalkAsked;
 use crate::server::world_session::{Connection, WorldSession};
 
 impl WorldSession {
@@ -57,51 +59,25 @@ impl WorldSession {
             y: destination.1,
             plane,
         };
-        let Some((agent_id, from, planes)) = self.with_agent(state, |agent| {
-            (agent.agent_id, agent.here(), agent.plane)
-        }) else {
-            return;
+        let graphs = std::sync::Arc::clone(self.world.graphs());
+        let player_id = state.player_id();
+        let asked = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => copy.walk_to(player_id, to, &graphs),
+            _ => WalkAsked::NoBody,
         };
-        let walked = self.world.graphs().walk(state.map_id() as i32, from, to);
-        match walked {
-            crate::terrain::Walk::Found(waypoints) => {
-                let waypoints = crate::agents::densify(waypoints, from, crate::agents::LIVE_CADENCE_STEP);
-                let begun = self.with_agent(state, |agent| {
-                    let speed = (agent.move_type != 1 || agent.move_speed != 1.0)
-                        .then(|| agent_packets::agent_update_speed(agent_id, 1.0, 1));
-                    agent.move_type = 1;
-                    agent.move_speed = 1.0;
-                    let first = agent.begin_walk(waypoints)?;
-                    Some((
-                        agent_packets::agent_move_to_point(
-                            agent_id,
-                            (first.pos.x, first.pos.y),
-                            first.pos.plane,
-                            agent.plane,
-                        ),
-                        speed,
-                    ))
-                });
-                if let Some((walk, speed)) = begun.flatten() {
-                    let mut reply: Vec<Vec<u8>> = speed.into_iter().map(|(_, f)| f).collect();
-                    reply.push(walk.1);
-                    // Everyone else is told where this agent is walking: GWPS broadcasts the
-                    // same message (`ASURA/crates/asura-world/src/agent.rs:849-855`,
-                    // `GameSrv_BroadcastAgentMoveToPoint`), and a client that is not told keeps drawing
-                    // the walker where it last stood.
-                    if let Ok(peers) = self.world.peers().lock() {
-                        peers.broadcast(state.player_id(), state.map_id(), state.district(), &reply);
-                    }
+        match asked {
+            WalkAsked::NoBody => {}
+            WalkAsked::Walking(reply) => {
+                if !reply.is_empty() {
                     self.send_quiet(io, peer, crypt, &reply, "the walk").await;
                 }
             }
-            crate::terrain::Walk::NoPath | crate::terrain::Walk::NoGraph => {
-                self.with_agent(state, |agent| agent.cancel_movement());
+            WalkAsked::Standing { agent_id, from } => {
                 self.say(
                     LogLevel::Debug,
                     format!(
                         "Gameplay connection from {peer}: agent {agent_id} cannot walk from ({:.1}, {:.1}) plane {} to ({:.1}, {:.1}) plane {plane}: standing still, and nothing is sent.",
-                        from.x, from.y, planes, destination.0, destination.1
+                        from.x, from.y, from.plane, destination.0, destination.1
                     ),
                 );
             }
@@ -151,58 +127,37 @@ impl WorldSession {
         {
             return;
         }
+        let graphs = std::sync::Arc::clone(self.world.graphs());
+        let player_id = state.player_id();
         let now = std::time::Instant::now();
-        let map_id = state.map_id();
-        let Some((adopted, walk_was_running, reply)) = self.with_agent(state, |agent| {
-            let walk_was_running = 0.0 < agent.motion.speed;
-            let adopted = agent.adopt_report(position, plane, now);
-            let reply = if adopted != crate::agents::Adopted::Refused {
-                let from = agent.here();
-                let walked = self.world.graphs().walk_direction(
-                    map_id as i32,
-                    from,
+        let reported = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => {
+                let report = crate::districts::Report {
+                    position,
+                    plane,
                     offset,
-                    crate::terrain::pathfind::directional::DirectionalSettings::default(),
-                );
-                let waypoints = match walked {
-                    crate::terrain::Walk::Found(waypoints) => waypoints,
-                    crate::terrain::Walk::NoPath | crate::terrain::Walk::NoGraph => Vec::new(),
+                    move_type,
                 };
-                let norm = (offset.0 * offset.0 + offset.1 * offset.1).sqrt();
-                let direction = if norm > 0.0 {
-                    (offset.0 / norm, offset.1 / norm)
-                } else {
-                    (0.0, 0.0)
-                };
-                agent.begin_manual_walk(waypoints, direction, move_type)
-            } else {
-                Vec::new()
-            };
-            (adopted, walk_was_running, reply)
-        }) else {
+                copy.report_position(player_id, report, now, &graphs)
+            }
+            _ => None,
+        };
+        let Some(reported) = reported else {
             return;
         };
-        let reply: Vec<Vec<u8>> = reply.into_iter().map(|(_, frame)| frame).collect();
         self.say(
             LogLevel::Debug,
             format!(
-                "Gameplay connection from {peer}: a position report ({:.1}, {:.1}) plane {plane}: {adopted:?}, server walk running={walk_was_running}, {} message(s) answered.",
+                "Gameplay connection from {peer}: a position report ({:.1}, {:.1}) plane {plane}: {:?}, server walk running={}, {} message(s) answered.",
                 position.0,
                 position.1,
-                reply.len()
+                reported.adopted,
+                reported.walk_was_running,
+                reported.reply.len()
             ),
         );
-        // The step this report moved the character along: the doorway test is the wall the step
-        // crosses, not the position a tick may already have advanced
-        // (`ASURA/crates/asura-world/src/agent.rs:1038-1041`, `record_portal_step`).
-        state.record_portal_step(position);
-        if !reply.is_empty() {
-            // Everyone else is told what this report made the agent do, before the walker itself is
-            // (`ASURA/crates/asura-world/src/agent.rs:1041-1042`: `instance.broadcast`, then `send`).
-            if let Ok(peers) = self.world.peers().lock() {
-                peers.broadcast(state.player_id(), state.map_id(), state.district(), &reply);
-            }
-            self.send_quiet(io, peer, crypt, &reply, "the walk the report asked for")
+        if !reported.reply.is_empty() {
+            self.send_quiet(io, peer, crypt, &reported.reply, "the walk the report asked for")
                 .await;
         }
     }
@@ -220,11 +175,12 @@ impl WorldSession {
         peer: &str,
         crypt: &mut AuthCrypt,
     ) {
-        let Some((stop, was_walking)) = self.with_agent(state, |agent| {
-            let was_walking = 0.0 < agent.motion.speed;
-            agent.cancel_movement();
-            (agent_packets::agent_stop_moving(agent.agent_id), was_walking)
-        }) else {
+        let player_id = state.player_id();
+        let stopped = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => copy.cancel_walk(player_id),
+            _ => None,
+        };
+        let Some((stop, was_walking)) = stopped else {
             return;
         };
         self.say(
@@ -238,17 +194,7 @@ impl WorldSession {
                 }
             ),
         );
-        // Every client is told it stopped, before the walker itself is
-        // (`ASURA/crates/asura-world/src/agent.rs:1103-1104`).
-        if let Ok(peers) = self.world.peers().lock() {
-            peers.broadcast(
-                state.player_id(),
-                state.map_id(),
-                state.district(),
-                std::slice::from_ref(&stop.1),
-            );
-        }
-        self.send_quiet(io, peer, crypt, &[stop.1], "the stop").await;
+        self.send_quiet(io, peer, crypt, &[stop], "the stop").await;
     }
 
     /// `GAME_CMSG_LAST_POS_BEFORE_MOVE_CANCELED` (`0x8047`): the stopping point a cancel carries.
@@ -284,16 +230,12 @@ impl WorldSession {
         );
         let plane = u32::from_le_bytes([body[8], body[9], body[10], body[11]]) as u16;
         let ceiling = self.world.settings().max_allowed_correction;
-        let Some((taken, reply)) = self.with_agent(state, |agent| {
-            let taken = agent.adopt_correction(position, plane, ceiling);
-            let reply = if taken {
-                agent.stop_manual_walk()
-            } else {
-                agent.stand_still();
-                Vec::new()
-            };
-            (taken, reply)
-        }) else {
+        let player_id = state.player_id();
+        let stopped = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => copy.stopping_point(player_id, position, plane, ceiling),
+            _ => None,
+        };
+        let Some((taken, reply)) = stopped else {
             return;
         };
         self.say(
@@ -309,19 +251,7 @@ impl WorldSession {
                 }
             ),
         );
-        // A correction the server accepted is a movement the reports lagged behind; it crosses a
-        // doorway the same way a walk does (`ASURA/crates/asura-world/src/agent.rs:1175-1179`). A point
-        // that is not finite leaves no segment at all.
-        if position.0.is_finite() && position.1.is_finite() {
-            state.record_portal_step(position);
-        } else {
-            state.portal.last_step = None;
-        }
         if !reply.is_empty() {
-            let reply: Vec<Vec<u8>> = reply.into_iter().map(|(_, frame)| frame).collect();
-            if let Ok(peers) = self.world.peers().lock() {
-                peers.broadcast(state.player_id(), state.map_id(), state.district(), &reply);
-            }
             self.send_quiet(io, peer, crypt, &reply, "the stopping point").await;
         }
     }

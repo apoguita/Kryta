@@ -47,7 +47,7 @@ requiring review", available under `docs/evidence/asura-history/`.
 |---|---|
 | Travel gating | **Open, to be resolved later (owner, 2026-11-23).** R12/R20 describe unlocked-outpost travel, and C2 records R12 as a gate. Earlier owner wording said the game decides whether travel is allowed. This tree's code does not gate: it never refuses a load for an unlock and marks the map unlocked on arrival (`docs/port/08-rules-coverage.md`, R20/R12). Rule and code disagree until this is settled. |
 | Last-outpost placement | R14 describes a load at the last outpost, while R13 and the later doorway instruction provide destination-specific arrivals. Distinguish login, ordinary travel and disconnect restoration. |
-| Party capacity | R17 describes disbanding at a smaller cap; R26 describes truncation and separate parties for remaining players. |
+| Party capacity | R17 describes disbanding at a smaller cap; R26 describes truncation and separate parties for remaining players. **Settled (owner, 2026-11-29, R76):** the disband is to the cap, not complete, so R26's truncation is the reading. Who is kept is R83, and what becomes of the overflow is R84. |
 | Population timing | R29 says content exists when an instance is created; R34 describes spawning and ticking most enemies in compass range. Distinguish definitions, actor creation and active simulation. |
 | Instance reuse | R32 requires a new instance on re-entry. The earlier proposal to reuse an empty instance did not distinguish reused storage from reused game state. |
 | Instance scope | R2 states outposts are shared; R35 and R32 use broader party and lifetime wording. R37 separately states the empty-outpost timeout. |
@@ -156,6 +156,109 @@ the player's path through the screens, not one message per screen; no source sta
 other than those two sends anything. Where the five armour-piece colours of R64 and the three flags of
 R66 travel is not recorded, and neither is the appearance value range, the refusal code the client shows
 for each cause, or the spawn point each campaign's history starts from (see "Still missing").
+
+## Asserted by the owner (2026-11-29): travel, for a party
+
+Round 1 of the ledger's questions and answers over what this tree supports today, each function
+taken as multiplayer (owner: "the game is multiplayer, every function needs to be thought with that
+in mind"). The owner's wording is quoted where it decides the reading. Where an answer left a point
+open, the row says so and the point is not to be inferred.
+
+| # | rule |
+|---|---|
+| R68 | **Any party member who walks through a portal takes the whole party with it**, in an outpost and in an explorable alike ("any member can walk through a portal and will bring all the party with him"). It confirms R9 |
+| R69 | **A portal crossing is instant**: no countdown and no confirmation ("it is instant on portals") |
+| R70 | **Every member in the same instance is pulled, wherever it stands** ("as long as they are on the same instance, they will be pulled, there's no 'far away' concept in this case"; of members far away or dead: "everyone goes") |
+| R71 | **A party is always in one instance** ("everyone needs to be always in the same instance, parties must not have different instances"). It restates R36 |
+| R72 | **A party lands on the destination's designated spawn point, scattered in formation around it.** The shape of the formation is not stated |
+| R73 | **Every entry into an explorable is a new copy**: a player who walks out, back into the outpost and out again gets a new one with everything reset ("new copy every time"). It confirms R32 |
+| R74 | **Two parties that cross the same portal get two instances and never see each other.** It confirms R3 and R35 |
+| R75 | **A travel to an outpost that is not through a portal can only be started by the party leader.** The leader is shown a confirmation; accepted, a travel is issued for every member. What follows the confirmation is R85 |
+| R76 | **A smaller party size is met in two ways, by how the party got there.** A party that travels **willingly** from an outpost to an outpost whose party size is lower than the party's is refused: a message says it cannot travel ("we cannot travel willingly from an outpost to another outpost"). A party that is **sent** there - at the end of a mission, or by a scripted event that directs it to the outpost - arrives and is disbanded ("we arrive and be disbanded"). A party that **walks through a portal** into a map with a lower party size arrives the same way. **The disband is not complete: it is to the party cap** - the overflow is taken out of the party and the rest stays one ("the overflow is disbanded, just like the rest, the disband is not complete, it's to the party cap"). That is R26's truncation, and it is how R17's "disbanded" is to be read |
+| R77 | **Entering a mission is a travel.** An Enter button appears for the leader only ("non leaders do not have enter mission button"); clicked, a countdown starts on every party member, and when it ends all are directed to the mission |
+| R78 | **A member who is not the leader and starts an outpost travel is asked whether to leave the party**: it leaves and travels alone, or stays. It extends R8 from a district hop to any outpost travel |
+| R79 | **A party arriving in an outpost from an explorable goes to the last district and language visited**; placement always tries the lower-numbered districts first and overflows to the next when one is full. The party lands in one district together (R86), and the leader's decides it (R88) |
+| R80 | **A disconnected member may reconnect while the party is still in the same instance; once the party is in another instance, the member is removed from the party** |
+| R81 | **`/tp` travels as an outpost travel does**: typed by the leader it takes the party; typed by another member, the member is asked and travels alone |
+| R82 | **A player in an explorable who travels to an outpost by the map, in a party of more than one real player, is asked whether to leave and travel alone.** Accepting, the player leaves the party, and the party stays in its instance ("we will leave the party on their instance"). Whether the leader is asked the same in an explorable is not settled |
+| R83 | **Who is kept when a party is cut to a cap: the leader and its heroes, then the next player and its heroes, and so on**, until the cap is reached ("the leader and his heroes, then next player and his heroes and so on"). It states R26's order for every player, not only the leader. **Henchmen go last, after all players and heroes** |
+| R84 | **Everyone lands.** A party that comes from an explorable into an outpost with a smaller cap is not kept out: every player arrives. Heroes are cut to the cap, and a player beyond the cap is left in a party of one, or of itself and its own heroes ("everyone needs to land, heroes are truncated to the cap, players are left in a party of 1 or with their own heroes"). It confirms R26's wording for the overflow |
+| R85 | **After the leader accepts an outpost travel, a countdown runs - unless the party has one real player.** A party of one, or of one player and heroes only, has no countdown: the travel is instant after the confirmation ("after the leader accepts the travel, a countdown; if party of one or only with heroes, no countdown; solo travel after confirmation, instant") |
+| R86 | **All party members are always placed in the same district** ("all party members are allocated always in the same district, they must always share same instance"). It is R71 for an outpost's districts |
+| R87 | **Languages have their own districts.** A territory holds several languages - the owner's example: Europe can have Russian, Polish, Spanish and English - and each language has one or more districts of its own. The wiki's detail is E8 and E235 to E241, and what the wire carries is E28 and E29 |
+| R88 | **The leader dictates where the party arrives** ("leader dictates where to arrive"): the district and language a party lands in are the leader's, and every member lands there with it (R71, R86) |
+| R89 | **A member who cannot make a travel is left behind, and the leader is told first**: the leader is shown a message to leave the party member behind. Asked of a member who has not unlocked the outpost the leader travels to. The party is never split across instances to keep such a member (R71) |
+| R90 | **One connection for each account at a time, and the newer one wins**: a second login of an account ends the first |
+| R91 | **A clean logout leaves the party** |
+| R92 | **A network drop keeps the player in its party until its disconnect times out, and then it leaves the party.** Until then the leader can kick it if it wants to; if it is the leader who dropped, nobody can kick, and the others leave the party themselves if they will not wait. **How long depends on where**: 15 minutes in an explorable (R11), and in an outpost "can be much quicker" - the outpost's value was not given. With R38 this is one rule: in an outpost a disconnected member leaves, after that short time-out (C7, settled) |
+| R93 | **A character that logs in lands in the lowest district with allotted room** ("when logs in and lands it's always in the lowest with allotted room") |
+| R94 | **When the leader leaves, the second player becomes the leader.** A player who leaves takes its heroes with it: heroes are never without their player. R18's "leadership never changes" is about a leader who is still in the party |
+
+## Asserted by the owner (2026-11-29): movement and what other players see
+
+Round 3 of the ledger's questions and answers. The owner's wording is quoted where it decides the
+reading. A point an answer left open is said to be open and is not to be inferred.
+
+| # | rule |
+|---|---|
+| R95 | **A player who arrives is seen at once by the others in its copy** ("arriving is seen instantly"): no fade and no delay |
+| R96 | **Every other player in the copy sees the same walk the walker sees** ("others should see the same copy of the player walking") |
+| R97 | **The server keeps everyone's position and simulates the world; a player does not transmit its position** ("i dont think the player should transmit their position, its the servers job to keep everyones positions and simulate the world"). A position is what the server worked out, never what a client said |
+| R98 | **What a body collides with depends on the kind of map.** In an outpost, players do not collide with players, and they do collide with NPCs. In an explorable, a body collides only with enemies. In PvP, everything collides. Heroes and henchmen were not named apart: in an explorable they are not enemies, so they do not collide |
+| R99 | **Everyone has a walk speed and a run speed, and skills or buffs modify them** ("everyone has walk and a run speed, modified by skills or buffs"). The base is the same for everyone |
+| R100 | **A click on terrain that cannot be walked does nothing**: the character does not move toward the nearest reachable point |
+| R101 | **A player who leaves is seen to vanish by the others**, whether it left by a travel, a logout or a disconnection |
+| R102 | **Nothing farther than 10,000 units is visible** ("the game has a 10,000 units range, everything outside that is not visible"). It holds in an outpost as anywhere, and it is R34's compass range |
+| R103 | **The others see a player's keyboard movement as it happens**: "from the user perspective we see players moving from a to b, reacting even to keyboard input, strafing, etc". What the client sends for a held key, and whether the server corrects a client whose picture has drifted, the owner does not know: it is a question for the sources and the recordings, not a rule. The owner's note on it: the current implementation may be "based on prognostics" |
+| R104 | **Walking instead of running is a keybind the player presses.** Retail has no encumbrance: nothing a character carries slows it. The owner would like one added ("would be nice to add them"); that is a wish, not a rule of the game |
+| R105 | **A body that comes within range just appears** to those who can now see it (R102) |
+
+## Asserted by the owner (2026-11-29): chat
+
+Round 4 of the ledger's questions and answers. Who reads each channel is evidenced from the wiki
+(E242-E247); these rows are what the owner added to it.
+
+| # | rule |
+|---|---|
+| R106 | **A whisper cannot be sent to a player who is offline**: "you cant even send the msg" |
+| R107 | **A whisper crosses everything**: it is a direct message, and reaches its player in any map, district or instance |
+| R108 | **Team chat works for a player who is alone**, and the player is also told that no one hears it |
+| R109 | **Trade chat exists only in outposts, and it is per instance**: a trade line is read by the players of the one outpost copy it was spoken in |
+| R110 | **All chat is heard by every player in the same instance, in an outpost as elsewhere.** The 10,000 range (R102) does not limit it |
+| R111 | **An unknown slash command gets nothing**: no error line |
+| R112 | **An emote is seen by everyone in range (R102), and it also writes a chat line.** The owner named the wiki's Emote page (`https://wiki.guildwars.com/wiki/Emote`) for the rest; this ledger has not read it - the page refused the fetch on 2026-11-29 |
+| R113 | **Chat is throttled**: five messages in close succession limit the player to one message every 30 seconds. How close "close succession" is, and when the limit lifts, were not given |
+
+## Asserted by the owner (2026-11-29): items
+
+Round 5 of the ledger's questions and answers.
+
+| # | rule |
+|---|---|
+| R114 | **An item cannot be dropped in an outpost.** There is no exception |
+| R115 | **In an explorable a dropped item is spawned on the ground with no owner** |
+| R116 | **Everyone in the party sees a dropped item, and anyone can pick it up** |
+| R117 | **A change of equipped items updates the character, and everyone sees it**, anywhere |
+| R118 | **Armour and weapons can be changed anywhere**, in an outpost and in an explorable, "even mid combat" |
+| R119 | **A stack is split with Shift.** Whether two stacks of one item merge when one is put on the other was not said |
+| R120 | **Picking up with a full inventory picks nothing up, and the player gets a message** |
+| R121 | **Other players see what a player's show or hide setting does** to its helmet and cape |
+| R122 | **An item is destroyed with the destroy button on the character sheet, and destroying asks for confirmation first.** Destroying is not dropping (R114) |
+
+## Asserted by the owner (2026-11-29): characters, login and titles
+
+Round 6 of the ledger's questions and answers.
+
+| # | rule |
+|---|---|
+| R123 | **Deleting a character asks for confirmation, and the confirmation is mostly the client's** |
+| R124 | **A deleted character's name is held for one week so that its owner can reuse it; after that anyone can take it** |
+| R125 | **A character name is unique**, taken whole - the name, or the name and surname. R65 holds its limits |
+| R126 | **Logging out to character select goes to the account's character list without logging in again** |
+| R127 | **A character cannot be switched from inside a party.** Changing character means logging out of the current one, which is a clean logout and leaves the party (R91); the character changed to arrives in an outpost |
+| R128 | **One title is displayed at a time** |
+| R129 | **Everyone can see a displayed title**: titles are prestige tags |
+| R130 | **A new account has 6 character slots, and an account can have up to 32.** This is this server's rule; retail gave two and allowed 35 (E163) |
 
 ## Evidenced
 
@@ -472,6 +575,45 @@ captures and one second lineage say about the same flow; they answer the questio
 | E233 | **An arrival is a random point of the outpost's list, scattered around that point** - never one fixed point, unless the outpost has only one spawn point (owner, 2026-11-23; R13). The one measurement on this: the spawn the server sends on a load was byte-identical across six live loads of map 280, which is what a map with a single spawn point gives. One project records an observed level-one creation arrival rather than a selector: campaign 1 leaves the character at (9661.211914, 7888.114746) on map 148, facing -2.2758 | `Rurik/studies/unitsetup/FINDINGS.md:99`, `Rurik/RUNBOOK.md:575`; `preforged-source/config/creation-spawn-points.txt` ("Observed level-one creation arrival, not a reconstructed retail spawn selector") |
 | E234 | **The client uses two worn-slot orders, and they are not the same order.** The equipped bag's cell is body 2, legs 3, head 4, boots 5, gloves 6 - ASURA's list, matched by OpenTyria, Rurik, Preforged, Preserved and Entice - and that cell is what an item's placement names and what a character's row stores. The agent's nine-dword visual list is body 2, **boots 3, legs 4, gloves 5, head 6**, measured on a live session whose per-slot writes each follow the item declaration naming its kind. The bridge is `wire = {0, 1, 2, 4, 6, 3, 5, 7, 8}[bag]`, and it is the same bridge in three implementations. Both numbers are `config/flavors/Vanilla/World/creation/worn_slots.json` | `Rurik/studies/newopcodes/FINDINGS.md:1556-1760` (the bag-order reading recorded as refuted **for the wire**); `preforged-source/src/runtime/gw_equipment_wire.h:24`; `Rurik/toolkit/authsrv/itemstore.py:195`; `preservation-main/item/item.go:154-164`; `ASURA/crates/asura-protocol/src/game/mod.rs:287-316` (the bag cells); `config/flavors/Vanilla/World/creation/worn_slots.json` |
 
+### Districts (2026-11-29)
+
+The wiki's District page, pasted by the owner on 2026-11-29 in answer to the ledger's question on
+languages. E8 holds what was taken from the same page on 2026-11-02; these rows are what it adds.
+
+| # | fact | witness |
+|---|---|---|
+| E235 | **The territories and their language districts**, as the client's "More Options" menu lists them: **America** - English; **Europe** - English, French, German, Italian, Spanish, Polish, Russian; **Asia** - Korean, Traditional Chinese, Japanese; and **International** | [District](https://wiki.guildwars.com/wiki/District) |
+| E236 | **A player normally plays in its own territory's language districts**, and the menu in the top left corner travels freely to another territory's | the same page |
+| E237 | **A new district exists so the first is not crowded** - "to avoid massive latency and the chat window being unreadable" - and **before the update of 8 May 2018 a district was generally limited to 100 people**, which is R5's starting allotment | the same page |
+| E238 | **A festival finale triggers only in districts that existed at its start time**; nothing happens in a district created after the scheduled time | the same page |
+| E239 | **When a district is first created, its NPCs rotate to their correct orientation from a shared default**, observable on the Xunlai chests of a guild hall | the same page |
+| E240 | **The International district is the hub of activity in PvP outposts**, Heroes' Ascent above all | the same page |
+| E241 | **On entering a European district a player can appear not to be in its guild** ("sometimes") | the same page |
+
+### Chat channels (2026-11-29)
+
+The wiki's chat-window section, pasted by the owner on 2026-11-29 in answer to the ledger's question
+on who hears a line.
+
+| # | fact | witness |
+|---|---|---|
+| E242 | **All**: every player in the same district or instance reads it. Names in yellow, the message in white | [User interface, Chat window](https://wiki.guildwars.com/wiki/User_interface#Chat_window) |
+| E243 | **Guild**: only the sender's guild members. Names in green, the message in white | the same section |
+| E244 | **Team**: all allies, including other allied parties in certain missions (Vizunah Square, Alliance Battles). Names in blue; members of other allied parties in a darker blue | the same section |
+| E245 | **Trade**: reaches the same players as All, and is for trade. Name and text in pink | the same section |
+| E246 | **Alliance**: every member of the guild's alliance. Names in orange with the guild tag appended, the message in white | the same section |
+| E247 | **Whisper**: one named character only. A received whisper pings and shows the sender's name in blue, in brackets, with white text; a sent one is wholly green | the same section |
+
+### What a moving client sends (2026-11-29)
+
+Read from a recording of the retail client on a live server, in answer to R97.
+
+| # | fact | witness |
+|---|---|---|
+| E248 | **A client that is moving by the keyboard sends where it is, about twice a second**: `0x3D` carries a position and a direction, and successive ones advance along the run (seq 90 at 8522, 5882; seq 104, half a second later, at 8629, 5786; seq 169 at 9005, 5435). A stop sends `0x47` with one position | `recordings/client/feature/movement/alternating-live.jsonl`, seq 90-431; the layout is the one `game/src/Handlers/MovementHandler.rs` reads |
+| E249 | **An observer is told every leg of another body's walk**: one `0x0029` for each leg, the next sent as the body reaches the last (agent 382: seq 26 at 8448, 6277; seq 42 at 8260, 5693; seq 76, 80, 86, 99, 183, 241; then `0x0028` at seq 268) | `recordings/client/feature/movement/alternating-live.jsonl` |
+| E250 | **A live server creates and removes a body at about 5,000 units from the player, not 10,000.** Measured as the distance from the player's last reported position to the body's, at each `0x0020` and `0x0021`: in the half-hour recording 125 creations with quartiles 4994 / 5046 / 5153 and 123 removals with quartiles 4877 / 5012 / 5155; a second recording gives medians 5162 and 5079. The same distance in both directions: no gap between appearing and vanishing shows. The measure is rough - the player's position is its last report and the body's is its last destination - so the outliers are not evidence of anything | `recordings/client/feature/travel/doors-20261031-095754.jsonl`; `recordings/client/raw/northlands-live-20261106-014922.jsonl` |
+
 ## Contradicted
 
 The paths in the *Contradicted* and *Suspect* tables are ASURA's: `asura-world/src/` is in
@@ -486,6 +628,10 @@ The paths in the *Contradicted* and *Suspect* tables are ASURA's: `asura-world/s
 | C4 | quests can **provide transport** to zones otherwise unreachable (E21, the wiki's wording) | R55: a quest **never travels** the character; it affects only the quest log | ledger E21 vs R55 |
 | C5 | a district hop is a **game-instance request** `CtoA 41 RequestGameInstance` answered by `AtoC 9` (the first reading of E2) | the capture shows every in-game map change is a server `StoC 421 Redirect`; the hop itself is the game link's `CtoS 177 TravelMission`, and `CtoA 41` appears only at character select, creation and observer entry (E2, E27, E28) | ledger E2 (corrected), `docs/22-world-model.md` "District list" row |
 | C6 | R22's "the only retained choice is the region" - a joining character is placed in the first district with slots | R57: a named district is honoured, and the wire carries district, language and territory (owner, 2026-11-02; E28, E29) | ledger R22, `docs/22-world-model.md` "District assignment" row |
+| C7 | in an outpost a disconnected member simply leaves; there is no hold for it (R38) | R92, as first given: the member stays in its party. **Settled (owner, 2026-11-29):** both hold - a disconnection in an outpost leaves the party, after a time-out that is much shorter than an explorable's 15 minutes | ledger R38 |
+| C8 | a player does not transmit its position; the server keeps every position (R97) | the retail client sends its position about twice a second while it moves by the keyboard, and once when it stops (E248). What the server does with it - trusts it, checks it, or only uses it to steer its own simulation - the recording does not show. Open: the owner's to settle | `recordings/client/feature/movement/alternating-live.jsonl` |
+| C9 | nothing farther than 10,000 units is visible (R102); the compass range is 10,000 (R34) | a live server tells a client of a body at about 5,000 units and removes it at the same distance (E250). 10,000 is the width of that circle, not its radius. Open: the owner's to settle which number the setting carries | the two recordings of E250 |
+
 ## Suspect - carried in, not asserted or witnessed
 
 | # | rule as written somewhere | where | why suspect |

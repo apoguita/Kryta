@@ -50,6 +50,41 @@ is built is `docs/decisions/0016-a-server-is-a-flavor.md`.
 | 39 | **The panel does not rename or remove a flavor**, and does not move a value between a flavor and the machine. | `docs/port/23-control-panel.md` |
 | 40 | **A flavor is not packed for distribution**, and neither is the map pack a user loads ahead of time or a map served from a path the server names. | `docs/port/24-custom-maps.md`, "The delivery plan" |
 
+## Maps made outside the game: what is left after the feature
+
+The owner called the feature complete on 2026-11-28: a map of the server's own, under its own
+id, served to the client, with its own row, name and description, entered, walked and left
+(`docs/port/24-custom-maps.md`). What is left is to verify or to polish.
+
+| # | issue | where |
+|---|---|---|
+| 41 | **A doorway into or out of such a map has not been walked.** It is reached with `/tp`. The transfer is the same; the step across an arch and the arrival point on such a map are not proven. | `docs/port/24-custom-maps.md`; `portals.json` of the map |
+| 42 | **Walking on such a map has glitches** (owner, 2026-11-28), put down to the walk function. `cartography::grid_for` answers Tyria's grid for every map, which may be part of it. | `docs/port/24-custom-maps.md`, step R5 |
+| 43 | **Seven places of the client still refuse a map id past its 898**, none reached in the owner's runs: `MsCliMan.cpp(409)`, `GmSelectMission.cpp(147)` and `(747)`, `GmMapCtlLocationTag.cpp(2786)` and `(3271)`, `PtButtons.cpp(868)`, `UiCtlWebLink.cpp(603)`. Each is a hook like the two built when a run reaches it. | `tools/client-dll/src/runtime/map_row_hooks.rs`; `measure_the_map_count_checks` |
+| 44 | **The test map is in the `Vanilla` flavor** (`maps/Custom/Kryta Test Vale/Outposts/10000/`). It belongs in a flavor of its own when the flavors work is taken up. | issue 37 |
+| 45 | **No map has been authored.** The one map that went through is the fork's test map. How a map is made is the editor's subject, set aside by the owner until after the server work. | `docs/port/24-custom-maps.md`, "The direction" |
+
+## The world simulation and the enemy AI
+
+The plan is `docs/port/25-world-simulation.md` (2026-11-28). Its first piece is built - a running
+copy that owns its players' bodies, its clock and movement, and a world that decides the rules a
+connection used to decide - and passes the program's end-to-end test. A client has not judged it.
+Each row is a decision the plan needs, with that page's recommendation beside it there. Issues 46,
+49, 50 and 57 were settled by the owner on 2026-11-28 and are
+`docs/decisions/0018-a-running-copy-and-its-clock.md`.
+
+| # | issue | where it is recorded |
+|---|---|---|
+| 47 | **When a group exists**: created with its copy and woken at the compass edge, or created at the compass edge. Part of R29 against R34 (issue 4). | `docs/port/25-world-simulation.md`, "Inside a copy" |
+| 48 | **Grids are not in the plan.** A deviation from the reference; it needs a record under `docs/decisions/` when taken. | `docs/port/25-world-simulation.md`, "The reference" |
+| 51 | **The size of the worker pool**, and its setting. | `docs/port/25-world-simulation.md`, "Scheduling" |
+| 52 | **HeroAI's tree takes five ticks for a pass**, because an action reports its result one tick late. Whether that is kept at a 100 ms tick, kept on a faster clock, or dropped. | `docs/port/25-world-simulation.md`, "The behaviour tree's own properties"; `docs/port/11-content-and-behaviour.md` |
+| 53 | **An enemy's reaction delay**, for interrupts above all: the server knows a cast exactly. | `docs/port/25-world-simulation.md`, "What does not carry over" |
+| 54 | **When an enemy decides**: on events with a slow re-check, or on every pass. | `docs/port/25-world-simulation.md`, "What the server keeps" |
+| 55 | **Where HeroAI's 1,362 skill records live** (the profile's Lua or JSON), and whether the specialised builds follow the generic engine. | `docs/port/25-world-simulation.md`; `docs/port/11-content-and-behaviour.md` |
+| 56 | **Two facts the plan lacks**: memory for each copy, and the compass range (R34 says 10,000 units, Py4GW says 5,000). | `docs/port/25-world-simulation.md`, "What is not known" |
+| 58 | **Which source the first enemy on a client is ported from**, and whether its content comes with it. The fullest is aeratemark's fork of this tree; Rurik is the one a client has drawn, and the two disagree on four messages. | `docs/port/25-world-simulation.md`, "How a non-player agent is told to a client" |
+
 ## The repository
 
 | # | issue | where it is recorded |

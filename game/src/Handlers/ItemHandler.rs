@@ -6,17 +6,19 @@
 //! `ASURA/crates/asura-world/src/item.rs:255-312` (`handle_item_move`) and `:314-436`
 //! (`handle_equip_item`).
 //!
-//! What is here is the translation only. The decision - where an item would be worn - is
-//! `crate::characters::equip_place` (`Characters/Equipping.rs`), and whether a placement is one the
-//! character may have is `DatabaseCharacters::move_item`. Each handler is an `impl WorldSession`
-//! method the session's dispatch calls by header.
+//! What is here is the translation only: the message's fields, and the answer written to the
+//! connection that sent it. What the message does is the world's (`game/src/World/Players.rs`:
+//! `move_item`, `equip_item`, `drop_item`), so anything else that moves a character's items goes
+//! through the same rules. Each handler is an `impl WorldSession` method the session's dispatch calls
+//! by header.
 
 use common::logging::LogLevel;
 use shared::cryptography::AuthCrypt;
 use shared::network::socket::SessionIo;
 
-use crate::characters::{DatabaseCharacters, MoveOutcome};
 use crate::server::packets::{item_packets, misc_packets};
+use crate::items::Dropped;
+use crate::world::players::ItemsChanged;
 use crate::server::world_session::{CharacterSheet, Connection, WorldSession};
 
 impl WorldSession {
@@ -47,7 +49,7 @@ impl WorldSession {
             );
             return;
         };
-        let Some(characters) = self.characters() else {
+        let Some(changed) = self.world.move_item(&sheet.uuid, map, item_id, bag_id, slot) else {
             self.say(
                 LogLevel::Warn,
                 format!(
@@ -56,57 +58,30 @@ impl WorldSession {
             );
             return;
         };
-        let uuid = crate::characters::uuid_text(&sheet.uuid);
-        let bags = self.bags();
-        let before = characters.equipped_item_ids(&uuid, &bags).unwrap_or([0u32; 9]);
+        self.answer_items_changed(state, io, peer, crypt, changed).await;
+    }
 
-        let mut frames = Vec::new();
-        match characters.move_item(&uuid, item_id, bag_id, slot, &bags) {
-            Ok(MoveOutcome::At { bag_id, slot }) => {
-                self.say(
-                    LogLevel::Debug,
-                    format!(
-                        "Gameplay connection from {peer}: item {item_id} moved to bag {bag_id} slot {slot}."
-                    ),
-                );
-                frames.push(item_packets::item_move_to_location(
-                    item_packets::ITEM_STREAM,
-                    item_id,
-                    bag_id,
-                    slot,
-                ));
-            }
-            Ok(MoveOutcome::Unchanged) => {}
-            Ok(MoveOutcome::Refused { place, reason }) => {
-                self.say(
-                    LogLevel::Debug,
-                    format!(
-                        "Gameplay connection from {peer}: item {item_id} to bag {bag_id} slot {slot} refused: {reason:?}."
-                    ),
-                );
-                // The client moved it in its own model before asking, so put it back.
-                if let Some((bag, slot)) = place {
-                    frames.push(item_packets::item_move_to_location(
-                        item_packets::ITEM_STREAM,
-                        item_id,
-                        bag,
-                        slot,
-                    ));
-                }
-            }
-            Err(error) => self.say(
-                LogLevel::Warn,
-                format!("Gameplay connection from {peer}: the item move could not be written: {error}"),
-            ),
+    /// Say what an item operation said, and tell the client the placements and the worn list.
+    async fn answer_items_changed(
+        &self,
+        state: &mut Connection,
+        io: &mut SessionIo,
+        peer: &str,
+        crypt: &mut AuthCrypt,
+        changed: ItemsChanged,
+    ) {
+        for (level, note) in changed.notes {
+            self.say(level, format!("Gameplay connection from {peer}: {note}"));
         }
-        if characters.equipped_item_ids(&uuid, &bags).unwrap_or(before) != before {
-            frames.push(equipment_frame(
-                state.player_id(),
-                &uuid,
-                &bags,
-                &characters,
-                crate::server::world_session::is_explorable(map),
-            ));
+        let mut frames: Vec<Vec<u8>> = changed
+            .placed
+            .into_iter()
+            .map(|(item_id, bag_id, slot)| {
+                item_packets::item_move_to_location(item_packets::ITEM_STREAM, item_id, bag_id, slot)
+            })
+            .collect();
+        if let Some(worn) = changed.worn {
+            frames.push(misc_packets::update_agent_visual_equipment(state.player_id(), worn));
         }
         if !frames.is_empty() {
             self.send(io, peer, crypt, &frames, "the item's new place").await;
@@ -142,7 +117,7 @@ impl WorldSession {
             );
             return;
         };
-        let Some(characters) = self.characters() else {
+        let Some(changed) = self.world.equip_item(&sheet.uuid, map, item_id) else {
             self.say(
                 LogLevel::Warn,
                 format!(
@@ -151,152 +126,7 @@ impl WorldSession {
             );
             return;
         };
-        let uuid = crate::characters::uuid_text(&sheet.uuid);
-        let held: Vec<crate::characters::HeldItem> = match characters.items_of(&uuid) {
-            Ok(held) => held,
-            Err(error) => {
-                self.say(
-                    LogLevel::Warn,
-                    format!("The character's items cannot be read: {error}"),
-                );
-                return;
-            }
-        };
-        // The noun answers where it would be worn, or why it cannot be - the handler says which.
-        let place = crate::characters::equip_place(
-            &held,
-            self.item_templates(),
-            self.equipped_bag().as_ref(),
-            self.worn(),
-            item_id,
-        );
-        let (bag_id, slot) = match place {
-            Ok(place) => place,
-            Err(refusal) => {
-                let (level, why) = match refusal {
-                    crate::characters::NotWorn::NotTheCharacters => (
-                        LogLevel::Debug,
-                        format!("Item {item_id} is not the character's, so it cannot be worn."),
-                    ),
-                    crate::characters::NotWorn::NoTemplate => (
-                        LogLevel::Warn,
-                        format!("No item template describes item {item_id}; it cannot be worn."),
-                    ),
-                    crate::characters::NotWorn::KindNotWorn { item_type } => (
-                        LogLevel::Debug,
-                        format!("Item {item_id} is kind {item_type}, which is not worn."),
-                    ),
-                    crate::characters::NotWorn::NoEquippedBag => (
-                        LogLevel::Warn,
-                        "The setting names no equipped bag, so nothing can be worn.".to_string(),
-                    ),
-                };
-                self.say(level, why);
-                return;
-            }
-        };
-        let bags = self.bags();
-        let before = characters.equipped_item_ids(&uuid, &bags).unwrap_or([0u32; 9]);
-        let mut frames = Vec::new();
-
-        // Whatever is worn in that slot has to come off first, and there has to be somewhere to put it.
-        let occupant = held
-            .iter()
-            .find(|row| row.bag_id == bag_id && row.slot == slot && row.item_id != item_id)
-            .cloned();
-        if let Some(occupant) = occupant {
-            let Some((to_bag, to_slot)) = characters
-                .first_free_carrying_slot(&uuid, &bags)
-                .unwrap_or_default()
-            else {
-                self.say(
-                    LogLevel::Debug,
-                    format!(
-                        "Gameplay connection from {peer}: no free carrying slot to take item {} off, so item {item_id} cannot be worn.",
-                        occupant.item_id
-                    ),
-                );
-                return;
-            };
-            match characters.move_item(&uuid, occupant.item_id, to_bag, to_slot, &bags) {
-                Ok(MoveOutcome::At { bag_id, slot }) => {
-                    self.say(
-                        LogLevel::Debug,
-                        format!(
-                            "Gameplay connection from {peer}: item {} taken off to bag {bag_id} slot {slot}.",
-                            occupant.item_id
-                        ),
-                    );
-                    frames.push(item_packets::item_move_to_location(
-                        item_packets::ITEM_STREAM,
-                        occupant.item_id,
-                        bag_id,
-                        slot,
-                    ));
-                }
-                outcome => {
-                    self.say(
-                        LogLevel::Warn,
-                        format!(
-                            "Gameplay connection from {peer}: could not take item {} off to make room for {item_id}: {outcome:?}",
-                            occupant.item_id
-                        ),
-                    );
-                    return;
-                }
-            }
-        }
-
-        match characters.move_item(&uuid, item_id, bag_id, slot, &bags) {
-            Ok(MoveOutcome::At { bag_id, slot }) => {
-                self.say(
-                    LogLevel::Debug,
-                    format!(
-                        "Gameplay connection from {peer}: item {item_id} worn in equipped slot {slot} of bag {bag_id}."
-                    ),
-                );
-                frames.push(item_packets::item_move_to_location(
-                    item_packets::ITEM_STREAM,
-                    item_id,
-                    bag_id,
-                    slot,
-                ));
-            }
-            Ok(MoveOutcome::Unchanged) => {}
-            Ok(MoveOutcome::Refused { place, reason }) => {
-                self.say(
-                    LogLevel::Debug,
-                    format!(
-                        "Gameplay connection from {peer}: equipping item {item_id} refused: {reason:?}."
-                    ),
-                );
-                if let Some((bag, slot)) = place {
-                    frames.push(item_packets::item_move_to_location(
-                        item_packets::ITEM_STREAM,
-                        item_id,
-                        bag,
-                        slot,
-                    ));
-                }
-            }
-            Err(error) => self.say(
-                LogLevel::Warn,
-                format!("Gameplay connection from {peer}: the equip could not be written: {error}"),
-            ),
-        }
-
-        if characters.equipped_item_ids(&uuid, &bags).unwrap_or(before) != before {
-            frames.push(equipment_frame(
-                state.player_id(),
-                &uuid,
-                &bags,
-                &characters,
-                crate::server::world_session::is_explorable(map),
-            ));
-        }
-        if !frames.is_empty() {
-            self.send(io, peer, crypt, &frames, "the item's new place").await;
-        }
+        self.answer_items_changed(state, io, peer, crypt, changed).await;
     }
 }
 
@@ -307,8 +137,15 @@ impl WorldSession {
     /// **nothing goes on the wire**. Both messages a drop could send crashed a live client -
     /// `ITEM_REMOVE` with the stack re-created cloned the item, and the ground agent (`0x0020`,
     /// `AgentType_Item`) crashed with that message as the log's last line - and neither appears in any
-    /// capture, so silence is the answer.
-    pub(crate) fn answer_drop_item(&self, peer: &str, message: &[u8], sheet: &CharacterSheet) {
+    /// capture, so silence is the answer. In an outpost nothing is dropped at all
+    /// (`docs/game-rules.md`, R114), and that is answered with silence too.
+    pub(crate) fn answer_drop_item(
+        &self,
+        peer: &str,
+        message: &[u8],
+        sheet: &CharacterSheet,
+        map: &crate::world::MapEntry,
+    ) {
         let item_id = message
             .get(2..6)
             .map(|bytes| u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]));
@@ -332,18 +169,24 @@ impl WorldSession {
             );
             return;
         }
-        let Some(characters) = self.characters() else {
+        let Some(dropped) = self.world.drop_item(&sheet.uuid, map, item_id, u32::from(count)) else {
             return;
         };
-        let uuid = crate::characters::uuid_text(&sheet.uuid);
-        match characters.take_from_stack(&uuid, item_id, u32::from(count)) {
-            Ok(Some(remaining)) => self.say(
+        match dropped {
+            Ok(Dropped::RefusedInOutpost) => self.say(
+                LogLevel::Debug,
+                format!(
+                    "Gameplay connection from {peer}: a drop of item {item_id} is refused: {} is an outpost, where nothing can be dropped. The bag is unchanged and nothing is sent.",
+                    map.label()
+                ),
+            ),
+            Ok(Dropped::Left(remaining)) => self.say(
                 LogLevel::Debug,
                 format!(
                     "Gameplay connection from {peer}: {count} of item {item_id} dropped; {remaining} left in the bag, and nothing is sent."
                 ),
             ),
-            Ok(None) => self.say(
+            Ok(Dropped::NotCarried) => self.say(
                 LogLevel::Debug,
                 format!(
                     "Gameplay connection from {peer}: a drop names item {item_id}, which the character does not carry in that quantity; ignored."
@@ -369,28 +212,6 @@ impl WorldSession {
             ),
         );
     }
-}
-
-/// `UPDATE_AGENT_VISUAL_EQUIPMENT` for this character: the nine ids the agent is drawn wearing.
-///
-/// `ASURA/crates/asura-world/src/item.rs:438-440`, `equipment_frame`. A character whose rows cannot be
-/// read is drawn wearing nothing, which is what the load does with the same failure.
-fn equipment_frame(
-    agent: u32,
-    uuid: &str,
-    bags: &[crate::creation::Bag],
-    characters: &DatabaseCharacters,
-    explorable: bool,
-) -> Vec<u8> {
-    let equipped = characters.equipped_item_ids(uuid, bags).unwrap_or([0u32; 9]);
-    // A piece the character's display mode hides on this kind of map stays off the body when the
-    // worn list is sent again (`research/Rurik/toolkit/authsrv/visstatus.py`, `filter_slot_writes`:
-    // "re-equipping a helm hidden in a field re-helmed the body").
-    let flags = crate::characters::visibility::load_flags(
-        characters.visibility_flags(uuid).unwrap_or(None),
-    );
-    let equipped = crate::characters::visibility::strip_visual(equipped, flags, explorable);
-    misc_packets::update_agent_visual_equipment(agent, equipped)
 }
 
 /// The item, the bag and the slot a drag names: the header, a dword and two bytes.

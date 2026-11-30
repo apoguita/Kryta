@@ -31,7 +31,8 @@ pub struct WorldConfig {
     /// has not been verified against this client). It is also the dword the reference's own send log
     /// carried - `0D 00 14 00 00 00` - so 20 is the measured value and an operator may change it.
     pub ping_value: u32,
-    /// The interval one connection's simulation is ticked at (R33), in milliseconds.
+    /// How far apart a running copy's steps are (R33), in milliseconds: the copy's own deadline
+    /// (`Districts::due`), and so the interval its connections are ticked at.
     ///
     /// The working implementation's own intervals file states **100** (`ASURA/config/Server/intervals.json`,
     /// `tick_interval_ms`: "measured from the live client ... a 0x001E every ~100 ms, median 81"), and its
@@ -50,6 +51,9 @@ pub struct WorldConfig {
     /// in seconds. A party that leaves by any normal means disposes the instance at once, whatever this
     /// says.
     pub explorable_disconnect_hold: u32,
+    /// How long a deleted character's name is held for the account that owned it (R124), in days.
+    /// Zero holds nothing.
+    pub deleted_name_hold_days: u32,
     /// Whether an outpost that offers a mission presents the "Enter Mission" button (R56).
     pub mission_button: bool,
     /// The health a player agent is created with, sent as agent int-property 42 at load.
@@ -121,6 +125,7 @@ impl Default for WorldConfig {
             sweep_interval_ms: 1000,
             compass_range: 10_000.0,
             explorable_disconnect_hold: 15 * 60,
+            deleted_name_hold_days: 7,
             mission_button: true,
             agent_health: 400,
             agent_energy: 25,
@@ -208,6 +213,8 @@ impl WorldConfig {
         settings.party_size_cap = small(config, "PartySizeCap", settings.party_size_cap)?;
         settings.explorable_disconnect_hold =
             small(config, "ExplorableDisconnectHold", settings.explorable_disconnect_hold)?;
+        settings.deleted_name_hold_days =
+            small(config, "DeletedNameHoldDays", settings.deleted_name_hold_days)?;
 
         settings.spawn_scatter = number(config, "SpawnScatter", settings.spawn_scatter)?;
         settings.compass_range = number(config, "CompassRange", settings.compass_range)?;
@@ -321,6 +328,7 @@ mod tests {
         assert_eq!(settings.sweep_interval_ms, 1000, "R33/R40's sweep, a second");
         assert_eq!(settings.compass_range, 10_000.0, "R34");
         assert_eq!(settings.explorable_disconnect_hold, 900, "R37");
+        assert_eq!(settings.deleted_name_hold_days, 7, "R124");
         assert!(settings.mission_button, "R56");
     }
 

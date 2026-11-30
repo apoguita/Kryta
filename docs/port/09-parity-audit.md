@@ -106,7 +106,7 @@ ASURA's table marks 36 rows `Handled`; its dispatch also answers `0x80C1`, which
 | `0x800C` | `GAME_CMSG_HEARTBEAT` | `dispatch.rs:122`, discarded | discarded | ported |
 | `0x800D` | `GAME_CMSG_PING_REQUEST` | `connection.rs:579-587`, `handle_ping_request` | `0x000D` and `World.PingValue` | ported |
 | `0x8028` | `GAME_CMSG_CANCEL_MOVEMENT` | `agent.rs:1062` | `answer_cancel_movement` | ported |
-| `0x802C` | `GAME_CMSG_DROP_ITEM` (7 bytes) | `item.rs:187`, `handle_drop_item` | `CLIENT_DROP_ITEM`: the stack is taken and nothing is sent | ported |
+| `0x802C` | `GAME_CMSG_DROP_ITEM` (7 bytes) | `item.rs:187`, `handle_drop_item` | `CLIENT_DROP_ITEM`: the stack is taken and nothing is sent; in an outpost the drop is refused, the stack is left and nothing is sent (`docs/game-rules.md`, R114 - the source accepts a drop in any map) | ported |
 | `0x8030` | `GAME_CMSG_EQUIP_ITEM` | `item.rs:314`, `equip_item` | `answer_equip_item` | ported |
 | `0x803D` | `GAME_CMSG_POSITION_UPDATE` (26) | `agent.rs:887`, then `dispatch.rs:44-54` | `answer_position_update`, then `cross_portal` | ported (the doorway its step crosses is judged since round 18) |
 | `0x803E` | `GAME_CMSG_MOVE_TO_COORD` (14) | `agent.rs:710` | `answer_move_to_coord` | ported |
@@ -117,7 +117,7 @@ ASURA's table marks 36 rows `Handled`; its dispatch also answers `0x80C1`, which
 | `0x8058` | `GAME_CMSG_TITLE_DISPLAY` (6) | none: the row only (`packets.rs:422`) | `WorldSession.rs:1577`: the selectable rank, `0x00F4` to the player and its peers | ported thin, from the retail and Preforged recordings (section 5, the title block) |
 | `0x8059` | `GAME_CMSG_TITLE_HIDE` (2) | none: the row only (`packets.rs:423`) | `WorldSession.rs:1577`: rank zero, `0x00F4` to the player and its peers | ported thin, from the retail and Preforged recordings (section 5, the title block) |
 | `0x8060` | `GAME_CMSG_CHAR_CREATION_CHANGE_PROF` (4) | `creation.rs:275` | handled | ported: the body is `chapter, profession`, chapter `0` for a PvP character and `1`-`3` for Prophecies, Factions, Nightfall (`docs/game-rules.md` E226); the client sends it on entry, on every campaign change and on every profession change, and follows each one with seven `0x8084` |
-| `0x8064` | `GAME_CMSG_SEND_CHAT_MESSAGE` (286) | `chat.rs:193`, `handle_chat_message` | `answer_chat_message` | ported |
+| `0x8064` | `GAME_CMSG_SEND_CHAT_MESSAGE` (286) | `chat.rs:193`, `handle_chat_message` | `answer_chat_message`. Two differences from the source, both the ledger's: an unknown slash command is answered with nothing, where the source sends "Unknown command" (R111), and a trade line outside an outpost is told to no one (R109) | ported |
 | `0x8072` | `GAME_CMSG_ITEM_MOVE` (9) | `item.rs:255`, `move_item` | `answer_item_move` | ported |
 | `0x8088` | `GAME_CMSG_INSTANCE_LOAD_REQUEST_SPAWN` | `agent.rs:1219`, `map.rs:13-20` | `load_map`, the entry position | ported: one `0x0196` frame, which is `spawn_block` whole (the answer used to append a first `0x001E` of its own; the ticker sends the ticks) |
 | `0x8089` | `GAME_CMSG_CHAR_CREATION_REQUEST_PLAYER` (2) | `creation.rs:190` | handled | ported |
@@ -304,7 +304,7 @@ sniffer's; this tree has both forms of each movement builder (`agent_packets`, 4
    `0x0001B97D`, whose path chunk is `0x20000008` (`0xEEFE704C` signature, version 12) - walks from its
    own spawn point `(9541.87, 4796.46)` to `(9600, 4850)` with `Found`.
    The three move handlers broadcast their answer to the other players in the copy before the walker
-   itself (`agent.rs:849-855`, `1041-1042`, `1103-1104`, `1171-1174`), which is `Peers::broadcast` here.
+   itself (`agent.rs:849-855`, `1041-1042`, `1103-1104`, `1171-1174`), which is `RunningCopy::broadcast` here.
 
 2. **The items block goes without `0x015E`** (the low-detail item), and so does ASURA's: the message is
    observed in a capture and emitted by neither implementation, so it is not this tree's to invent.
@@ -574,7 +574,7 @@ because the reference's structure is this tree's authority for how a thing is ar
 | `connection.rs` | 587 | `game/Server/WorldSession.rs`, `WorldSocketMgr` | this tree's arrangement: one session per connection, the ping interval and value as settings |
 | `travel.rs` | 534 | `answer_party_travel`, `begin_transfer`, `cross_portal`, `answer_teleport_command`, `answer_travel_init` - `game/Handlers/TravelHandler.rs` | ported; the seat reservation is named in 7.4 |
 | `item.rs` | 561 | `answer_item_move`, `answer_equip_item`, `CLIENT_DROP_ITEM`, `CLIENT_UNEQUIP_ITEM` - `game/Handlers/ItemHandler.rs` | ported |
-| `instance.rs` | 528 | `game/Districts/` (`Districts`, `Peers`, `Instances`) | this tree's arrangement: a copy of a map is a district, and the population is `Peers` |
+| `instance.rs` | 528 | `game/Districts/` (`Districts`, `Running`, `Peers`, `Instances`) | `Instance` is `RunningCopy` (`Running.rs`): the slots, `with_slot`, `others`, `broadcast` and `step`, one for each district copy and stepped by the world's update rather than by a task of its own. Not carried: `next_agent_id` and the per-instance lowest-free player and agent ids (`instance.rs:122`, `:144-153`, `:205`) - this tree draws one id for both from a world counter - and `move_stats` |
 | `creation.rs` | 519 | `confirm_creation`, `answer_creation_*` in `game/Handlers/CharacterHandler.rs` | ported |
 | `portals.rs` | 503 | `game/Maps/Portals.rs` | **ported thin**: the wall test, the point box, `Crossed` and the `crossed` lookup are here; `Arrival` is in `Maps/mod.rs` and the file read in `Maps/Pack.rs`; `arrival_for`, `arrival_at` and the two arrival lookups are not ported (the file's own header lists each). The data is each map's `portals.json` in the world pack |
 | `graph_dump.rs` | 473 | `game/Terrain/GraphDump.rs` | ported whole |
@@ -676,8 +676,9 @@ still in this tree until 2026-11-20, and together they are why a portal felt lat
 - **The doorway was only tested on the client's reports.** ASURA decides it in the map's own step:
   `Instance::step` advances each agent and tests `before -> after` - the segment **its own copy walked**
   - and pushes the crossing to the connection, where the session's select serves it biased ahead of
-  everything else (`instance.rs:290-308`, `connection.rs:494-502`). Here the clock now does the same
-  (`WorldSession::step_map`): advance, test the segment, send the tick, then serve the transfer. A
+  everything else (`instance.rs:290-308`, `connection.rs:494-502`). Here the copy's clock does the same
+  (`RunningCopy::step`): advance, test the segment, push the tick, then push the crossing, which the
+  connection serves after the tick it followed. A
   click-walk into an arch therefore crosses when the walk reaches it, not when a report happens to
   straddle the wall. The report path stays, because ASURA has it too (`dispatch.rs:44-54`).
 
@@ -686,7 +687,10 @@ The tick's default is also ASURA's own number now: **100 ms** (`ASURA/config/Ser
 
 **What is not ported, and why - all three are stops, not gaps:**
 
-- **NPCs and monsters.** ASURA creates exactly one agent per connection - the player's own
+- **NPCs and monsters.** Surveyed on 2026-11-28: the retail order for one NPC, the five research
+  projects that send it and where the two fullest disagree are
+  `docs/port/25-world-simulation.md`, "How a non-player agent is told to a client"; nothing is ported
+  (issue 58). ASURA creates exactly one agent per connection - the player's own
   (`agent.rs:1219`, `handle_request_spawn`; `world_create_agent` has one caller). GWPS's trace holds no
   agent but the player's either, so neither implementation sends one (`docs/port/07-manual-test.md`,
   "What is not expected to work yet"). The retail client's captures under `recordings/client/raw/` do

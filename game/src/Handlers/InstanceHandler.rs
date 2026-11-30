@@ -68,7 +68,6 @@ impl WorldSession {
                     point.3,
                     self.world.settings().agent_speed,
                 ));
-                state.start_portal_position((point.0, point.1));
                 vec![player.spawn_answer(map)]
             }
             None => {
@@ -118,34 +117,19 @@ impl WorldSession {
         let (agent, player) = (told.agent, told.player);
         let (position, plane) = (told.position, told.plane);
         let (appearance, equipped) = (told.appearance, told.equipped);
-        // The instance this character is now standing in is **reached**, so it is
-        // unlocked - the walk sets the bit and the bit never gates the walk
-        // (`ASURA/crates/asura-world/src/player.rs:442-462`). Written before the bitmap
-        // is read, so the list the client gets names the map it is in even on the first
-        // arrival; the creation instance is not a place a character "reaches" and sets
-        // nothing.
-        let mut reached_here = false;
-        // The instances the character has reached, as the client addresses them: bit
-        // `n % 32` of word `n / 32`.
-        let mut unlocked = UNLOCKED_MAP_ZEROS.to_vec();
-        if let Some(pool) = self.characters.as_ref() {
-            let characters = crate::characters::DatabaseCharacters::new(
-                std::sync::Arc::clone(pool),
-                self.log.clone(),
-            );
-            let uuid = crate::characters::uuid_text(&sheet.uuid);
-            if !map.is_creation() {
-                match characters.unlock_map(&uuid, map.id) {
-                    Ok(true) => {
-                        reached_here = true;
-                        self.say(
-                            LogLevel::Debug,
-                            format!(
-                                "Gameplay connection from {peer}: map {} '{}' is unlocked - the character arrived in it (R12).",
-                                map.id, map.name
-                            ),
-                        );
-                    }
+        // The instance this character is now standing in is **reached**, so it is unlocked: the
+        // world records the arrival and answers the maps the character has reached (R12,
+        // `World::arrive`). A world with no character database tells the client none.
+        let unlocked = match self.world.arrive(&sheet.uuid, map) {
+            Some(arrived) => {
+                match arrived.newly.as_ref() {
+                    Ok(true) => self.say(
+                        LogLevel::Debug,
+                        format!(
+                            "Gameplay connection from {peer}: map {} '{}' is unlocked - the character arrived in it (R12).",
+                            map.id, map.name
+                        ),
+                    ),
                     Ok(false) => {}
                     Err(error) => self.say(
                         LogLevel::Warn,
@@ -155,32 +139,18 @@ impl WorldSession {
                         ),
                     ),
                 }
-            }
-            match characters.unlocked_maps(&uuid) {
-                Ok(maps) => {
-                    for map_id in maps {
-                        let word = (map_id / 32) as usize;
-                        if let Some(slot) = unlocked.get_mut(word) {
-                            *slot |= 1 << (map_id % 32);
-                        }
-                    }
+                if let Err(error) = arrived.reached.as_ref() {
+                    self.say(
+                        LogLevel::Warn,
+                        format!(
+                            "Gameplay connection from {peer}: the character's reached instances cannot be read ({error}); the list is sent with only what this load knows."
+                        ),
+                    );
                 }
-                Err(error) => self.say(
-                    LogLevel::Warn,
-                    format!(
-                        "Gameplay connection from {peer}: the character's reached instances cannot be read ({error}); the list is sent with only what this load knows."
-                    ),
-                ),
+                arrived.words(map, UNLOCKED_MAP_ZEROS)
             }
-            // "a client told it is nowhere can offer nowhere": the map it is in is on
-            // the list whether or not the read above worked (`player.rs:463-471`).
-            if !map.is_creation() || reached_here {
-                let word = (map.id / 32) as usize;
-                if let Some(slot) = unlocked.get_mut(word) {
-                    *slot |= 1 << (map.id % 32);
-                }
-            }
-        }
+            None => UNLOCKED_MAP_ZEROS.to_vec(),
+        };
         let load_ms = u32::try_from(load.load_started.elapsed().as_millis())
             .unwrap_or(u32::MAX);
 
@@ -202,10 +172,13 @@ impl WorldSession {
             map_id: map.id,
             district: state.district(),
         };
-        let (sending, receiving) = std::sync::mpsc::channel();
-        let others = match self.world.peers().lock() {
-            Ok(mut peers) => peers.join(me.clone(), sending),
-            Err(_) => Vec::new(),
+        // The copy is told this body is loaded: from here its clock walks it and ticks this
+        // connection, and what the others do reaches it (`RunningCopy::join`,
+        // `ASURA/crates/asura-world/src/instance.rs:179`, `loaded`).
+        let (sending, receiving) = tokio::sync::mpsc::unbounded_channel();
+        let others = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => copy.join(me.clone(), sending, std::time::Instant::now()),
+            _ => Vec::new(),
         };
         state.open_outbox(receiving);
         let mut frames = Vec::with_capacity(40);
@@ -219,24 +192,21 @@ impl WorldSession {
         }
         // The preferences the character last uploaded (`0x8045`), which the block hands back in
         // `0x00B5`. A read that fails costs the load nothing: the block is then sent without it.
-        let preferences = match self.characters() {
-            Some(characters) if !map.is_creation() => {
-                match characters.preferences(&crate::characters::uuid_text(&sheet.uuid)) {
-                    Ok(preferences) => preferences.filter(|bytes| {
-                        !bytes.is_empty() && bytes.len() <= character_packets::PREFERENCES_BYTES
-                    }),
-                    Err(error) => {
-                        self.say(
-                            LogLevel::Warn,
-                            format!(
-                                "Gameplay connection from {peer}: the character's preferences cannot be read ({error}); the load is sent without them."
-                            ),
-                        );
-                        None
-                    }
-                }
+        let preferences = match self.world.preferences(
+            &sheet.uuid,
+            map,
+            character_packets::PREFERENCES_BYTES,
+        ) {
+            Ok(preferences) => preferences,
+            Err(error) => {
+                self.say(
+                    LogLevel::Warn,
+                    format!(
+                        "Gameplay connection from {peer}: the character's preferences cannot be read ({error}); the load is sent without them."
+                    ),
+                );
+                None
             }
-            _ => None,
         };
         frames.extend(told.load_block(
             &self.world.settings(),
@@ -291,8 +261,6 @@ impl WorldSession {
         if me.displayed_rank != 0 {
             mine.push(title_packets::rank_display(player as u16, me.displayed_rank));
         }
-        if let Ok(peers) = self.world.peers().lock() {
-            peers.broadcast(player, map.id, state.district(), &mine);
-        }
+        self.broadcast(state, &mine);
     }
 }

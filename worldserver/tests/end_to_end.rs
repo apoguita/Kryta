@@ -487,29 +487,17 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
     let (mut child, _lines, port) = start_world();
     println!("the world program is listening on port {port}");
 
-    let (characters, world_pool, login) = open_pools();
+    let (characters, world_pool, _login) = open_pools();
     let created = Arc::new(Mutex::new(None::<String>));
     let created_for_cleanup = Arc::clone(&created);
     let copy = Arc::new(Mutex::new(None::<i64>));
     let copy_for_cleanup = Arc::clone(&copy);
 
     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // The account the character is written under: the login database's own column. The world
-        // does not verify it beyond writing it into the row, and the login's list would answer it.
-        let account_text: String = {
-            let mut pool = login.lock().unwrap();
-            let rows = pool
-                .query_with(
-                    "SELECT \"user_id\" FROM \"account\" WHERE \"username\" = 'user1@example.com'",
-                    &[],
-                )
-                .expect("the account is readable");
-            assert!(
-                !rows.is_empty(),
-                "the owner's account exists: user1@example.com"
-            );
-            rows[0].get(0)
-        };
+        // The account the character is written under. The world does not verify it beyond writing
+        // it into the row, so the test names one of its own and reads no account row: it passes on a
+        // machine whose login database holds no particular account.
+        let account_text = "e2e00000-0000-4000-8000-0000000000e2".to_string();
         let account = game::characters::uuid_bytes(&account_text).expect("the account's uuid");
         println!("the character is written under account {account_text}");
 
@@ -989,15 +977,25 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
             );
         }
 
-        // 11. A drop (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item and a count byte): the stack is the
-        // state and **nothing goes on the wire**, which is what the working implementation does and
-        // what its own notes say both candidate messages cost a live client
-        // (`ASURA/crates/asura-world/src/item.rs:187-246`).
+        // 11. A drop (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item and a count byte) **in an outpost is
+        // refused** (`docs/game-rules.md`, R114; this connection is in map 148): the stack is left as
+        // it is and **nothing goes on the wire**, which is also what the working implementation
+        // sends for a drop it accepts (`ASURA/crates/asura-world/src/item.rs:187-246`).
+        // The creation content holds no stack since its two backpack stacks were taken out, so the
+        // test makes one of this character's own rows a stack of three before dropping from it.
         let dropped = held
             .iter()
-            .find(|row| row.item_id != dragged.item_id && row.quantity > 1)
-            .map(|row| (row.item_id, row.quantity))
-            .expect("the set holds a stack of more than one");
+            .find(|row| row.item_id != dragged.item_id)
+            .map(|row| (row.item_id, 3u32))
+            .expect("the set holds an item besides the one dragged");
+        characters
+            .lock()
+            .unwrap()
+            .query_with(
+                "UPDATE \"item_instance\" SET \"quantity\" = 3 WHERE \"character_uuid\" = $1 AND \"item_id\" = $2",
+                &[&uuid_text, &i64::from(dropped.0)],
+            )
+            .expect("the row is made a stack");
         let mut ask = vec![0u8; 7];
         ask[0..2].copy_from_slice(&0x802Cu16.to_le_bytes());
         ask[2..6].copy_from_slice(&dropped.0.to_le_bytes());
@@ -1018,11 +1016,10 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
             let after = held
                 .iter()
                 .find(|row| row.item_id == dropped.0)
-                .expect("the stack is still there, one lighter");
+                .expect("the stack is still there");
             assert_eq!(
-                after.quantity,
-                dropped.1 - 1,
-                "one was taken off the stack and nothing else changed"
+                after.quantity, dropped.1,
+                "nothing was taken off the stack: an item cannot be dropped in an outpost"
             );
         }
 
@@ -1089,9 +1086,9 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
         // The answers the server composes are sent, not only logged (`docs/decisions/0012-chat-text-is-sent.md`):
         // each line is a `0x005D` body and then a five-byte `0x005E` tag. `/maps` is the alias table,
         // several lines of it; `/tp ascalon` is the command's own "You are already here." (this
-        // connection is in map 148); an unknown command is told so; and `@` is one of the channels
-        // the reference ignores, which is answered with nothing
-        // (`ASURA/crates/asura-world/src/chat.rs:288-352`).
+        // connection is in map 148); an unknown command is answered with nothing
+        // (`docs/game-rules.md`, R111); and `@` is one of the channels the reference ignores, which
+        // is answered with nothing (`ASURA/crates/asura-world/src/chat.rs:288-352`).
         //
         // A `/stuck` is sent behind each one as a marker: its `0x002C` says the command's own
         // answer is over, however many lines that was. The tag is read by its measured size, because
@@ -1099,7 +1096,7 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
         for (command, expects_lines) in [
             ("/maps", true),
             ("/tp ascalon", true),
-            ("/nonsense", true),
+            ("/nonsense", false),
             ("@/ignored", false),
         ] {
             for line in [command, "/stuck"] {

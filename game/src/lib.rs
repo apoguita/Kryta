@@ -58,6 +58,8 @@ pub mod guilds;
 pub mod handlers;
 #[path = "Heroes/mod.rs"]
 pub mod heroes;
+#[path = "Items/mod.rs"]
+pub mod items;
 #[path = "Maps/mod.rs"]
 pub mod maps;
 #[path = "Misc/mod.rs"]

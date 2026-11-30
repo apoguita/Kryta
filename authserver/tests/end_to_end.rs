@@ -227,23 +227,37 @@ fn remove_instances(map_id: u32) {
     );
 }
 
-/// The account the login presents: the owner's own row, read from the login database.
-fn account_of(user: &str) -> [u8; 16] {
+/// The name of the account this test makes for itself, and removes again.
+const TEST_ACCOUNT: &str = "kryta-e2e-login@example.invalid";
+/// Its id, as the login database's `user_id` column holds one.
+const TEST_ACCOUNT_ID: &str = "e2e00000-0000-4000-8000-0000000000a1";
+
+/// The login database, opened from the auth program's own configuration.
+fn login_pool() -> DatabaseWorkerPool {
     let log = Log::new();
     let config = Config::load_json("../config/flavors/Vanilla/authserver.json", false, Policy::default())
         .expect("the auth program's own configuration");
     let settings = read_settings(&config, DatabaseKind::Login).expect("the login settings");
-    let mut pool = DatabaseWorkerPool::open(DatabaseKind::Login, &settings, &log)
-        .expect("the login pool opens");
-    let rows = pool
-        .query_with(
-            "SELECT \"user_id\" FROM \"account\" WHERE \"username\" = $1",
-            &[&user],
-        )
-        .expect("the account is readable");
-    assert!(!rows.is_empty(), "the account {user} exists");
-    let text: String = rows[0].get(0);
-    game::characters::uuid_bytes(&text).expect("the account's uuid")
+    DatabaseWorkerPool::open(DatabaseKind::Login, &settings, &log).expect("the login pool opens")
+}
+
+/// The account the login presents: a row this test writes, so it passes on a machine whose login
+/// database holds no particular account. A row an interrupted earlier run left is replaced.
+fn make_account() -> [u8; 16] {
+    let mut pool = login_pool();
+    pool.query_with("DELETE FROM \"account\" WHERE \"username\" = $1", &[&TEST_ACCOUNT])
+        .expect("an earlier run's row is cleared");
+    pool.query_with(
+        "INSERT INTO \"account\" (\"username\", \"user_id\", \"token\") VALUES ($1, $2, $3)",
+        &[&TEST_ACCOUNT, &TEST_ACCOUNT_ID, &"e2e00000-0000-4000-8000-0000000000a2"],
+    )
+    .expect("the test's account is written");
+    game::characters::uuid_bytes(TEST_ACCOUNT_ID).expect("the account's uuid")
+}
+
+/// Take the test's account back out.
+fn remove_account() {
+    let _ = login_pool().query_with("DELETE FROM \"account\" WHERE \"username\" = $1", &[&TEST_ACCOUNT]);
 }
 
 /// The travel rows the account has, as (map, district, language).
@@ -468,7 +482,7 @@ fn an_end_to_end_login_and_load_against_the_live_programs() {
     // wire is 54 bytes - the measured login message - not the 150 that the game-side table declares
     // as a maximum: the two counted strings carry what they carry, and the server's walk follows
     // them.
-    let account = account_of("user1@example.com");
+    let account = make_account();
     let character_name = "E2E Login One";
     let created = write_character(&account, character_name);
     let mut login = vec![0u8; 54];
@@ -840,6 +854,7 @@ fn an_end_to_end_login_and_load_against_the_live_programs() {
     let _ = child.kill();
     let _ = child.wait();
     remove_character(&created);
+    remove_account();
     remove_travel(&account);
     while let Ok(line) = lines.try_recv() {
         if line.contains("Connection from") || line.contains("login") || line.contains("listed") {

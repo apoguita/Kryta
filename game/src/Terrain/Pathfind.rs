@@ -1357,9 +1357,15 @@ pub struct PathGraphsInner {
     data: std::sync::Mutex<std::collections::HashMap<u32, std::sync::Arc<PathStaticData>>>,
     /// map id -> the blob id its graph is stored under, for the maps this world can path in.
     pub bound: std::sync::Mutex<std::collections::HashMap<i32, u32>>,
-    /// One finder per map, behind one lock. The finder keeps scratch arrays between searches, so
-    /// sharing it is the point.
-    pub finders: std::sync::Mutex<std::collections::HashMap<i32, PathContext>>,
+    /// One finder per map, each behind its own lock. The finder keeps scratch arrays between
+    /// searches, so sharing it is the point; the table's own lock is held only to find or make a
+    /// map's finder, so a search on one map does not wait for a search on another. ASURA keeps one
+    /// lock over all of them (`ASURA/crates/asura-world/src/pathfind.rs:1484`, `PathGraphs`), which
+    /// its one copy for each map never contended; every running copy of a map here still shares that
+    /// map's finder.
+    pub finders: std::sync::Mutex<
+        std::collections::HashMap<i32, std::sync::Arc<std::sync::Mutex<PathContext>>>,
+    >,
 }
 
 impl Default for PathGraphs {
@@ -1590,11 +1596,16 @@ impl PathGraphs {
         });
         let data = data?;
 
-        let mut finders = self.0.finders.lock().unwrap_or_else(|err| err.into_inner());
-        let finder = finders
-            .entry(map_id)
-            .or_insert_with(|| PathContext::new(data));
-        Some(use_it(finder))
+        let finder = {
+            let mut finders = self.0.finders.lock().unwrap_or_else(|err| err.into_inner());
+            std::sync::Arc::clone(
+                finders
+                    .entry(map_id)
+                    .or_insert_with(|| std::sync::Arc::new(std::sync::Mutex::new(PathContext::new(data)))),
+            )
+        };
+        let mut finder = finder.lock().unwrap_or_else(|err| err.into_inner());
+        Some(use_it(&mut finder))
     }
 }
 
