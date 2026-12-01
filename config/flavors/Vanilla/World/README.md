@@ -12,6 +12,7 @@ Vanilla/
                         <campaign>/<area>/<kind>/<map id>/spawns.json   where a character may stand
                         <campaign>/<area>/<kind>/<map id>/portals.json  arches and arrival points
                         unplaced/<map id>/...                           a map with no campaign folder
+  skills/             one folder for each skill, holding skill.json (skills/README.md)
   creation/
     inventory.json    the bags and the items a creation screen is given, before a profession is chosen
     equipment.json    what a new character wears, one set per (campaign, profession)

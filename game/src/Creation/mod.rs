@@ -729,12 +729,14 @@ mod tests {
                     stack.push(path);
                 } else if path.extension().and_then(|kind| kind.to_str()) == Some("json") {
                     // One path separator, so a doc that names the file once names it on either
-                    // platform, and a tree the doc classifies as a unit - the map pack - counts as
+                    // platform, and a tree the doc classifies as a unit - the map pack, the skills - counts as
                     // classification for the files inside it.
                     let name = path.to_string_lossy().replace('\\', "/").replace("../", "");
                     let classified = doc.contains(&name)
                         || (name.starts_with("config/flavors/Vanilla/World/maps/")
-                            && doc.contains("config/flavors/Vanilla/World/maps/"));
+                            && doc.contains("config/flavors/Vanilla/World/maps/"))
+                        || (name.starts_with("config/flavors/Vanilla/World/skills/")
+                            && doc.contains("config/flavors/Vanilla/World/skills/"));
                     if !classified {
                         unclassified.push(name);
                     }

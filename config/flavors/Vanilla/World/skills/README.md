@@ -1,0 +1,51 @@
+# Skills
+
+One folder for each skill, holding `skill.json`: the whole description of the skill
+(`docs/decisions/0019-a-skill-is-a-folder.md`, `docs/port/28-skill-system.md`).
+
+```text
+skills/
+  playable/<profession>/<id>-<name>/skill.json   a skill a player can put on a bar
+  other/<profession>/<id>-<name>/skill.json      monster skills, PvP versions, item and environment effects
+```
+
+The world reads every `skill.json` under this folder at start-up and stops if one does not read. A
+folder's name starts with its skill's id; the folders above it are for people and are not read, so a
+skill of your own is one more folder, anywhere here, with an id no other skill states.
+
+## The file
+
+| section | what it is | where the game's skills got it |
+|---|---|---|
+| `id`, `name` | the skill's id and its name | the client's table; Py4GW's name list, then the wiki |
+| `text` | the full and the concise description | the Guild Wars Wiki |
+| `usage` | when a body uses the skill: HeroAI's record, with HeroAI's own field names - `SkillType`, `TargetAllegiance`, `Nature`, `Conditions`, and its four coordination flags. `null` where HeroAI has no record | HeroAI (Py4GW Reforged) |
+| `effect` | what the skill does: `scale_means`, `bonus_scale_means` and `duration_means` name each of the client record's amounts, from the row of the wiki's number table with the same two ends; where no row names an amount, `scale_sentence`, `bonus_scale_sentence` and `duration_sentence` hold the one sentence of the description that states it, which is weaker; `causes`, `removes`, `requires`, `prevents` and `area` are lists of words | the wiki's number table, its description, and its `causes`, `removes`, `requires`, `prevents` and `aoe` fields |
+| `wiki` | what the Guild Wars Wiki states about the skill, as the wiki writes it: type, target, range, costs, flags, and every row of its number table. Empty where the wiki has no page | the wiki |
+| `client` | the client's own record, all 48 fields: type, target, costs, timings, amounts, visuals, icons, text ids | the skill table inside `Gw.exe` |
+
+`usage` states only what differs from HeroAI's defaults, as HeroAI's records do. A field or a value
+HeroAI does not define is refused. In `client`, a field whose name starts with `h` is a column no
+source can explain; it is carried so that the record is whole.
+
+## Where these came from
+
+3,499 skills, written on 2026-12-01 by `kryta-skill-seed` (`tools/skill-seed/`) from the owner's
+`Gw.exe` (stock build 39167), Py4GW Reforged at `007b71d6`, Py4GW Reforged Native at `82e4746` and
+the 3,103 wiki pages saved on 2026-11-30, read whole from their raw text.
+
+- 1,360 carry HeroAI's record.
+- 2,320 carry a wiki record: 2,031 by the id the page states and 289 by name, for a page that
+  states none. 54 wiki records have no skill to go to; the import lists them in its report.
+- The `wiki` section holds everything a page has: every field of its skill form, every row and
+  rank of its number table whether the page writes it with a template or by hand, every section
+  (notes, anomalies, hero usage, acquisition, related skills, trivia), older forms kept on the
+  page, the page's own text as `source`, and its "Skill history" page as `history source`.
+- The wiki's table names the scale of 1,037 skills, the bonus scale of 460 and the duration of
+  524; 1,269 skills have an amount found only in a sentence. Of the 1,334 playable skills, 881
+  have a named scale, 261 a sentence for it, and 192 neither; most of those have no scale at all.
+- The wiki and the client state a different cost or time for 25 skills, 32 values in all; the
+  import's report lists each, and the file keeps both.
+
+Running the import again overwrites these files with what the sources say; a change made here by
+hand is lost unless the import is not run over it.

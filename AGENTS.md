@@ -287,6 +287,7 @@ the client is the judge rather than a test.
 | the world simulation and the enemy AI: the plan, its cost estimate and the decisions it needs | `docs/port/25-world-simulation.md` |
 | the simulation contract: the rules the world simulation is built by | `docs/port/26-simulation-contract.md` |
 | the recordings the ledger is waiting for: a checklist of directed tests | `docs/port/27-recording-checklist.md` |
+| the skill system: the three layers of a skill, the client's skill record, the messages a cast sends, each source's model, and what is settled | `docs/port/28-skill-system.md` |
 | how the game works: the owner's rules and the evidence for them | `docs/game-rules.md` |
 | every other source, its local copy, and which question goes to which | `docs/research-sources.md`, `research/` |
 | the captures, and the index over them | `recordings/`, `recordings/README.md`, `recordings/index.jsonl` |

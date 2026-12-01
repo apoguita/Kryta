@@ -81,9 +81,25 @@ Each row is a decision the plan needs, with that page's recommendation beside it
 | 52 | **HeroAI's tree takes five ticks for a pass**, because an action reports its result one tick late. Whether that is kept at a 100 ms tick, kept on a faster clock, or dropped. | `docs/port/25-world-simulation.md`, "The behaviour tree's own properties"; `docs/port/11-content-and-behaviour.md` |
 | 53 | **An enemy's reaction delay**, for interrupts above all: the server knows a cast exactly. | `docs/port/25-world-simulation.md`, "What does not carry over" |
 | 54 | **When an enemy decides**: on events with a slow re-check, or on every pass. | `docs/port/25-world-simulation.md`, "What the server keeps" |
-| 55 | **Where HeroAI's 1,362 skill records live** (the profile's Lua or JSON), and whether the specialised builds follow the generic engine. | `docs/port/25-world-simulation.md`; `docs/port/11-content-and-behaviour.md` |
+| 55 | **Whether the specialised builds follow the generic engine.** HeroAI's 1,362 skill records now live in each skill's own `skill.json` (`docs/decisions/0019-a-skill-is-a-folder.md`). | `docs/port/25-world-simulation.md`; `docs/port/11-content-and-behaviour.md` |
 | 56 | **Two facts the plan lacks**: memory for each copy, and the compass range (R34 says 10,000 units, Py4GW says 5,000). | `docs/port/25-world-simulation.md`, "What is not known" |
 | 58 | **Which source the first enemy on a client is ported from**, and whether its content comes with it. The fullest is aeratemark's fork of this tree; Rurik is the one a client has drawn, and the two disagree on four messages. | `docs/port/25-world-simulation.md`, "How a non-player agent is told to a client" |
+
+## The skill system
+
+The research is `docs/port/28-skill-system.md` (2026-12-01). Seven things are settled there: skills
+are configured in a JSON file; HeroAI is the model for that record; descriptions are taken from the
+Guild Wars Wiki; the game's skills and a user's own use the same fields; how a skill is carried out
+is the skill factory's and not the JSON's; a new skill reaches the client through `Kryta.dll`; and
+what a skill does is fields of the record, not a script.
+A skill is three layers, all held by the record: the client's own 164-byte record, generated for the
+game's skills; what the skill does; and when a body uses it, which is HeroAI's record as it stands.
+The work is listed there in order. Each row is something that page still needs.
+
+| # | issue | where it is recorded |
+|---|---|---|
+| 62 | **The recordings of skills, combat and enemies are not in the checklist.** Nine are listed and none exists. | `docs/port/28-skill-system.md`, "Recordings this subject needs"; `docs/port/27-recording-checklist.md` |
+| 63 | **Three things a client is shown are in no column of the record**: a visual on the ground, a mark on a body while an effect lasts, and a projectile's speed. Rurik and Preforged type them by hand from recordings, for a few skills each. | `docs/port/28-skill-system.md`, "What the server must name" |
 
 ## The repository
 

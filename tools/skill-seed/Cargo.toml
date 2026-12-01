@@ -1,0 +1,19 @@
+[package]
+name = "kryta-skill-seed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Writes a flavor's World/skills tree from the client's skill table, HeroAI's records and the wiki's skill pages"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "kryta-skill-seed"
+path = "src/main.rs"
+
+[dependencies]
+# The skill record, its file format and the reader of the client's table are the server's own.
+game = { path = "../../game" }
+serde_json = "1"

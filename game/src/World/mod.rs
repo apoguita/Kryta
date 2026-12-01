@@ -125,6 +125,8 @@ pub struct World {
     creation: crate::creation::Tables,
     /// Captured vanilla title metadata read from this world's pack.
     titles: crate::characters::titles::VanillaTitles,
+    /// Every skill this world runs with, read from the pack's `skills/` tree (`game/Skills/Catalog.rs`).
+    skills: crate::skills::Catalog,
     /// Where a character may stand on entry, per map (R13).
     spawns: Vec<crate::maps::MapSpawn>,
     /// Where a portal crossing puts a character, per destination and source map (R21).
@@ -238,6 +240,26 @@ impl World {
         &self.titles
     }
 
+    /// Read this pack's skills before opening the listener: one folder for each skill under
+    /// `skills/`. A file that does not read stops the program (`AGENTS.md` rule 7).
+    pub fn load_skills(&mut self, path: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let path = path.as_ref();
+        self.skills = crate::skills::Catalog::load(path)
+            .map_err(|error| error.to_string())
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!("Loaded {} skill(s) from {}.", self.skills.len(), path.display()),
+        );
+        Ok(())
+    }
+
+    /// The skills this world runs with.
+    pub fn skills(&self) -> &crate::skills::Catalog {
+        &self.skills
+    }
+
     /// An empty world, before its settings are read.
     pub fn new(realm: u32) -> Self {
         Self {
@@ -247,6 +269,7 @@ impl World {
             operations: std::sync::Arc::new(crate::chat::operations::Registry::new()),
             creation: crate::creation::Tables::default(),
             titles: crate::characters::titles::VanillaTitles::default(),
+            skills: crate::skills::Catalog::default(),
             spawns: Vec::new(),
             arrivals: Vec::new(),
             settings: world_config::WorldConfig::default(),

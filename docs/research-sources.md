@@ -103,3 +103,17 @@ Preforged's full checkout is approximately 113 GB, mainly capture data, and was 
 19 GB free on the drive. Its compressed Git objects are present locally, but the full working tree
 was not checked out. The source extraction omits `data/` and `bin/`; additional storage is needed to
 expand the complete checkout. Do not treat the partial working tree as complete.
+
+## Sources for the skill system
+
+Added on 2026-12-01 with `docs/port/28-skill-system.md`, which says what each was read for and how
+far.
+
+| Source | Local path | Role | Revision |
+|---|---|---|---|
+| HeroAI (Py4GW Reforged) | `C:\Users\Apo\Py4GW_Reforged\Py4GWCoreLib\HeroAI`; no copy under `research/` | The model for a skill's configuration record (owner, 2026-11-30 and 2026-12-01): 1,362 records of who a skill goes on, what kind of thing it does and when it makes sense, and the code that reads them. It runs in the client and decides; it applies nothing. | `007b71d6` |
+| Py4GW Reforged, client research | `C:\Users\Apo\Py4GW_Reforged\docs\game-client\research\` | Reverse-engineering notes on the client; `gw-combat-ai-reverse-engineering.md` covers how the client builds a cast or attack animation from its own skill record. | `007b71d6` |
+| Py4GW Reforged Native | `C:\Users\Apo\Py4GW_Reforged_Native`; no copy under `research/` | The C++ under Py4GW. `include/GW/context/skill.h` names every field of the client's 164-byte skill record; `include/GW/common/stoc.h` names the general notice's kinds and the effect, projectile and bar messages. | `82e4746` |
+| Preforged's skill table dump | `research/preforged/bin/skills/skill-constants-8e50edfb83515fabfec50bfd9d17968e8635a39b4c3e796e311bbc5cd15e5878.json` | The skill table of a current client: 3,495 rows of 164 bytes, raw and labelled, keyed to the executable's SHA-256 and build timestamp 1790796237. The only full current copy on this machine. | the file names its client |
+| The Guild Wars Wiki, skill pages | `research/wiki-skills/` | 63 saved answers from `https://wiki.guildwars.com/api.php` (2026-11-30) and 2,347 parsed records in `parsed/skills.json`. The wiki blocks addresses that ask too much; work from the saved copy. | pages as of 2026-11-30 |
+| The skill research reports | `research/skill-mechanics/` | What each project holds and sends for a skill, with file and line for every claim, and the instructions the readers were given (`BRIEF.md`). Research output, not a source: it is ignored by Git with the rest of `research/`, and `docs/port/28-skill-system.md` is the record of it. | 2026-12-01 |

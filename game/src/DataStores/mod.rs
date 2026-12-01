@@ -13,4 +13,7 @@ pub mod items;
 #[path = "PvpItems.rs"]
 pub mod pvp_items;
 
+#[path = "SkillTable.rs"]
+pub mod skill_table;
+
 pub use items::{definitions_as_templates, ItemDefinition};
