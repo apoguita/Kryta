@@ -23,6 +23,7 @@
 //! It writes and overwrites; it deletes nothing. It prints what it could not read from a source,
 //! and exits with 1 when it wrote nothing.
 
+mod scrape;
 mod wiki;
 
 use std::collections::BTreeMap;
@@ -79,6 +80,8 @@ struct Arguments {
     out: PathBuf,
     /// Where to write every difference between the wiki and the client, one a line.
     report: Option<PathBuf>,
+    /// The folder of pages of the scrape of the whole wiki, for the skills `--wiki` does not reach.
+    scrape: Option<PathBuf>,
 }
 
 fn arguments() -> Result<Arguments, String> {
@@ -88,6 +91,7 @@ fn arguments() -> Result<Arguments, String> {
     let mut wiki = None;
     let mut out = None;
     let mut report = None;
+    let mut scrape = None;
     let mut list = std::env::args().skip(1);
     while let Some(flag) = list.next() {
         let value = list.next().ok_or_else(|| format!("{flag} needs a path"))?;
@@ -98,6 +102,7 @@ fn arguments() -> Result<Arguments, String> {
             "--wiki" => &mut wiki,
             "--out" => &mut out,
             "--report" => &mut report,
+            "--scrape" => &mut scrape,
             other => return Err(format!("{other} is not an argument of this program")),
         };
         *slot = Some(PathBuf::from(value));
@@ -109,6 +114,7 @@ fn arguments() -> Result<Arguments, String> {
         wiki,
         out: out.ok_or("--out names the skills folder and is required")?,
         report,
+        scrape,
     })
 }
 
@@ -544,6 +550,16 @@ fn run() -> Result<usize, String> {
         println!("not read from HeroAI: {line}");
     }
 
+    let scrape = match &arguments.scrape {
+        Some(folder) => {
+            let read = scrape::Scrape::read(folder)?;
+            println!("scrape of the whole wiki: {} pages carry a skill id on their image", read.pages_with_an_id());
+            Some(read)
+        }
+        None => None,
+    };
+    let (mut from_scrape, mut not_found) = (0usize, Vec::<String>::new());
+
     let (mut written, mut with_usage, mut with_wiki) = (0usize, 0usize, 0usize);
     let (mut scale_named, mut bonus_named, mut duration_named) = (0usize, 0usize, 0usize);
     let (mut sentences, mut differing) = (0usize, 0usize);
@@ -596,7 +612,21 @@ fn run() -> Result<usize, String> {
                 || effect.bonus_scale_sentence.is_some()
                 || effect.duration_sentence.is_some(),
         );
-        let wiki = page.map(wiki_section).unwrap_or_default();
+        let mut wiki = page.map(wiki_section).unwrap_or_default();
+        // A skill the wiki's skill pages in source form do not reach is looked for in the scrape of
+        // the whole wiki, by its id and then by its name, and its page is kept whole as text.
+        if page.is_none()
+            && let Some(scrape) = &scrape
+        {
+            match scrape.find(id, &name) {
+                Some((file, how)) => {
+                    wiki.insert("rendered page".to_owned(), scrape.page(&file)?);
+                    wiki.insert("found by".to_owned(), json!(how));
+                    from_scrape += 1;
+                }
+                None => not_found.push(format!("{id} {name} (icon {})", record.icon_file_id)),
+            }
+        }
         let skill = Skill { id, name, client: *record, effect, usage, text, wiki };
         let body = skill.to_json().map_err(|e| format!("skill {id}: {e}"))?;
         std::fs::create_dir_all(&folder).map_err(|e| format!("{}: {e}", folder.display()))?;
@@ -606,7 +636,7 @@ fn run() -> Result<usize, String> {
     }
     usage_without_row += unread.len();
     println!("wrote {written} skills under {}", arguments.out.display());
-    println!("with HeroAI's record: {with_usage}; with a wiki page: {with_wiki}");
+    println!("with HeroAI's record: {with_usage}; with a wiki page: {with_wiki}; with a page from the scrape of the whole wiki: {from_scrape}; with no page found: {}", not_found.len());
     println!(
         "amounts the wiki names: scale {scale_named}, bonus scale {bonus_named}, duration {duration_named}"
     );
@@ -620,9 +650,10 @@ fn run() -> Result<usize, String> {
         differences.push(String::new());
         differences.push(format!("wiki records with no skill to go to: {}", homeless.len()));
         differences.extend(homeless.iter().map(|name| format!("  {name}")));
-        std::fs::write(path, differences.join("
-") + "
-").map_err(|e| format!("{}: {e}", path.display()))?;
+        differences.push(String::new());
+        differences.push(format!("skills whose page was not found by this tool: {}", not_found.len()));
+        differences.extend(not_found.iter().map(|line| format!("  {line}")));
+        std::fs::write(path, differences.join("\n") + "\n").map_err(|e| format!("{}: {e}", path.display()))?;
         println!("the differences are listed in {}", path.display());
     } else {
         for line in differences.iter().take(20) {

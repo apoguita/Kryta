@@ -1,0 +1,679 @@
+{ "block": "block-007.md", "skills": [
+
+{ "id": 241, "name": "Life Bond",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Life Bond","to":"target other ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target other ally takes damage from an attack","if":[],"do":"redirect damage: half","to":"you","amount":[{"part":"percent","of":"damage","value":"half","from":"fixed"}],"for":[],"applies_to":"attack damage","modifies_clause":null,"inside":"Life Bond","note":"Notes: the redirected damage is typeless; it does not trigger Vengeful Weapon or Reversal of Damage.","uncertain":null},
+    {"n":3,"when":"damage is redirected to you by Life Bond","if":[],"do":"reduce damage","to":"you","amount":[{"part":"base","of":"damage","value":"3...30","from":"scale"}],"for":[],"applies_to":"redirected damage","modifies_clause":2,"inside":"Life Bond","note":"Notes: does not reduce Health sacrifice or loss of Health from skills such as Soul Taker or Dark Aura.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Life Bond","kind":"enchantment","on":["target other ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],"while_active":[],"ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"cannot self-target","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 242, "name": "Balthazar's Spirit",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Balthazar's Spirit","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target ally takes damage","if":[],"do":"gain adrenaline","to":"target ally","amount":[{"part":"base","of":"adrenaline points","value":"2...5","from":"bonus"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Balthazar's Spirit","note":"Notes: adrenaline is gained in points (1/25th of a strike of adrenaline).","uncertain":null},
+    {"n":3,"when":"target ally takes damage","if":[],"do":"gain energy","to":"target ally","amount":[{"part":"base","of":"energy","value":"1","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Balthazar's Spirit","note":"Notes: energy is gained even from a packet of 0 damage.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Balthazar's Spirit","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],"while_active":[],"ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 243, "name": "Strength of Honor",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Strength of Honor","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Strength of Honor","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"damage dealt","by":[{"part":"base","value":"+5...25","from":"scale"}],"applies_to":"melee damage","if":[],"note":"Notes: the additional damage is armor-ignoring, so it is dealt even without the weapon's required attribute rank."}
+     ],
+     "ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"more than one Monk can maintain it on a target but the effects do not stack"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes will attempt to cast this enchantment on any party member wielding a melee weapon, as long as they have at least 2 pips of energy regeneration. They will attempt to maintain this enchantment as long as they have at least 1 pip of energy regeneration, even on an ally outside the party or on an ally wielding a ranged weapon."],
+  "versions": ["the page has a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 244, "name": "Life Attunement",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Life Attunement","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Life Attunement","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"damage dealt","by":[{"part":"percent","value":"-30%","from":"fixed"}],"applies_to":"attacks","if":[],"note":""},
+       {"change":"healing received","by":[{"part":"base","value":"+14...50","from":"scale"}],"applies_to":null,"if":[],"note":"Notes: increases all forms of healing, including the Divine Favor bonus; does not affect non-healing health gain such as life stealing."}
+     ],
+     "ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": ["The description says the ally gains '14...50 more Health' when healed; the number table names the amount 'Percentage'."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 245, "name": "Protective Spirit",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Protective Spirit","to":"target ally","amount":[],"for":[{"part":"base","value":"5...23 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Protective Spirit","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"5...23 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"health lost to damage from a single attack or spell","by":[{"part":"cap","value":"10% max Health","from":"scale"}],"applies_to":"damage","if":[],"note":"Notes: the concise description (all incoming damage) is more accurate; damage from signets and traps is also reduced. Life stealing and health loss are not reduced. It combines with Spirit Bond, which checks the damage before this reduction."}
+     ],
+     "ends":["after 5...23 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": ["The description limits it to damage 'from a single attack or spell'; the concise description and the Notes say all incoming damage, including signets and traps, is reduced."],
+  "heroai_disagrees": [],
+  "ai_usage": ["Heroes cast Protective Spirit in response to any amount of incoming damage, even if that damage is below the threshold needed for Protective Spirit to reduce it."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 246, "name": "Divine Intervention",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Divine Intervention","to":"target ally","amount":[],"for":[{"part":"base","value":"10 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target ally receives damage that would be fatal","if":[],"do":"negate damage","to":"target ally","amount":[],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Divine Intervention","note":"Notes: triggers from any damage, Health degeneration, Health loss and Health sacrifice that would otherwise kill.","uncertain":null},
+    {"n":3,"when":"target ally receives damage that would be fatal","if":[],"do":"heal","to":"target ally","amount":[{"part":"base","of":"health","value":"26...240","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Divine Intervention","note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Divine Intervention","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"10 seconds","from":"duration"}],"charges":[{"part":"base","value":"1","from":"fixed"}],"counts":[],"while_active":[],"ends":["after 10 seconds","after it triggers once"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": ["The description says 'damage that would be fatal'; the Notes say it also triggers on Health degeneration, Health loss and Health sacrifice that would kill."],
+  "heroai_disagrees": [],
+  "ai_usage": ["Heroes seem to only use this skill when an ally is around 25% health.", "Heroes and henchmen will use this skill on minions at low health."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 247, "name": "Symbol of Wrath",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Symbol of Wrath","to":"target foe's location","amount":[],"for":[{"part":"base","value":"5 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"every second","if":[],"do":"deal holy damage","to":"foes adjacent to the symbol","amount":[{"part":"base","of":"damage","value":"10...40","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Symbol of Wrath","note":"The concise description says foes adjacent to target foe's initial location.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Symbol of Wrath","kind":"area","on":["target foe's location"],"for":[{"part":"base","value":"5 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 5 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": ["The wiki target field says 'self'; the description creates the symbol at target foe's location."],
+  "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["The Trivia says the skill's functionality has changed since its introduction (see its skill history); the older version is not described."],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 248, "name": "Retribution",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Retribution","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target ally takes attack damage","if":[],"do":"deal holy damage","to":"the source of the damage","amount":[{"part":"percent","of":"damage taken","value":"33%","from":"scale"},{"part":"maximum","of":"damage","value":"5...20","from":"bonus"},{"part":"minimum","of":"damage","value":"1","from":"fixed"}],"for":[],"applies_to":"attack damage","modifies_clause":null,"inside":"Retribution","note":"Notes: the attack damage is not reduced; damage is rounded up to a minimum of 1; it triggers only on damage from attacks, not the indirect damage of Hundred Blades or Vow of Strength; returned damage is calculated after enchantments such as Protective Spirit.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Retribution","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],"while_active":[],"ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 249, "name": "Holy Wrath",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Holy Wrath","to":"target other ally","amount":[],"for":[{"part":"base","value":"10...30 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target other ally takes attack damage","if":[],"do":"deal holy damage","to":"the source of the damage","amount":[{"part":"percent","of":"damage taken","value":"66%","from":"fixed"},{"part":"maximum","of":"damage","value":"5...50","from":"bonus"}],"for":[],"applies_to":"attack damage","modifies_clause":null,"inside":"Holy Wrath","note":"Notes: triggers only on damage from attacks, not the indirect damage of skills such as Hundred Blades or Vow of Strength.","uncertain":"66% is in none of the scaled amounts; the client record's area radius is 66, which may or may not be where it is held - written as fixed."}
+  ],
+  "lasting": [
+    {"name":"Holy Wrath","kind":"enchantment","on":["target other ally"],"for":[{"part":"base","value":"10...30 seconds","from":"duration"}],"charges":[{"part":"base","value":"1...10 times","from":"scale"}],"counts":[],"while_active":[],"ends":["after 10...30 seconds","after dealing damage 1...10 times"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"cannot self-target","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["The Trivia says the skill's functionality has changed since its introduction (see its skill history); the older version is not described."],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 250, "name": "Essence Bond",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Essence Bond","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target ally takes physical or elemental damage","if":[],"do":"gain energy","to":"you","amount":[{"part":"base","of":"energy","value":"1","from":"scale"}],"for":[],"applies_to":"physical or elemental damage","modifies_clause":null,"inside":"Essence Bond","note":"Notes: it does not trigger unless damage is taken (so not through Shielding Hands when damage is prevented), but it triggers through Shield of Absorption.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Essence Bond","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],"while_active":[],"ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [],
+  "heroai_disagrees": ["The page says heroes only use this skill during combat and stop maintaining it at other times; HeroAI marks it IsOutOfCombat=true."],
+  "ai_usage": ["As with any maintained enchantment, heroes only use this skill during combat and stop maintaining it at other times.", "They will use it on any ally taking damage and will even maintain it on multiple allies (will stop maintaining when they are no longer taking damage)."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 251, "name": "Scourge Healing",
+  "kind": "hex spell", "costs": ["10 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Scourge Healing","to":"target foe","amount":[],"for":[{"part":"base","value":"30 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target foe is healed","if":[],"do":"deal holy damage","to":"the healer","amount":[{"part":"base","of":"damage","value":"15...80","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Scourge Healing","note":"Notes: the damage is applied before the heal, so a self-healer can kill itself; only skills that directly heal trigger it, not Divine Favor, life stealing, Divine Boon, Health regeneration or similar.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Scourge Healing","kind":"hex","on":["target foe"],"for":[{"part":"base","value":"30 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 30 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 252, "name": "Banish",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"deal holy damage","to":"target foe","amount":[{"part":"base","of":"damage","value":"20...65","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"Notes: holy damage is already doubled against undead, so minions take quadruple the listed damage.","uncertain":null},
+    {"n":2,"when":"on use","if":["target foe is a summoned creature"],"do":"double damage","to":"target foe","amount":[],"for":[],"applies_to":null,"modifies_clause":1,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes use this spell as a basic damage skill. They will not reserve it for summoned creatures."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 253, "name": "Scourge Sacrifice",
+  "kind": "hex spell", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Scourge Sacrifice","to":"target foe and adjacent foes","amount":[],"for":[{"part":"base","value":"8...20 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Scourge Sacrifice","kind":"hex","on":["target foe","adjacent foes"],"for":[{"part":"base","value":"8...20 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"health sacrificed","by":[{"part":"base","value":"twice the normal amount","from":"fixed"}],"applies_to":"Health sacrifice","if":[],"note":"The page says 'twice'; the client's scale 100/100 is not named by the page."}
+     ],
+     "ends":["after 8...20 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": ["scale 100/100"], "unusual": null },
+
+{ "id": 254, "name": "Vigorous Spirit",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Vigorous Spirit","to":"target ally","amount":[],"for":[{"part":"base","value":"30 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target ally attacks or casts a spell","if":[],"do":"heal","to":"target ally","amount":[{"part":"base","of":"health","value":"5...20","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Vigorous Spirit","note":"Notes: triggers on attacks, not hits - skills causing multiple attacks trigger it several times, skills causing multiple hits once; it triggers with Illusionary Weaponry.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Vigorous Spirit","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"30 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 30 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["The Trivia says the skill's functionality has changed since its introduction (see its skill revision history); the older version is not described."],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 255, "name": "Watchful Spirit",
+  "kind": "enchantment spell", "costs": ["15 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Watchful Spirit","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"when Watchful Spirit ends","if":[],"do":"heal","to":"target ally","amount":[{"part":"base","of":"health","value":"30...180","from":"bonus"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Watchful Spirit","note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Watchful Spirit","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"health regeneration","by":[{"part":"base","value":"+2","from":"scale"}],"applies_to":null,"if":[],"note":""}
+     ],
+     "ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 256, "name": "Blessed Aura",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Blessed Aura","to":"you","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Blessed Aura","kind":"enchantment","on":["you"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"duration of enchantments you cast","by":[{"part":"base","value":"10...35 longer","from":"scale"}],"applies_to":"Monk enchantments","if":[],"note":"The number table names it '% longer duration'. Notes: stacks with an 'of Enchanting' weapon modifier, in the order the effects became active; the duration is rounded after each effect."}
+     ],
+     "ends":["when you stop maintaining it"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": ["The description says Monk enchantments last '10...35 longer' with no unit; the number table names it '% longer duration'."],
+  "heroai_disagrees": [],
+  "ai_usage": ["Heroes will attempt to maintain this skill, even out of combat."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 257, "name": "Aegis",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "no target (party members within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Aegis","to":"party members within earshot","amount":[],"for":[{"part":"base","value":"6...15 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Aegis","kind":"enchantment","on":["party members within earshot"],"for":[{"part":"base","value":"6...15 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"block chance","by":[{"part":"percent","value":"50%","from":"scale"}],"applies_to":"attacks","if":[],"note":""}
+     ],
+     "ends":["after 6...15 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes use Aegis once three or more party members in earshot are under attack."],
+  "versions": ["the page has a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 258, "name": "Guardian",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Guardian","to":"target ally","amount":[],"for":[{"part":"base","value":"2...7 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Guardian","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"2...7 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"block chance","by":[{"part":"percent","value":"50%","from":"scale"}],"applies_to":"attacks","if":[],"note":""}
+     ],
+     "ends":["after 2...7 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes reserve the use of Guardian for allies who are both under attack and below 80% health."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 259, "name": "Shield of Deflection",
+  "kind": "elite enchantment spell", "costs": ["10 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Shield of Deflection","to":"target ally","amount":[],"for":[{"part":"base","value":"3...10 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Shield of Deflection","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"3...10 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"block chance","by":[{"part":"percent","value":"75%","from":"scale"}],"applies_to":"attacks","if":[],"note":""},
+       {"change":"armor","by":[{"part":"base","value":"+15...30","from":"bonus"}],"applies_to":null,"if":[],"note":""}
+     ],
+     "ends":["after 3...10 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes use Shield of Deflection under two criteria:", "They will use it in response to an ally being attacked by melee or ranged attacks.", "They will use it on an ally whose health has fallen below 50%, even if that ally is not under attack or receiving damage."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 260, "name": "Aura of Faith",
+  "kind": "elite enchantment spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Aura of Faith","to":"target ally","amount":[],"for":[{"part":"base","value":"3 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Aura of Faith","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"3 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"healing received","by":[{"part":"base","value":"+50...100","from":"scale"}],"applies_to":null,"if":[],"note":"Notes: unlike Healer's Boon and Unyielding Aura it affects other healing sources, including Divine Favor and Divine Boon, and increases its own Divine Favor healing."},
+       {"change":"damage taken","by":[{"part":"base","value":"-5...50","from":"bonus"}],"applies_to":null,"if":[],"note":"Notes: if cast before Spirit Bond, it reduces incoming damage before Spirit Bond checks whether it is over 50."}
+     ],
+     "ends":["after 3 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]} ],
+  "page_disagrees": ["The description says '50...100 more Health' and '5...50 less damage'; the number table names them '% extra Healing' and '% less damage'."],
+  "heroai_disagrees": [],
+  "ai_usage": ["Heroes will only use Aura of Faith in response to attacks, regardless of the amount of damage being done. They do not use Aura of Faith in response to damage from other sources, such as spells and signets."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 261, "name": "Shield of Regeneration",
+  "kind": "elite enchantment spell", "costs": ["10 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Shield of Regeneration","to":"target ally","amount":[],"for":[{"part":"base","value":"5...13 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Shield of Regeneration","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"5...13 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"health regeneration","by":[{"part":"base","value":"+3...10","from":"scale"}],"applies_to":null,"if":[],"note":""},
+       {"change":"armor","by":[{"part":"base","value":"+20...45","from":"bonus"}],"applies_to":null,"if":[],"note":""}
+     ],
+     "ends":["after 5...13 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 262, "name": "Shield of Judgment",
+  "kind": "elite enchantment spell", "costs": ["15 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Shield of Judgment","to":"target ally","amount":[],"for":[{"part":"base","value":"8...20 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"anyone strikes target ally with an attack","if":[],"do":"knock down","to":"the attacker","amount":[],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Shield of Judgment","note":"","uncertain":null},
+    {"n":3,"when":"anyone strikes target ally with an attack","if":[],"do":"deal holy damage","to":"the attacker","amount":[{"part":"base","of":"damage","value":"5...50","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Shield of Judgment","note":"Notes: if cast on an ally that turns hostile, such as a minion, allies attacking it are knocked down but take no damage.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Shield of Judgment","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"8...20 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 8...20 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]} ],
+  "page_disagrees": ["The description says 'anyone striking target ally'; the concise description says 'foes attacking target ally'."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The Notes say that on an ally turned hostile (such as a minion), allies attacking it are knocked down but take no damage." },
+
+{ "id": 263, "name": "Protective Bond",
+  "kind": "enchantment spell", "costs": ["10 Energy", "upkeep -1"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Protective Bond","to":"target ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"Protective Bond prevents damage","if":[],"do":"lose energy","to":"you","amount":[{"part":"base","of":"energy","value":"6...3","from":"bonus"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Protective Bond","note":"Notes: the energy loss can be split between several characters maintaining it on one target; the first to cast takes the larger share on an odd split; with differing Protection Prayers ranks the lowest rank is used.","uncertain":null},
+    {"n":3,"when":"Protective Bond prevents damage","if":["you cannot lose the energy"],"do":"end lasting effect: Protective Bond","to":"target ally","amount":[],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Protective Bond","note":"Notes: if more than one character maintains it and one runs out of energy, all others stop maintaining it.","uncertain":"The description says 'you lose 6...3 Energy or the spell ends'; read as ending when the energy cannot be paid."}
+  ],
+  "lasting": [
+    {"name":"Protective Bond","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"health lost to damage from a single attack or spell","by":[{"part":"cap","value":"5% max Health","from":"scale"}],"applies_to":"damage from a single attack or spell","if":[],"note":""}
+     ],
+     "ends":["when you stop maintaining it","when it prevents damage and you do not lose 6...3 Energy","when one of several characters maintaining it runs out of energy"],"renews":null,"removable":"the page does not say","stacking":"several characters can maintain it on one target and split the energy loss"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["The Trivia says it was nerfed (it had been the backbone of a 55 Monk Underworld build, and had a recursion bug that could crash servers); during the beta it was called Mantle of Protection."],
+  "unused_client_amounts": [], "unusual": "Several casters maintaining it on one target split its energy loss between them, and all stop maintaining it when one runs out of energy." },
+
+{ "id": 264, "name": "Pacifism",
+  "kind": "hex spell", "costs": ["10 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Pacifism","to":"target foe","amount":[],"for":[{"part":"base","value":"4...8 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Pacifism","kind":"hex","on":["target foe"],"for":[{"part":"base","value":"4...8 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"can attack","by":[{"part":"base","value":"no","from":"fixed"}],"applies_to":null,"if":[],"note":""}
+     ],
+     "ends":["after 4...8 seconds","when the target takes damage"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": ["The description says 4...8 seconds; the number table says Duration = 8 at rank 0, 8 at rank 15."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 265, "name": "Amity",
+  "kind": "elite hex spell", "costs": ["5 Energy"], "targets": "no target (foes adjacent to you)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Amity","to":"adjacent foes","amount":[],"for":[{"part":"base","value":"4...12 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Amity","kind":"hex","on":["adjacent foes"],"for":[{"part":"base","value":"4...12 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"can attack","by":[{"part":"base","value":"no","from":"fixed"}],"applies_to":null,"if":[],"note":""}
+     ],
+     "ends":["after 4...12 seconds","on each foe, when that foe takes damage"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 266, "name": "Peace and Harmony",
+  "kind": "elite enchantment spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"remove conditions and hexes","to":"target ally","amount":[{"part":"base","of":"conditions and hexes","value":"0...9","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"Notes: it alternates removing conditions and hexes, starting with a condition.","uncertain":null},
+    {"n":2,"when":"on use","if":[],"do":"put lasting effect: Peace and Harmony","to":"target ally","amount":[],"for":[{"part":"base","value":"1...3 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Peace and Harmony","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"1...3 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"condition and hex expiry speed","by":[{"part":"percent","value":"90% faster","from":"bonus"}],"applies_to":"conditions and hexes","if":[],"note":"Notes: hexes with end effects trigger them earlier, and conditions expiring faster trigger Fragility more often."}
+     ],
+     "ends":["after 1...3 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [
+    {"rule":"elite","if":[],"amount":[]},
+    {"rule":"all your Smiting Prayers are disabled","if":[],"amount":[{"part":"base","of":"seconds","value":"20 seconds","from":"fixed"}]}
+  ],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes use this skill on an ally as soon as that ally has been inflicted with at least one hex or condition. They will not reserve use of Peace and Harmony to remove multiple hexes and conditions."],
+  "versions": ["the page has a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 267, "name": "Judge's Insight",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Judge's Insight","to":"target ally","amount":[],"for":[{"part":"base","value":"8...20 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Judge's Insight","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"8...20 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"your attacks' damage type","by":[{"part":"base","value":"holy","from":"fixed"}],"applies_to":"attacks","if":[],"note":"Notes: the holy damage is not armor ignoring."},
+       {"change":"armor penetration","by":[{"part":"percent","value":"+20%","from":"scale"}],"applies_to":"attacks","if":[],"note":"Notes: unlike Sundering Weapon it is bonus armor penetration, and it stacks with Strength and armor-penetrating attacks."}
+     ],
+     "ends":["after 8...20 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["Heroes do not know how to use this skill effectively. They will seemingly prioritize party members with melee weapons that are not yet enchanted with this spell, but can otherwise also cast this on party members who are not even attacking."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 268, "name": "Unyielding Aura",
+  "kind": "elite enchantment spell", "costs": ["5 Energy", "upkeep -1"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Unyielding Aura","to":"you","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"when this enchantment ends","if":["the party member is within casting range"],"do":"resurrect","to":"one random other party member","amount":[{"part":"base","of":"health","value":"full Health","from":"fixed"},{"part":"base","of":"energy","value":"full Energy","from":"fixed"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Unyielding Aura","note":"Notes: the resurrected party member cannot activate skills with a cast time for 1 second; when dismissed it resurrects even in Frozen Soil range; if you die while maintaining it another dead party member resurrects at your corpse; if a party resigns while maintaining it the enchantments end and resurrect players after resigning.","uncertain":null},
+    {"n":3,"when":"when this enchantment ends","if":[],"do":"teleport to: your location","to":"the resurrected party member","amount":[],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Unyielding Aura","note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Unyielding Aura","kind":"enchantment","on":["you"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"healing of your spells","by":[{"part":"base","value":"+15...60","from":"scale"}],"applies_to":"Monk spells","if":[],"note":"Notes: does not affect Health regeneration, Divine Favor healing, or indirect healing from enchantments such as Dwayna's Sorrow."}
+     ],
+     "ends":["when you stop maintaining it","when you die"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [
+    {"rule":"elite","if":[],"amount":[]},
+    {"rule":"cannot be cast","if":["under the effects of Frozen Soil"],"amount":[]}
+  ],
+  "page_disagrees": ["The description says Monk spells heal for '15...60 more Health'; the number table names it '% Extra healing'."],
+  "heroai_disagrees": [],
+  "ai_usage": ["Heroes dismiss Unyielding Aura the instant a party member dies in range to resurrect them. They also give a low priority to re-casting it during combat."],
+  "versions": ["the page has a PvP version (field has-pvp: y)", "Before the September 10, 2008 update it resurrected a party member from any location on the map; since then the dead party member must be within casting range."],
+  "unused_client_amounts": [], "unusual": "Its end effect resurrects a random other party member with full Health and Energy and teleports them to you, so dismissing the enchantment is a resurrection." },
+
+{ "id": 269, "name": "Mark of Protection",
+  "kind": "elite enchantment spell", "costs": ["10 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Mark of Protection","to":"target ally","amount":[],"for":[{"part":"base","value":"10 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target ally would take damage","if":[],"do":"convert damage to healing","to":"target ally","amount":[{"part":"maximum","of":"healing","value":"6...60","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Mark of Protection","note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Mark of Protection","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"10 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 10 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [
+    {"rule":"elite","if":[],"amount":[]},
+    {"rule":"all your Protection Prayers are disabled","if":[],"amount":[{"part":"base","of":"seconds","value":"5 seconds","from":"bonus"}]}
+  ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 270, "name": "Life Barrier",
+  "kind": "elite enchantment spell", "costs": ["15 Energy", "upkeep -1"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Life Barrier","to":"target other ally","amount":[],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target other ally takes damage","if":["your Health is below 50%"],"thresholds":[{"part":"base","value":"50%","from":"scale"}],"do":"end lasting effect: Life Barrier","to":"target other ally","amount":[],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Life Barrier","note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Life Barrier","kind":"enchantment","on":["target other ally"],"for":[{"part":"base","value":"while you maintain it","from":"code"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"damage taken","by":[{"part":"base","value":"-20...50","from":"bonus"}],"applies_to":null,"if":[],"note":"Notes: cast it before Life Bond when both are used (order of damage modifiers)."}
+     ],
+     "ends":["when you stop maintaining it","when that ally takes damage while your Health is below 50%"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [
+    {"rule":"elite","if":[],"amount":[]},
+    {"rule":"cannot self-target","if":[],"amount":[]}
+  ],
+  "page_disagrees": ["The description says damage is 'reduced by 20...50'; the number table names it '% Damage reduction'."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 271, "name": "Zealot's Fire",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Zealot's Fire","to":"you","amount":[],"for":[{"part":"base","value":"60 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"you use a skill that targets an ally","if":[],"do":"deal fire damage","to":"all foes adjacent to that ally","amount":[{"part":"base","of":"damage","value":"5...35","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Zealot's Fire","note":"Notes: the only Monk skill dealing a damage type other than holy.","uncertain":null},
+    {"n":3,"when":"you use a skill that targets an ally","if":[],"do":"lose energy","to":"you","amount":[{"part":"base","of":"energy","value":"1","from":"bonus"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Zealot's Fire","note":"The concise description calls it a 'Damage cost'.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Zealot's Fire","kind":"enchantment","on":["you"],"for":[{"part":"base","value":"60 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 60 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 272, "name": "Balthazar's Aura",
+  "kind": "enchantment spell", "costs": ["15 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Balthazar's Aura","to":"target ally","amount":[],"for":[{"part":"base","value":"8 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"every second","if":[],"do":"deal holy damage","to":"foes adjacent to target ally","amount":[{"part":"base","of":"damage","value":"10...30","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Balthazar's Aura","note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Balthazar's Aura","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"8 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 8 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["The Trivia says the skill has changed since its introduction (see its skill history); the older version is not described."],
+  "unused_client_amounts": ["bonus scale 1/1"], "unusual": null },
+
+{ "id": 273, "name": "Spell Breaker",
+  "kind": "elite enchantment spell", "costs": ["15 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Spell Breaker","to":"target ally","amount":[],"for":[{"part":"base","value":"5...17 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Spell Breaker","kind":"enchantment","on":["target ally"],"for":[{"part":"base","value":"5...17 seconds","from":"duration"}],"charges":[],"counts":[],
+     "while_active":[
+       {"change":"can be targeted by enemy spells","by":[{"part":"base","value":"no","from":"fixed"}],"applies_to":"enemy spells","if":[],"note":""}
+     ],
+     "ends":["after 5...17 seconds"],"renews":null,"removable":"only certain skills can remove this enchantment from a foe","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 274, "name": "Healing Seed",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"put lasting effect: Healing Seed","to":"target other ally","amount":[],"for":[{"part":"base","value":"10 seconds","from":"duration"}],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"target other ally takes damage","if":[],"do":"gain health","to":"that ally and all adjacent allies","amount":[{"part":"base","of":"health","value":"3...30","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":"Healing Seed","note":"Notes: the only Monk skill that can heal spirits, because it causes health gain and affects adjacent allies.","uncertain":null}
+  ],
+  "lasting": [
+    {"name":"Healing Seed","kind":"enchantment","on":["target other ally"],"for":[{"part":"base","value":"10 seconds","from":"duration"}],"charges":[],"counts":[],"while_active":[],"ends":["after 10 seconds"],"renews":null,"removable":"the page does not say","stacking":"the page does not say"}
+  ],
+  "self_rules": [ {"rule":"cannot self-target","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 275, "name": "Mend Condition",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"remove condition: one","to":"target other ally","amount":[],"for":[],"applies_to":"Poison, Disease, Blindness, Dazed, Bleeding, Crippled, Burning, Weakness, Cracked Armor, or Deep Wound","modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"on use","if":["a condition is removed"],"do":"heal","to":"target other ally","amount":[{"part":"base","of":"health","value":"5...70","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [ {"rule":"cannot self-target","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 276, "name": "Restore Condition",
+  "kind": "elite spell", "costs": ["5 Energy"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"remove condition: all","to":"target other ally","amount":[],"for":[],"applies_to":"Poison, Disease, Blindness, Dazed, Bleeding, Crippled, Burning, Weakness, Cracked Armor, and Deep Wound","modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"on use","if":[],"do":"heal","to":"target other ally","amount":[{"part":"per each","of":"condition removed","value":"10...70","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [ {"rule":"elite","if":[],"amount":[]}, {"rule":"cannot self-target","if":[],"amount":[]} ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 277, "name": "Mend Ailment",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"remove condition: one","to":"target ally","amount":[],"for":[],"applies_to":"Poison, Disease, Blindness, Dazed, Bleeding, Crippled, Burning, Weakness, Cracked Armor, or Deep Wound","modifies_clause":null,"inside":null,"note":"","uncertain":null},
+    {"n":2,"when":"on use","if":[],"do":"heal","to":"target ally","amount":[{"part":"per each","of":"remaining condition","value":"5...70","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 278, "name": "Purge Conditions",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"remove condition: all","to":"target ally","amount":[],"for":[],"applies_to":"Poison, Disease, Blindness, Dazed, Bleeding, Crippled, Burning, Weakness, Cracked Armor, and Deep Wound","modifies_clause":null,"inside":null,"note":"","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["The Trivia says during the beta this skill was known as Mend Injury."],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 279, "name": "Divine Healing",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"heal","to":"you and party members within earshot","amount":[{"part":"base","of":"health","value":"15...60","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"Notes: only the caster receives any bonus healing from Divine Favor.","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["AI will use Divine Healing when 2 party members are below 75% health or as a self heal when below 50% health."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 280, "name": "Heal Area",
+  "kind": "spell", "costs": ["10 Energy"], "targets": "no target (self and adjacent creatures)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    {"n":1,"when":"on use","if":[],"do":"heal","to":"you and all adjacent creatures","amount":[{"part":"base","of":"health","value":"30...180","from":"scale"}],"for":[],"applies_to":null,"modifies_clause":null,"inside":null,"note":"The concise description says adjacent allies and foes. Notes: only the caster receives bonus healing from Divine Favor; it does not heal spirits because spirits are immune to healing.","uncertain":null}
+  ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": ["AI will have a very low priority in casting this spell when foes are within its range."],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null }
+
+] }

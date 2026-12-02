@@ -1,0 +1,455 @@
+{ "block": 28,
+  "skills": [
+    { "id": 1382, "name": "Freezing Gust",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "20...80 cold damage if target is under a Water Magic hex" },
+        { "term": "apply_hex", "new": false, "detail": "otherwise hex: target moves 66% slower for 1...5 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "66% slower for 1...5 seconds (otherwise branch)" }
+      ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "target under the effect of a Water Magic hex selects the damage branch; otherwise the slow branch" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether target has a Water Magic hex" ],
+      "unusual": "Notes: it 'does not count as a hex spell if the target is hexed with a Water Magic hex', so hexed-foe checks and on-hex-cast triggers (Soul Barbs, Elemental Flame) do not fire in that case." },
+
+    { "id": 1383, "name": "Rocky Ground",
+      "actions": [ { "term": "no_effect_stated", "new": false, "detail": "Environment effect with empty description; client record: area radius 128, duration 2" } ],
+      "conditions": [],
+      "triggers": [],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1388, "name": "Sacred Branch",
+      "actions": [ { "term": "health_degeneration", "new": false, "detail": "Ancestral Sprouts in the area have -5 Health degeneration" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "only Ancestral Sprouts" },
+        { "term": "foes_in_range", "new": false, "detail": "in the area (client area radius 312)" }
+      ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "standing effect on sprouts in the area" } ],
+      "reads": [ "creature kind (Ancestral Sprout)", "position within area" ],
+      "unusual": "An area effect that only applies to one named creature kind (Ancestral Sprouts)." },
+
+    { "id": 1389, "name": "Light of Seborhin",
+      "actions": [
+        { "term": "drop_bundle", "new": false, "detail": "activated by dropping a Light of Seborhin bundle" },
+        { "term": "deal_damage", "new": false, "detail": "the only means to damage a Harbinger; client scale 300, bonus 50, radius 156 (not stated in description)" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "Harbingers" },
+        { "term": "position_relative", "new": false, "detail": "dropped next to a Harbinger" }
+      ],
+      "triggers": [ { "term": "bundle_dropped", "new": true, "detail": "the skill fires when its bundle is dropped, not when it is used from a bar" } ],
+      "reads": [ "distance from drop point to Harbinger" ],
+      "unusual": "Activated by dropping a bundle, and is 'the only means by which to damage a Harbinger' - a target otherwise immune to damage." },
+
+    { "id": 1390, "name": "Judges Intervention",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10 seconds on target ally" },
+        { "term": "prevent_damage", "new": false, "detail": "the next fatal damage is negated" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "one nearby foe takes 30...180 holy damage (category Armor-ignoring damage)" },
+        { "term": "end_effect", "new": false, "detail": "consumed by the next fatal damage" }
+      ],
+      "conditions": [
+        { "term": "damage_would_be_fatal", "new": true, "detail": "incoming damage, calculated before damage reduction, would kill the target" },
+        { "term": "foes_in_range", "new": false, "detail": "one foe near target ally" }
+      ],
+      "triggers": [ { "term": "on_damage_taken", "new": false, "detail": "the next time target ally receives damage that would be fatal" } ],
+      "reads": [ "Smiting Prayers rank", "incoming damage before reduction", "target's current health" ],
+      "unusual": "Notes: the fatal check uses damage before reduction (Protective Spirit can reduce it to 5 and still trigger); does not trigger on minion natural degeneration deaths." },
+
+    { "id": 1391, "name": "Supportive Spirit",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5...23 seconds" },
+        { "term": "heal", "new": false, "detail": "5...50 Health each time" }
+      ],
+      "conditions": [ { "term": "target_is_knocked_down", "new": false, "detail": "only while that ally is knocked down" } ],
+      "triggers": [ { "term": "on_damage_taken", "new": false, "detail": "whenever target ally takes damage while knocked down" } ],
+      "reads": [ "Healing Prayers rank" ],
+      "unusual": null },
+
+    { "id": 1392, "name": "Watchful Healing",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "1...4 Health regeneration" },
+        { "term": "health_gain", "new": false, "detail": "30...120 Health if it ends prematurely" }
+      ],
+      "conditions": [ { "term": "ended_prematurely", "new": true, "detail": "the effect ended before its full duration (e.g. removed), not by expiry" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "regeneration" },
+        { "term": "on_effect_removed", "new": false, "detail": "ending early grants the health gain" }
+      ],
+      "reads": [ "Divine Favor rank" ],
+      "unusual": "Notes: if removed by a skill that deals damage (Shatter Enchantment), 'the healing will occur before the damage'." },
+
+    { "id": 1393, "name": "Healers Boon",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "self, 10...55 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "Healing Prayers spells cast 50% faster" },
+        { "term": "change_healing_done", "new": false, "detail": "Healing Prayers spells heal for 50% more" }
+      ],
+      "conditions": [ { "term": "skill_attribute_is", "new": true, "detail": "the modifier applies only to skills of a named attribute line (Healing Prayers)" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Divine Favor rank", "attribute of the spell being cast" ],
+      "unusual": "Notes: does not increase the Divine Favor bonus; enhances Patient Spirit though enchantment healing is not normally enhanced; faster activation stacks with Fast Casting only for spells of 2 seconds or longer." },
+
+    { "id": 1394, "name": "Healers Covenant",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "self, maintained (upkeep -1)" },
+        { "term": "change_energy_cost", "new": false, "detail": "Healing Prayers spells cost 1...4 less Energy" },
+        { "term": "change_healing_done", "new": false, "detail": "Healing Prayers spells heal 20% less" }
+      ],
+      "conditions": [ { "term": "skill_attribute_is", "new": true, "detail": "only Healing Prayers spells" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "while maintained" } ],
+      "reads": [ "Healing Prayers rank", "attribute of the spell being cast" ],
+      "unusual": "Notes: the 20% reduction does not apply to Divine Favor healing nor to enchantment healing except Patient Spirit." },
+
+    { "id": 1395, "name": "Balthazars Pendulum",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5...25 seconds on target ally" },
+        { "term": "immunity", "new": false, "detail": "the next knock-down by a foe is prevented (causes Knockdown Immunity)" },
+        { "term": "knock_down", "new": false, "detail": "the foe attempting it is knocked down instead" },
+        { "term": "end_effect", "new": false, "detail": "after the next knock-down attempt" }
+      ],
+      "conditions": [ { "term": "source_is_foe", "new": true, "detail": "the knock-down must come from a foe" } ],
+      "triggers": [ { "term": "on_knock_down", "new": false, "detail": "the next time target ally would be knocked down" } ],
+      "reads": [ "Smiting Prayers rank (duration)" ],
+      "unusual": null },
+
+    { "id": 1396, "name": "Words of Comfort",
+      "actions": [ { "term": "heal", "new": false, "detail": "20...65, plus 20...50 more if target has a condition (total 40...115)" } ],
+      "conditions": [ { "term": "target_has_condition", "new": false, "detail": "additional heal if suffering from a condition" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Healing Prayers rank", "whether target has a condition" ],
+      "unusual": "Notes: 'The conditional healing is sent in a separate packet, triggering hexes like Scourge Healing twice.'" },
+
+    { "id": 1397, "name": "Light of Deliverance",
+      "actions": [ { "term": "heal", "new": false, "detail": "all party members healed for 5...70" } ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "party members within party range (client radius 5000)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Healing Prayers rank" ],
+      "unusual": null },
+
+    { "id": 1398, "name": "Scourge Enchantment",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "30 seconds on target foe" },
+        { "term": "deal_damage", "new": false, "detail": "15...75 holy damage to the caster of an enchantment on the hexed foe" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_enchantment_applied", "new": false, "detail": "each time target foe is the target of an enchantment, including renewals and self-reapplication" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": "Notes: triggers also when an enchantment is renewed or reapplies itself (Critical Defenses, Lyssa's Aura, Kinetic Armor); damages the third party who cast the enchantment." },
+
+    { "id": 1399, "name": "Shield of Absorption",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "3...7 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "reduced by 5 per hit received so far: 5, 10, 15 ..." }
+      ],
+      "conditions": [ { "term": "hit_count_so_far", "new": true, "detail": "magnitude grows with the number of hits already received under this effect" } ],
+      "triggers": [ { "term": "on_being_hit", "new": false, "detail": "each time the ally is hit" } ],
+      "reads": [ "Protection Prayers rank (duration)", "number of hits received while enchanted" ],
+      "unusual": "Notes: 'The damage reduction increases with every hit received' (5, 10, 15 ...) until it ends or is recast - an accumulating counter." },
+
+    { "id": 1400, "name": "Reversal of Damage",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8 seconds" },
+        { "term": "prevent_damage", "new": false, "detail": "next damage negated up to 5...75" },
+        { "term": "reflect_damage", "new": false, "detail": "the dealing foe takes that damage as holy damage, max 5...75" },
+        { "term": "end_effect", "new": false, "detail": "after the next damage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_damage_taken", "new": false, "detail": "the next time target ally would take damage" } ],
+      "reads": [ "Smiting Prayers rank", "incoming damage before reduction" ],
+      "unusual": "Notes: damage above the cap is taken by the target; calculated before other reduction; still prevents damage with no foe to redirect to (environmental damage)." },
+
+    { "id": 1401, "name": "Mending Touch",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "two conditions" },
+        { "term": "heal", "new": false, "detail": "15...60 for each condition removed" }
+      ],
+      "conditions": [ { "term": "per_condition", "new": false, "detail": "per condition removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Protection Prayers rank", "number of conditions removed" ],
+      "unusual": null },
+
+    { "id": 1402, "name": "Critical Chop",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 if it hits" },
+        { "term": "interrupt", "new": false, "detail": "if a critical hit" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "axe" },
+        { "term": "attack_hits", "new": false, "detail": "" }
+      ],
+      "triggers": [ { "term": "on_critical", "new": false, "detail": "interrupt on critical hit" } ],
+      "reads": [ "Axe Mastery rank", "whether the hit is critical" ],
+      "unusual": null },
+
+    { "id": 1403, "name": "Agonizing Chop",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 6 adrenaline" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20" },
+        { "term": "interrupt", "new": false, "detail": "if target has Deep Wound" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "axe" },
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "Deep Wound" }
+      ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank", "whether target has Deep Wound" ],
+      "unusual": null },
+
+    { "id": 1404, "name": "Flail",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "1...15 seconds, 4 adrenaline" },
+        { "term": "change_attack_speed", "new": false, "detail": "33% faster" },
+        { "term": "change_movement_speed", "new": false, "detail": "33% slower" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank (duration)" ],
+      "unusual": null },
+
+    { "id": 1405, "name": "Charging Strike",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "1...10 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "33% faster" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "next successful melee hit +10...90" },
+        { "term": "end_effect", "new": false, "detail": "ends on that hit, or if you use a skill" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "melee hit" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "next successful melee hit" },
+        { "term": "on_skill_use", "new": false, "detail": "stance ends if you use a skill" }
+      ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: melee attack skills cancel the stance before the bonus applies; with a scythe hitting several foes only one (not the target) takes the bonus damage." },
+
+    { "id": 1406, "name": "Headbutt",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "40...100 to touched foe" },
+        { "term": "apply_condition", "new": false, "detail": "you are Dazed for 10 seconds (self)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+
+    { "id": 1407, "name": "Lions Comfort",
+      "actions": [
+        { "term": "disable_skill", "new": false, "detail": "all your signets for 12 seconds" },
+        { "term": "heal", "new": false, "detail": "self 50...110" },
+        { "term": "adrenaline_gain", "new": false, "detail": "0...3 strikes" }
+      ],
+      "conditions": [ { "term": "skill_type_is", "new": true, "detail": "the effect selects skills on your bar by skill type (signets)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: it 'does not benefit from the adrenaline it generates, since it has a recharge time'." },
+
+    { "id": 1408, "name": "Rage of the Ntouka",
+      "actions": [
+        { "term": "adrenaline_gain", "new": false, "detail": "1...7 strikes" },
+        { "term": "apply_other_effect", "new": false, "detail": "8 second effect" },
+        { "term": "change_recharge", "new": false, "detail": "adrenal skills you use recharge for 3 seconds (added to any existing recharge)" }
+      ],
+      "conditions": [ { "term": "skill_type_is", "new": true, "detail": "only adrenal skills" } ],
+      "triggers": [ { "term": "on_skill_use", "new": false, "detail": "whenever you use an adrenal skill" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: 'Heroes won't use this skill on their own.'" },
+
+    { "id": 1409, "name": "Mokele Smash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20" },
+        { "term": "adrenaline_gain", "new": false, "detail": "2 strikes" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "hammer" },
+        { "term": "attack_hits", "new": false, "detail": "" }
+      ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank" ],
+      "unusual": null },
+
+    { "id": 1410, "name": "Overbearing Smash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...20" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed 1...8 seconds if target knocked down" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "hammer" },
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "for Dazed" }
+      ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "whether target is knocked down" ],
+      "unusual": null },
+
+    { "id": 1411, "name": "Signet of Stamina",
+      "actions": [
+        { "term": "change_max_health", "new": false, "detail": "+50...300 maximum Health" },
+        { "term": "end_effect", "new": false, "detail": "ends if you successfully hit with an attack" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "no duration" },
+        { "term": "on_attack_hit", "new": false, "detail": "ends the effect" }
+      ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: 'Has no duration (this is one of the few skills that last indefinitely without an upkeep)'; does not end with Illusionary Weaponry since you do not swing your weapon." },
+
+    { "id": 1412, "name": "Youre All Alone",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "Cripple and Weakness for 8 seconds" }
+      ],
+      "conditions": [ { "term": "target_isolated_from_allies", "new": true, "detail": "target foe must not be near any of its own allies" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "shout" } ],
+      "reads": [ "presence of the target's allies near it" ],
+      "unusual": "Notes: in PvE a miniature out counts as a nearby ally and prevents the effect on you." },
+
+    { "id": 1413, "name": "Burst of Aggression",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "2...10 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "33% faster" },
+        { "term": "adrenaline_loss", "new": false, "detail": "lose all adrenaline when the stance ends" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "attack speed" },
+        { "term": "on_effect_end", "new": false, "detail": "adrenaline lost, including when replaced by another stance" }
+      ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+
+    { "id": 1414, "name": "Enraging Charge",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...15 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "25% faster" },
+        { "term": "end_effect", "new": false, "detail": "ends when you successfully strike a target" },
+        { "term": "adrenaline_gain", "new": false, "detail": "0...3 strikes if the hit is a melee attack" }
+      ],
+      "conditions": [ { "term": "attack_is_melee", "new": true, "detail": "the hitting attack must be melee for the adrenaline gain" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "next successful strike" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: the stance ends before the hit resolves, so stance-checking attacks (Standing Slash, Barbarous Slice) do not see you in a stance." },
+
+    { "id": 1415, "name": "Crippling Slash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "sword attack" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled 5...15 s and Bleeding 10...25 s" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "sword" },
+        { "term": "attack_hits", "new": false, "detail": "" }
+      ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Swordsmanship rank" ],
+      "unusual": "Notes: requires exactly 130 adrenaline units (5 strikes and 5 units) while client record lists 125 units." },
+
+    { "id": 1416, "name": "Barbarous Slice",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "sword attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...30" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding 5...15 s if not in a stance" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "sword" },
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "caster_lacks_effect", "new": false, "detail": "you are not in a stance" }
+      ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Swordsmanship rank", "whether you are in a stance" ],
+      "unusual": null },
+
+    { "id": 1417, "name": "Vial of Purified Water",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "10 seconds on one target" },
+        { "term": "change_damage_taken", "new": false, "detail": "Harbingers become vulnerable to damage from all sources" },
+        { "term": "launch_projectile", "new": false, "detail": "category Projectile spells" },
+        { "term": "deal_damage", "new": false, "detail": "Notes mention damage applied after the vulnerability; client scale 50; affected by Lightbringer rank" },
+        { "term": "interrupt", "new": false, "detail": "causes: Interrupt (wiki list)" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "Harbingers" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Lightbringer rank" ],
+      "unusual": "Removes damage immunity from Harbingers; its damage is affected by the Lightbringer title rank." },
+
+    { "id": 1418, "name": "Disarm Trap",
+      "actions": [ { "term": "disarm_trap", "new": true, "detail": "disable an activated sentry trap before it discharges" } ],
+      "conditions": [ { "term": "position_relative", "new": false, "detail": "trap within earshot; no target needed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "2 s activation, easily interrupted" } ],
+      "reads": [],
+      "unusual": "Mission skill that takes a skill bar slot when acquired and disables a world object (sentry trap)." },
+
+    { "id": 1420, "name": "Quake Of Ahdashim",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "players in the area for 4 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "100" },
+        { "term": "destroy_bundle", "new": true, "detail": "a carried bundle item is destroyed" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "players in the area (radius 312)" },
+        { "term": "holding_bundle", "new": false, "detail": "bundle destroyed if carried" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Destroys a carried bundle; 'This skill cannot be disabled.'" },
+
+    { "id": 1422, "name": "Create Light of Seborhin",
+      "actions": [ { "term": "spawn_bundle", "new": true, "detail": "a Light of Seborhin bundle spawns at the caster's location" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "10 s activation" },
+        { "term": "bundle_dropped", "new": true, "detail": "when the Light gets dropped and takes effect the caster creates a new one" }
+      ],
+      "reads": [],
+      "unusual": "Creates a bundle item in the world; 'This skill cannot be disabled.'" },
+
+    { "id": 1423, "name": "Unlock Cell",
+      "actions": [ { "term": "interact_world_object", "new": true, "detail": "opens a holding cell, consuming one cell key" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "in range of a holding cell" },
+        { "term": "foes_in_range", "new": false, "detail": "not within aggro radius of an enemy" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "4 s activation" } ],
+      "reads": [ "cell keys held" ],
+      "unusual": "Deprecated per Notes; consumes an item (cell key) to open a world object." },
+
+    { "id": 1424, "name": "Stop Pump",
+      "actions": [ { "term": "interact_world_object", "new": true, "detail": "attempting to shut off the pump" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "10 s activation" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1430, "name": "Wave of Torment",
+      "actions": [ { "term": "deal_armor_ignoring_damage", "new": false, "detail": "150 to all enemies in the area" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "in the area (radius 312)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1433, "name": "Corsairs Net",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "net at quarter normal projectile speed" },
+        { "term": "apply_hex", "new": false, "detail": "on impact" },
+        { "term": "change_movement_speed", "new": false, "detail": "all foes in the area move slower for 10 seconds (Notes: about 50%; client duration 5, scale 70)" }
+      ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "area around impact (radius 156)" } ],
+      "triggers": [ { "term": "on_projectile_impact", "new": true, "detail": "the effect happens when the projectile arrives, and can miss moving targets" } ],
+      "reads": [],
+      "unusual": "Projectile 'flies at a quarter of the normal speed' and usually misses moving targets; description says 10 seconds while client duration is 5." },
+
+    { "id": 1434, "name": "Corrupted Healing",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "one corrupted root for 300" },
+        { "term": "heal", "new": false, "detail": "caster fully healed" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "corrupted root" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "caster's maximum health" ],
+      "unusual": null }
+  ] }

@@ -1,0 +1,575 @@
+{ "block": 9,
+  "skills": [
+    { "id": 321, "name": "Wild Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack against target" },
+        { "term": "adrenaline_loss", "new": false, "detail": "lose all adrenaline (does not happen if the attack is interrupted, per Notes)" },
+        { "term": "guaranteed_critical", "new": false, "detail": "if it hits, the attack is a critical hit" },
+        { "term": "end_effect", "new": false, "detail": "if it hits, any stance being used by the target ends" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "critical and stance removal only if it hits" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "critical and stance end on hit" } ],
+      "reads": [ "whether target is in a stance" ],
+      "unusual": "Notes: 'Adrenaline loss won't occur if the attack is interrupted.' Notes also say with a scythe it ends stances of and crits up to three adjacent foes." },
+
+    { "id": 322, "name": "Power Attack",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+
+    { "id": 323, "name": "Desperation Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" },
+        { "term": "apply_condition", "new": false, "detail": "one of: Deep Wound 20s, Weakness 20s, Bleeding 25s, Crippled 15s" },
+        { "term": "knock_down", "new": false, "detail": "you (the user) are knocked down after the blow; only if it hits (Notes); client duration 2/2" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage, condition and self knock-down only if it hits" },
+        { "term": "random_chance", "new": false, "detail": "which of the four conditions is applied is random (concise: 'random conditions')" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "per target hit; with a scythe conditions and self knock-down apply separately for each hit" } ],
+      "reads": [ "Tactics rank" ],
+      "unusual": "Picks one of four conditions at random and knocks the user down; Notes: with a scythe 'You are also knocked down separately for each hit', and Stonefist Insignia does not prolong this knock-down." },
+
+    { "id": 324, "name": "Thrill of Victory",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+20...40 damage" },
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 1...2 strikes of adrenaline" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "compared_to_caster", "new": false, "detail": "adrenaline only if you have more Health than target foe" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Tactics rank", "your Health", "target's Health" ],
+      "unusual": null },
+
+    { "id": 325, "name": "Distracting Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack, activation 0.5s" },
+        { "term": "zero_damage_hit", "new": true, "detail": "the attack registers a hit but deals no damage and shows no damage packet; hit-based effects (adrenaline, Zealous energy, life stealing, Splinter Weapon) still occur, damage-based ones (Barbs, Soul Taker damage) do not" },
+        { "term": "interrupt", "new": false, "detail": "interrupts target's current action and the actions of foes adjacent to the target" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "needs to hit for interruption; misses from Blind or Illusionary Weaponry prevent it" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the target are also interrupted (area radius 72)" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "foes adjacent to the target" ],
+      "unusual": "Notes: 'no damage packet is displayed' yet 'A hit is still registered on the target', so adrenaline, life stealing and Splinter Weapon trigger while Barbs and similar damage increases do not." },
+
+    { "id": 326, "name": "Protectors Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack, activation 0.5s" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage if target is moving" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "bonus only against a moving foe" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank", "whether target is moving" ],
+      "unusual": null },
+
+    { "id": 327, "name": "Griffons Sweep",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "knock_down", "new": false, "detail": "if blocked, target is knocked down" },
+        { "term": "deal_damage", "new": false, "detail": "if blocked, target suffers 10...34 damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "for the +5...20" },
+        { "term": "attack_is_blocked", "new": false, "detail": "for the knock-down and 10...34 damage" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "when this attack is blocked by the target" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+
+    { "id": 328, "name": "Pure Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "sword attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...30 damage" },
+        { "term": "unblockable", "new": false, "detail": "cannot be blocked if you are not using a stance" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "caster_lacks_effect", "new": false, "detail": "unblockable only while you are not in a stance" },
+        { "term": "weapon_equipped", "new": false, "detail": "sword (weapon mask 0x80)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Swordsmanship rank", "whether you are in a stance" ],
+      "unusual": null },
+
+    { "id": 329, "name": "Skull Crack",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite melee attack, 6 adrenaline (150 units), activation 0.25s" },
+        { "term": "interrupt", "new": false, "detail": "interrupts target's current action" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed 15s if the foe was casting a spell" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_casting", "new": false, "detail": "Dazed only if target was casting a spell" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "whether target is casting a spell" ],
+      "unusual": "Notes: 'Dazed is applied even if the interruption is prevented.'" },
+
+    { "id": 330, "name": "Cyclone Axe",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "single spinning axe attack hitting all foes adjacent to the user (not the target); area radius 156" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+4...12 damage to each adjacent foe" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "kiting foes, including the target, that moved away are not hit" },
+        { "term": "foes_in_range", "new": false, "detail": "all foes adjacent to you" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank", "foes adjacent to you" ],
+      "unusual": null },
+
+    { "id": 331, "name": "Hammer Bash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, 6 adrenaline (exactly 130 units)" },
+        { "term": "adrenaline_loss", "new": false, "detail": "lose all adrenaline" },
+        { "term": "knock_down", "new": false, "detail": "target is knocked down (client duration 2/2)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 332, "name": "Bulls Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...30 damage if target is moving" },
+        { "term": "knock_down", "new": false, "detail": "moving target is knocked down (client duration 2/2)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "damage and knock-down only against a moving foe" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank", "whether target is moving" ],
+      "unusual": null },
+
+    { "id": 333, "name": "I Will Avenge You",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "shout on self; 10 seconds for each dead ally" },
+        { "term": "health_regeneration", "new": false, "detail": "3...7 Health regeneration" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 25% faster" } ],
+      "conditions": [
+        { "term": "per_ally", "new": false, "detail": "duration is 10s per dead ally on the compass; with no dead ally no effect is applied and echoes do not trigger" },
+        { "term": "corpse_available", "new": false, "detail": "needs at least one dead ally within compass range (area radius 5000)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank", "number of dead allies in compass range" ],
+      "unusual": "Duration scales with the count of dead allies on the compass; Notes: when used by a PvE foe it counts 'all dead PvE foes in compass range as allies ... even foes of different creature types'." },
+
+    { "id": 334, "name": "Axe Rake",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 5 adrenaline (120 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+4...16 damage if target has Deep Wound" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled 15s if target has Deep Wound" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "target suffering from a Deep Wound" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank", "whether target has Deep Wound" ],
+      "unusual": null },
+
+    { "id": 335, "name": "Cleave",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite axe attack, 4 adrenaline (exactly 80 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage to target" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "1...2 foes adjacent to target take 10...40 slashing damage; Notes: armor-ignoring physical, benefits from Winnowing, triggers Mark of Pain and Barbs, does not trigger on-hit effects" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target foe (area radius 156)" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank (damage and number of adjacent foes hit: 1 at rank 0, 2 at rank 15)", "foes adjacent to target" ],
+      "unusual": "The number of extra foes hit scales with rank ('Adjacent foes hit = 1 at rank 0, 2 at rank 15'), and that splash is armor-ignoring physical damage that 'does not trigger on-hit effects' yet triggers Barbs." },
+
+    { "id": 336, "name": "Executioners Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 7 adrenaline (175 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+15...45 damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank" ],
+      "unusual": null },
+
+    { "id": 337, "name": "Dismember",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 5 adrenaline (exactly 120 units)" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound 5...20s (lowers maximum Health by 20%)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank" ],
+      "unusual": null },
+
+    { "id": 338, "name": "Eviscerate",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite axe attack, 8 adrenaline (200 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...45 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound 5...20s (lowers maximum Health by 20%)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank" ],
+      "unusual": null },
+
+    { "id": 339, "name": "Penetrating Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 5 adrenaline (exactly 120 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...25 damage" },
+        { "term": "armor_penetration", "new": false, "detail": "20% armor penetration" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank" ],
+      "unusual": null },
+
+    { "id": 340, "name": "Disrupting Chop",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 5 adrenaline (125 units)" },
+        { "term": "interrupt", "new": false, "detail": "interrupts target's current action" },
+        { "term": "disable_skill", "new": false, "detail": "if the interrupted action was a skill, that skill is disabled for an additional 20 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "interrupted_action_kind", "new": true, "detail": "the extra effect depends on what kind of action was interrupted: here, only if it was a skill" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" },
+        { "term": "on_interrupt", "new": false, "detail": "disable applies to the interrupted skill" } ],
+      "reads": [ "which action the target was performing" ],
+      "unusual": null },
+
+    { "id": 341, "name": "Swift Chop",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...20 damage if it hits" },
+        { "term": "deal_damage", "new": false, "detail": "if blocked, target takes 1...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "if blocked, Deep Wound 20s" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "for the +1...20" },
+        { "term": "attack_is_blocked", "new": false, "detail": "for the damage and Deep Wound" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "when this attack is blocked by the target" } ],
+      "reads": [ "Axe Mastery rank" ],
+      "unusual": null },
+
+    { "id": 342, "name": "Axe Twist",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, 5 adrenaline (120 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...25 more damage if target has Deep Wound" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness 20s if target has Deep Wound" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "target suffering from a Deep Wound" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank", "whether target has Deep Wound" ],
+      "unusual": null },
+
+    { "id": 343, "name": "For Great Justice",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "shout on self for 20 seconds" },
+        { "term": "change_adrenaline_gain", "new": false, "detail": "whenever you gain adrenaline, you gain 100% more" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_adrenaline_gain", "new": true, "detail": "fires whenever the holder gains adrenaline" },
+        { "term": "while_active", "new": false, "detail": "20 seconds" } ],
+      "reads": [ "adrenaline gained" ],
+      "unusual": "Notes: 'Enduring Harmony extends the duration of this shout to 30 seconds, even at 0 Leadership.'" },
+
+    { "id": 344, "name": "Flurry",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack rate increased by 33%" },
+        { "term": "change_damage_dealt", "new": false, "detail": "deal 25% less damage; Notes: only base attack damage is reduced, not attack skill bonus damage or skill damage" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "5 seconds" } ],
+      "reads": [],
+      "unusual": "Notes: 'Only the base damage from attacks is reduced, the bonus damage of attack skill and damage caused by skills is not', and Illusionary Weaponry ignores the reduction." },
+
+    { "id": 345, "name": "Defensive Stance",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "1...5 seconds, 5 adrenaline (120 units)" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block melee and projectile attacks" },
+        { "term": "adrenaline_gain", "new": false, "detail": "when it ends, gain one strike of adrenaline for each melee attack skill you have (maximum 0...4)" } ],
+      "conditions": [
+        { "term": "per_skill_on_bar", "new": true, "detail": "for each skill of a given kind on your skill bar (here: melee attack skills)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "block chance" },
+        { "term": "on_effect_end", "new": false, "detail": "adrenaline gain when Defensive Stance ends" } ],
+      "reads": [ "Tactics rank (duration and maximum adrenaline)", "number of melee attack skills you have" ],
+      "unusual": "Its end effect counts the melee attack skills on the user's bar ('one strike of adrenaline for each melee attack skill you have (maximum 0...4)')." },
+
+    { "id": 346, "name": "Frenzy",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "8 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" },
+        { "term": "change_damage_taken", "new": false, "detail": "take 175...125% damage (Increased Damage % = 175 at rank 0, 125 at rank 15); Notes: damage reduction such as Protective Spirit is applied after Frenzy" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "8 seconds" } ],
+      "reads": [ "Strength rank (drawback shrinks with rank)" ],
+      "unusual": null },
+
+    { "id": 347, "name": "Endure Pain",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "skill effect on self for 7...18 seconds" },
+        { "term": "change_max_health", "new": false, "detail": "+90...300 maximum Health" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "7...18 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "the temporary Health is removed; Health can drop below zero" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: when it ends Health can drop below zero; with positive regeneration the bar shows 1 Health while recovering, but any damage or degeneration kills, and 'Healing may also be fatal if it does not bring your health above zero.'" },
+
+    { "id": 348, "name": "Watch Yourself",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "party members within earshot, 10 seconds, 4 adrenaline (exactly 80 units)" },
+        { "term": "change_armor", "new": false, "detail": "+5...25 armor" },
+        { "term": "end_effect", "new": false, "detail": "shout ends after 10 incoming attacks; Notes: only ends on the ally that takes damage" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot (area radius 1000)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "10 seconds" },
+        { "term": "on_next_n", "new": false, "detail": "ends after 10 incoming attacks" },
+        { "term": "on_being_attacked", "new": false, "detail": "each incoming attack counts toward the 10" } ],
+      "reads": [ "Tactics rank", "incoming attacks per ally" ],
+      "unusual": null },
+
+    { "id": 349, "name": "Sprint",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "8...14 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "8...14 seconds" } ],
+      "reads": [ "Strength rank (duration)" ],
+      "unusual": null },
+
+    { "id": 350, "name": "Belly Smash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, activation 1s" },
+        { "term": "apply_condition", "new": false, "detail": "Blindness 3...7 seconds to adjacent foes (Notes: the target is also blinded)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "only if the struck foe is knocked down" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes (area radius 156; pbaoe self)" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "whether target is knocked down" ],
+      "unusual": "Notes: 'Both the full and concise descriptions fail to note that the target is also blinded', and normal mode foe AI uses it on targets that are not knocked down." },
+
+    { "id": 351, "name": "Mighty Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, 7 adrenaline (exactly 160 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank" ],
+      "unusual": null },
+
+    { "id": 352, "name": "Crushing Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound 5...20s if target is knocked down" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "Deep Wound only on a knocked-down foe" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "whether target is knocked down" ],
+      "unusual": null },
+
+    { "id": 353, "name": "Crude Swing",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "single attack against all foes adjacent to the user (not the target); area radius 156" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...20 damage to each foe hit" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "kiting foes that moved away are not attacked" },
+        { "term": "foes_in_range", "new": false, "detail": "all foes adjacent to you" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "foes adjacent to you" ],
+      "unusual": null },
+
+    { "id": 354, "name": "Earth Shaker",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite hammer attack, 8 adrenaline (200 units); only the target is hit by the attack" },
+        { "term": "knock_down", "new": false, "detail": "target foe and all foes adjacent to the target are knocked down (client duration 2/2)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "must hit for the knockdown" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target (area radius 156)" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% failure chance with Hammer Mastery 4 or less" },
+        { "term": "random_chance", "new": false, "detail": "the 50% failure chance" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank (failure chance)", "foes adjacent to target" ],
+      "unusual": "Has a failure chance tied to an attribute: '50% failure chance with Hammer Mastery 4 or less'." },
+
+    { "id": 355, "name": "Devastating Hammer",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite hammer attack, 7 adrenaline (exactly 160 units)" },
+        { "term": "knock_down", "new": false, "detail": "target is knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness 5...20 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank" ],
+      "unusual": null },
+
+    { "id": 356, "name": "Irresistible Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "knock_down", "new": false, "detail": "if blocked, target is knocked down" },
+        { "term": "deal_damage", "new": false, "detail": "if blocked, target takes 5...20 damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "for the +5...20" },
+        { "term": "attack_is_blocked", "new": false, "detail": "for the knock-down and 5...20 damage" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "when this attack is blocked by the target" } ],
+      "reads": [ "Hammer Mastery rank" ],
+      "unusual": null },
+
+    { "id": 357, "name": "Counter Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, 4 adrenaline (100 units)" },
+        { "term": "knock_down", "new": false, "detail": "attacking foe is knocked down (client duration 2/2)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_attacking", "new": false, "detail": "only if the foe is attacking" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "whether target is attacking" ],
+      "unusual": null },
+
+    { "id": 358, "name": "Backbreaker",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite hammer attack, 9 adrenaline (exactly 220 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...20 damage" },
+        { "term": "knock_down", "new": false, "detail": "target knocked down; lasts 4 seconds with Strength 8 or higher (client duration 2/4)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "knockdown lasts 4 seconds if Strength is 8 or higher" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "Strength rank" ],
+      "unusual": "Knock-down length depends on a second attribute, not its own: 'If you have 8 Strength or higher, this knockdown lasts 4 seconds.'" },
+
+    { "id": 359, "name": "Heavy Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, 5 adrenaline (120 units)" },
+        { "term": "adrenaline_loss", "new": false, "detail": "lose all adrenaline" },
+        { "term": "knock_down", "new": false, "detail": "weakened foe is knocked down" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+1...30 damage if target has Weakness" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "target suffering from Weakness" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "whether target has Weakness" ],
+      "unusual": null },
+
+    { "id": 360, "name": "Staggering Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, 4 adrenaline (80 units), activation 1s" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness 5...20 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank" ],
+      "unusual": null }
+  ] }

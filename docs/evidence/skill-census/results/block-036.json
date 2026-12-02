@@ -1,0 +1,497 @@
+{ "block": 36,
+  "skills": [
+    { "id": 1758, "name": "Harriers Grasp",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment Spell on self, 5...20 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "attacks against moving foes also Cripple that foe for 2...9 seconds" },
+        { "term": "remove_condition", "new": false, "detail": "on cast you are relieved of Cripple and 1 other condition" },
+        { "term": "end_effect", "new": false, "detail": "enchantment ends after you apply Cripple 1...3 times" } ],
+      "conditions": [
+        { "term": "target_is_moving", "new": false, "detail": "Cripple only on attacks against moving foes" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "condition removal on cast" },
+        { "term": "on_attack_made", "new": false, "detail": "each attack against a moving foe while active" },
+        { "term": "on_next_n", "new": false, "detail": "ends after 1...3 Cripple applications" },
+        { "term": "while_active", "new": false, "detail": "for 5...20 seconds" } ],
+      "reads": [ "Wind Prayers rank", "whether the attacked foe is moving", "count of Cripple applications made" ],
+      "unusual": null },
+
+    { "id": 1759, "name": "Vow of Strength",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite Enchantment Spell on self, 15 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "10...25 slashing damage to all adjacent foes whenever you attack with your scythe" } ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "attack must be with a scythe" },
+        { "term": "foes_in_range", "new": false, "detail": "all foes adjacent to you" } ],
+      "triggers": [
+        { "term": "on_attack_made", "new": false, "detail": "triggers on attack; Notes: you don't have to hit; with Eremite's Attack or Whirlwind Attack it triggers for each adjacent foe hit" },
+        { "term": "while_active", "new": false, "detail": "15 seconds" } ],
+      "reads": [ "Earth Prayers rank", "equipped weapon type", "foes adjacent to you" ],
+      "unusual": "Notes: \"Because this triggers on attack, you don't actually have to hit for the damage to occur\" and \"The damage from Vow of Strength is inflicted before the damage from your scythe.\"" },
+
+    { "id": 1760, "name": "Ebon Dust Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite Flash Enchantment Spell on self, 30 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "on cast all nearby foes are Blinded for 1...7 second[s]" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "melee attacks deal 3...30 earth damage; Notes: the added earth damage is armor-ignoring" },
+        { "term": "remove_condition", "new": false, "detail": "when this enchantment ends, you are cured of Blindness" } ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "must wield an earth weapon; Notes: a skill that changes weapon damage type to earth counts" },
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes for the Blind" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "Blind nearby foes" },
+        { "term": "on_attack_hit", "new": false, "detail": "melee attacks add earth damage" },
+        { "term": "on_effect_end", "new": false, "detail": "cure Blindness when it ends" },
+        { "term": "while_active", "new": false, "detail": "30 seconds" } ],
+      "reads": [ "Earth Prayers rank", "weapon damage type", "foes nearby" ],
+      "unusual": null },
+
+    { "id": 1761, "name": "Zealous Vow",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite Enchantment Spell on self, 20 seconds" },
+        { "term": "energy_degeneration", "new": false, "detail": "-2 Energy regeneration (field fixed eregen: -3)" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1...6 Energy every time you hit with an attack" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "energy only when the attack hits" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "each hit" },
+        { "term": "while_active", "new": false, "detail": "20 seconds" } ],
+      "reads": [ "Wind Prayers rank" ],
+      "unusual": "The description says \"-2 Energy regeneration\" while the wiki field \"fixed eregen\" says -3." },
+
+    { "id": 1762, "name": "Heart of Fury",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance, 2...10 seconds, 80 adrenaline units (4 strikes)" },
+        { "term": "change_attack_speed", "new": false, "detail": "you attack 25% faster" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "2...10 seconds" } ],
+      "reads": [ "Mysticism rank" ],
+      "unusual": null },
+
+    { "id": 1763, "name": "Zealous Renewal",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "all nearby foes take 5...30 holy damage on cast" },
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment Spell on self, 5...25 seconds" },
+        { "term": "energy_degeneration", "new": false, "detail": "-1 Energy regeneration" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1 Energy whenever you hit a foe; gain 1...5 Energy if the enchantment ends prematurely" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes for the holy damage" },
+        { "term": "attack_hits", "new": false, "detail": "1 Energy per hit" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "initial holy damage" },
+        { "term": "on_attack_hit", "new": false, "detail": "1 Energy whenever you hit a foe" },
+        { "term": "on_effect_removed", "new": false, "detail": "1...5 Energy if it ends prematurely; Notes: no energy gain if recast" },
+        { "term": "while_active", "new": false, "detail": "5...25 seconds" } ],
+      "reads": [ "Mysticism rank", "whether the enchantment ended early" ],
+      "unusual": "Notes: \"No energy gain if recast\" - recasting does not count as ending prematurely." },
+
+    { "id": 1764, "name": "Attackers Insight",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment Spell on self, 3...10 seconds" },
+        { "term": "block_chance", "new": false, "detail": "50% chance to block while attacking" },
+        { "term": "apply_condition", "new": false, "detail": "when it ends, Weakness on all adjacent foes for 3...15 seconds" } ],
+      "conditions": [
+        { "term": "self_is_attacking", "new": true, "detail": "the caster itself must be attacking for the block chance to apply" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes at end" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "3...10 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "Weakness on end" } ],
+      "reads": [ "Wind Prayers rank", "whether you are attacking", "adjacent foes" ],
+      "unusual": null },
+
+    { "id": 1765, "name": "Rending Aura",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "all nearby foes take 10...40 cold damage on cast" },
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment Spell on self, 30 seconds" },
+        { "term": "remove_enchantment", "new": false, "detail": "your attack skills remove enchantments from knocked-down foes" },
+        { "term": "apply_condition", "new": false, "detail": "when it ends, nearby foes have Cracked Armor for 1...10 second[s]" } ],
+      "conditions": [
+        { "term": "target_is_knocked_down", "new": false, "detail": "foe must already be knocked down; Notes: knocking down with the attack skill does not remove an enchantment" },
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes for damage and Cracked Armor" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "cold damage" },
+        { "term": "on_skill_use", "new": false, "detail": "each attack skill used" },
+        { "term": "on_effect_end", "new": false, "detail": "Cracked Armor on end" },
+        { "term": "while_active", "new": false, "detail": "30 seconds" } ],
+      "reads": [ "Wind Prayers rank", "target knocked-down state" ],
+      "unusual": "Notes: \"If the target is knocked down using an attack skill, it does not remove an enchantment.\"" },
+
+    { "id": 1766, "name": "Featherfoot Grace",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Enchantment Spell on self, 5...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" },
+        { "term": "change_condition_duration", "new": true, "detail": "conditions on you expire 50% faster" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...20 seconds" } ],
+      "reads": [ "Wind Prayers rank" ],
+      "unusual": null },
+
+    { "id": 1767, "name": "Reapers Sweep",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Scythe Attack, 175 adrenaline units (7 strikes)" },
+        { "term": "apply_condition", "new": false, "detail": "Cripple target for 3...15 seconds if it hits" },
+        { "term": "remove_enchantment", "new": false, "detail": "you lose 1 Dervish enchantment" },
+        { "term": "knock_down", "new": false, "detail": "knocks down for 2...3 seconds if an enchantment was removed" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "Cripple if the attack hits" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" },
+        { "term": "caster_has_enchantment", "new": false, "detail": "knockdown only if a Dervish enchantment was removed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "Dervish enchantments on you" ],
+      "unusual": null },
+
+    { "id": 1768, "name": "Harriers Haste",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment Spell on self, 2...8 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deal 3...12 more damage against moving foes" } ],
+      "conditions": [
+        { "term": "target_is_moving", "new": false, "detail": "extra damage only against moving foes" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "2...8 seconds" } ],
+      "reads": [ "Wind Prayers rank", "whether foe is moving" ],
+      "unusual": null },
+
+    { "id": 1769, "name": "Focused Anger",
+      "actions": [
+        { "term": "change_adrenaline_gain", "new": false, "detail": "for 45 seconds you gain 0...150 more adrenaline" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "45 seconds" } ],
+      "reads": [ "Leadership rank" ],
+      "unusual": "Notes: it \"will not stack with other skills to bring your total adrenaline gain above 100%; however, if you have more than 100% gain from Focused Anger, you will still gain that amount.\"" },
+
+    { "id": 1770, "name": "Natural Temper",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Skill effect for 4...15 seconds, 75 adrenaline units (3 strikes)" },
+        { "term": "change_adrenaline_gain", "new": false, "detail": "gain 33% more adrenaline" } ],
+      "conditions": [
+        { "term": "caster_lacks_effect", "new": false, "detail": "only while not under the effects of an Enchantment" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "4...15 seconds" } ],
+      "reads": [ "Leadership rank", "whether you are enchanted" ],
+      "unusual": null },
+
+    { "id": 1771, "name": "Song of Restoration",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "Elite Chant on each party member within earshot, 10 seconds" },
+        { "term": "health_gain", "new": false, "detail": "that party member gains 45...110 Health" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "the next time each party member uses a skill" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 skill use" } ],
+      "reads": [ "Motivation rank" ],
+      "unusual": null },
+
+    { "id": 1772, "name": "Lyric of Purification",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "Chant on allies within earshot, 5...20 seconds" },
+        { "term": "remove_condition", "new": false, "detail": "that ally loses 1 Condition" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "the next time the ally uses a Signet" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 Signet" } ],
+      "reads": [ "Motivation rank", "skill type of the ally's next skill (Signet)" ],
+      "unusual": "Notes: it \"will not prevent the burning from Cautery Signet since the condition is removed before the signets effect takes place\" - a stated ordering of effect before the signet's own effect." },
+
+    { "id": 1773, "name": "Soldiers Fury",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Elite Echo on self, 10...35 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" },
+        { "term": "change_adrenaline_gain", "new": false, "detail": "gain 33% more adrenaline" },
+        { "term": "change_armor", "new": false, "detail": "-20 armor" } ],
+      "conditions": [
+        { "term": "caster_has_effect", "new": false, "detail": "only if under the effects of a chant or a shout" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "10...35 seconds" } ],
+      "reads": [ "Leadership rank", "whether a chant or shout is on you" ],
+      "unusual": null },
+
+    { "id": 1774, "name": "Aggressive Refrain",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Echo on self, 5...25 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 25% faster" },
+        { "term": "change_armor", "new": false, "detail": "-20 armor" },
+        { "term": "reapply_effect", "new": true, "detail": "Renewal: the echo is reapplied (restarted at full duration) every time a chant or shout ends on you" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...25 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "whenever a chant or shout ends on you" } ],
+      "reads": [ "Leadership rank" ],
+      "unusual": null },
+
+    { "id": 1775, "name": "Energizing Finale",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Echo on target non-spirit ally, 10...35 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "that ally gains 1...2 Energy" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "cannot target spirits" } ],
+      "triggers": [
+        { "term": "on_effect_end", "new": false, "detail": "whenever a shout or chant ends on the ally" },
+        { "term": "while_active", "new": false, "detail": "10...35 seconds" } ],
+      "reads": [ "Motivation rank" ],
+      "unusual": null },
+
+    { "id": 1776, "name": "Signet of Aggression",
+      "actions": [
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 2 strikes of adrenaline" } ],
+      "conditions": [
+        { "term": "caster_has_effect", "new": false, "detail": "only if under the effects of a shout or chant" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether a shout or chant is on you" ],
+      "unusual": null },
+
+    { "id": 1777, "name": "Remedy Signet",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "you lose 1 condition" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1778, "name": "Signet of Return",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "resurrect target party member with 5...20 Health and 1...4 Energy for each party member within earshot (number table: % Health, % Energy)" } ],
+      "conditions": [
+        { "term": "per_ally", "new": false, "detail": "for each living party member within earshot, including the user; dead ones do not count" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "4s activation" } ],
+      "reads": [ "Leadership rank", "number of living party members within earshot" ],
+      "unusual": null },
+
+    { "id": 1779, "name": "Make Your Time",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout, self" },
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 2 strikes of adrenaline for each party member within earshot (maximum 1...8 adrenaline)" } ],
+      "conditions": [
+        { "term": "per_ally", "new": false, "detail": "for each party member within earshot" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Leadership rank", "number of party members within earshot" ],
+      "unusual": null },
+
+    { "id": 1780, "name": "Cant Touch This",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout on allies within earshot, 20 seconds" },
+        { "term": "prevent_action", "new": false, "detail": "the next 1...5 touch skill[s] used against allies within earshot fail[s]" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "a foe uses a touch skill against an affected ally" },
+        { "term": "on_next_n", "new": false, "detail": "next 1...5 touch skills" } ],
+      "reads": [ "Command rank", "whether the incoming skill is a touch skill" ],
+      "unusual": "Notes: \"This is the only skill that prevents touch skills; however, it does not work against Touch of Dhuum nor Smash of the Titans\"; friendly touch skills are not prevented and do not count." },
+
+    { "id": 1781, "name": "Find Their Weakness",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout on target ally, 5...20 seconds" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "the next attack deals 5...50 damage" },
+        { "term": "apply_condition", "new": false, "detail": "inflicts a Deep Wound for 5...20 seconds; Notes: Deep Wound appears applied first" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_attack_made", "new": false, "detail": "the next time target ally attacks; Notes: on multi-foe attacks only the target is affected" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 attack" } ],
+      "reads": [ "Command rank" ],
+      "unusual": null },
+
+    { "id": 1782, "name": "The Power Is Yours",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Elite Shout on all allies within earshot, 2...4 seconds, 100 adrenaline units (4 strikes)" },
+        { "term": "energy_regeneration", "new": false, "detail": "1...2 Energy regeneration" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "2...4 seconds" } ],
+      "reads": [ "Motivation rank" ],
+      "unusual": null },
+
+    { "id": 1783, "name": "Slayers Spear",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Spear Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deals 5...25 damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound for 5...20 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if this attack hits" },
+        { "term": "compared_to_caster", "new": false, "detail": "Deep Wound only if the foe has more Health than you" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "target Health compared to your Health" ],
+      "unusual": null },
+
+    { "id": 1784, "name": "Swift Javelin",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Spear Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deals 5...20 damage if it hits" },
+        { "term": "change_projectile_speed", "new": true, "detail": "this spear flies twice as fast" },
+        { "term": "unblockable", "new": false, "detail": "cannot be blocked" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage if it hits" },
+        { "term": "caster_has_enchantment", "new": false, "detail": "speed and unblockable only if you are under an enchantment" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "whether you are enchanted" ],
+      "unusual": null },
+
+    { "id": 1785, "name": "Natures Speed",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance, 5...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" },
+        { "term": "change_activation_time", "new": false, "detail": "hexes targeting you take 50...100% longer to cast" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...20 seconds" } ],
+      "reads": [ "Wilderness Survival rank", "whether an incoming spell is a hex" ],
+      "unusual": "Client record says energy 5 while the wiki field says energy 10; wiki field categorize: n." },
+
+    { "id": 1786, "name": "Weapon of Mastery",
+      "actions": [
+        { "term": "apply_weapon_spell", "new": false, "detail": "Elite Weapon Spell, 15...60 seconds" },
+        { "term": "substitute_attribute", "new": true, "detail": "your attacks use Channeling Magic instead of your normal weapon attribute" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "15...60 seconds" } ],
+      "reads": [ "Channeling Magic rank" ],
+      "unusual": "Only skill here that replaces the attribute an attack uses: \"your attacks use channeling magic instead of your normal weapon attribute\"." },
+
+    { "id": 1787, "name": "Accelerated Growth",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Enchantment Spell on self, 15...60 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "spells that target corpses and summoned creatures cast 5...50% faster" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "spell targets a corpse or a summoned creature" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "15...60 seconds" } ],
+      "reads": [ "Spawning Power rank", "what the spell targets" ],
+      "unusual": null },
+
+    { "id": 1788, "name": "Forge the Way",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Elite Shout on target other ally, 5...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "25% faster movement" },
+        { "term": "change_armor", "new": false, "detail": "+40 armor" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...20 seconds; cannot self-target" } ],
+      "reads": [ "Command rank" ],
+      "unusual": null },
+
+    { "id": 1789, "name": "Anthem of Aggression",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "Elite Chant on each party member within earshot, 10 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "25% faster attack speed" },
+        { "term": "end_effect", "new": false, "detail": "ends for that party member when it uses an attack skill" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "10 seconds" },
+        { "term": "on_skill_use", "new": false, "detail": "party member uses an attack skill" } ],
+      "reads": [ "Leadership rank" ],
+      "unusual": null },
+
+    { "id": 1813, "name": "Lightbringer",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Title effect, applied as a buff to a character displaying the title and all of their heroes" },
+        { "term": "change_damage_dealt", "new": false, "detail": "5% more damage per Lightbringer rank (5...40% at ranks 1...8)" },
+        { "term": "change_damage_taken", "new": false, "detail": "+1 damage reduction per rank (1...8 at ranks 1...8)" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "only against Abaddon and his demonic servants (listed families)" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while the title is displayed" } ],
+      "reads": [ "Lightbringer title rank", "foe's creature kind" ],
+      "unusual": "A title effect: \"While a character displays the Lightbringer title, this effect is applied as a buff to that character and all of their heroes\"; Notes say ordering with Protective Spirit matters." },
+
+    { "id": 1814, "name": "Lightbringers Gaze",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target demonic servant of Abaddon takes 100 holy damage" },
+        { "term": "interrupt", "new": false, "detail": "target is interrupted" },
+        { "term": "disable_skill", "new": false, "detail": "this skill is disabled for 15 seconds after use" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be a demonic servant of Abaddon; fails otherwise" },
+        { "term": "per_foe", "new": false, "detail": "strikes one additional foe in the area for each Lightbringer rank; secondary hits can be non-demonic" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Lightbringer title rank", "target creature kind", "foes in the area" ],
+      "unusual": "Notes: the primary target must be demonic but \"the secondary hits ... can affect non-demonic enemies\"; recharge-reducing skills also shorten its disabling time." },
+
+    { "id": 1815, "name": "Lightbringer Signet",
+      "actions": [
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 4...5 strikes of adrenaline" },
+        { "term": "energy_gain", "new": false, "detail": "gain 22...24 Energy" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "you must be within the area of a demonic servant of Abaddon" },
+        { "term": "target_creature_kind", "new": false, "detail": "demonic servants of Abaddon, excluding the spirits they summon" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Lightbringer title rank", "nearby foes' creature kind" ],
+      "unusual": null },
+
+    { "id": 1816, "name": "Sunspear Rebirth Signet",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "resurrect target dead party member with full Health and 10% Energy for each Sunspear rank" },
+        { "term": "teleport", "new": false, "detail": "the resurrected member is placed at your location (causes: Shadow Step)" } ],
+      "conditions": [
+        { "term": "in_pvp_or_pve", "new": false, "detail": "pve-only" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "3s activation" },
+        { "term": "on_morale_boost", "new": true, "detail": "the signet only recharges when you gain a morale boost; usable once per mission otherwise" } ],
+      "reads": [ "Sunspear title rank" ],
+      "unusual": "Its recharge is \"morale boost\": \"This signet can only be used once per mission unless recharged by a morale boost\"; Notes say it scales linearly with Sunspear rank unlike other Sunspear skills." },
+
+    { "id": 1818, "name": "Maddened Strike",
+      "actions": [
+        { "term": "health_loss", "new": false, "detail": "the maddened spirit touches you and drains away 700 Health; Notes: only 175 damage when enchanted with Spirit Form" } ],
+      "conditions": [
+        { "term": "target_has_enchantment", "new": false, "detail": "Spirit Form reduces it to 175" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "whether the target has Spirit Form" ],
+      "unusual": null },
+
+    { "id": 1819, "name": "Maddened Stance",
+      "actions": [
+        { "term": "immunity", "new": false, "detail": "the maddened spirit is unable to be harmed by your wurm's attacks" } ],
+      "conditions": [
+        { "term": "target_lacks_effect", "new": false, "detail": "applies to attackers without Spirit Form (per Spirit Form Remains of Sahlahja notes, required to harm Maddened Spirits)" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "Notes: appears to be a constantly active, invisible effect" } ],
+      "reads": [ "the attacker's form (wurm)" ],
+      "unusual": "Notes: \"This appears to be a constantly active, invisible effect on Maddened Spirits.\"" },
+
+    { "id": 1820, "name": "Spirit Form Remains of Sahlahja",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Enchantment Spell on your wurm; record duration 15, Notes say it lasts about 35 seconds" },
+        { "term": "enable_harming", "new": true, "detail": "enables you to do battle with (damage) maddened spirits that are otherwise unharmable" },
+        { "term": "change_damage_taken", "new": false, "detail": "reduces the effectiveness of the maddened spirits' attacks by 75% (700 to 175)" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_kill", "new": false, "detail": "applied to the player when a Greater Infestation is killed" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Applied by an environment event (killing a Greater Infestation) and \"lasts about 35 seconds\" while the client record duration is 15." },
+
+    { "id": 1855, "name": "Kournan Siege",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "signal flare summons siege fire from nearby garrisons, 12 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "every 3 seconds targets hit take 40 damage" },
+        { "term": "interrupt", "new": false, "detail": "targets hit are interrupted" } ],
+      "conditions": [
+        { "term": "garrison_in_range", "new": true, "detail": "requires nearby garrisons to supply siege fire; Notes: effective range extends with Kournan Spotters" },
+        { "term": "foes_in_range", "new": false, "detail": "targets in the area" } ],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "every 3 seconds for 12 seconds" } ],
+      "reads": [ "nearby garrisons", "presence of Kournan Spotters" ],
+      "unusual": "Notes: \"Unlike most other siege attacks, this hits the area of effect with several smaller packets of damage\"; range extends beyond spirit range with Kournan Spotters; 6s activation, \"easily interrupted\"." }
+  ] }

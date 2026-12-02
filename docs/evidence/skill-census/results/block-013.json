@@ -1,0 +1,438 @@
+{ "block": 13,
+  "skills": [
+    { "id": 494, "name": "Maelstrom environment",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "Notes: inflicts 35 damage per second against armor rating 60" },
+        { "term": "interrupt", "new": false, "detail": "Notes: interrupts spells" },
+        { "term": "create_area_effect", "new": false, "detail": "environment effect (special: Environment); area radius 156 in client record" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "periodic", "new": false, "detail": "damage per second" } ],
+      "reads": [ "target armor rating" ],
+      "unusual": "Environment effect with no real description (\"Spell. Maelstrom\"); its mechanic is only in Notes: \"Inflicts 35 damage per second against armor rating 60 and interrupts spells.\"" },
+
+    { "id": 498, "name": "Chain Lightning environment",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "Notes: 55 damage per second (or 71 damage against armor rating 60)" },
+        { "term": "armor_penetration", "new": false, "detail": "25% armor penetration" },
+        { "term": "create_area_effect", "new": false, "detail": "environment effect (special: Environment); area radius 312" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "periodic", "new": false, "detail": "damage per second" } ],
+      "reads": [ "target armor rating" ],
+      "unusual": "Environment effect with no real description (\"Spell. Chain Lightning\"); mechanic only in Notes." },
+
+    { "id": 501, "name": "Siege Attack",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "damages creatures at impact site; Notes: varies from ~60 in The Frost Gate to 707 vs 60 armor in GvG" },
+        { "term": "launch_projectile", "new": false, "detail": "fired from trebuchets and catapults, damage at impact site (area radius 550)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "used by catapult/trebuchet operators; players can take over catapults" } ],
+      "reads": [ "target armor rating", "which map (damage varies by location)" ],
+      "unusual": "Siege-engine attack whose damage varies by map: \"from minimal (~60) in The Frost Gate to fatal (707 to 60 armor rating) in GvG\"; stops when the Stone Summit Engineers manning catapults are killed." },
+
+    { "id": 503, "name": "Scepter of Orrs Aura",
+      "actions": [
+        { "term": "change_max_energy", "new": false, "detail": "+10 maximum Energy" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "standing adjacent to the Scepter of Orr while it is on the ground" }
+      ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "holds while adjacent to the dropped bundle" } ],
+      "reads": [ "distance to the dropped Scepter of Orr bundle" ],
+      "unusual": "An aura emitted by a dropped bundle (\"drop effect\") that also affects spirits, so \"Spirit Siphon will produce more energy from spirits inside this effect.\"" },
+
+    { "id": 504, "name": "Scepter of Orrs Power",
+      "actions": [
+        { "term": "energy_regeneration", "new": false, "detail": "+1 Energy regeneration" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "obtained by holding the Scepter of Orr" }
+      ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "while holding the bundle" } ],
+      "reads": [ "whether the Scepter of Orr is held" ],
+      "unusual": null },
+
+    { "id": 505, "name": "Burden Totem",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 30 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target foe moves 33% slower" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "foes standing in the area of a Slow Totem" }
+      ],
+      "triggers": [ { "term": "periodic", "new": false, "detail": "placed on foes in the Slow Totem area every 2 seconds" } ],
+      "reads": [ "whether foe stands in the Slow Totem area" ],
+      "unusual": "Hex placed periodically by a bundle object (Slow Totem) on foes in its area, \"every 2 seconds\"." },
+
+    { "id": 506, "name": "Splinter Mine skill",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "surrounding foes begin Bleeding (25 seconds per Notes)" },
+        { "term": "apply_condition", "new": false, "detail": "surrounding foes are Crippled (15 seconds per Notes)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "used by Splinter Mines; player can use it by dropping a Splinter Mine bundle" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 507, "name": "Entanglement",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "surrounding (adjacent) foes are \"trapped\" for 4 seconds; Notes: means knock down" },
+        { "term": "deal_damage", "new": false, "detail": "20 damage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "time_after_drop", "new": true, "detail": "fires after a delay (about two seconds) after a Vine Seed bundle is dropped and does not form a bridge" } ],
+      "reads": [ "whether the dropped Vine Seed forms a bridge" ],
+      "unusual": "Invoked when a dropped Vine Seed \"doesn't form a bridge\", after about two seconds; description says \"trapped\" but \"means the game mechanic knock down\". Affects miniatures." },
+
+    { "id": 508, "name": "Dwarven Powder Keg",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "surrounding foes knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "surrounding foes begin Burning" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_bundle_dropped", "new": true, "detail": "activated by dropping a Dwarven Powder Keg bundle" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 509, "name": "Seed of Resurrection",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "resurrect all allies within range (earshot)" }
+      ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "dead allies within earshot" } ],
+      "triggers": [ { "term": "on_bundle_dropped", "new": true, "detail": "activated by dropping a Resurrection Orb bundle" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 510, "name": "Deafening Roar",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "all nearby foes become Dazed for 20 seconds" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 511, "name": "Brutal Mauling",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "an attack with 4 second activation; Notes: inflicts no conditions, knock down, or extra damage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Attack skill that adds nothing (\"inflicts no conditions, knock down, or extra damage\") and lowers the bear's damage per second through its 4s activation; it still triggers attack-skill chants and shouts." },
+
+    { "id": 512, "name": "Crippling Attack",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "monster attack skill" },
+        { "term": "apply_condition", "new": false, "detail": "Notes: inflicts Crippled (no duration given)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 513, "name": "Charm Animal monster skill",
+      "actions": [
+        { "term": "charm_animal", "new": true, "detail": "charm target animal; it becomes an animal companion that travels with you whenever Charm Animal is equipped" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "target must be an animal" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 514, "name": "Breaking Charm",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "Notes: used by Black Bears to interrupt the Charm Animal skill (\"break a charm attempt\")" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "used by any non-pet animal" },
+        { "term": "target_is_casting", "new": false, "detail": "a charm attempt is in progress" }
+      ],
+      "triggers": [ { "term": "on_skill_use", "new": false, "detail": "in response to a Charm Animal attempt" } ],
+      "reads": [],
+      "unusual": "A counter-skill that exists only to break a player's charm attempt; only pre-Searing Ascalon Black Bears use it." },
+
+    { "id": 515, "name": "Charr Buff",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "monster-only enchantment; no effect stated (client scale 100, duration 196608)" },
+        { "term": "no_effect_stated", "new": false, "detail": "description is only \"(monster only)\"" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 516, "name": "Claim Resource",
+      "actions": [
+        { "term": "interact_object", "new": true, "detail": "opens doors and unlocks locks; Notes: NPC captures or manipulates a game object such as opening a gate or summoning a ship" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "activation often 5 seconds" } ],
+      "reads": [],
+      "unusual": "A family of NPC skills that manipulate world objects (gates, ships); activation and energy cost \"varies from case to case\"." },
+
+    { "id": 523, "name": "Claim Resource7",
+      "actions": [
+        { "term": "interact_object", "new": true, "detail": "opens doors and unlocks locks" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 524, "name": "Dozen Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "bow attack (weapon mask 0x2)" },
+        { "term": "no_effect_stated", "new": false, "detail": "description is only \"(monster only)\"" }
+      ],
+      "conditions": [ { "term": "weapon_equipped", "new": false, "detail": "bow" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 525, "name": "Nibble",
+      "actions": [
+        { "term": "health_gain", "new": false, "detail": "touch target corpse to gain 20 Health" }
+      ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "targets a corpse at touch range; Notes: does not exploit the corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Targets a corpse but \"does not exploit the corpse\"." },
+
+    { "id": 526, "name": "Claim Resource8",
+      "actions": [
+        { "term": "interact_object", "new": true, "detail": "opens doors and unlocks locks" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 527, "name": "Claim Resource9",
+      "actions": [
+        { "term": "interact_object", "new": true, "detail": "opens doors and unlocks locks" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 528, "name": "Reflection",
+      "actions": [
+        { "term": "reflect_damage", "new": false, "detail": "skill and attack reflection (no numbers given)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_being_attacked", "new": false, "detail": "attack and skill reflection" } ],
+      "reads": [],
+      "unusual": "Monster-only \"Skill and attack reflection\" for the \"Fight Yourself\" quest (development name of Augury Rock); no mechanic numbers given." },
+
+    { "id": 530, "name": "Giant Stomp",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "all foes within range (earshot) are knocked down" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "25 damage; Notes: armor-ignoring physical damage, affected by physical damage reduction" }
+      ],
+      "conditions": [
+        { "term": "target_lacks_effect", "new": false, "detail": "foes with Stun Immunity are not knocked down" }
+      ],
+      "triggers": [ { "term": "activation_midpoint", "new": true, "detail": "effect happens halfway through activation (after 2 of 4 seconds)" } ],
+      "reads": [ "whether foe carries Stun Immunity" ],
+      "unusual": "\"Activates halfway through its stated activation time\"; Sadistic and Nomad Giants are not knocked down though they lack Stun Immunity; also knocks down miniatures." },
+
+    { "id": 531, "name": "Agnars Rage",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "knock down all foes in earshot" },
+        { "term": "deal_damage", "new": false, "detail": "25 damage to them" },
+        { "term": "health_regeneration", "new": false, "detail": "+10 Health regeneration for 5 seconds, applied via the separate skill Healing Breeze Agnars Rage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "activation_midpoint", "new": true, "detail": "effects happen after 3 seconds, halfway through the 6s activation" } ],
+      "reads": [],
+      "unusual": "Self-targeted so Empathy does not trigger; \"provides no regeneration itself\" - the regeneration is applied by another skill (Healing Breeze Agnars Rage)." },
+
+    { "id": 532, "name": "Healing Breeze Agnars Rage",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5 second enchantment on target ally" },
+        { "term": "health_regeneration", "new": false, "detail": "+10 Health regeneration" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "applied_by_other_skill", "new": true, "detail": "applied by Agnar's Rage, not cast directly" } ],
+      "reads": [],
+      "unusual": "\"This skill has an energy cost and activation time despite being activated by another skill.\"" },
+
+    { "id": 533, "name": "Crystal Haze",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "30 seconds on target foe and all nearby foes" },
+        { "term": "energy_degeneration", "new": false, "detail": "-1 Energy degeneration" },
+        { "term": "cause_overcast", "new": false, "detail": "10 Overcast whenever they use a skill that costs Energy" }
+      ],
+      "conditions": [
+        { "term": "health_above", "new": false, "detail": "Notes: Glint uses it while her health is full or near full (approximately 90%)" }
+      ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "whenever hexed foe uses a skill that costs Energy" },
+        { "term": "while_active", "new": false, "detail": "energy degeneration for the hex's duration" }
+      ],
+      "reads": [ "whether the used skill costs Energy" ],
+      "unusual": null },
+
+    { "id": 534, "name": "Crystal Bonds",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 enchantment from target" },
+        { "term": "apply_hex", "new": false, "detail": "15 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "movement drastically reduced (client scale 70)" },
+        { "term": "prevent_action", "new": false, "detail": "target may not be the target of enchantments; Notes: party-area or untargeted enchantments still apply" }
+      ],
+      "conditions": [
+        { "term": "health_below", "new": false, "detail": "Notes: Glint starts using it below approximately 25% health" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Makes the target untargetable by enchantments, but \"does not apply to enchantments that do not specifically target the hexed ally\"." },
+
+    { "id": 535, "name": "Jagged Crystal Skin",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "nearby foes take 100 damage" }
+      ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "only when the hit is physical damage; converted damage types bypass it" }
+      ],
+      "triggers": [ { "term": "on_being_hit", "new": false, "detail": "whenever you are hit by physical damage" } ],
+      "reads": [ "damage type of the incoming hit" ],
+      "unusual": null },
+
+    { "id": 536, "name": "Crystal Hibernation",
+      "actions": [
+        { "term": "health_regeneration", "new": false, "detail": "+7 Health regeneration for 20 seconds" },
+        { "term": "convert_damage_to_healing", "new": true, "detail": "whenever you would take non-physical damage, gain an equal amount of Health instead" }
+      ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "non-physical damage only" },
+        { "term": "health_below", "new": false, "detail": "Notes: Glint uses it only below 50% and above 10% health" },
+        { "term": "health_above", "new": false, "detail": "above 10% health" }
+      ],
+      "triggers": [ { "term": "on_damage_taken", "new": false, "detail": "whenever you would take non-physical damage" } ],
+      "reads": [ "amount of incoming non-physical damage" ],
+      "unusual": "Turns incoming non-physical damage into an equal amount of healing." },
+
+    { "id": 537, "name": "Stun Immunity",
+      "actions": [
+        { "term": "immunity", "new": false, "detail": "monster cannot be stunned (knocked down); causes Knockdown Immunity" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "passive, always on" } ],
+      "reads": [],
+      "unusual": "\"Earthbind is the only skill that bypasses this skill's effect.\" Some foes (Dhuum, Shiro) resist knockdown without carrying it." },
+
+    { "id": 538, "name": "Invulnerability",
+      "actions": [
+        { "term": "prevent_action", "new": false, "detail": "prevents others targeting the NPC with skills or attacks, including allies' beneficial skills" },
+        { "term": "immunity", "new": false, "detail": "immunity to damage (including indirect) and conditions; unaffected by Ward and Well spells" },
+        { "term": "health_regeneration", "new": false, "detail": "+20 health regeneration bypassing the +10 cap (40 health per second)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "passive, continuously active, invisible" } ],
+      "reads": [],
+      "unusual": "Description \"Monster cannot be attacked\" is misleading: it also grants damage/condition immunity and +20 regeneration that \"bypasses the normal +10 cap\"; it does not prevent life stealing or health loss." },
+
+    { "id": 539, "name": "Hunger of the Lich",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "attack against target foe" },
+        { "term": "remove_enchantment", "new": false, "detail": "removes one enchantment" },
+        { "term": "health_gain", "new": false, "detail": "gain 100 Health if an enchantment is removed" },
+        { "term": "energy_gain", "new": false, "detail": "gain 5 Energy if an enchantment is removed" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if this attack hits" },
+        { "term": "target_has_enchantment", "new": false, "detail": "gain only if an enchantment is removed" },
+        { "term": "health_above", "new": false, "detail": "Notes: Lich stops using it below 75% health" }
+      ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 540, "name": "Embrace the Pain",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "10 seconds" },
+        { "term": "transfer_condition", "new": false, "detail": "all conditions on you are transferred to all opponents nearby your target" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "when you hit any foe" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "when you hit any foe with an attack" } ],
+      "reads": [ "conditions on yourself" ],
+      "unusual": null },
+
+    { "id": 541, "name": "Life Vortex",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "steal up to 200 Health from each foe within 30 feet (in the area)" }
+      ],
+      "conditions": [
+        { "term": "per_foe", "new": false, "detail": "each foe within 30 feet" },
+        { "term": "health_below", "new": false, "detail": "Notes: the Lich only uses it below 50% health" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 542, "name": "Oracle Link",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex (duration 196608 in client record)" },
+        { "term": "share_energy_regeneration", "new": true, "detail": "you share a portion of your Energy regeneration with the Oracle" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "hexed creature's Energy regeneration" ],
+      "unusual": "Hex that shares the hexed creature's Energy regeneration with a named NPC (\"the Oracle\"); no amount given." },
+
+    { "id": 543, "name": "Guardian Pacify",
+      "actions": [
+        { "term": "pacify", "new": true, "detail": "Guardians become pacified (non-hostile) until attacked" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "Guardians" } ],
+      "triggers": [ { "term": "on_being_attacked", "new": false, "detail": "pacification ends when attacked" } ],
+      "reads": [],
+      "unusual": "Mission-scripted (Bloodstone Fen) state that keeps Guardians pacified \"until attacked\"." },
+
+    { "id": 544, "name": "Soul Vortex",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Notes: causes purple floating bubbles to appear; they can be damaged and destroyed by spirits and minions" },
+        { "term": "teleport", "new": false, "detail": "anyone struck by a bubble is teleported into the lava" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_contact", "new": true, "detail": "when a creature is struck by one of the bubbles" } ],
+      "reads": [],
+      "unusual": "No description (\"(monster only)\"); Notes: summons damageable bubbles that players cannot target, and anyone struck is \"teleported into the lava\"." },
+
+    { "id": 546, "name": "Spectral Agony1",
+      "actions": [
+        { "term": "change_movement_speed", "new": false, "detail": "moves up to 80% slower for 5 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attacks up to 80% slower" },
+        { "term": "change_activation_time", "new": false, "detail": "uses skills up to 80% slower" },
+        { "term": "health_degeneration", "new": false, "detail": "-1...30 Health degeneration (game caps degeneration at -10)" },
+        { "term": "health_loss", "new": false, "detail": "loses 3...81 Health each second; bug: actually armor-ignoring damage" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "bug note: does not cause health loss but Armor-ignoring damage, affected by damage reduction" }
+      ],
+      "conditions": [
+        { "term": "infused_armor_count", "new": true, "detail": "effect reduced by each infused armor piece: 0..5 pieces give degen 30/13/9/7/5/3, DPS 81/42/29/22/16/9, slow 80%/33%/23%/18%/12%/7%" }
+      ],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "loses health each second" },
+        { "term": "on_damage_dealt", "new": false, "detail": "Jade constructs apply it automatically whenever they deal damage" }
+      ],
+      "reads": [ "number of infused armor pieces on target" ],
+      "unusual": "Scaled by the target's number of infused armor pieces; \"The health loss effect persists through resurrection\"; bug: it deals armor-ignoring damage instead of health loss." },
+
+    { "id": 547, "name": "Natural Resistance",
+      "actions": [
+        { "term": "shorten_effect", "new": false, "detail": "halves the duration of conditions and hexes applied to the creature" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "always active, unseen; cannot be prevented or disabled" },
+        { "term": "on_condition_applied", "new": false, "detail": "when a condition is applied" },
+        { "term": "on_hex_applied", "new": false, "detail": "when a hex is applied" }
+      ],
+      "reads": [ "duration of the incoming condition or hex" ],
+      "unusual": "No description (\"(monster only)\"); halves condition/hex durations, which makes end-triggered hexes fire sooner: \"Wastrel's Worry will deal damage after only 1 second due to rounding\"." }
+  ] }

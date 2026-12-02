@@ -18,6 +18,24 @@ What a client is sent is not this page's subject. Every packet still comes from 
 recording under Rule 0 (`AGENTS.md`). This page governs when and where the server does its work,
 not which packets result.
 
+## What this page covers, and the part it does not
+
+"World simulation" is the whole: every running copy of every map and everything that is decided in
+it. This page plans three parts of it - the container (a copy, its bodies, its clock), the
+scheduling of many copies, and the enemy AI.
+
+It does not plan **the mechanics model**: what a body holds - health, energy, attributes, effects -
+and how the game's mechanics change those things and each other. That part is not designed, here or
+anywhere in this tree (owner, 2026-12-01; `docs/port/20-open-issues.md`, issue 64). The owner's
+reason it comes first: the mechanics "interact amosngs eachother, and ewe could even want to add
+our own ones", so they cannot be added one at a time as each is wanted; they are described in one
+shared model, and a new one - the game's or a server's own - is added by describing it there.
+"The mechanics model" is the session's working name for it; the owner has not named it.
+
+Where a section below speaks of skills, combat, effects, regeneration or death, it says when that
+work would run or what it would cost. It does not say what those mechanics are, and nothing in it
+is a design of them.
+
 ## What the owner has said
 
 | statement | when |
@@ -176,7 +194,8 @@ What is not done by this:
 | `Agent::begin_manual_walk`, `stop_manual_walk` | build frames inside the body (`game/src/Agents/mod.rs`); the copy should |
 | an explorable's copy | changes with parties: today each connection opens its own (`Districts::enter`) |
 | the worker pool | not built: one thread steps every copy (issue 51). The measurement above says when it is needed |
-| `game/src/Behaviour/`, `Combat/`, `Skills/`, `Movement/`, `Parties/`, `Drops/` | empty: nothing to redo |
+| `game/src/Behaviour/`, `Combat/`, `Movement/`, `Parties/`, `Drops/` | empty: nothing to redo |
+| `game/src/Skills/` | holds the skill factory (2026-12-01): what a skill is, read from JSON, and nothing that uses one (`docs/port/28-skill-system.md`) |
 
 ## The reference: what carries over and what does not
 
@@ -287,9 +306,11 @@ and contacts need steps.
 
 ### The order of work in one step
 
-Input, AI decisions, movement, skills and combat, effects, death and drops, output. Changes that
-add or remove an agent are collected and applied at the end, and each player's outgoing packets
-are sent once.
+Input, AI decisions, movement, the mechanics, output. Changes that add or remove an agent are
+collected and applied at the end, and each player's outgoing packets are sent once.
+
+What happens inside "the mechanics", and in what order - skills, damage, effects, death - is the
+mechanics model's to say, and it is not designed.
 
 ### Metrics
 
@@ -552,8 +573,14 @@ Which source is ported, and whether the fork's content comes with it, is issue 5
    (issue 58).
 5. Port HeroAI's generic engine against the copy's own state, and run the sizing case headless -
    10,000 agents through the decision loop - as an automated test in this tree.
-6. Add the systems in the step's order, each measured as it lands. What a client is sent at each
-   stage comes from a source under Rule 0 and is entered in `docs/port/09-parity-audit.md`.
+6. Design the mechanics model, before any mechanic is built (issue 64). Health, energy, effects,
+   damage and the rest are not added one at a time as each is wanted: an attempt to do so on
+   2026-12-01 was taken back out at the owner's word.
+7. Build the mechanics against that model, each measured as it lands. What a client is sent at
+   each stage comes from a source under Rule 0 and is entered in `docs/port/09-parity-audit.md`.
+
+The owner has not said where step 6 falls among steps 4 and 5; it is listed here because nothing
+after it can start without it.
 
 ## The decisions this plan needs
 
@@ -569,5 +596,6 @@ longer here: the owner settled them on 2026-11-28
 | 52 | Whether an action keeps its extra tick. Keeping it at 100 ms makes a pass 500 ms; ticking the tree faster than the world needs a second clock; dropping it finishes a pass in one tick and changes the timing against the source. | Dropped, with the reaction delay stated for each enemy as a setting. Settled together with the node semantics of `docs/port/11-content-and-behaviour.md`. |
 | 53 | The reaction delay for interrupts and for noticing a change. | A stated delay, never zero. |
 | 54 | Whether an enemy decides on events with a slow re-check, or on every pass. | On events with a re-check. |
-| 55 | Where the 1,362 skill records live: the profile's Lua (`docs/port/11-content-and-behaviour.md`) or JSON (rule 7). And whether the specialised builds are ported after the generic engine. | The generic engine first; the records are plain data and either home works. |
+| 55 | Whether the specialised builds are ported after the generic engine. The skill records' home is settled: each is in its skill's own `skill.json` (`docs/decisions/0019-a-skill-is-a-folder.md`). | The generic engine first. |
+| 64 | The mechanics model: what a body holds and how mechanics change it and each other. | Not designed; no recommendation yet. |
 | 58 | Which source the first enemy on a client is ported from, and whether its content comes with it. | The fork's `NpcPackets.rs` and `Districts/Npcs.rs`, with each point where Rurik disagrees settled against the retail capture first; its 11 maps of placements as the first content, into this tree's pack. The fork is a port of ASURA's NPC code and is not yet read whole (`docs/port/17-research-code-feature-inventory.md`). |

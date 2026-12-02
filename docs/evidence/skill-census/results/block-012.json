@@ -1,0 +1,633 @@
+{ "block": 12,
+  "skills": [
+    { "id": 441, "name": "Melandrus Assault",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "animal companion attempts a Melandru's Assault (Pet Attack)" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "5...20 damage to all nearby foes; number table lists it as armor-ignoring damage 5 at rank 0, 20 at rank 15" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "Notes: affects foes near the target, not near the user" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank", "foes near the pet's target" ],
+      "unusual": "Bug note: 'The pet does not actually attack nearby foes ... but instead deals a flat 5...20 damage to target and nearby foes in a separate packet'; that damage is not increased by Feral Aggression, \"Together as One!\" or Ebon Battle Standard of Honor, and Heal as One / Predatory Bond do not trigger off it." },
+
+    { "id": 442, "name": "Ferocious Strike",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "Elite Pet Attack: animal companion attempts a Ferocious Strike" },
+        { "term": "deal_damage", "new": false, "detail": "13...28 damage" },
+        { "term": "adrenaline_gain", "new": false, "detail": "you gain adrenaline; Notes: 1 strike of adrenaline regardless of Beast Mastery rank" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 3...10 Energy" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "adrenaline and energy only if the pet's attack hits" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 443, "name": "Predators Pounce",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "animal companion attempts a Predator's Pounce" },
+        { "term": "deal_damage", "new": false, "detail": "5...35 damage" },
+        { "term": "health_gain", "new": false, "detail": "animal companion gains 5...50 Health" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "health gain only if the attack hits" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 444, "name": "Brutal Strike",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "animal companion attempts a Brutal Strike" },
+        { "term": "deal_damage", "new": false, "detail": "5...35 damage, plus an additional 5...35 damage if the condition holds" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "additional damage if that attack strikes" },
+        { "term": "health_below", "new": false, "detail": "foe's Health below 50% for the additional 5...35 damage" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank", "target's current Health percentage" ],
+      "unusual": null },
+
+    { "id": 445, "name": "Disrupting Lunge",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "animal companion attempts a Disrupting Lunge" },
+        { "term": "deal_damage", "new": false, "detail": "1...12 damage" },
+        { "term": "interrupt", "new": false, "detail": "interrupts the skill the foe is using" },
+        { "term": "disable_skill", "new": false, "detail": "interrupted skill is disabled for an additional 20 seconds" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if that attack strikes" },
+        { "term": "target_is_casting", "new": false, "detail": "foe must be using a skill" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "Notes: pet attacks take effect on the animal companion's next attack" }
+      ],
+      "reads": [ "Beast Mastery rank", "whether target is using a skill" ],
+      "unusual": null },
+
+    { "id": 446, "name": "Troll Unguent",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Skill-type effect on self for 13 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "3...10 Health regeneration for 13 seconds" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "3s activation" },
+        { "term": "while_active", "new": false, "detail": "13 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 447, "name": "Otyughs Cry",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "on your animal companion for 10...25 seconds" },
+        { "term": "change_armor", "new": false, "detail": "pet gains +24 armor" },
+        { "term": "unblockable", "new": false, "detail": "pet's attacks cannot be blocked" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "10...25 seconds" }
+      ],
+      "reads": [ "Beast Mastery rank (duration)" ],
+      "unusual": null },
+
+    { "id": 448, "name": "Escape",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 1...8 second[s]" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block attacks" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "1...8 second[s]" }
+      ],
+      "reads": [ "Expertise rank (duration)" ],
+      "unusual": null },
+
+    { "id": 449, "name": "Practiced Stance",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 20...35 seconds" },
+        { "term": "change_recharge", "new": false, "detail": "your Preparations recharge 50% faster" },
+        { "term": "extend_effect", "new": false, "detail": "your Preparations last 30...300 (%) longer" }
+      ],
+      "conditions": [
+        { "term": "skill_is_type", "new": true, "detail": "the modifier applies only to skills of a named type: here Preparations" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "20...35 seconds; Notes: a preparation activated under the stance still benefits if the stance ends before activation finishes" }
+      ],
+      "reads": [ "Expertise rank", "Preparation base duration and recharge" ],
+      "unusual": "Notes: 'If a preparation is activated while under the effect of this stance, the preparation will still benefit if this stance ends before you finish activation' - the bonus is captured at activation start." },
+
+    { "id": 450, "name": "Whirling Defense",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 8...20 seconds" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block attacks" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "adjacent foes take 5...11 damage (number table: armor-ignoring)" }
+      ],
+      "conditions": [
+        { "term": "attack_is_blocked", "new": false, "detail": "the damage only when a projectile is blocked in this way" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "whenever you block a projectile with this stance" },
+        { "term": "while_active", "new": false, "detail": "8...20 seconds" }
+      ],
+      "reads": [ "Expertise rank", "whether the blocked attack was a projectile" ],
+      "unusual": null },
+
+    { "id": 451, "name": "Melandrus Resilience",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 8...20 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "+4 Health regeneration per condition and hex" },
+        { "term": "energy_regeneration", "new": false, "detail": "+1 Energy regeneration per condition and hex" }
+      ],
+      "conditions": [
+        { "term": "per_condition", "new": false, "detail": "for each condition you are suffering" },
+        { "term": "per_hex", "new": false, "detail": "for each hex you are suffering" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "8...20 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank (duration)", "number of conditions on you", "number of hexes on you" ],
+      "unusual": null },
+
+    { "id": 452, "name": "Dryders Defenses",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 5...11 seconds" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block attacks" },
+        { "term": "change_armor", "new": false, "detail": "+34...60 armor against elemental damage" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "5...11 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank", "incoming damage type (elemental)" ],
+      "unusual": null },
+
+    { "id": 453, "name": "Lightning Reflexes",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 5...11 seconds" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block melee and projectile attacks" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "5...11 seconds" }
+      ],
+      "reads": [ "Expertise rank (duration)" ],
+      "unusual": null },
+
+    { "id": 454, "name": "Tigers Fury",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 5...11 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 25% faster" },
+        { "term": "disable_skill", "new": false, "detail": "all your non-attack skills are disabled for 5 seconds" }
+      ],
+      "conditions": [
+        { "term": "skill_is_type", "new": true, "detail": "disable applies to your non-attack skills only" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "5...11 seconds" }
+      ],
+      "reads": [ "Beast Mastery rank (duration)", "skill types on your bar" ],
+      "unusual": null },
+
+    { "id": 455, "name": "Storm Chaser",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 8...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1...5 Energy" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you take elemental damage; Notes: triggered by any elemental damage packet, even when that damage is 0" },
+        { "term": "while_active", "new": false, "detail": "8...20 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank", "incoming damage type (elemental)" ],
+      "unusual": "Notes: 'The energy gain is triggered by any elemental damage packet, even when that damage is 0.'" },
+
+    { "id": 456, "name": "Serpents Quickness",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 15...30 seconds" },
+        { "term": "change_recharge", "new": false, "detail": "recharge times of your skills reduced by 33%" },
+        { "term": "end_effect", "new": false, "detail": "Serpent's Quickness ends if your Health drops below 50%" }
+      ],
+      "conditions": [
+        { "term": "health_below", "new": false, "detail": "below 50% Health ends the stance; Notes: only when direct damage is dealt while under 50%, not health sacrifice or degeneration" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "ending is checked when direct damage is dealt (Notes)" },
+        { "term": "while_active", "new": false, "detail": "15...30 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank (duration)", "your Health percentage", "base recharge of skills finishing activation" ],
+      "unusual": "Game mechanics: reduces base recharge of skills that finish activation while active, not itself or stances that replace it; interrupted skills use base recharge; rounding means Quick Shot is unaffected. Notes: it 'will not end unless direct damage is dealt to the player while under 50% health'." },
+
+    { "id": 457, "name": "Dust Trap",
+      "actions": [
+        { "term": "create_trap", "new": false, "detail": "Trap that ends after 90 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "all nearby foes take 10...25 damage every second for 5 seconds (number table: armor-ignoring; causes: Earth Damage)" },
+        { "term": "apply_condition", "new": false, "detail": "Blinded for 3...8 seconds every second for 5 seconds" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill, you are easily interrupted" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" }
+      ],
+      "triggers": [
+        { "term": "on_trap_triggered", "new": true, "detail": "when Dust Trap is triggered" },
+        { "term": "periodic", "new": false, "detail": "every second, 5 seconds total" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 458, "name": "Barbed Trap",
+      "actions": [
+        { "term": "create_trap", "new": false, "detail": "Trap that ends after 90 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "7...23 piercing damage to all nearby foes" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled and Bleeding for 3...25 seconds" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill, you are easily interrupted" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" }
+      ],
+      "triggers": [
+        { "term": "on_trap_triggered", "new": true, "detail": "when Barbed Trap is triggered" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: 'Crippled covers bleeding.' (condition covering order)" },
+
+    { "id": 459, "name": "Flame Trap",
+      "actions": [
+        { "term": "create_trap", "new": false, "detail": "Trap that ends after 90 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "5...20 fire damage to all nearby foes every second for 3 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...3 second[s]" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill, you are easily interrupted" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" }
+      ],
+      "triggers": [
+        { "term": "on_trap_triggered", "new": true, "detail": "when Flame Trap is triggered" },
+        { "term": "periodic", "new": false, "detail": "every second, 3 seconds total" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 460, "name": "Healing Spring",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "wiki type Trap; for 10 seconds affects adjacent allies (no trigger stated)" },
+        { "term": "heal", "new": false, "detail": "all adjacent allies healed for 15...60 every 2 seconds" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill, you are easily interrupted" }
+      ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "adjacent allies" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "every 2 seconds for 10 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "A Trap whose description has no trigger: 'For 10 seconds, all adjacent allies are healed for 15...60 every 2 seconds.' Hero Usage: heroes use it only in combat, indiscriminately." },
+
+    { "id": 461, "name": "Spike Trap",
+      "actions": [
+        { "term": "create_trap", "new": false, "detail": "Elite Trap that ends after 90 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "10...40 piercing damage to all nearby foes every second for 2 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 3...25 seconds" },
+        { "term": "knock_down", "new": false, "detail": "nearby foes are knocked down" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill, you are easily interrupted" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" }
+      ],
+      "triggers": [
+        { "term": "on_trap_triggered", "new": true, "detail": "when Spike Trap is triggered" },
+        { "term": "periodic", "new": false, "detail": "every second, for 2 seconds" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 462, "name": "Winter",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Winter, dies after 30...240 seconds" },
+        { "term": "convert_damage_type", "new": false, "detail": "for creatures within range, all elemental damage is cold damage instead" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "concise: does not affect spirits" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank", "incoming damage type" ],
+      "unusual": "Notes: Winter changes elemental damage received to cold rather than the attacker's output, so it never triggers Conjure Frost for the attacker but does trigger cold-damage reception effects such as Spinal Shivers on the target." },
+
+    { "id": 463, "name": "Winnowing",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Winnowing, dies after 30...240 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "non-spirit creatures in range take 4 additional damage whenever they take physical damage" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever they take physical damage" }
+      ],
+      "reads": [ "Wilderness Survival rank", "incoming damage type (physical)" ],
+      "unusual": null },
+
+    { "id": 464, "name": "Edge of Extinction",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Extinction, dies after 30...240 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "14...50 damage to all creatures of the same type as the dead creature, below 90% Health and within range" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "dying creature and damaged creatures within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "same creature type as the one that died; non-spirit; creatures with no creature type (most Titans) unaffected" },
+        { "term": "health_below", "new": false, "detail": "only creatures below 90% Health" }
+      ],
+      "triggers": [
+        { "term": "on_death_in_area", "new": true, "detail": "if any non-spirit creature (ally or foe) within range dies" }
+      ],
+      "reads": [ "Beast Mastery rank", "creature type of the dead creature", "Health percentage of creatures in range" ],
+      "unusual": "Notes: it hits both sides by creature type (heroes of non-human type, service NPCs with separate species categories); two EoE spirits do not stack and 'the EoE that deals damage will be the one in range of the creature that died'." },
+
+    { "id": 465, "name": "Greater Conflagration",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "Elite; level 1...10 Spirit of Greater Conflagration, dies after 30...240 seconds" },
+        { "term": "convert_damage_type", "new": false, "detail": "for non-spirit creatures in range, all physical damage is fire damage instead" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank", "damage type" ],
+      "unusual": null },
+
+    { "id": 466, "name": "Conflagration",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Conflagration, dies after 30...240 seconds" },
+        { "term": "convert_damage_type", "new": false, "detail": "for non-spirit creatures in range, all arrows that hit strike for fire damage" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" },
+        { "term": "weapon_equipped", "new": false, "detail": "applies to arrows" },
+        { "term": "attack_hits", "new": false, "detail": "arrows that hit" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: changes the attacker's output damage type (unlike Winter), so it triggers Conjure Flame and stops physical-damage triggers such as Winnowing, Mark of Pain or Barbs." },
+
+    { "id": 467, "name": "Fertile Season",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Fertile Season, dies after 15...90 seconds" },
+        { "term": "change_max_health", "new": false, "detail": "non-spirit creatures in range have +50...150 maximum Health" },
+        { "term": "change_armor", "new": false, "detail": "+8 armor" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 468, "name": "Symbiosis",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Symbiosis, dies after 30...240 seconds" },
+        { "term": "change_max_health", "new": false, "detail": "+27...150 maximum Health per enchantment on the creature" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" },
+        { "term": "per_enchantment", "new": false, "detail": "for each enchantment on that creature" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives; Notes: sudden drop in maximum and current health when the spirit dies or the party leaves the area" }
+      ],
+      "reads": [ "Beast Mastery rank", "number of enchantments on each creature in range" ],
+      "unusual": null },
+
+    { "id": 469, "name": "Primal Echoes",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Primal Echoes, dies after 30...240 seconds" },
+        { "term": "change_energy_cost", "new": false, "detail": "Signets cost 10 Energy to use for non-spirit creatures in range; applied before Quickening Zephyr / Energizing Wind; Expertise reduces the increased cost of ranger signets" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" },
+        { "term": "skill_is_type", "new": true, "detail": "only Signets" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Beast Mastery rank (spirit level, duration)", "skill type being used" ],
+      "unusual": null },
+
+    { "id": 470, "name": "Predatory Season",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Predatory Season, dies after 30...240 seconds" },
+        { "term": "change_healing_received", "new": false, "detail": "all healing reduced by 20% for non-spirit creatures in range; Notes: does not reduce life stealing, health regeneration or health gain" },
+        { "term": "health_gain", "new": false, "detail": "gain 5 Health each time an attack hits (concise: creatures in range)" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "if any of your attacks hit" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Description says 'If any of your attacks hit, you gain 5 Health' while the concise says 'Creatures gain 5 health each time they hit with an attack'; Notes say the healing reduction does not touch life stealing, regeneration or health gain (heal vs health_gain distinction)." },
+
+    { "id": 471, "name": "Frozen Soil",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Frozen Soil, dies after 30...180 seconds" },
+        { "term": "prevent_action", "new": false, "detail": "non-spirit creatures in range cannot activate resurrection skills" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "the user of the resurrection skill must be within the spirit's range; target location does not matter" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" },
+        { "term": "skill_is_type", "new": true, "detail": "resurrection skills only; not skills that resurrect pets" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: it prevents using resurrection skills, not resurrection itself: Unyielding Aura, Lively Was Naomei and Restoration still resurrect when removed/dropped/destroyed, a Scroll of Resurrection still works, and pet-resurrection skills are unaffected." },
+
+    { "id": 472, "name": "Favorable Winds",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Favorable Winds, dies after 30...240 seconds" },
+        { "term": "change_projectile_speed", "new": true, "detail": "arrows move twice as fast; Notes: also lowers the arrow arc" },
+        { "term": "change_damage_dealt", "new": false, "detail": "arrows strike for +6 damage" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" },
+        { "term": "weapon_equipped", "new": false, "detail": "arrows; Trivia: requires a bow" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Marksmanship rank" ],
+      "unusual": "Notes: with Read the Wind the bonus damage stacks, but 'Arrow arc reduction and speed increase only stack when Favorable Winds is applied last'; Trivia: one of only two non-bow-attack skills that require a bow." },
+
+    { "id": 473, "name": "High Winds",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 spirit, dies after 30...180 seconds" },
+        { "term": "projectile_off_course", "new": true, "detail": "for non-Spirit creatures in range, arrows in flight are blown slightly off course and are less likely to hit their intended target" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-Spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Beast Mastery rank (wiki field) / client attribute 24" ],
+      "unusual": "Trivia: removed before the release of Prophecies; wiki fields (energy 10, recharge 55, activation 0, Beast Mastery) disagree with the client record (energy 5, recharge 30, activation 3s, attribute 24)." },
+
+    { "id": 474, "name": "Energizing Wind",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...6 Spirit of Energizing Wind, dies after 1...60 second[s]" },
+        { "term": "change_energy_cost", "new": false, "detail": "all skills cost 15 less Energy (minimum cost 10 Energy); Expertise applied after" },
+        { "term": "change_recharge", "new": false, "detail": "skills recharge 25% slower" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Beast Mastery rank", "base energy cost of each skill", "order Energizing Wind and Quickening Zephyr were applied" ],
+      "unusual": "Notes: with Quickening Zephyr the result depends on which was applied last ('10 and 15 energy skills are cheaper with Energizing Wind applied last, while 25 Energy skills are cheaper if Quickening Zephyr is applied last')." },
+
+    { "id": 475, "name": "Quickening Zephyr",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Quickening Zephyr, dies after 15...90 seconds" },
+        { "term": "change_recharge", "new": false, "detail": "all skills recharge twice as fast; applied at end of activation; rounded half to even" },
+        { "term": "change_energy_cost", "new": false, "detail": "cost 30% more of the base Energy; applied at start of activation; rounded half to even (1->1, 5->6, 10->13, 15->20, 25->32)" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank", "base energy cost and base recharge of each skill" ],
+      "unusual": "Notes: cost increase at start of activation, recharge reduction at end; rounding half to even; can reduce its own recharge from rank 10 onward; 'will ignore recharge increasing effects like Energizing Wind if it's cast first'." },
+
+    { "id": 476, "name": "Natures Renewal",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Nature's Renewal, dies after 30...240 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "enchantments and hexes cast by non-spirit creatures in range take twice as long to cast" },
+        { "term": "change_upkeep_cost", "new": true, "detail": "it costs twice as much Energy to maintain enchantments (maintained-enchantment upkeep doubled)" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" },
+        { "term": "skill_is_type", "new": true, "detail": "enchantments and hexes" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 30...240 seconds / while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank", "skill type being cast", "maintained enchantments" ],
+      "unusual": null },
+
+    { "id": 477, "name": "Muddy Terrain",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Muddy Terrain, dies after 30...180 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "non-spirit creatures in range move 10% slower" },
+        { "term": "nullify_speed_boosts", "new": true, "detail": "speed boosts have no effect; Notes: also cancels the natural movement speed bonus foes receive in Hard mode" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creature within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while the spirit lives" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: 'This skill cancels the natural Movement Speed bonus foes receive in Hard mode.'" },
+
+    { "id": 488, "name": "Eruption environment",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "environment effect (special: Environment), Dragon's Lair mission; area radius 240" },
+        { "term": "deal_damage", "new": false, "detail": "Notes: 35 damage per second against armor rating 60" },
+        { "term": "apply_condition", "new": false, "detail": "Notes: the final pulse inflicts blind" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "per second pulses (Notes)" }
+      ],
+      "reads": [ "target armor rating" ],
+      "unusual": "Environment skill: the description is only 'Spell. Eruption'; the effect is known only from the Notes ('Inflicts 35 damage per second against armor rating 60, the final pulse inflicts blind')." },
+
+    { "id": 489, "name": "Fire Storm environment",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "environment effect (special: Environment), Dragon's Lair mission; area radius 156" },
+        { "term": "deal_damage", "new": false, "detail": "Notes: 32 damage per second against armor rating 60" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "per second (Notes)" }
+      ],
+      "reads": [ "target armor rating" ],
+      "unusual": "Environment skill: the description is only 'Spell. Fire Storm'; the effect is known only from the Notes." },
+
+    { "id": 490, "name": "Vital Blessing monster skill",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained Enchantment Spell on target ally (upkeep -1)" },
+        { "term": "change_max_health", "new": false, "detail": "target ally has +40(+) maximum Health (client scale 200/200)" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" }
+      ],
+      "reads": [ "Protection Prayers rank (wiki field)" ],
+      "unusual": "Monster version: description says '+40(+) maximum Health' while the client scale is 200/200, and the concise description is empty." }
+  ] }

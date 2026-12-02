@@ -1,0 +1,433 @@
+{ "block": 33,
+  "skills": [
+    { "id": 1603, "name": "Merciless Spear",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Spear Attack, adrenaline 6 (client 150 units)" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound for 5...20 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if this attack hits" },
+        { "term": "health_below", "new": false, "detail": "target foe has less than 50% Health" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear (weapon mask 0x40, HeroAI RequireWeapon Spear)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "target's Health percentage" ],
+      "unusual": null },
+
+    { "id": 1604, "name": "Disrupting Throw",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Spear Attack, 5 energy" },
+        { "term": "interrupt", "new": false, "detail": "the foe is interrupted" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if this attack hits" },
+        { "term": "target_has_condition", "new": false, "detail": "foe suffering from a condition" },
+        { "term": "caster_has_effect", "new": false, "detail": "Notes: also interrupts if you are under a skill that will cause a condition on the next attack, such as Anthem of Flame, but not Apply Poison" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear (weapon mask 0x40)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "whether target has a condition", "whether you hold a pending condition-on-next-attack effect" ],
+      "unusual": "Notes: the condition check is also met by a pending effect that will cause a condition on this attack (Anthem of Flame) but not by Apply Poison." },
+
+    { "id": 1605, "name": "Wild Throw",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Spear Attack, adrenaline 7 (client 175 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" },
+        { "term": "end_effect", "new": false, "detail": "any stance being used by the target ends" },
+        { "term": "disable_skill", "new": false, "detail": "all of your non-spear attack skills disabled for 3 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage and stance removal if this attack hits" },
+        { "term": "skill_kind_filter", "new": true, "detail": "the disable applies only to your attack skills that are not spear attacks" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear (weapon mask 0x40)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" }, { "term": "on_use", "new": false, "detail": "disable of non-spear attacks" } ],
+      "reads": [ "Spear Mastery rank", "target's active stance" ],
+      "unusual": null },
+
+    { "id": 1607, "name": "Aura of the Staff of the Mists",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heals you and your allies for 30 Health every 4 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "drains 30 Health from all nearby foes every 4 seconds (Notes call it damage dealt to enemies)" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "you and your allies (area radius 312)" },
+        { "term": "foes_in_range", "new": false, "detail": "all nearby foes" } ],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "every 4 seconds" },
+        { "term": "on_bundle_dropped", "new": true, "detail": "Notes: the effect is activated by dropping the Staff of the Mists during The Cold Touch of the Past quest" } ],
+      "reads": [ "Lightbringer title rank of whoever dropped the staff (Notes)" ],
+      "unusual": "Activated by dropping a bundle rather than using a skill, and Notes say its damage to enemies is affected by the Lightbringer title of whoever dropped the staff." },
+
+    { "id": 1608, "name": "Power of the Staff of the Mists",
+      "actions": [ { "term": "health_regeneration", "new": false, "detail": "+4 Health regeneration" } ],
+      "conditions": [ { "term": "holding_bundle", "new": false, "detail": "holding the Staff of the Mists (field bundle)" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "while the staff is held (Notes)" } ],
+      "reads": [ "whether you hold the Staff of the Mists" ],
+      "unusual": null },
+
+    { "id": 1609, "name": "Scepter of Ether",
+      "actions": [ { "term": "life_steal", "new": false, "detail": "steals 200 Health from each foe in the area (area radius 312)" } ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "whoever holds the Scepter of Ether" },
+        { "term": "per_foe", "new": false, "detail": "200 from each foe in the area" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of foes in the area" ],
+      "unusual": null },
+
+    { "id": 1610, "name": "Summoning of the Scepter",
+      "actions": [ { "term": "no_effect_stated", "new": false, "detail": "description is flavour only: the Margonite utters words and the ground begins to shiver and crack; 6s activation" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1611, "name": "Rise From Your Grave",
+      "actions": [ { "term": "create_ally", "new": false, "detail": "Notes: each use creates two level 18 (20) Undead Soldiers; description: compels the dead to rise and do his bidding" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1616, "name": "Queen Heal",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploit one adjacent (fresh) corpse" },
+        { "term": "replace_skill", "new": false, "detail": "Queen Heal (concise says Junundu Feast) is replaced with Choking Breath, Blinding Breath, or Burning Breath for 30 seconds" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "an adjacent fresh corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Despite the name and a client scale of 200 it states no healing; it replaces itself with one of three breath skills, and the concise text names Junundu Feast as the replaced skill." },
+
+    { "id": 1617, "name": "Queen Wail",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout" },
+        { "term": "apply_condition", "new": false, "detail": "all of the junundu's foes within earshot are Dazed for 5 seconds" },
+        { "term": "interrupt", "new": false, "detail": "a foe activating a skill is interrupted" },
+        { "term": "disable_skill", "new": false, "detail": "the interrupted skill is disabled for 15 seconds" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "within earshot (area radius 1000)" },
+        { "term": "target_is_casting", "new": false, "detail": "foe was activating a skill" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "which foes are activating a skill" ],
+      "unusual": null },
+
+    { "id": 1618, "name": "Queen Armor",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance (client duration 30)" },
+        { "term": "change_armor", "new": false, "detail": "+20 armor" },
+        { "term": "apply_condition", "new": false, "detail": "nearby foes are Blinded (duration not stated)" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes (area radius 240)" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "armor" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you take damage" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1619, "name": "Queen Bite",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "touched foe is struck for 80 piercing damage" } ],
+      "conditions": [ { "term": "position_relative", "new": false, "detail": "touch range" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1620, "name": "Queen Thump",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "all adjacent foes struck for 80 damage" },
+        { "term": "knock_down", "new": false, "detail": "knocked down for 4 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1621, "name": "Queen Siege",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "spit a projectile at target foe" },
+        { "term": "deal_damage", "new": false, "detail": "100 earth damage" },
+        { "term": "knock_down", "new": false, "detail": "knocks down target foe if it hits (duration not stated)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if the projectile hits" },
+        { "term": "position_relative", "new": false, "detail": "cannot be used on nearby foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "distance to target" ],
+      "unusual": null },
+
+    { "id": 1623, "name": "Skin of Stone",
+      "actions": [ { "term": "immunity", "new": false, "detail": "caster can only be harmed by wurm siege; Notes: only prevents direct damage, not health degeneration, life stealing or other health loss" } ],
+      "conditions": [ { "term": "damage_source_kind", "new": true, "detail": "the protection depends on what the damage comes from: only wurm siege (Junundu Siege) gets through" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "passive; Notes: likely a constantly active invisible effect on Hordes of Darkness and the Solitary Colossus" } ],
+      "reads": [ "source skill of incoming damage" ],
+      "unusual": "Passive monster effect making the bearer immune to all direct damage except one source (wurm siege); Notes say degeneration and life stealing still work." },
+
+    { "id": 1633, "name": "Malicious Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Melee Attack, 5 energy" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...30 damage" },
+        { "term": "guaranteed_critical", "new": false, "detail": "this attack results in a critical hit" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if this attack hits" },
+        { "term": "target_has_condition", "new": false, "detail": "foe suffering from a condition; Notes: conditions from Apply Poison or Sharpen Daggers count because they are applied before the attack" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Critical Strikes rank", "whether target has a condition" ],
+      "unusual": null },
+
+    { "id": 1634, "name": "Shattering Assault",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Dual Attack, 10 energy" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "5...50 damage" },
+        { "term": "remove_enchantment", "new": false, "detail": "target loses one enchantment; Notes: each of the two attacks removes one after dealing damage" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" } ],
+      "conditions": [
+        { "term": "chain_position", "new": false, "detail": "must follow an off-hand attack (chain step 3, must follow 0x4)" },
+        { "term": "attack_hits", "new": false, "detail": "if it hits" },
+        { "term": "weapon_equipped", "new": false, "detail": "daggers (weapon mask 0x8)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "per strike of the dual attack" } ],
+      "reads": [ "Critical Strikes rank" ],
+      "unusual": null },
+
+    { "id": 1635, "name": "Golden Skull Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Off-Hand Attack, 10 energy" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed for 1...12 seconds" } ],
+      "conditions": [
+        { "term": "caster_has_enchantment", "new": false, "detail": "you are under the effects of an enchantment" },
+        { "term": "attack_hits", "new": false, "detail": "this attack hits" },
+        { "term": "chain_position", "new": false, "detail": "off-hand attack (client chain step 2, must follow 0x0)" },
+        { "term": "weapon_equipped", "new": false, "detail": "daggers (weapon mask 0x8)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Dagger Mastery rank", "whether you are enchanted" ],
+      "unusual": null },
+
+    { "id": 1636, "name": "Black Spider Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Off-Hand Attack, 5 energy" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Poisoned for 5...20 seconds" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "must strike a hexed foe (requires: hexed)" },
+        { "term": "attack_hits", "new": false, "detail": "if it hits" },
+        { "term": "chain_position", "new": false, "detail": "off-hand attack (client chain step 2, must follow 0x10)" },
+        { "term": "weapon_equipped", "new": false, "detail": "daggers (weapon mask 0x8)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Dagger Mastery rank" ],
+      "unusual": null },
+
+    { "id": 1637, "name": "Golden Fox Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Lead Attack, 5 energy" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...30 damage" },
+        { "term": "unblockable", "new": false, "detail": "cannot be blocked if you are enchanted" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage if this attack hits" },
+        { "term": "caster_has_enchantment", "new": false, "detail": "unblockable only if under the effects of an Enchantment" },
+        { "term": "chain_position", "new": false, "detail": "lead attack (client chain step 1)" },
+        { "term": "weapon_equipped", "new": false, "detail": "daggers (weapon mask 0x8)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Dagger Mastery rank", "whether you are enchanted" ],
+      "unusual": null },
+
+    { "id": 1638, "name": "Deadly Haste",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 10...35 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "half-ranged spells cast 5...50 (%) faster" },
+        { "term": "change_recharge", "new": false, "detail": "half-ranged spells recharge 5...60 (%) faster" } ],
+      "conditions": [ { "term": "skill_kind_filter", "new": true, "detail": "affects only half-ranged spells" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Critical Strikes rank", "range class of the spell being cast" ],
+      "unusual": null },
+
+    { "id": 1639, "name": "Assassins Remedy",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 30 seconds" },
+        { "term": "remove_condition", "new": false, "detail": "each of the next 1...10 attack skills you use removes one condition" } ],
+      "conditions": [ { "term": "skill_kind_filter", "new": true, "detail": "counts only attack skills" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "the next 1...10 attack skills; enchantment ends after the last" },
+        { "term": "on_skill_use", "new": false, "detail": "Notes: does not require a hit; the condition is removed before the attack skill connects" } ],
+      "reads": [ "Critical Strikes rank", "number of attack skills used" ],
+      "unusual": null },
+
+    { "id": 1640, "name": "Foxs Promise",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 5...20 seconds" },
+        { "term": "unblockable", "new": false, "detail": "your dagger attacks cannot be blocked" },
+        { "term": "end_effect", "new": false, "detail": "this enchantment ends the next time you fail to hit" } ],
+      "conditions": [ { "term": "skill_kind_filter", "new": true, "detail": "applies to dagger attacks" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "" },
+        { "term": "on_attack_missed", "new": true, "detail": "when an attack fails to hit; Notes: an attack that misses or a dagger attack that fails due to being used out of order" } ],
+      "reads": [ "Dagger Mastery rank" ],
+      "unusual": "Notes: a dagger attack used out of chain order counts as a failure to hit and ends the enchantment." },
+
+    { "id": 1641, "name": "Feigned Neutrality",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 4...10 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "+7 Health regeneration" },
+        { "term": "change_armor", "new": false, "detail": "+80 armor" },
+        { "term": "end_effect", "new": false, "detail": "ends if you successfully hit with an attack or use a skill" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "ends it; Notes: attacking under Illusionary Weaponry does not end it" },
+        { "term": "on_skill_use", "new": false, "detail": "ends it" } ],
+      "reads": [ "Shadow Arts rank" ],
+      "unusual": "Notes: attacking while under Illusionary Weaponry does not end this enchantment, an exception to its end-on-hit rule." },
+
+    { "id": 1642, "name": "Hidden Caltrops",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "for 1...10 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target moves 50% slower" },
+        { "term": "apply_condition", "new": false, "detail": "when the hex ends, Crippled for 1...15 seconds" },
+        { "term": "disable_skill", "new": false, "detail": "your non-Assassin skills disabled for 3 seconds" } ],
+      "conditions": [ { "term": "skill_kind_filter", "new": true, "detail": "disable applies to non-Assassin skills" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "hex and self-disable" },
+        { "term": "on_effect_end", "new": false, "detail": "Crippled when this hex ends" } ],
+      "reads": [ "Shadow Arts rank" ],
+      "unusual": null },
+
+    { "id": 1643, "name": "Assault Enchantments",
+      "actions": [ { "term": "remove_enchantment", "new": false, "detail": "target foe loses all enchantments" } ],
+      "conditions": [ { "term": "chain_position", "new": false, "detail": "must follow a dual attack (must follow 0x1)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "your last attack skill" ],
+      "unusual": null },
+
+    { "id": 1644, "name": "Wastrels Collapse",
+      "actions": [
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to target foe" },
+        { "term": "knock_down", "new": false, "detail": "target knocked down (duration not stated)" },
+        { "term": "disable_skill", "new": false, "detail": "all of your non-dagger attack skills disabled for 10 seconds" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "knock-down only if target foe is NOT using a skill" },
+        { "term": "skill_kind_filter", "new": true, "detail": "disable applies to attack skills that are not dagger attacks" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether target is using a skill" ],
+      "unusual": "Notes: it has a 3/4 second aftercast despite not being a spell, as any shadow step skill with an activation time does." },
+
+    { "id": 1645, "name": "Lift Enchantment",
+      "actions": [ { "term": "remove_enchantment", "new": false, "detail": "touched foe loses one enchantment" } ],
+      "conditions": [
+        { "term": "target_is_knocked_down", "new": false, "detail": "only if the target is knocked down" },
+        { "term": "position_relative", "new": false, "detail": "touch range" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether target is knocked down" ],
+      "unusual": null },
+
+    { "id": 1646, "name": "Augury of Death",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "for 5...35 seconds, half the normal range" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound for 5...20 seconds" },
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to that foe" } ],
+      "conditions": [ { "term": "health_below", "new": false, "detail": "damage would drop the target's Health below 50%" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "the next time damage would drop target below 50%; Notes: Deep Wound is applied before the damage, and can kill the target by itself" },
+        { "term": "on_next_n", "new": false, "detail": "once" } ],
+      "reads": [ "Deadly Arts rank", "target Health and incoming damage" ],
+      "unusual": "Fires before the damage lands ('would drop'); Notes: the Deep Wound is applied before the damage, so it can kill the target without a separate trigger." },
+
+    { "id": 1647, "name": "Signet of Toxic Shock",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "10...100 damage" } ],
+      "conditions": [ { "term": "target_has_condition", "new": false, "detail": "target foe is suffering from Poison" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Deadly Arts rank", "whether target is Poisoned" ],
+      "unusual": null },
+
+    { "id": 1648, "name": "Signet of Twilight",
+      "actions": [ { "term": "remove_enchantment", "new": false, "detail": "one enchantment for each hex on target foe" } ],
+      "conditions": [ { "term": "per_hex", "new": false, "detail": "for each hex on target foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of hexes on target" ],
+      "unusual": null },
+
+    { "id": 1649, "name": "Way of the Assassin",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 20 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 5...20 (%) faster" },
+        { "term": "critical_chance", "new": false, "detail": "+5...35 (%) chance to land a critical hit" } ],
+      "conditions": [ { "term": "weapon_equipped", "new": false, "detail": "while wielding daggers" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Critical Strikes rank", "wielded weapon" ],
+      "unusual": null },
+
+    { "id": 1650, "name": "Shadow Walk",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "for 15 seconds nothing happens" },
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to target foe" },
+        { "term": "disable_skill", "new": false, "detail": "your attack skills disabled for 1 second; your stances and enchantments disabled for 10 seconds" },
+        { "term": "return_to_stored_location", "new": true, "detail": "when this stance ends you return (via shadow step) to the location you were at when you used the skill" } ],
+      "conditions": [ { "term": "skill_kind_filter", "new": true, "detail": "disables split by skill kind: attack skills 1s, stances and enchantments 10s" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "return when the stance ends" } ],
+      "reads": [ "your location at first use" ],
+      "unusual": "Notes: reusing it before it ends shadow steps to the second target but still returns to the original location of the first use; it is the only shadow step to a target without an aftercast delay." },
+
+    { "id": 1651, "name": "Deaths Retreat",
+      "actions": [
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to target other ally (cannot self-target)" },
+        { "term": "health_gain", "new": false, "detail": "gain 40...130 Health" } ],
+      "conditions": [ { "term": "compared_to_caster", "new": false, "detail": "if you have less Health than that ally" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Shadow Arts rank", "your Health and the ally's Health" ],
+      "unusual": null },
+
+    { "id": 1652, "name": "Shadow Prison",
+      "actions": [
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to target foe" },
+        { "term": "apply_hex", "new": false, "detail": "for 1...7 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "foe moves 66% slower" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Deadly Arts rank" ],
+      "unusual": "Notes: the shadow step and the hex are separate effects; if the step fails the hex still lands, and if the hex fails (Hex Breaker) you still step." },
+
+    { "id": 1653, "name": "Swap",
+      "actions": [ { "term": "swap_positions", "new": true, "detail": "you and target summoned creature Shadow Step to each other's location" } ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "target must be a summoned creature (ally or foe; spirits, clones, phantom copies per Notes)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "your location and the creature's location" ],
+      "unusual": "Exchanges the positions of caster and target; it targets summoned creatures whether allied or hostile." },
+
+    { "id": 1654, "name": "Shadow Meld",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment (upkeep -1, client duration 131072)" },
+        { "term": "energy_degeneration", "new": false, "detail": "upkeep -1 while maintained (field upkeep)" },
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to target other ally" },
+        { "term": "return_to_stored_location", "new": true, "detail": "when you stop maintaining it you return (shadow step) to your original location" } ],
+      "conditions": [ { "term": "caster_lacks_effect", "new": false, "detail": "Notes: you cannot maintain multiple copies" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "when you stop maintaining this enchantment" } ],
+      "reads": [ "your location when cast" ],
+      "unusual": null },
+
+    { "id": 1655, "name": "Price of Pride",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "for 5 seconds" },
+        { "term": "energy_loss", "new": false, "detail": "foe loses 3...15 Energy" } ],
+      "conditions": [ { "term": "skill_kind_filter", "new": true, "detail": "only an elite skill triggers it" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "the next time target foe uses an elite skill" },
+        { "term": "on_next_n", "new": false, "detail": "once" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+
+    { "id": 1656, "name": "Air of Disenchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "one enchantment from target foe and all nearby foes (removed before the hex is applied, per Notes)" },
+        { "term": "apply_hex", "new": false, "detail": "on target and nearby foes for 5...20 seconds" },
+        { "term": "shorten_effect", "new": false, "detail": "enchantments expire 150...300 (%) faster on those foes; Notes: only enchantments applied after the hex" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes nearby the target (area radius 240)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_enchantment_applied", "new": false, "detail": "expiry speed applies to enchantments applied while hexed" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": "Notes: it only shortens enchantments applied after the hex, previously applied ones are unaffected, and removing the hex does not restore lengths already shortened." },
+
+    { "id": 1657, "name": "Signet of Clumsiness",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "target foe and all adjacent foes are interrupted" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "15...60 damage (Category: Armor-ignoring damage)" },
+        { "term": "knock_down", "new": false, "detail": "foes using attack skills are knocked down" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "target foe is attacking; Notes: adjacent attacking foes are interrupted even if the target is not attacking" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes (area radius 156)" },
+        { "term": "skill_kind_filter", "new": true, "detail": "knock-down only for foes using attack skills" } ],
+      "triggers": [ { "term": "on_interrupt", "new": false, "detail": "damage and knock-down are interruption effects; Notes: no damage unless interrupted; a foe immune to interruption takes damage but is not knocked down" } ],
+      "reads": [ "Illusion Magic rank", "whether each foe is attacking or using an attack skill" ],
+      "unusual": "Notes: the full description is incorrect; adjacent attacking foes are interrupted even if the target is not attacking, and a target that prevents interruption still takes the damage but is not knocked down." }
+  ] }

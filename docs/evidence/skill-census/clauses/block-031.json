@@ -1,0 +1,514 @@
+{ "block": "block-031.md", "skills": [
+{ "id": 1523, "name": "Meditation",
+  "kind": "Enchantment Spell", "costs": ["10 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "lose adrenaline: all", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: Meditation", "to": "you", "amount": [], "for": [ { "part": "base", "value": "20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "every time an enchantment on you ends", "if": ["the enchantment that ends is not Meditation itself"], "do": "gain energy", "to": "you", "amount": [ { "part": "base", "value": "1...4", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Meditation", "note": "Notes: Meditation will not trigger itself when it ends.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Meditation", "kind": "enchantment", "on": ["you"], "for": [ { "part": "base", "value": "20 seconds", "from": "duration" } ], "charges": [], "counts": [], "while_active": [], "ends": ["after 20 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1524, "name": "Eremites Zeal",
+  "kind": "Enchantment Spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "foe within earshot", "value": "1...3", "from": "scale" }, { "part": "maximum", "of": "energy", "value": "8", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: Eremites Zeal", "to": "you", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "For 10 seconds afterward, this enchantment does nothing.", "uncertain": null },
+    { "n": 3, "when": "when this enchantment ends", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "foe within earshot", "value": "1...3", "from": "scale" }, { "part": "maximum", "of": "energy", "value": "8", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Eremites Zeal", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Eremites Zeal", "kind": "enchantment", "on": ["you"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [], "counts": [], "while_active": [], "ends": ["after 10 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": ["Heroes use this skill when below 50% energy, with at least one foe in earshot."], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1525, "name": "Natural Healing",
+  "kind": "Spell", "costs": ["5 Energy"], "targets": "no target (you)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "heal", "to": "you", "amount": [ { "part": "base", "value": "50...170", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "activates faster", "if": ["you are not enchanted"], "amount": [ { "part": "percent", "value": "50%", "from": "fixed" } ] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1526, "name": "Imbue Health",
+  "kind": "Spell", "costs": ["10 Energy"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "heal", "to": "target other ally", "amount": [ { "part": "percent", "of": "your current Health", "value": "5...50", "from": "scale" }, { "part": "maximum", "of": "health", "value": "300", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "The description writes '5...50 of your current Health'; the number table names it '% Healing'.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "cannot target yourself", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1527, "name": "Mystic Healing",
+  "kind": "Spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "heal", "to": "you", "amount": [ { "part": "base", "value": "5...65", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "scale and bonus both hold 5/65; scale is given to this first-stated heal by the order the page states them." },
+    { "n": 2, "when": "on use", "if": ["the party member is enchanted"], "do": "heal", "to": "all party members", "amount": [ { "part": "base", "value": "5...65", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: infinite range, affects all party members regardless of where they are in the instance; the caster is healed twice if they are enchanted.", "uncertain": "scale and bonus both hold 5/65; bonus is given to this second-stated heal by the order the page states them." } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1528, "name": "Dwaynas Touch",
+  "kind": "Touch Spell", "costs": ["5 Energy"], "targets": "target touched ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "heal", "to": "target touched ally", "amount": [ { "part": "per each", "of": "enchantment on you", "value": "60", "from": "scale" }, { "part": "maximum", "of": "health", "value": "60...240", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes give the enchantments needed for maximum healing: Wind Prayers 0 -> 1, 1-5 -> 2, 6-10 -> 3, 11-15 -> 4, 16-20 -> 5.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "range: touch", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1529, "name": "Pious Restoration",
+  "kind": "Spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "gain health", "to": "you", "amount": [ { "part": "base", "value": "80...150", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "on use", "if": ["an enchantment was removed by clause 2"], "do": "remove hex", "to": "you", "amount": [ { "part": "base", "of": "hexes", "value": "1...3", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "The page says 'you also lose 1...3 hex[es]'.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1530, "name": "Signet of Pious Light",
+  "kind": "Signet", "costs": [], "targets": "target ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "heal", "to": "target ally", "amount": [ { "part": "base", "value": "30...150", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "recharges faster", "if": ["an enchantment was removed by clause 1"], "amount": [ { "part": "percent", "value": "75%", "from": "bonus" } ] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["an older name: some time before October 2006 this skill was called 'Signet of Piety'", "an older version: the functionality has changed since its introduction (skill revision history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1531, "name": "Intimidating Aura",
+  "kind": "Enchantment Spell", "costs": ["10 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Intimidating Aura", "to": "you", "amount": [], "for": [ { "part": "base", "value": "60 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Intimidating Aura", "kind": "enchantment", "on": ["you"], "for": [ { "part": "base", "value": "60 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "maximum health", "by": [ { "part": "base", "value": "+40...100", "from": "scale" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "damage taken", "by": [ { "part": "base", "value": "-1...10", "from": "bonus" } ], "applies_to": null, "if": ["the damage is from a foe with less Health than you"], "note": "The concise description omits 'less'." } ],
+      "ends": ["after 60 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": ["The description says you 'take 1...10 less damage'; the concise description says you 'take 1...10 damage' from foes with less Health than you."], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1532, "name": "Mystic Sandstorm",
+  "kind": "Spell", "costs": ["5 adrenaline"], "targets": "no target (your location)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: sandstorm", "to": "your location", "amount": [], "for": [ { "part": "base", "value": "3 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": ["you are enchanted when you cast this spell"], "do": "change duration: twice as long", "to": "the sandstorm", "amount": [ { "part": "percent", "value": "200%", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "every second", "if": [], "do": "deal earth damage", "to": "foes nearby the sandstorm's location", "amount": [ { "part": "base", "value": "10...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "sandstorm", "note": "The concise description says it hits foes nearby your initial location.", "uncertain": null },
+    { "n": 4, "when": "every second", "if": ["the foe is attacking"], "do": "deal damage", "to": "foes nearby the sandstorm's location", "amount": [ { "part": "base", "value": "10...20", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": 3, "inside": "sandstorm", "note": "Described as 'an additional 10...20 damage'; the number table names it 'conditional Earth damage'.", "uncertain": "The description does not give the type of the additional damage; the number table calls it Earth damage." } ],
+  "lasting": [
+    { "name": "sandstorm", "kind": "area", "on": ["your location"], "for": [ { "part": "base", "value": "3 seconds", "from": "duration" } ], "charges": [], "counts": [], "while_active": [], "ends": ["after 3 seconds (6 seconds if you were enchanted when you cast this spell)"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": ["Heroes will often start casting this spell after their target dies, wasting it."], "versions": ["an older version: the functionality has changed since its introduction (skill history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1533, "name": "Winds of Disenchantment",
+  "kind": "Spell", "costs": ["5 Energy"], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "bonus 1/1 equals both '1 Dervish enchantment' and the foes' '1 enchantment'; it is named for both." },
+    { "n": 2, "when": "on use", "if": ["a Dervish enchantment was removed by clause 1"], "do": "remove enchantment: one", "to": "all nearby foes", "amount": [ { "part": "base", "value": "1", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: one of several skills that can remove enchantments that prevent spell targeting.", "uncertain": "bonus 1/1 equals both '1 Dervish enchantment' and the foes' '1 enchantment'; it is named for both." },
+    { "n": 3, "when": "on use", "if": ["a Dervish enchantment was removed by clause 1"], "do": "deal cold damage", "to": "all nearby foes", "amount": [ { "part": "base", "value": "20...80", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: the damage is dealt after the enchantment removal.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": ["Heroes use this skill when at least two foes are in range."], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1534, "name": "Rending Touch",
+  "kind": "Touch Spell", "costs": ["5 Energy"], "targets": "target touched foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "deal cold damage", "to": "target foe", "amount": [ { "part": "base", "value": "15...65", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "on use", "if": ["an enchantment was removed by clause 2"], "do": "remove enchantment: one", "to": "target foe", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 4, "when": "on use", "if": ["an enchantment was removed by clause 2"], "do": "gain adrenaline", "to": "you", "amount": [ { "part": "base", "value": "2 strikes", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "range: touch", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": ["Heroes only use this skill against enchanted foes."], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1535, "name": "Crippling Sweep",
+  "kind": "Scythe Attack", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "apply condition: Crippled", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "3...12 seconds", "from": "scale" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": ["that foe is moving"], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "3...15", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "extra damage", "uncertain": "The description does not say 'if it hits' for the extra damage; read as part of the hit, since it refers to 'that foe' hit." } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["an older version: the functionality has changed since its introduction (skill revision history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1536, "name": "Wounding Strike",
+  "kind": "Elite Scythe Attack", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "5...20", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "scale and bonus both hold 5/20; scale is given to the damage, stated first." },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "apply condition: Bleeding", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "scale and bonus both hold 5/20; bonus is given to the durations, stated after the damage." },
+    { "n": 3, "when": "the attack hits", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 4, "when": "the attack hits", "if": ["an enchantment was removed by clause 3"], "do": "apply condition: Deep Wound", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: Bleeding covers deep wound.", "uncertain": "scale and bonus both hold 5/20; bonus is given to the durations, stated after the damage." } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)", "an older version: the functionality has changed since its introduction (skill history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1537, "name": "Wearying Strike",
+  "kind": "Scythe Attack", "costs": ["6 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The page does not say whether the attack must hit; read as on use because no hit is named." },
+    { "n": 2, "when": "on use", "if": ["an enchantment was removed by clause 1"], "do": "apply condition: Deep Wound", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "3...10 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The page does not say whether the attack must hit." },
+    { "n": 3, "when": "on use", "if": ["no enchantment was removed by clause 1"], "do": "apply condition: Weakness", "to": "you", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "fixed" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": ["February 05, 2019 update; please verify changes to AI behavior."], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1538, "name": "Lyssas Assault",
+  "kind": "Scythe Attack", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "interrupt", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": ["you are enchanted", "a skill was interrupted"], "do": "disable skill: the interrupted skill", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "additional 1...10 second[s]", "from": "scale" } ], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "on use", "if": [], "do": "change damage: percent of normal", "to": "this attack", "amount": [ { "part": "percent", "value": "50%", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "This attack does 50% normal damage.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1539, "name": "Chilling Victory",
+  "kind": "Scythe Attack", "costs": ["6 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "3...15", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": ["the foe hit has less Health than you"], "do": "deal cold damage", "to": "that foe and all foes adjacent to it", "amount": [ { "part": "per each", "of": "foe hit who has less Health than you", "value": "10...30", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1540, "name": "Conviction",
+  "kind": "Flash Enchantment Spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Conviction", "to": "you", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "when this enchantment ends", "if": [], "do": "remove condition: 1...2", "to": "you", "amount": [ { "part": "base", "of": "conditions", "value": "1...2", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Conviction", "note": "Notes: with an attack skill that removes an enchantment, conditions are cured before the hit lands; conditions are not removed if the enchantment is reapplied before it ends.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Conviction", "kind": "enchantment", "on": ["you"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "armor", "by": [ { "part": "base", "value": "+10", "from": "fixed" } ], "applies_to": null, "if": ["you have a condition"], "note": "" },
+        { "change": "health regeneration", "by": [ { "part": "per each", "of": "condition you are suffering from", "value": "1...3", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 10 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": ["The page's Notes say heroes maintain this skill in combat; HeroAI marks it IsOutOfCombat=true."], "ai_usage": ["Heroes will maintain this skill in combat even when fighting enemies that don't apply any conditions."], "versions": ["older versions: the functionality has changed since its introduction (PvE and PvP skill histories)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1541, "name": "Enchanted Haste",
+  "kind": "Flash Enchantment Spell", "costs": ["10 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Enchanted Haste", "to": "you", "amount": [], "for": [ { "part": "base", "value": "7 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "when this enchantment ends prematurely", "if": [], "do": "remove condition: one", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Enchanted Haste", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Enchanted Haste", "kind": "enchantment", "on": ["you"], "for": [ { "part": "base", "value": "7 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+25%", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 7 seconds", "prematurely (removed before its duration)"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["an older version: the functionality has changed since its introduction (skill revision history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1542, "name": "Pious Concentration",
+  "kind": "Stance", "costs": ["10 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Pious Concentration", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "each time you would have been interrupted", "if": ["you have a Dervish enchantment"], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Pious Concentration", "note": "Notes: negates at least one interrupt, even if you have no enchantments; a Power Block hit still disables the skill, which then fails at the last moment.", "uncertain": "The page says 'you lose 1 Dervish enchantment or Pious Concentration ends'; read as the stance ending when there is no Dervish enchantment to lose." },
+    { "n": 3, "when": "each time you would have been interrupted", "if": ["you have no Dervish enchantment"], "do": "end lasting effect: Pious Concentration", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Pious Concentration", "note": "", "uncertain": "Same reading as clause 2." } ],
+  "lasting": [
+    { "name": "Pious Concentration", "kind": "stance", "on": ["you"], "for": [ { "part": "base", "value": "5...20 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "can be interrupted", "by": [ { "part": "base", "value": "no", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 5...20 seconds", "when you would have been interrupted and lose no Dervish enchantment"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["an older version: the functionality has changed since its introduction (skill revision history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1543, "name": "Pious Haste",
+  "kind": "Stance", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove enchantment: one Dervish enchantment", "to": "you", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: Pious Haste", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...7 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Pious Haste", "kind": "stance", "on": ["you"], "for": [ { "part": "base", "value": "1...7 second[s]", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+25%", "from": "scale" } ], "applies_to": null, "if": ["no enchantment was removed by clause 1"], "note": "" },
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+50%", "from": "bonus" } ], "applies_to": null, "if": ["an enchantment was removed by clause 1"], "note": "instead of 25%. Notes: enough to pass through and trigger a trap without being affected." } ],
+      "ends": ["after 1...7 second[s]"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1544, "name": "Whirling Charge",
+  "kind": "Flash Enchantment Spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Whirling Charge", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next time you strike a foe", "if": [], "do": "deal cold damage", "to": "all other nearby foes", "amount": [ { "part": "base", "value": "10...60", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Whirling Charge", "note": "Notes: no damage if the enchantment is removed with a teardown attack or by any means other than hitting an enemy; with ranged weapons the damage is dealt to other foes near the target rather than near you.", "uncertain": null },
+    { "n": 3, "when": "the next time you strike a foe", "if": [], "do": "end lasting effect: Whirling Charge", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Whirling Charge", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Whirling Charge", "kind": "enchantment", "on": ["you"], "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 strike", "from": "fixed" } ], "counts": [],
+      "while_active": [
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+33%", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 1...6 second[s]", "the next time you strike a foe"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)", "an older version: the functionality has changed since its introduction (skill history)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1545, "name": "Test of Faith",
+  "kind": "Touch Spell", "costs": ["5 adrenaline"], "targets": "target touched foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "deal cold damage", "to": "target foe", "amount": [ { "part": "base", "value": "15...75", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "remove enchantment: one", "to": "target foe", "amount": [ { "part": "base", "value": "1", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "on use", "if": ["that foe was not enchanted"], "do": "apply condition: Dazed", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "2...6 second[s]", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "range: touch", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["an older name: called 'Trembler's Touch' before the official release of Nightfall"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1546, "name": "Blazing Spear",
+  "kind": "Spear Attack", "costs": ["6 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "5...25", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "apply condition: Burning", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "1...3 second[s]", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1547, "name": "Mighty Throw",
+  "kind": "Spear Attack", "costs": ["4 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "change projectile speed: three times faster", "to": "this attack", "amount": [ { "part": "base", "value": "three times", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "10...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: since this is an attack skill, the damage connects at half the listed activation time.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1548, "name": "Cruel Spear",
+  "kind": "Elite Spear Attack", "costs": ["6 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "10...50", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": ["the target is not moving"], "do": "apply condition: Deep Wound", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [
+    { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1549, "name": "Harriers Toss",
+  "kind": "Spear Attack", "costs": ["10 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "5...20", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": ["the foe is moving"], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "5...40", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "additional damage", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1550, "name": "Unblockable Throw",
+  "kind": "Spear Attack", "costs": ["6 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "10...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "make unblockable", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "This attack cannot be blocked.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": ["The activation field says 1 second; the Notes say the activation time is actually 1/2 seconds since this is an attack skill."], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1551, "name": "Spear of Lightning",
+  "kind": "Spear Attack", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "strike all foes between you and your target", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: a line-shaped area of effect; the attack counts as an attack only against the target, and all other enemies are dealt the listed lightning damage as a separate instance.", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "deal lightning damage", "to": "target foe and all foes between you and your target", "amount": [ { "part": "base", "value": "10...20", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: against the target the listed lightning damage is added to the spear's base damage; Conjure Lightning's bonus damage triggers for this attack.", "uncertain": null },
+    { "n": 3, "when": "on use", "if": [], "do": "change damage type: lightning", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "From the Notes: the attack deals lightning damage, not only the bonus damage.", "uncertain": null },
+    { "n": 4, "when": "on use", "if": [], "do": "give armor penetration", "to": "this attack", "amount": [ { "part": "percent", "value": "25%", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": ["The description reads as if only the bonus damage is lightning damage; the Notes say the whole attack deals lightning damage."], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The Notes say this and Lightning Javelin are the only two skills that use a line-shaped area of effect." },
+
+{ "id": 1552, "name": "Wearying Spear",
+  "kind": "Spear Attack", "costs": ["3 adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "10...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "apply condition: Weakness", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: Weakness is applied when this attack hits the target.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1553, "name": "Anthem of Fury",
+  "kind": "Elite Chant", "costs": ["5 Energy"], "targets": "no target (party members within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Anthem of Fury", "to": "all party members within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next time that party member uses an attack skill", "if": [], "do": "gain adrenaline", "to": "that party member", "amount": [ { "part": "base", "value": "2...5 strikes", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Anthem of Fury", "note": "Notes: triggered the next time an attack skill is successfully activated.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Anthem of Fury", "kind": "chant", "on": ["each party member within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 attack skill", "from": "fixed" } ], "counts": [], "while_active": [], "ends": ["after 10 seconds", "after it triggers once"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [
+    { "rule": "elite", "if": [], "amount": [] },
+    { "rule": "usable by primary PvP-only Paragons even if not unlocked on their account", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1554, "name": "Crippling Anthem",
+  "kind": "Elite Chant", "costs": ["3 adrenaline"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Crippling Anthem", "to": "each ally within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next attack skill used by that ally", "if": [], "do": "apply condition: Crippled", "to": "the foe that ally's attack skill hits", "amount": [], "for": [ { "part": "base", "value": "5...15 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": "Crippling Anthem", "note": "Notes: triggers and ends the next time an attack skill successfully hits.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Crippling Anthem", "kind": "chant", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 attack skill", "from": "fixed" } ], "counts": [], "while_active": [], "ends": ["after 10 seconds", "the next time an attack skill successfully hits"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [
+    { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1555, "name": "Defensive Anthem",
+  "kind": "Elite Chant", "costs": ["10 Energy"], "targets": "no target (party members within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Defensive Anthem", "to": "each party member within earshot", "amount": [], "for": [ { "part": "base", "value": "4...10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Defensive Anthem", "kind": "chant", "on": ["each party member within earshot"], "for": [ { "part": "base", "value": "4...10 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block chance", "by": [ { "part": "percent", "value": "50%", "from": "scale" } ], "applies_to": "incoming attacks", "if": [], "note": "" } ],
+      "ends": ["after 4...10 seconds", "when that party member hits with an attack skill"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [
+    { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1556, "name": "Godspeed",
+  "kind": "Shout", "costs": ["10 Energy"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Godspeed", "to": "all allies within earshot", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Godspeed", "kind": "shout", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "5...20 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+25%", "from": "scale" } ], "applies_to": null, "if": ["the ally is under the effects of an enchantment"], "note": "Notes: the effect remains on the ally even if all enchantments end or are removed, but the speed boost is lost until another enchantment is applied." } ],
+      "ends": ["after 5...20 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1557, "name": "Anthem of Flame",
+  "kind": "Chant", "costs": ["5 Energy"], "targets": "no target (party members within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Anthem of Flame", "to": "each party member within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next attack skill used by that party member", "if": [], "do": "apply condition: Burning", "to": "the target of that party member's attack skill", "amount": [], "for": [ { "part": "base", "value": "1...5 second[s]", "from": "scale" } ], "applies_to": null, "modifies_clause": null, "inside": "Anthem of Flame", "note": "", "uncertain": "The page does not say whether the attack skill must hit; read as 'used', as written." } ],
+  "lasting": [
+    { "name": "Anthem of Flame", "kind": "chant", "on": ["each party member within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 attack skill", "from": "fixed" } ], "counts": [], "while_active": [], "ends": ["after 10 seconds", "after it triggers once"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": ["The Hero Usage section says heroes maintain this skill both in and out of combat; HeroAI marks it IsOutOfCombat=false."], "ai_usage": ["Heroes will maintain this skill both in and out of combat to support upkeep of echoes."], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1558, "name": "Go for the Eyes",
+  "kind": "Shout", "costs": ["4 adrenaline"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Go for the Eyes", "to": "each ally within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Go for the Eyes", "kind": "shout", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 attack", "from": "fixed" } ], "counts": [],
+      "while_active": [
+        { "change": "critical hit chance", "by": [ { "part": "percent", "value": "+30...100%", "from": "scale" } ], "applies_to": "the next attack that ally makes", "if": [], "note": "Notes: affects attacks already in flight when used." } ],
+      "ends": ["after 10 seconds", "the next time the ally makes an attack (Notes: it seems to end before the attack hits)"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1559, "name": "Anthem of Envy",
+  "kind": "Chant", "costs": ["6 adrenaline"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Anthem of Envy", "to": "each ally within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next attack skill used by that ally hits", "if": ["the foe has more than 50% Health"], "do": "deal damage", "to": "the foe hit", "amount": [ { "part": "base", "value": "10...25", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Anthem of Envy", "note": "Notes: triggers and ends the next time an attack skill successfully hits a foe with more than 50% health; if the attack skill hits multiple foes, only one foe takes the bonus damage.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Anthem of Envy", "kind": "chant", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 attack skill", "from": "fixed" } ], "counts": [], "while_active": [], "ends": ["after 10 seconds", "the next time an attack skill successfully hits a foe with more than 50% health"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": ["a PvP version (field has-pvp: y)"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1560, "name": "Song of Power",
+  "kind": "Chant", "costs": ["15 Energy"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Song of Power", "to": "each ally within earshot", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Song of Power", "kind": "chant", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "5...20 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "energy regeneration", "by": [ { "part": "base", "value": "+4", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 5...20 seconds", "when that ally uses a skill"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1561, "name": "Zealous Anthem",
+  "kind": "Chant", "costs": ["10 Energy"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Zealous Anthem", "to": "each ally within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next time that ally uses an attack skill", "if": [], "do": "gain energy", "to": "that ally", "amount": [ { "part": "base", "value": "1...8", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Zealous Anthem", "note": "Notes: triggered the next time an attack skill is successfully activated.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Zealous Anthem", "kind": "chant", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 attack skill", "from": "fixed" } ], "counts": [], "while_active": [], "ends": ["after 10 seconds", "after it triggers once"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 1562, "name": "Aria of Zeal",
+  "kind": "Chant", "costs": ["5 Energy"], "targets": "no target (allies within earshot)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Aria of Zeal", "to": "each ally within earshot", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next time that ally uses a spell", "if": [], "do": "gain energy", "to": "that ally", "amount": [ { "part": "base", "value": "1...6", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Aria of Zeal", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Aria of Zeal", "kind": "chant", "on": ["each ally within earshot"], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [ { "part": "base", "value": "1 spell", "from": "fixed" } ], "counts": [], "while_active": [], "ends": ["after 10 seconds", "after it triggers once"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null }
+] }

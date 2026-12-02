@@ -25,6 +25,13 @@ what happens in them. Everything that is play is decided there and nowhere else 
 | the clock of each copy | the database layer (`database/`) and the login program |
 | | what a map contains: its content is configuration (below) |
 
+**One part of it is not designed: the mechanics model** - what a body holds (health, energy,
+attributes, effects) and how the game's mechanics change those things and each other. The rules
+below say where a rule of play is decided and how the component is called; they do not say what
+the mechanics are. That design comes before any mechanic is built, because the mechanics act on
+each other and a server may add its own (owner, 2026-12-01; `docs/port/25-world-simulation.md`,
+"What this page covers, and the part it does not"; `docs/port/20-open-issues.md`, issue 64).
+
 ## What it owns
 
 | state | owner | file today |
@@ -119,6 +126,7 @@ directory of their own and not an agent's (owner, 2026-11-29); the session chose
 | the operations separated by noun, items in `game/src/Items/` | agreed (owner, 2026-11-29) and done |
 | agents no player owns | piping only (owner, 2026-11-29), done; the file a map states them in is not designed |
 | the order | the ledger next; further code after it |
+| the mechanics model | not designed (owner, 2026-12-01); nothing a body holds beyond its position and its walk exists |
 
 Still the owner's to decide:
 

@@ -1,0 +1,3523 @@
+{
+ "block": "block-005.md",
+ "skills": [
+  {
+   "id": 161,
+   "name": "Lightning Storm",
+   "kind": "spell",
+   "costs": [
+    "25 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Lightning Storm",
+     "to": "target foe's location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every second",
+     "if": [],
+     "do": "interrupt",
+     "to": "one foe in that area",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Lightning Storm",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "every second",
+     "if": [],
+     "do": "deal lightning damage",
+     "to": "one foe in that area",
+     "amount": [
+      {
+       "part": "base",
+       "value": "14...73",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Lightning Storm",
+     "note": "",
+     "uncertain": "The description's 14 matches scale rank 0 but its 73 does not match scale rank 15 (88); the number table gives 88. Recorded as written, from scale."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Lightning Storm",
+     "kind": "area",
+     "on": [
+      "target foe's location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "fixed"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 10 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [
+    "The description and concise description say 14...73 lightning damage; the number table says 14 at rank 0, 88 at rank 15."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 162,
+   "name": "Gale",
+   "kind": "spell",
+   "costs": [
+    "10 Energy",
+    "10 Overcast"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "knock down",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "2 seconds",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "chance to fail",
+     "if": [
+      "Air Magic 4 or less"
+     ],
+     "amount": [
+      {
+       "part": "percent",
+       "value": "50%",
+       "from": "fixed"
+      }
+     ]
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 3/3"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 163,
+   "name": "Whirlwind",
+   "kind": "spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal cold damage",
+     "to": "adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...75",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "the foe is attacking"
+     ],
+     "do": "knock down",
+     "to": "attacking foes struck by Whirlwind",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: the enemies do not have to be attacking the user to be knocked down; an effective knock down even with no points in Air Magic.",
+     "uncertain": "The page does not give the knock-down's length."
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [
+      "you are Overcast"
+     ],
+     "do": "change area: nearby instead of adjacent",
+     "to": "this spell",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": 1,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes will attempt to move within melee range of their target in order to use this spell."
+   ],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 2/2"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 164,
+   "name": "Elemental Attunement",
+   "kind": "elite enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Elemental Attunement",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "25...60 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each time you use magic associated with Air, Fire, Water or Earth",
+     "if": [],
+     "do": "gain energy",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "value": "1",
+       "from": "fixed",
+       "of": "energy"
+      },
+      {
+       "part": "percent",
+       "value": "50%",
+       "from": "scale",
+       "of": "base Energy cost of the skill"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Elemental Attunement",
+     "note": "Notes: the amount of energy regained is rounded; for example, a 5 energy spell returns 1+3=4 energy. Notes table: with another attunement, a 5 energy spell has net cost -2, 10 and 15 net 0, 25 net 2.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Elemental Attunement",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "25...60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "attribute ranks: Air Magic, Fire Magic, Water Magic, Earth Magic",
+       "by": [
+        {
+         "part": "base",
+         "value": "+1...2",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 25...60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 165,
+   "name": "Armor of Earth",
+   "kind": "enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Armor of Earth",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Armor of Earth",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+24...60",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "50...14% slower",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 30 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [
+    "The page's Notes say heroes use it only in combat below 80% health; HeroAI's record says LessLife=0.5."
+   ],
+   "ai_usage": [
+    "Heroes do not use this skill unless in combat below 80 % health."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 166,
+   "name": "Kinetic Armor",
+   "kind": "enchantment spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Kinetic Armor",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "12 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: any other enchantment spell cast by the user will cover Kinetic Armor.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "whenever you cast a spell",
+     "if": [],
+     "do": "renew lasting effect: Kinetic Armor",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "12 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Kinetic Armor",
+     "note": "Notes: the duration is affected by enchantment modifiers at the time it is renewed.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Kinetic Armor",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "12 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+20...80",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 12 seconds"
+     ],
+     "renews": "whenever you cast a spell, it is renewed for 12 seconds",
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 167,
+   "name": "Eruption",
+   "kind": "spell",
+   "costs": [
+    "25 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Eruption",
+     "to": "target foe's location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every second",
+     "if": [],
+     "do": "deal earth damage",
+     "to": "foes near this location",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...40",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Eruption",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "every second",
+     "if": [],
+     "do": "apply condition: Blindness",
+     "to": "foes near this location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Eruption",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Eruption",
+     "kind": "area",
+     "on": [
+      "target foe's location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "The AI will only use this skill on a foe wielding a martial weapon, regardless of it being Normal or Hard mode. This is similar to Signet of Midnight, but unlike Blinding Flash and Throw Dirt."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 168,
+   "name": "Magnetic Aura",
+   "kind": "enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Magnetic Aura",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...8 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "you are Overcast"
+     ],
+     "do": "put lasting effect: Magnetic Aura",
+     "to": "party members in earshot",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...8 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "the next attack against you",
+     "if": [],
+     "do": "block attack",
+     "to": "the attack",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Magnetic Aura",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 4,
+     "when": "when it blocks an attack",
+     "if": [],
+     "do": "deal damage",
+     "to": "the attacker",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...50",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Magnetic Aura",
+     "note": "Notes: it does not reflect damage but deals a set amount to the attacker upon blocking an attack.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Magnetic Aura",
+     "kind": "enchantment",
+     "on": [
+      "you",
+      "party members in earshot"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...8 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [
+      {
+       "part": "base",
+       "value": "1 attack",
+       "from": "fixed"
+      }
+     ],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 1...8 seconds",
+      "after it blocks one attack"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [
+    "The concise description says it reflects 10...50 damage to the attacker; the Notes say it does not reflect damage but deals a set amount upon blocking."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "scale 100/100"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 169,
+   "name": "Earth Attunement",
+   "kind": "enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Earth Attunement",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "36...60 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each time you use Earth Magic",
+     "if": [],
+     "do": "gain energy",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "value": "1",
+       "from": "bonus",
+       "of": "energy"
+      },
+      {
+       "part": "percent",
+       "value": "30%",
+       "from": "scale",
+       "of": "base Energy cost of the skill"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Earth Attunement",
+     "note": "Notes: the amount of energy regained is rounded; for example, a 5 energy spell returns 3 energy instead of 2.5, and a 15 energy spell returns 6 instead of 5.5.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Earth Attunement",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "36...60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 36...60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [
+    "HeroAI's record says IsOutOfCombat=true; the page's Hero Usage says heroes maintain this spell both in and out of combat."
+   ],
+   "ai_usage": [
+    "Heroes will maintain this spell both in and out of combat."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 170,
+   "name": "Earthquake",
+   "kind": "spell",
+   "costs": [
+    "25 Energy",
+    "10 Overcast"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "knock down",
+     "to": "foes near target foe's location",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "deal earth damage",
+     "to": "foes near target foe's location",
+     "amount": [
+      {
+       "part": "base",
+       "value": "26...100",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes only use this spell against attacking foes and only if at least three of them are in the spells area of effect range."
+   ],
+   "versions": [
+    "a duplicate: the page marks this skill as having a duplicate (special: duplicate); Glyph of Energy's page names it Dragon's Stomp"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 171,
+   "name": "Stoning",
+   "kind": "spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "send projectile: large stone",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: this skill is used by Naga Shamans summoned via Summon Naga Shaman.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the projectile hits",
+     "if": [],
+     "do": "deal earth damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "45...105",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "the projectile hits",
+     "if": [
+      "target foe is suffering from Weakness"
+     ],
+     "do": "knock down",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "bonus scale 1800/1800"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 172,
+   "name": "Stone Daggers",
+   "kind": "spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "send projectile: Stone Dagger",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "2",
+       "from": "fixed",
+       "of": "projectiles"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each Stone Dagger hits",
+     "if": [],
+     "do": "deal earth damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "8...33",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "each Stone Dagger hits",
+     "if": [
+      "you are Overcast"
+     ],
+     "do": "apply condition: Bleeding",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...5 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "The description says 'each projectile inflicts Bleeding' without repeating 'if it hits'; read as on a hit."
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes use this spell as a generic damage skill; they do not take into account its effects with overcast."
+   ],
+   "versions": [],
+   "unused_client_amounts": [
+    "bonus scale 1800/1800"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 173,
+   "name": "Grasping Earth",
+   "kind": "hex spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Grasping Earth",
+     "to": "nearby foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Grasping Earth",
+     "kind": "hex",
+     "on": [
+      "nearby foes"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "50% slower",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 5...20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [
+    "an older version: the page says the functionality of this skill has changed since its introduction (the skill history is not in the block)"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 174,
+   "name": "Aftershock",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal earth damage",
+     "to": "nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...85",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "Scale and bonus scale both hold 15/85; scale chosen for the first amount the page states."
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "the foe is knocked down"
+     ],
+     "do": "deal earth damage",
+     "to": "knocked-down nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...85 additional",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": 1,
+     "inside": null,
+     "note": "",
+     "uncertain": "Scale and bonus scale both hold 15/85; bonus scale chosen for the second amount the page states."
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [
+    "an older version: the page says the functionality of this skill has changed since its introduction (the skill history is not in the block)"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 175,
+   "name": "Ward Against Elements",
+   "kind": "ward spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Ward Against Elements",
+     "to": "your current location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "8...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Ward Against Elements",
+     "kind": "ward",
+     "on": [
+      "the area around your location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "8...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+24",
+         "from": "scale"
+        }
+       ],
+       "applies_to": "elemental damage",
+       "if": [
+        "non-spirit allies in this area"
+       ],
+       "note": "Notes: can provide defense against other damage types when used with skills that convert damage to elemental damage, such as Stone Striker, Conflagration and Greater Conflagration."
+      }
+     ],
+     "ends": [
+      "after 8...20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "The AI cannot detect a ward's presence. While remaining inside would be favourable, even flagged NPCs characters will run out of its protection whenever hit."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 176,
+   "name": "Ward Against Melee",
+   "kind": "ward spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Ward Against Melee",
+     "to": "your current location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Ward Against Melee",
+     "kind": "ward",
+     "on": [
+      "the area around your location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "block chance",
+       "by": [
+        {
+         "part": "percent",
+         "value": "50%",
+         "from": "scale"
+        }
+       ],
+       "applies_to": "melee attacks",
+       "if": [
+        "non-spirit allies in this area"
+       ],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 5...20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [
+    "The page's Hero Usage says heroes use it as soon as one or more allies in the area are under melee attack; HeroAI's record says EnemiesInRange=322.0, EnemyCount=3."
+   ],
+   "ai_usage": [
+    "Heroes use this spell as soon as one or more allies in the area are under melee attack.",
+    "The AI cannot detect a ward's presence. While remaining inside would be favorable, even flagged NPCs characters will run out of its protection whenever hit."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 177,
+   "name": "Ward Against Foes",
+   "kind": "ward spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Ward Against Foes",
+     "to": "your current location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "8...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Ward Against Foes",
+     "kind": "ward",
+     "on": [
+      "the area around your location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "8...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "50% slower",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [
+        "non-spirit foes in this area"
+       ],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 8...20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "The AI cannot detect a ward's presence."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 178,
+   "name": "Ether Prodigy",
+   "kind": "elite enchantment spell",
+   "costs": [
+    "5 Energy",
+    "10 Overcast"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "remove enchantment: all",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: re-applying this enchantment while it is active causes you to lose all enchantments, including this one, thereby triggering the health loss.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Ether Prodigy",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "8...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "when Ether Prodigy ends",
+     "if": [],
+     "do": "lose health",
+     "to": "you",
+     "amount": [
+      {
+       "part": "per each",
+       "value": "2",
+       "from": "bonus",
+       "of": "point of Energy you have"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Ether Prodigy",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Ether Prodigy",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "8...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "energy regeneration",
+       "by": [
+        {
+         "part": "base",
+         "value": "+6",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 8...20 seconds",
+      "when you lose all enchantments (re-applying it)"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [
+    "The description gives a fixed +6 Energy regeneration; the number table gives 'Energy gained' 10 at rank 0, 40 at rank 15 and 'Energy gain/second' 0.17 at rank 0, 1.17 at rank 15, which scale."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 179,
+   "name": "Incendiary Bonds",
+   "kind": "hex spell",
+   "costs": [
+    "10 Energy",
+    "5 Overcast"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Incendiary Bonds",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "when Incendiary Bonds ends",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe and all nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "20...80",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Incendiary Bonds",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "when Incendiary Bonds ends",
+     "if": [],
+     "do": "apply condition: Burning",
+     "to": "target foe and all nearby foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...3 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Incendiary Bonds",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Incendiary Bonds",
+     "kind": "hex",
+     "on": [
+      "target foe"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 3 seconds",
+      "early, if target foe dies"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 180,
+   "name": "Aura of Restoration",
+   "kind": "enchantment spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Aura of Restoration",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each time you cast a spell",
+     "if": [],
+     "do": "gain energy",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "value": "0...1",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Aura of Restoration",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "each time you cast a spell",
+     "if": [],
+     "do": "heal",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "value": "200...500",
+       "from": "scale",
+       "of": "the spell's Energy cost"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Aura of Restoration",
+     "note": "Notes: considers only the base cost of the spells, without modifiers such as Glyph of Lesser Energy or Quickening Zephyr. Number table: 1 Energy spell heals 2...5, 5 Energy 10...25, 10 Energy 20...50, 15 Energy 30...75, 25 Energy 50...125.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Aura of Restoration",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [
+    "HeroAI's record says IsOutOfCombat=true; the page's Hero Usage says heroes maintain this enchantment both in and out of combat."
+   ],
+   "ai_usage": [
+    "Heroes maintain this enchantment both in and out of combat."
+   ],
+   "versions": [
+    "a PvP version: the page has the field has-pvp: y (the PvP version is not described in the block)"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 181,
+   "name": "Ether Renewal",
+   "kind": "elite enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Ether Renewal",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each time you cast a spell",
+     "if": [],
+     "do": "gain energy",
+     "to": "you",
+     "amount": [
+      {
+       "part": "per each",
+       "value": "1...4",
+       "from": "scale",
+       "of": "enchantment on you"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Ether Renewal",
+     "note": "",
+     "uncertain": "The page says 'you gain 1...4 Energy and 5...20 Health for each enchantment on you'; read 'for each enchantment' as applying to both amounts."
+    },
+    {
+     "n": 3,
+     "when": "each time you cast a spell",
+     "if": [],
+     "do": "gain health",
+     "to": "you",
+     "amount": [
+      {
+       "part": "per each",
+       "value": "5...20",
+       "from": "bonus",
+       "of": "enchantment on you"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Ether Renewal",
+     "note": "Notes: the healing from Ether Renewal happens before the health loss from skills like Infuse Health and Illusion of Weakness.",
+     "uncertain": "The page says 'for each enchantment on you' once, after both amounts; read as applying to this one too."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Ether Renewal",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5...20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [
+    "The description says you gain 5...20 Health; the number table and the Notes call it Healing."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [
+    "a PvP version: the page has the field has-pvp: y (the PvP version is not described in the block)"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 182,
+   "name": "Conjure Flame",
+   "kind": "enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Conjure Flame",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Conjure Flame",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "your attacks' damage",
+       "by": [
+        {
+         "part": "base",
+         "value": "+5...20 fire damage",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [
+        "you are wielding a fire weapon"
+       ],
+       "note": "Notes: the damage ignores armor and is added on every hit, including skills dealing multiple attacks, scythe attacks and dual attacks; Greater Conflagration or Kindle Arrows negates the need for a fiery upgrade."
+      }
+     ],
+     "ends": [
+      "after 60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 183,
+   "name": "Inferno",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "30...135",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 184,
+   "name": "Fire Attunement",
+   "kind": "enchantment spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Fire Attunement",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "36...60 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each time you use Fire Magic",
+     "if": [],
+     "do": "gain energy",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "value": "1",
+       "from": "bonus",
+       "of": "energy"
+      },
+      {
+       "part": "percent",
+       "value": "30%",
+       "from": "scale",
+       "of": "base Energy cost of the skill"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Fire Attunement",
+     "note": "Notes: the amount of energy regained is rounded; for example, a 5 energy spell returns 3 energy instead of 2.5, and a 15 energy spell returns 6 instead of 5.5.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Fire Attunement",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "36...60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 36...60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [
+    "HeroAI's record says IsOutOfCombat=true; the page's Hero Usage says heroes maintain this spell both in and out of combat."
+   ],
+   "ai_usage": [
+    "Heroes will maintain this spell both in and out of combat."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 185,
+   "name": "Mind Burn",
+   "kind": "elite spell",
+   "costs": [
+    "5 Energy",
+    "5 Overcast"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe and adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...60",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "you have more Energy than target foe"
+     ],
+     "do": "deal fire damage",
+     "to": "target foe and adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...60 additional",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": 1,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [
+      "you have more Energy than target foe"
+     ],
+     "do": "apply condition: Burning",
+     "to": "target foe and adjacent foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...10 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 186,
+   "name": "Fireball",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "send projectile: ball of fire",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the projectile strikes",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe and nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "7...112",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "The page does not say 'if it hits'; read as when the ball strikes."
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "does not fail if the target dies during casting",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "bonus scale 1800/1800"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 187,
+   "name": "Meteor",
+   "kind": "spell",
+   "costs": [
+    "5 Energy",
+    "10 Overcast"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe and adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "7...112",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "knock down",
+     "to": "target foe and adjacent foes",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "does not fail if the target dies during casting",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 188,
+   "name": "Flame Burst",
+   "kind": "spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...120",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 189,
+   "name": "Rodgorts Invocation",
+   "kind": "spell",
+   "costs": [
+    "25 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe and nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...120",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "apply condition: Burning",
+     "to": "target foe and nearby foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...3 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "does not fail if the target dies during casting",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "There are two criteria governing hero usage of this spell.",
+    "Against single targets, heroes will only use Rodgort's if the foes health is below 25%.",
+    "Against grouped foes, heroes will use Rodgort's so long as at least two enemies are within nearby range of each other."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 190,
+   "name": "Mark of Rodgort",
+   "kind": "hex spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Mark of Rodgort",
+     "to": "target foe and nearby foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10...35 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "whenever this foe is struck for fire damage",
+     "if": [],
+     "do": "apply condition: Burning",
+     "to": "the hexed foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...4 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Mark of Rodgort",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Mark of Rodgort",
+     "kind": "hex",
+     "on": [
+      "target foe",
+      "nearby foes"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10...35 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 10...35 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 191,
+   "name": "Immolate",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "20...75",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: this skill is used by Ruby Djinn summoned via Summon Ruby Djinn.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "apply condition: Burning",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...3 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 192,
+   "name": "Meteor Shower",
+   "kind": "spell",
+   "costs": [
+    "25 Energy",
+    "10 Overcast"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Meteor Shower",
+     "to": "target foe's location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "9 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every 3 seconds",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "foes adjacent to that location",
+     "amount": [
+      {
+       "part": "base",
+       "value": "7...112",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Meteor Shower",
+     "note": "Notes: the first damage and knock-down event does not occur until 3 seconds after the spell has been cast.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "bonus",
+       "of": "interval"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "when": "every 3 seconds",
+     "if": [],
+     "do": "knock down",
+     "to": "foes adjacent to that location",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Meteor Shower",
+     "note": "Notes: if knock-down length is increased to 3 seconds (Earthbind or a Stonefist Insignia), foes are knocked down two or three times.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "bonus",
+       "of": "interval"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Meteor Shower",
+     "kind": "area",
+     "on": [
+      "target foe's location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "9 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 9 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Be wary of foes using this skill against your party, especially if it is composed of mostly henchmen and heroes, as they will all stand in approximately the range of the attack (unless you order them to move), devastating your party."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 193,
+   "name": "Phoenix",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "send projectile: Phoenix",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: the projectile's arc is much higher than similar spells like Fireball.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the projectile explodes on impact",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe and nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...60",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "the projectile explodes on impact",
+     "if": [
+      "you are Overcast",
+      "the ally is not a spirit"
+     ],
+     "do": "heal",
+     "to": "allies in the blast radius",
+     "amount": [
+      {
+       "part": "base",
+       "value": "20...80",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: the healing does not affect allied spirits.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "does not fail if the target dies during casting",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [
+    "an older version: the page says the functionality of this skill has changed since its introduction (the skill history is not in the block)"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 194,
+   "name": "Flare",
+   "kind": "spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "send projectile: flare",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the projectile hits",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "20...65",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "the projectile hits",
+     "if": [
+      "you are Overcast"
+     ],
+     "do": "change area: adjacent foes as well",
+     "to": "this spell",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": 2,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "bonus scale 1800/1800"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 195,
+   "name": "Lava Font",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Lava Font",
+     "to": "the location where this spell was cast",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every second",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "foes adjacent to that location",
+     "amount": [
+      {
+       "part": "base",
+       "value": "5...50",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Lava Font",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [
+      "you are Overcast"
+     ],
+     "do": "change area: nearby instead of adjacent",
+     "to": "this spell",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": 2,
+     "inside": null,
+     "note": "Notes: the area is determined when the spell is cast; becoming Overcast or losing Overcast while it is in effect does not change it.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Lava Font",
+     "kind": "area",
+     "on": [
+      "the location where this spell was cast"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "AI using Lava Font out of range",
+    "February 05, 2019 update; please verify changes to AI behavior."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 196,
+   "name": "Searing Heat",
+   "kind": "spell",
+   "costs": [
+    "15 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Searing Heat",
+     "to": "target foe's location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every second",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "foes near this location",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...40",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Searing Heat",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "when Searing Heat ends",
+     "if": [],
+     "do": "apply condition: Burning",
+     "to": "foes in the area of effect",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Searing Heat",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Searing Heat",
+     "kind": "area",
+     "on": [
+      "target foe's location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 197,
+   "name": "Fire Storm",
+   "kind": "spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Fire Storm",
+     "to": "target foe's location",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every second",
+     "if": [],
+     "do": "deal fire damage",
+     "to": "foes adjacent to that location",
+     "amount": [
+      {
+       "part": "base",
+       "value": "5...35",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Fire Storm",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Fire Storm",
+     "kind": "area",
+     "on": [
+      "target foe's location"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 10 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "bonus scale 33/33"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 198,
+   "name": "Glyph of Elemental Power",
+   "kind": "glyph",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Glyph of Elemental Power",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "25 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Glyph of Elemental Power",
+     "kind": "glyph",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "25 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [
+      {
+       "part": "base",
+       "value": "10 spells",
+       "from": "bonus"
+      }
+     ],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "attribute ranks: elemental attributes",
+       "by": [
+        {
+         "part": "base",
+         "value": "+2",
+         "from": "fixed"
+        }
+       ],
+       "applies_to": "spells",
+       "if": [],
+       "note": "Anomaly: elemental attributes are boosted for all purposes, as with Glyph of Energy; non-spell skills (Lightning Touch, Shock, Glyph of Immolation, Glyph of Swiftness) take the bonus and do not count as a use; any elemental attribute raised to at least 9 triggers the bonus armor from Prismatic Insignia."
+      }
+     ],
+     "ends": [
+      "after 25 seconds",
+      "after your next 10 spells"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [
+    "The description says the attributes are boosted for your next 10 spells; the anomaly note says they are boosted for all purposes, and non-spell skills take the bonus."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "While under the effect of this glyph, heroes will not use non-elemental spells."
+   ],
+   "versions": [
+    "an older version: the page says this skill has changed since its introduction (the skill history is not in the block)"
+   ],
+   "unused_client_amounts": [],
+   "unusual": "The page states an anomaly: the boost applies for all purposes, not only to the next 10 spells, and non-spell skills benefit without using a charge."
+  },
+  {
+   "id": 199,
+   "name": "Glyph of Energy",
+   "kind": "elite glyph",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Glyph of Energy",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Glyph of Energy",
+     "kind": "glyph",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [
+      {
+       "part": "base",
+       "value": "1...3 spells",
+       "from": "duration"
+      }
+     ],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "spells cause Overcast",
+       "by": [
+        {
+         "part": "base",
+         "value": "no",
+         "from": "fixed"
+        }
+       ],
+       "applies_to": "spells",
+       "if": [],
+       "note": "Notes: only the base overcast cost of spells is cancelled; Arcane Languor and Iron Mist still cause overcast on spells; Over the Limit still generates passive overcast; Equinox and Sheer Exhaustion will not cause overcast."
+      },
+      {
+       "change": "energy cost",
+       "by": [
+        {
+         "part": "base",
+         "value": "-10...25",
+         "from": "scale"
+        }
+       ],
+       "applies_to": "spells",
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "attribute ranks: elemental attributes",
+       "by": [
+        {
+         "part": "base",
+         "value": "+1...2",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": "Notes: non-spell elemental skills (Lightning Touch, Shock, Glyph of Immolation, Glyph of Swiftness) take the bonus and do not count as a use; any elemental attribute raised to at least 9 triggers the bonus armor from Prismatic Insignia."
+      }
+     ],
+     "ends": [
+      "after your next 1...3 spells",
+      "a cancelled spell still consumes one use"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes will only use expensive spells or spells that cause Overcast while under the effects of this glyph.",
+    "If using the skill at high Energy Storage, using such skills with a low recharge time (e.g. Lightning Hammer, Obsidian Flame, Rodgort's Invocation, and Vapor Blade) can help make full use of the big energy pool."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "The page says it has no duration and lasts indefinitely without an upkeep; the number of spells it affects (1...3) matches the client's duration amount."
+  },
+  {
+   "id": 200,
+   "name": "Glyph of Lesser Energy",
+   "kind": "glyph",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Glyph of Lesser Energy",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Glyph of Lesser Energy",
+     "kind": "glyph",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [
+      {
+       "part": "base",
+       "value": "2 spells",
+       "from": "bonus"
+      }
+     ],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "energy cost",
+       "by": [
+        {
+         "part": "base",
+         "value": "-10...18",
+         "from": "scale"
+        }
+       ],
+       "applies_to": "spells",
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 15 seconds",
+      "after your next 2 spells",
+      "a charge is used if the spell is cancelled or interrupted while being cast, but not if the spell fails because its target died during casting"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "While the Glyph is active, the AI prioritizes skill usage based on energy costs. Consequently, be careful in crafting hero skill bars that make use of this skill.",
+    "For example, Monks are more likely to cast Healing Seed (cost: 10) before Healing Light (cost: 5) on a near-death ally."
+   ],
+   "versions": [
+    "an older version: before March 6th, 2008, cancelled spells did not use up a charge"
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  }
+ ]
+}

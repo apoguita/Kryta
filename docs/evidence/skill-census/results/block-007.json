@@ -1,0 +1,413 @@
+{ "block": 7,
+  "skills": [
+    { "id": 241, "name": "Life Bond",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target other ally (upkeep -1); cannot self-target" },
+        { "term": "redirect_damage", "new": false, "detail": "half the damage target other ally takes from an attack is redirected to you" },
+        { "term": "change_damage_taken", "new": false, "detail": "the damage you receive this way is reduced by 3...30" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target other ally takes damage from an attack" } ],
+      "reads": [ "Protection Prayers rank", "damage of each attack on target" ],
+      "unusual": "Notes: \"The redirected damage is typeless\" and \"does not trigger Vengeful Weapon or Reversal of Damage\"; it does not reduce health sacrifice or health loss." },
+    { "id": 242, "name": "Balthazars Spirit",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "adrenaline_gain", "new": false, "detail": "target gains 2...5 adrenaline points (1/25th of a strike each)" },
+        { "term": "energy_gain", "new": false, "detail": "target gains 1 Energy" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_damage_taken", "new": false, "detail": "after target ally takes damage" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": "Notes: \"You will still gain energy even if you take a packet of 0 damage.\"" },
+    { "id": 243, "name": "Strength of Honor",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "target deals 5...25 more damage in melee; the bonus is armor-ignoring and dealt even without the weapon's required attribute rank" } ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "applies to melee damage" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_attack_hit", "new": false, "detail": "each melee hit of the target" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": null },
+    { "id": 244, "name": "Life Attunement",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "change_damage_dealt", "new": false, "detail": "target deals 30% less damage with attacks" },
+        { "term": "change_healing_received", "new": false, "detail": "target gains 14...50 more Health when healed (number table: Percentage 14...50); includes Divine Favor bonus, not life stealing" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_heal", "new": false, "detail": "when target is healed" } ],
+      "reads": [ "Protection Prayers rank", "amount of each heal" ],
+      "unusual": null },
+    { "id": 245, "name": "Protective Spirit",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5...23 seconds on target ally" },
+        { "term": "cap_damage_per_hit", "new": true, "detail": "target cannot lose more than 10% max Health due to damage from a single attack or spell (also signets and traps per Notes); life stealing and health loss not reduced" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "each single packet of damage" } ],
+      "reads": [ "Protection Prayers rank", "target's maximum Health", "size of each damage packet" ],
+      "unusual": "Notes: \"The concise description is more accurate than the verbose one: damage from signets and traps for example will also be reduced\"; Spirit Bond still triggers on the damage before Protective Spirit's reduction." },
+    { "id": 246, "name": "Divine Intervention",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10 seconds on target ally" },
+        { "term": "prevent_damage", "new": false, "detail": "the next damage that would be fatal is negated" },
+        { "term": "heal", "new": false, "detail": "that ally is healed for 26...240 Health" },
+        { "term": "end_effect", "new": false, "detail": "used up by the first fatal damage" } ],
+      "conditions": [
+        { "term": "damage_would_be_fatal", "new": true, "detail": "the incoming damage, degeneration, health loss or sacrifice would kill the target" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time target receives fatal damage" },
+        { "term": "on_damage_taken", "new": false, "detail": "fatal damage received" } ],
+      "reads": [ "Divine Favor rank", "target's current Health versus incoming damage" ],
+      "unusual": "Notes: \"The heal triggers from any damage, health degeneration, health loss, and health sacrifice that would otherwise kill you.\"" },
+    { "id": 247, "name": "Symbol of Wrath",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Symbol of Wrath created at target foe's location for 5 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "10...40 holy damage each second to adjacent foes" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target foe's initial location" } ],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "each second for 5 seconds" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": null },
+    { "id": 248, "name": "Retribution",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "reflect_damage", "new": false, "detail": "deals 33% of the attack damage back to the source as holy damage, maximum 5...20, rounded up to a minimum of 1; the attack damage is not reduced" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target takes attack damage (not indirect damage from Hundred Blades or Vow of Strength)" } ],
+      "reads": [ "Smiting Prayers rank", "attack damage taken after enchantment reductions" ],
+      "unusual": null },
+    { "id": 249, "name": "Holy Wrath",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10...30 seconds on target other ally; cannot self-target" },
+        { "term": "reflect_damage", "new": false, "detail": "deals 66% of the attack damage back to the source as holy damage, maximum 5...50" },
+        { "term": "end_effect", "new": false, "detail": "ends after dealing damage 1...10 time[s]" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "the next 1...10 time[s] target takes attack damage" },
+        { "term": "on_damage_taken", "new": false, "detail": "attack damage only, not indirect damage from Hundred Blades or Vow of Strength" } ],
+      "reads": [ "Smiting Prayers rank", "attack damage taken" ],
+      "unusual": null },
+    { "id": 250, "name": "Essence Bond",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 1 Energy" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "the damage taken is physical or elemental" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target ally takes physical or elemental damage; not if damage is prevented (Shielding Hands) but yes through Shield of Absorption" } ],
+      "reads": [ "type of damage taken" ],
+      "unusual": null },
+    { "id": 251, "name": "Scourge Healing",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "30 seconds on target foe" },
+        { "term": "deal_damage", "new": false, "detail": "the healer takes 15...80 holy damage, applied before the heal" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_heal", "new": false, "detail": "every time target foe is healed by a direct heal (not Divine Favor, life stealing, Divine Boon, regeneration)" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": "Notes: \"The damage from Scourge Healing is applied before the heal\", so a self-healer can kill himself; damage goes to the healer, not the hexed target." },
+    { "id": 252, "name": "Banish",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "20...65 holy damage to target foe; double damage to summoned creatures" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "double damage if target is a summoned creature (quadruple on minions since holy is doubled against undead)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Smiting Prayers rank", "whether target is summoned" ],
+      "unusual": null },
+    { "id": 253, "name": "Scourge Sacrifice",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "8...20 seconds on target foe and adjacent foes" },
+        { "term": "change_sacrifice_amount", "new": true, "detail": "hexed foes sacrifice twice the normal amount of life" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target are also hexed" } ],
+      "triggers": [
+        { "term": "on_health_sacrifice", "new": true, "detail": "every time the hexed foe sacrifices life" } ],
+      "reads": [ "Smiting Prayers rank", "normal sacrifice amount" ],
+      "unusual": null },
+    { "id": 254, "name": "Vigorous Spirit",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "30 seconds on target ally" },
+        { "term": "heal", "new": false, "detail": "that ally is healed for 5...20 Health" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_attack_made", "new": false, "detail": "each time target attacks (per attack, not per hit; triggers without a hit)" },
+        { "term": "on_spell_cast", "new": false, "detail": "each time target casts a spell" } ],
+      "reads": [ "Healing Prayers rank" ],
+      "unusual": null },
+    { "id": 255, "name": "Watchful Spirit",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "health_regeneration", "new": false, "detail": "+2 Health regeneration" },
+        { "term": "heal", "new": false, "detail": "healed for 30...180 Health when Watchful Spirit ends" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "regeneration while maintained" },
+        { "term": "on_effect_end", "new": false, "detail": "heal when the enchantment ends" } ],
+      "reads": [ "Divine Favor rank" ],
+      "unusual": null },
+    { "id": 256, "name": "Blessed Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on self" },
+        { "term": "extend_effect", "new": false, "detail": "Monk enchantments you cast last 10...35% longer (number table: % longer duration)" } ],
+      "conditions": [
+        { "term": "skill_kind", "new": true, "detail": "the skill being cast is of a stated kind - here a Monk enchantment" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_spell_cast", "new": false, "detail": "when you cast a Monk enchantment" } ],
+      "reads": [ "Divine Favor rank", "base duration of the cast enchantment" ],
+      "unusual": "Notes: stacks with an \"of Enchanting\" weapon modifier \"with the order depending on which effect was active on the character first\"; \"The duration is rounded after each effect.\"" },
+    { "id": 257, "name": "Aegis",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "6...15 seconds on all party members within earshot" },
+        { "term": "block_chance", "new": false, "detail": "50% chance to block attacks" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 258, "name": "Guardian",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "2...7 seconds on target ally" },
+        { "term": "block_chance", "new": false, "detail": "50% chance to block attacks" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 259, "name": "Shield of Deflection",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "3...10 seconds on target ally (elite)" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block attacks" },
+        { "term": "change_armor", "new": false, "detail": "+15...30 armor" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 260, "name": "Aura of Faith",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "3 seconds on target ally (elite)" },
+        { "term": "change_healing_received", "new": false, "detail": "gains 50...100% more Health when healed, including Divine Favor and Divine Boon" },
+        { "term": "change_damage_taken", "new": false, "detail": "takes 5...50% less damage" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "for 3 seconds" },
+        { "term": "on_heal", "new": false, "detail": "when target is healed" } ],
+      "reads": [ "Protection Prayers rank", "order in which Aura of Faith and Spirit Bond were cast" ],
+      "unusual": "Notes: \"Aura of Faith increases the Divine Favor healing of itself\"; with Spirit Bond the result depends on which was cast first (order of damage modifiers)." },
+    { "id": 261, "name": "Shield of Regeneration",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5...13 seconds on target ally (elite)" },
+        { "term": "health_regeneration", "new": false, "detail": "3...10 Health regeneration" },
+        { "term": "change_armor", "new": false, "detail": "+20...45 armor" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 262, "name": "Shield of Judgment",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8...20 seconds on target ally (elite)" },
+        { "term": "knock_down", "new": false, "detail": "anyone striking target ally with an attack is knocked down" },
+        { "term": "deal_damage", "new": false, "detail": "the striker suffers 5...50 holy damage" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_being_hit", "new": false, "detail": "whenever target ally is struck by an attack" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": "Notes: \"If this is cast on an ally that turns hostile, such as a minion, then any allies attacking the enemy will be knocked down but not take any damage.\"" },
+    { "id": 263, "name": "Protective Bond",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target ally" },
+        { "term": "cap_damage_per_hit", "new": true, "detail": "target cannot lose more than 5% max Health due to damage from a single attack or spell" },
+        { "term": "energy_loss", "new": false, "detail": "when it prevents damage, you lose 6...3 Energy, split between multiple maintainers (first caster takes the larger share on an odd split)" },
+        { "term": "end_effect", "new": false, "detail": "the spell ends if you cannot pay the Energy; if one maintainer runs out, all others stop maintaining" } ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "ends if you lack the Energy to lose" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_damage_taken", "new": false, "detail": "each time damage is reduced" } ],
+      "reads": [ "Protection Prayers rank (lowest rank among maintainers)", "target's maximum Health", "number of characters maintaining it on the target", "caster's Energy" ],
+      "unusual": "Notes: the Energy loss is split between all characters maintaining it on one target, the lowest Protection Prayers rank is used, and \"If more than one character is maintaining this enchantment and one character runs out of energy, all other characters stop maintaining the enchantment.\"" },
+    { "id": 264, "name": "Pacifism",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "4...8 seconds on target foe" },
+        { "term": "prevent_action", "new": false, "detail": "target foe cannot attack" },
+        { "term": "end_effect", "new": false, "detail": "ends if the target takes damage" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "the hex ends when target takes damage" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": "The number table says \"Duration = 8 at rank 0, 8 at rank 15\" while the description and the client record say 4...8 seconds." },
+    { "id": 265, "name": "Amity",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "4...12 seconds on foes adjacent to you (elite, untargeted)" },
+        { "term": "prevent_action", "new": false, "detail": "those foes cannot attack" },
+        { "term": "end_effect", "new": false, "detail": "for each foe, Amity ends on that foe if it takes damage" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to you" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "ends per foe when that foe takes damage" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 266, "name": "Peace and Harmony",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "target ally loses 0...9 condition[s] and hex[es] in total, alternating, starting with a condition" },
+        { "term": "remove_hex", "new": false, "detail": "hexes removed in alternation with conditions" },
+        { "term": "apply_enchantment", "new": false, "detail": "1...3 second[s] on target ally (elite)" },
+        { "term": "shorten_effect", "new": false, "detail": "conditions and hexes expire 90% faster on that ally" },
+        { "term": "disable_skill", "new": false, "detail": "all your Smiting Prayers are disabled for 20 seconds" } ],
+      "conditions": [
+        { "term": "target_has_condition", "new": false, "detail": "removes conditions present" },
+        { "term": "target_has_hex", "new": false, "detail": "removes hexes present" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "faster expiry for 1...3 second[s]" } ],
+      "reads": [ "Divine Favor rank", "conditions and hexes on target" ],
+      "unusual": "Notes: removal \"alternates removing conditions and hexes, starting with a condition\"; faster expiry makes hexes' end effects trigger earlier (and Fragility more often), unlike removal which does not trigger them." },
+    { "id": 267, "name": "Judges Insight",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8...20 seconds on target ally" },
+        { "term": "convert_damage_type", "new": false, "detail": "target ally's attacks deal holy damage (not armor ignoring)" },
+        { "term": "armor_penetration", "new": false, "detail": "+20% armor penetration, stacks with Strength and armor penetrating attacks" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "for 8...20 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "each attack of the target" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": null },
+    { "id": 268, "name": "Unyielding Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on self (elite)" },
+        { "term": "change_healing_done", "new": false, "detail": "your Monk spells heal for 15...60% more Health (not regeneration, Divine Favor or indirect enchantment healing)" },
+        { "term": "resurrect", "new": false, "detail": "when it ends, one random other party member is resurrected with full Health and Energy" },
+        { "term": "teleport", "new": false, "detail": "the resurrected member is teleported to your location (causes: Shadow Step)" },
+        { "term": "prevent_action", "new": false, "detail": "the resurrected member cannot activate skills with a cast time for 1 second" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "a dead party member within casting range" },
+        { "term": "random_chance", "new": false, "detail": "which dead party member is chosen is random" },
+        { "term": "skill_kind", "new": true, "detail": "the heal bonus applies only to Monk spells" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "healing bonus while maintained" },
+        { "term": "on_effect_end", "new": false, "detail": "resurrection when the enchantment ends, including when dismissed or when you die" } ],
+      "reads": [ "Divine Favor rank", "dead party members within casting range" ],
+      "unusual": "Notes: when dismissed it can resurrect even within Frozen Soil range; if you die while maintaining it another dead member resurrects at your corpse; on resign the enchantments end and resurrect players even after resigning." },
+    { "id": 269, "name": "Mark of Protection",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10 seconds on target ally (elite)" },
+        { "term": "convert_damage_to_healing", "new": true, "detail": "whenever target would take damage, it is healed for that amount instead, maximum 6...60" },
+        { "term": "disable_skill", "new": false, "detail": "all your Protection Prayers are disabled for 5 seconds" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target ally would take damage" } ],
+      "reads": [ "Protection Prayers rank", "incoming damage amount" ],
+      "unusual": null },
+    { "id": 270, "name": "Life Barrier",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment on target other ally (elite); cannot self-target" },
+        { "term": "change_damage_taken", "new": false, "detail": "damage dealt to target is reduced by 20...50% (number table: % Damage reduction)" },
+        { "term": "end_effect", "new": false, "detail": "Life Barrier ends if your Health is below 50% when that ally takes damage" } ],
+      "conditions": [
+        { "term": "health_below", "new": false, "detail": "the caster's Health below 50%" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "while you maintain this enchantment" },
+        { "term": "on_damage_taken", "new": false, "detail": "when target takes damage the caster's Health is checked" } ],
+      "reads": [ "Protection Prayers rank", "caster's Health percentage" ],
+      "unusual": null },
+    { "id": 271, "name": "Zealots Fire",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "60 seconds on self" },
+        { "term": "deal_damage", "new": false, "detail": "all foes adjacent to that ally are struck for 5...35 fire damage" },
+        { "term": "energy_loss", "new": false, "detail": "you lose 1 Energy each time" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the ally targeted" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "whenever you use a skill that targets an ally" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": null },
+    { "id": 272, "name": "Balthazars Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8 seconds on target ally" },
+        { "term": "deal_damage", "new": false, "detail": "foes adjacent to target ally take 10...30 holy damage each second" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target ally" } ],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "each second for 8 seconds" } ],
+      "reads": [ "Smiting Prayers rank" ],
+      "unusual": null },
+    { "id": 273, "name": "Spell Breaker",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5...17 seconds on target ally (elite)" },
+        { "term": "immunity", "new": false, "detail": "target ally cannot be the target of enemy spells" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for 5...17 seconds" } ],
+      "reads": [ "Divine Favor rank" ],
+      "unusual": "Notes: \"Only certain skills can remove this enchantment from a foe.\"" },
+    { "id": 274, "name": "Healing Seed",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10 seconds on target other ally; cannot self-target" },
+        { "term": "health_gain", "new": false, "detail": "that ally and all adjacent allies gain 3...30 Health" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies adjacent to the target" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target other ally takes damage" } ],
+      "reads": [ "Healing Prayers rank" ],
+      "unusual": "Notes: \"the only monk skill capable of healing spirits because it causes health gain and affects adjacent allies\" (health gain, not healing)." },
+    { "id": 275, "name": "Mend Condition",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "remove one condition (Poison, Disease, Blindness, Dazed, Bleeding, Crippled, Burning, Weakness, Cracked Armor, or Deep Wound) from target other ally; cannot self-target" },
+        { "term": "heal", "new": false, "detail": "if a condition is removed, healed for 5...70 Health" } ],
+      "conditions": [
+        { "term": "target_has_condition", "new": false, "detail": "heal only if a condition was removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 276, "name": "Restore Condition",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "remove all conditions from target other ally (elite); cannot self-target" },
+        { "term": "heal", "new": false, "detail": "healed for 10...70 Health for each condition removed" } ],
+      "conditions": [
+        { "term": "per_condition", "new": false, "detail": "heal per condition removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank", "number of conditions removed" ],
+      "unusual": null },
+    { "id": 277, "name": "Mend Ailment",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "remove one condition from target ally" },
+        { "term": "heal", "new": false, "detail": "healed for 5...70 Health for each remaining condition" } ],
+      "conditions": [
+        { "term": "per_condition", "new": false, "detail": "heal per condition remaining after removal" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Protection Prayers rank", "number of conditions remaining on target" ],
+      "unusual": null },
+    { "id": 278, "name": "Purge Conditions",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "remove all conditions (Poison, Disease, Blindness, Dazed, Bleeding, Crippled, Burning, Weakness, Cracked Armor, and Deep Wound) from target ally" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+    { "id": 279, "name": "Divine Healing",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heals you and party members within earshot for 15...60; only the caster receives Divine Favor bonus" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Divine Favor rank" ],
+      "unusual": null },
+    { "id": 280, "name": "Heal Area",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heals yourself and all adjacent creatures, allies and foes, for 30...180; only the caster gets Divine Favor bonus; spirits are immune" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "adjacent creatures, allies and foes alike" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Healing Prayers rank" ],
+      "unusual": "Concise: \"Heals you and adjacent allies and foes\" - an area heal that also heals foes." }
+  ] }

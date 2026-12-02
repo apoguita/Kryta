@@ -1,0 +1,509 @@
+{ "block": 6,
+  "skills": [
+    { "id": 201, "name": "Glyph of Concentration",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "Glyph for 15 seconds, affects your next 1 spell" },
+        { "term": "immunity", "new": false, "detail": "next 1 spell cannot be interrupted" },
+        { "term": "immunity", "new": false, "detail": "next 1 spell ignores the effects of being Dazed" } ],
+      "conditions": [
+        { "term": "used_skill_matches", "new": true, "detail": "only the next spell is affected" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 spell within 15 seconds" } ],
+      "reads": [],
+      "unusual": "Notes: the glyph does not prevent skills that disable the affected spell, e.g. Power Block." },
+
+    { "id": 202, "name": "Glyph of Sacrifice",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "Glyph for 15 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "next spell casts instantly" },
+        { "term": "change_recharge", "new": false, "detail": "that spell takes an additional 30 seconds to recharge" },
+        { "term": "end_effect", "new": false, "detail": "ends prematurely if you use a non-spell skill" } ],
+      "conditions": [
+        { "term": "used_skill_matches", "new": true, "detail": "applies to a spell; a non-spell skill ends it" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 spell within 15 seconds" },
+        { "term": "on_skill_use", "new": false, "detail": "using a non-spell skill ends the glyph" } ],
+      "reads": [ "type of the next skill used" ],
+      "unusual": null },
+
+    { "id": 203, "name": "Glyph of Renewal",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "Elite Glyph for 15 seconds" },
+        { "term": "recharge_skill", "new": false, "detail": "your next spell instantly recharges" } ],
+      "conditions": [
+        { "term": "used_skill_matches", "new": true, "detail": "only the next spell" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 spell within 15 seconds" } ],
+      "reads": [],
+      "unusual": "Notes: the instant recharge overrides the effects of Diversion and Auspicious Incantation, and occurs even if the spell is interrupted." },
+
+    { "id": 204, "name": "Rust",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...85 cold damage to target and adjacent foes" },
+        { "term": "apply_hex", "new": false, "detail": "5...20 seconds on target and adjacent foes" },
+        { "term": "change_activation_time", "new": false, "detail": "hexed foes take twice as long to activate signets" },
+        { "term": "interrupt", "new": false, "detail": "if Overcast, struck foes have their signets interrupted" },
+        { "term": "disable_skill", "new": false, "detail": "if Overcast, the interrupted signet is disabled for 1...10 second[s]" } ],
+      "conditions": [
+        { "term": "overcast_state", "new": false, "detail": "interrupt and disable only if you are Overcast" },
+        { "term": "target_is_casting", "new": false, "detail": "Notes: disables a single signet only if the target is casting a signet when struck" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether caster is Overcast", "whether target is using a signet" ],
+      "unusual": "Notes: Rust disables the signet even if the target is under an effect that prevents interruption, and does not fail if the target dies before casting completes." },
+
+    { "id": 205, "name": "Lightning Surge",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite hex lasting 3 seconds" },
+        { "term": "knock_down", "new": false, "detail": "after 3 seconds target is knocked down" },
+        { "term": "deal_damage", "new": false, "detail": "14...100 lightning damage after 3 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 5...20 seconds after 3 seconds" },
+        { "term": "armor_penetration", "new": false, "detail": "25% armor penetration" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "end effect after 3 seconds" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": "Notes: Cracked Armor is applied before the damage is dealt; primary PvP-only Elementalists can use it even if not unlocked." },
+
+    { "id": 206, "name": "Armor of Frost",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "10...34 seconds on self" },
+        { "term": "change_armor", "new": false, "detail": "+40 armor against physical damage" },
+        { "term": "change_attribute", "new": false, "detail": "+1 Water Magic" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "armor applies only against physical damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 207, "name": "Conjure Frost",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "60 seconds on self" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "attacks strike for an additional 5...20 cold damage; Notes: armor-ignoring, added on every hit including multiple, scythe and dual attacks" } ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "only if wielding a cold weapon" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "each hit" } ],
+      "reads": [ "Water Magic rank", "weapon damage type" ],
+      "unusual": null },
+
+    { "id": 208, "name": "Water Attunement",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "36...60 seconds, attuned to Water" },
+        { "term": "energy_gain", "new": false, "detail": "1 Energy plus 30% of the base Energy cost of the skill; Notes: rounded (5 returns 3, 15 returns 6)" } ],
+      "conditions": [
+        { "term": "used_skill_matches", "new": true, "detail": "each time you use Water Magic" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "each time you use a Water Magic skill" } ],
+      "reads": [ "Water Magic rank", "base Energy cost of the skill used" ],
+      "unusual": null },
+
+    { "id": 209, "name": "Mind Freeze",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite hex" },
+        { "term": "deal_damage", "new": false, "detail": "10...60 cold damage" },
+        { "term": "deal_damage", "new": false, "detail": "additional 10...60 cold damage if you have more Energy" },
+        { "term": "change_movement_speed", "new": false, "detail": "90% slower for 1...5 second[s] if you have more Energy" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [
+        { "term": "compared_to_caster", "new": false, "detail": "if you have more Energy than target foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "caster Energy", "target Energy" ],
+      "unusual": null },
+
+    { "id": 210, "name": "Ice Prison",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "8...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target moves 66% slower" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 211, "name": "Ice Spikes",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "20...80 cold damage to target and adjacent foes" },
+        { "term": "apply_hex", "new": false, "detail": "2...6 seconds on target and adjacent foes" },
+        { "term": "change_movement_speed", "new": false, "detail": "66% slower" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 212, "name": "Frozen Burst",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...85 cold damage to all nearby foes" },
+        { "term": "apply_hex", "new": false, "detail": "3...8 seconds on foes near you" },
+        { "term": "change_movement_speed", "new": false, "detail": "66% slower" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes nearby the caster (pbaoe self)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 213, "name": "Shard Storm",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "ice shard" },
+        { "term": "deal_damage", "new": false, "detail": "10...85 cold damage if it hits" },
+        { "term": "apply_hex", "new": false, "detail": "2...6 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "66% slower" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "effects only if the projectile hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": "Trivia: the only player skill that is both a projectile spell and a hex spell." },
+
+    { "id": 214, "name": "Ice Spear",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Ice Spear" },
+        { "term": "deal_damage", "new": false, "detail": "10...60 cold damage if it hits" },
+        { "term": "health_regeneration", "new": false, "detail": "you gain 1...4 Health regeneration for 5 seconds if Overcast" },
+        { "term": "apply_enchantment", "new": false, "detail": "wiki type Enchantment Spell" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "damage only if it hits" },
+        { "term": "overcast_state", "new": false, "detail": "regeneration only if Overcast" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether caster is Overcast" ],
+      "unusual": "An Enchantment Spell whose main effect is a damaging projectile against a foe." },
+
+    { "id": 215, "name": "Maelstrom",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Maelstrom at target foe's location for 10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "10...25 cold damage each second to foes adjacent to that area" },
+        { "term": "interrupt", "new": false, "detail": "interrupts spell-casting when it hits" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "interrupts spell-casting" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target's initial location" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "each second for 10 seconds" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 216, "name": "Iron Mist",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8...15 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+15 armor" },
+        { "term": "change_activation_time", "new": false, "detail": "Air Magic spells that target a foe activate 33% faster" },
+        { "term": "change_recharge", "new": false, "detail": "those spells recharge 33% faster" },
+        { "term": "cause_overcast", "new": false, "detail": "Overcast by 2 points; Notes: caused by casting a spell, applied in time to trigger that spell's additional effects" } ],
+      "conditions": [
+        { "term": "used_skill_matches", "new": true, "detail": "Air Magic spells that target a foe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "each qualifying Air Magic spell" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": "Notes: the overcast is not increased by Equinox and not prevented by Glyph of Energy, and is applied in time to trigger the cast spell's own Overcast effects." },
+
+    { "id": 217, "name": "Crystal Wave",
+      "actions": [
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "10...70 damage to foes adjacent to you" },
+        { "term": "remove_condition", "new": false, "detail": "those foes lose all conditions" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "5...15 damage for each condition removed; Notes: not a separate packet of damage" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to you" },
+        { "term": "per_condition", "new": false, "detail": "per condition removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank", "number of conditions on each foe" ],
+      "unusual": "Removes conditions from foes (a benefit to them) as part of a damage spell; the per-condition damage is folded into one damage packet." },
+
+    { "id": 218, "name": "Obsidian Flesh",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite, 8...20 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+20 armor" },
+        { "term": "immunity", "new": false, "detail": "cannot be the target of enemy spells" },
+        { "term": "prevent_action", "new": false, "detail": "cannot attack" },
+        { "term": "energy_degeneration", "new": false, "detail": "-2 energy degeneration" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": "Notes: still removable by non-targeted and non-spell enchantment removal such as Signet of Disenchantment and Winds of Disenchantment." },
+
+    { "id": 219, "name": "Obsidian Flame",
+      "actions": [
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "22...112 damage; ignores armor" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": null },
+
+    { "id": 220, "name": "Blinding Flash",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "Blinded for 3...8 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": "Notes: AI uses it only on foes wielding a martial weapon in Normal mode, and only on martial-primary foes with a martial weapon in Hard mode." },
+
+    { "id": 221, "name": "Conjure Lightning",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "60 seconds on self" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "additional 5...20 lightning damage; Notes: armor-ignoring, added on every hit" } ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "only if wielding a lightning weapon" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "each hit" } ],
+      "reads": [ "Air Magic rank", "weapon damage type" ],
+      "unusual": null },
+
+    { "id": 222, "name": "Lightning Strike",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...60 lightning damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" },
+        { "term": "apply_hex", "new": false, "detail": "Lightning Strike hex for 3 seconds if Overcast" },
+        { "term": "deal_damage", "new": false, "detail": "when the hex ends, 20...40 lightning damage" } ],
+      "conditions": [
+        { "term": "overcast_state", "new": false, "detail": "hex applied only if Overcast" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "when this hex ends" } ],
+      "reads": [ "Air Magic rank", "whether caster is Overcast" ],
+      "unusual": "A Hex Spell that only applies its hex when the caster is Overcast." },
+
+    { "id": 223, "name": "Chain Lightning",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...85 lightning damage to target and up to two other foes near target" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes near your target" },
+        { "term": "limited_target_count", "new": true, "detail": "at most two additional foes" },
+        { "term": "position_relative", "new": false, "detail": "Notes: struck targets are roughly in a straight line" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank", "positions of foes near target" ],
+      "unusual": "Notes: the struck foes are in roughly a straight line, so the third may be farther than nearby from the initial target and closer foes may be skipped." },
+
+    { "id": 224, "name": "Enervating Charge",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "25...50 lightning damage" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness for 5...20 seconds; Notes: applied after damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": null },
+
+    { "id": 225, "name": "Air Attunement",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "36...60 seconds, attuned to Air" },
+        { "term": "energy_gain", "new": false, "detail": "1 Energy plus 30% of the base Energy cost; Notes: rounded (5 returns 3, 15 returns 6)" } ],
+      "conditions": [
+        { "term": "used_skill_matches", "new": true, "detail": "whenever you use Air Magic" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "whenever you use an Air Magic skill" } ],
+      "reads": [ "Air Magic rank", "base Energy cost of the skill used" ],
+      "unusual": null },
+
+    { "id": 226, "name": "Mind Shock",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...50 lightning damage" },
+        { "term": "deal_damage", "new": false, "detail": "10...50 more lightning damage if you have more Energy" },
+        { "term": "knock_down", "new": false, "detail": "if you have more Energy than target" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [
+        { "term": "compared_to_caster", "new": false, "detail": "if you have more Energy than target foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank", "caster Energy", "target Energy" ],
+      "unusual": null },
+
+    { "id": 227, "name": "Glimmering Mark",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite, 10 seconds on target and adjacent foes" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "5...25 damage each second" },
+        { "term": "apply_condition", "new": false, "detail": "foes using attack skills are Blinded for 3 seconds; Notes: applied before the attack skill hits" },
+        { "term": "end_effect", "new": false, "detail": "hex ends if you use a skill that targets this foe" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "foe is activating an attack skill when the damage pulse occurs" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "each second" },
+        { "term": "on_skill_use", "new": false, "detail": "caster uses a skill that directly targets this foe" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": "The hex ends if its own caster uses a skill directly targeting the foe (area effects do not count); Blindness is applied only if an attack skill is being activated at the moment of a damage pulse." },
+
+    { "id": 228, "name": "Thunderclap",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...50 lightning damage to target and all nearby foes" },
+        { "term": "interrupt", "new": false, "detail": "struck foes are interrupted" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor and Weakness for 5...20 seconds; Notes: applied after damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes nearby target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": "Notes: this skill can only be captured from Mursaat." },
+
+    { "id": 229, "name": "Lightning Orb",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Lightning Orb" },
+        { "term": "deal_damage", "new": false, "detail": "10...100 lightning damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": null },
+
+    { "id": 230, "name": "Lightning Javelin",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Lightning Javelin; Notes: same as a staff attack, high arc like a flatbow" },
+        { "term": "deal_damage", "new": false, "detail": "15...50 lightning damage if it hits, to all foes between you and your target" },
+        { "term": "interrupt", "new": false, "detail": "interrupts attacking foes" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "damage if it hits; a far miss deals no damage to the target" },
+        { "term": "target_is_attacking", "new": false, "detail": "interrupt only if attacking" },
+        { "term": "position_relative", "new": false, "detail": "foes between you and target, adjacent to the flight path or target, respecting facing" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank", "positions of foes along the flight path" ],
+      "unusual": "Notes: one of only two skills with a line-shaped area of effect along the projectile's flight path; other foes in the area are struck even when the target is out of line of sight." },
+
+    { "id": 231, "name": "Shock",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "touched foe is knocked down; Notes: occurs at Air Magic 0" },
+        { "term": "deal_damage", "new": false, "detail": "10...60 lightning damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" },
+        { "term": "unblockable", "new": false, "detail": "Notes: cannot be blocked; usable while blinded" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": "Notes: a touch skill, not a spell, so it does not count toward Glyph of Elemental Power or Glyph of Energy spell counts but still gets the stat boost." },
+
+    { "id": 232, "name": "Lightning Touch",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...60 lightning damage to touched foe and all adjacent foes" },
+        { "term": "apply_condition", "new": false, "detail": "Blinded for 1...4 second[s]" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 1...10 second[s]; Notes: applied after damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25%" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to touched foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": null },
+
+    { "id": 233, "name": "Swirling Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "3...7 second[s] on self" },
+        { "term": "health_regeneration", "new": false, "detail": "1...6 Health regeneration" },
+        { "term": "block_chance", "new": false, "detail": "50% chance to block projectiles" },
+        { "term": "apply_enchantment", "new": false, "detail": "if Overcast when cast, all party members in earshot are also enchanted" } ],
+      "conditions": [
+        { "term": "incoming_is_projectile", "new": true, "detail": "block applies only to projectiles" },
+        { "term": "overcast_state", "new": false, "detail": "party enchanted only if Overcast when cast" },
+        { "term": "allies_in_range", "new": false, "detail": "party members in earshot" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether caster is Overcast" ],
+      "unusual": null },
+
+    { "id": 234, "name": "Deep Freeze",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...85 cold damage to all foes in the area at target's location" },
+        { "term": "apply_hex", "new": false, "detail": "10 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "66% slower" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes in the area of target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 235, "name": "Blurred Vision",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "4...10 seconds on target and adjacent foes" },
+        { "term": "miss_chance", "new": false, "detail": "50% chance to miss with attacks" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 236, "name": "Mist Form",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite, 10...45 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "33% less damage from foes under Water Magic hexes" },
+        { "term": "heal", "new": false, "detail": "all non-spirit allies in earshot healed for 50...250% of the Energy cost of the spell; Notes: base cost before modifiers, rounded down" } ],
+      "conditions": [
+        { "term": "attacker_has_hex", "new": true, "detail": "reduction only against damage from foes under a Water Magic hex" },
+        { "term": "used_skill_matches", "new": true, "detail": "whenever you cast an elemental spell" },
+        { "term": "allies_in_range", "new": false, "detail": "allies in earshot" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit allies" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "damage reduction" },
+        { "term": "on_spell_cast", "new": false, "detail": "elemental spell cast" } ],
+      "reads": [ "Water Magic rank", "base Energy cost of the spell cast", "hexes on the damage source" ],
+      "unusual": "Damage reduction depends on a hex being on the attacking foe; the heal scales from the base Energy cost of each elemental spell, rounded down." },
+
+    { "id": 237, "name": "Water Trident",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "fast-moving Water Trident; 2 additional projectiles at adjacent foes" },
+        { "term": "deal_damage", "new": false, "detail": "10...90 cold damage if it hits" },
+        { "term": "knock_down", "new": false, "detail": "if it hits a moving foe" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "if it hits" },
+        { "term": "target_is_moving", "new": false, "detail": "knockdown only on moving foe" },
+        { "term": "limited_target_count", "new": true, "detail": "up to 2 adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether foe is moving" ],
+      "unusual": null },
+
+    { "id": 238, "name": "Armor of Mist",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8...20 seconds on self" },
+        { "term": "change_armor", "new": false, "detail": "10...40 armor" },
+        { "term": "change_movement_speed", "new": false, "detail": "33% faster" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": null },
+
+    { "id": 239, "name": "Ward Against Harm",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Elite ward at this location for 5...15 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "1...3 health regeneration for non-spirit allies in the area" },
+        { "term": "change_armor", "new": false, "detail": "12...24 armor, plus an additional 12...24 armor against elemental damage" },
+        { "term": "disable_skill", "new": false, "detail": "this spell is disabled for 20 seconds" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies in the ward area" },
+        { "term": "target_creature_kind", "new": false, "detail": "spirits are unaffected" },
+        { "term": "damage_type_is", "new": true, "detail": "extra armor only against elemental damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_enter_area", "new": false, "detail": "allies within the ward" } ],
+      "reads": [ "Water Magic rank" ],
+      "unusual": "Notes: the ward actually grants 12...24 armor against non-elemental damage and 24...48 against elemental damage, which matters for the armor cap; the AI cannot detect a ward." },
+
+    { "id": 240, "name": "Smite",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...55 Holy damage" },
+        { "term": "deal_damage", "new": false, "detail": "additional 10...35 Holy damage if target is attacking" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "bonus damage if attacking" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Smiting Prayers rank", "whether target is attacking" ],
+      "unusual": null }
+  ] }

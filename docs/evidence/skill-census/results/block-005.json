@@ -1,0 +1,441 @@
+{ "block": 5,
+  "skills": [
+    { "id": 161, "name": "Lightning Storm",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Lightning Storm invoked at target foe's location for 10 seconds (client area radius 240)" },
+        { "term": "deal_damage", "new": false, "detail": "one foe in the area struck for 14...73 lightning damage each second (number table and client scale give 14 at rank 0, 88 at rank 15)" },
+        { "term": "interrupt", "new": false, "detail": "the struck foe is interrupted" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "only one foe in the area is hit per second" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "each second for the next 10 seconds" } ],
+      "reads": [ "Air Magic rank", "foes in the area" ],
+      "unusual": "The description says 14...73 lightning damage, but the number table and client scale give 14 at rank 0 and 88 at rank 15." },
+
+    { "id": 162, "name": "Gale",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "knock down target foe for 2 seconds (client duration 3/3)" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "50% failure chance" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "failure chance applies with Air Magic 4 or less" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": null },
+
+    { "id": 163, "name": "Whirlwind",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "all adjacent foes take 15...75 cold damage" },
+        { "term": "knock_down", "new": false, "detail": "attacking foes struck are knocked down" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "only attacking foes are knocked down; Notes: they do not have to be attacking the user" },
+        { "term": "overcast_state", "new": false, "detail": "if you are Overcast, strikes nearby instead of adjacent" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank", "whether caster is Overcast", "whether each foe is attacking" ],
+      "unusual": null },
+
+    { "id": 164, "name": "Elemental Attunement",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 25...60 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "+1...2 to Air, Fire, Water and Earth Magic" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1 Energy plus 50% of the base Energy cost of the skill; rounded (Notes: a 5 energy spell returns 1+3=4)" } ],
+      "conditions": [
+        { "term": "skill_is_of_attribute", "new": true, "detail": "the skill used must be of Air, Fire, Water or Earth Magic" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "each time you use magic associated with any of these elements" },
+        { "term": "while_active", "new": false, "detail": "attribute increase lasts for the enchantment" } ],
+      "reads": [ "Energy Storage rank", "base Energy cost of the skill used", "attribute of the skill used" ],
+      "unusual": null },
+
+    { "id": 165, "name": "Armor of Earth",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 30 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+24...60 armor" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 50...14% slower" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": null },
+
+    { "id": 166, "name": "Kinetic Armor",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 12 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+20...80 armor" },
+        { "term": "extend_effect", "new": false, "detail": "Kinetic Armor is renewed for 12 seconds whenever you cast a spell; Notes: duration affected by enchantment modifiers at the time it is renewed" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "whenever you cast a spell, renewal" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank", "enchantment duration modifiers at renewal" ],
+      "unusual": null },
+
+    { "id": 167, "name": "Eruption",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Eruption at target foe's location for 5 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "foes near the location struck for 10...40 earth damage each second" },
+        { "term": "apply_condition", "new": false, "detail": "Blinded for 10 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near the target's initial location" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "periodic", "new": false, "detail": "each second for 5 seconds" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": null },
+
+    { "id": 168, "name": "Magnetic Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 1...8 second[s]; on party members in earshot as well if Overcast" },
+        { "term": "block_chance", "new": false, "detail": "block the next attack against you" },
+        { "term": "deal_damage", "new": false, "detail": "deal 10...50 damage to your attacker; Notes: a set amount on blocking, not reflected damage" } ],
+      "conditions": [ { "term": "overcast_state", "new": false, "detail": "if you are Overcast, all party members in earshot are also enchanted" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "the next attack against you" },
+        { "term": "on_block", "new": false, "detail": "damage dealt upon blocking" } ],
+      "reads": [ "Earth Magic rank", "whether caster is Overcast" ],
+      "unusual": "Notes: 'Contrary to the concise description, this skill does not reflect damage but instead deals a set amount to your attacker upon blocking an attack.'" },
+
+    { "id": 169, "name": "Earth Attunement",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 36...60 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1 Energy plus 30% of the base Energy cost; rounded (5 energy returns 3, 15 returns 6)" } ],
+      "conditions": [ { "term": "skill_is_of_attribute", "new": true, "detail": "the skill used must be Earth Magic" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_skill_use", "new": false, "detail": "each time you use Earth Magic" } ],
+      "reads": [ "Earth Magic rank (duration)", "base Energy cost of the skill used" ],
+      "unusual": null },
+
+    { "id": 170, "name": "Earthquake",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "all foes near target foe's location knocked down" },
+        { "term": "deal_damage", "new": false, "detail": "26...100 earth damage" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near the target's location" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": null },
+
+    { "id": 171, "name": "Stoning",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "send out a large stone" },
+        { "term": "deal_damage", "new": false, "detail": "45...105 earth damage if it hits" },
+        { "term": "knock_down", "new": false, "detail": "if the target is suffering from Weakness" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "the projectile must hit the target for the effect" },
+        { "term": "target_has_condition", "new": false, "detail": "Weakness, for knock-down" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank", "target Weakness" ],
+      "unusual": null },
+
+    { "id": 172, "name": "Stone Daggers",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "two Stone Daggers" },
+        { "term": "deal_damage", "new": false, "detail": "each strikes for 8...33 earth damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "if Overcast, each projectile inflicts Bleeding for 1...5 second[s]" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "each dagger must hit" },
+        { "term": "overcast_state", "new": false, "detail": "Bleeding only if you are Overcast" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank", "whether caster is Overcast" ],
+      "unusual": null },
+
+    { "id": 173, "name": "Grasping Earth",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "all nearby foes hexed for 5...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 50% slower" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near you" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": null },
+
+    { "id": 174, "name": "Aftershock",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "nearby foes struck for 15...85 earth damage" },
+        { "term": "deal_damage", "new": false, "detail": "knocked down foes struck for 15...85 additional earth damage" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "for the additional damage" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank", "whether each foe is knocked down" ],
+      "unusual": null },
+
+    { "id": 175, "name": "Ward Against Elements",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "ward at your current location for 8...20 seconds (client area radius 312)" },
+        { "term": "change_armor", "new": false, "detail": "non-spirit allies in the area gain +24 armor against elemental damage" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "allies must be in the ward's area" },
+        { "term": "target_creature_kind", "new": false, "detail": "spirits are unaffected" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank", "damage type of incoming damage" ],
+      "unusual": null },
+
+    { "id": 176, "name": "Ward Against Melee",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "ward at your current location for 5...20 seconds" },
+        { "term": "block_chance", "new": false, "detail": "non-spirit allies in the area have 50% chance to block melee attacks" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "allies in the ward's area" },
+        { "term": "target_creature_kind", "new": false, "detail": "allied spirits not affected" },
+        { "term": "random_chance", "new": false, "detail": "50% block" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_being_attacked", "new": false, "detail": "melee attacks only" } ],
+      "reads": [ "Earth Magic rank", "whether the attack is melee" ],
+      "unusual": null },
+
+    { "id": 177, "name": "Ward Against Foes",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "ward at your current location for 8...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "non-spirit foes in the area move 50% slower" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "foes in the ward's area" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit foes only" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Earth Magic rank" ],
+      "unusual": null },
+
+    { "id": 178, "name": "Ether Prodigy",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "lose all enchantments (on self)" },
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 8...20 seconds" },
+        { "term": "energy_regeneration", "new": false, "detail": "+6 Energy regeneration" },
+        { "term": "health_loss", "new": false, "detail": "when it ends, lose 2 Health for each point of Energy you have" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "energy regeneration" },
+        { "term": "on_effect_end", "new": false, "detail": "health loss when Ether Prodigy ends" } ],
+      "reads": [ "Energy Storage rank", "current Energy at end" ],
+      "unusual": "Notes: re-applying it while active removes all enchantments 'including this one, thereby triggering the health loss'. The number table lists 'Energy gained = 10...40' and 'Energy gain/second 0.17...1.17' that the description does not state." },
+
+    { "id": 179, "name": "Incendiary Bonds",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "on target foe for 3 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "target and nearby foes struck for 20...80 fire damage at end" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...3 second[s]" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near the target" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "after 3 seconds" },
+        { "term": "on_death_foe", "new": false, "detail": "activates early if target foe dies" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 180, "name": "Aura of Restoration",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 60 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "gain 0...1 Energy each time you cast a spell" },
+        { "term": "heal", "new": false, "detail": "healed for 200...500% of the spell's Energy cost; Notes: base cost only, without modifiers" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_spell_cast", "new": false, "detail": "each time you cast a spell" } ],
+      "reads": [ "Energy Storage rank", "base Energy cost of the spell cast" ],
+      "unusual": null },
+
+    { "id": 181, "name": "Ether Renewal",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 5...20 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "1...4 Energy for each enchantment on you" },
+        { "term": "heal", "new": false, "detail": "5...20 Health for each enchantment on you; Notes: happens before health loss from skills like Infuse Health" } ],
+      "conditions": [ { "term": "per_enchantment", "new": false, "detail": "for each enchantment on you" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_spell_cast", "new": false, "detail": "each time you cast a spell" } ],
+      "reads": [ "Energy Storage rank", "number of enchantments on you" ],
+      "unusual": null },
+
+    { "id": 182, "name": "Conjure Flame",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 60 seconds" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "attacks strike for an additional 5...20 fire damage; Notes: armor-ignoring, added on every hit including multi-hit, scythe and dual attacks" } ],
+      "conditions": [ { "term": "weapon_equipped", "new": false, "detail": "must be wielding a fire weapon (weapon deals fire damage)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_attack_hit", "new": false, "detail": "each hit" } ],
+      "reads": [ "Fire Magic rank", "weapon damage type" ],
+      "unusual": null },
+
+    { "id": 183, "name": "Inferno",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "all adjacent foes struck for 30...135 fire damage" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 184, "name": "Fire Attunement",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 36...60 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1 Energy plus 30% of the base Energy cost; rounded (5 returns 3, 15 returns 6)" } ],
+      "conditions": [ { "term": "skill_is_of_attribute", "new": true, "detail": "the skill used must be Fire Magic" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_skill_use", "new": false, "detail": "each time you use Fire Magic" } ],
+      "reads": [ "Fire Magic rank (duration)", "base Energy cost of the skill used" ],
+      "unusual": null },
+
+    { "id": 185, "name": "Mind Burn",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target and adjacent foes take 15...60 fire damage" },
+        { "term": "deal_damage", "new": false, "detail": "additional 15...60 fire damage if you have more Energy than target" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...10 second[s] under the same energy condition" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [
+        { "term": "compared_to_caster", "new": false, "detail": "caster has more Energy than target foe" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank", "caster Energy", "target Energy" ],
+      "unusual": null },
+
+    { "id": 186, "name": "Fireball",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "ball of fire" },
+        { "term": "deal_damage", "new": false, "detail": "target and nearby foes struck for 7...112 fire damage" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near the target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 187, "name": "Meteor",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target and adjacent foes struck for 7...112 fire damage" },
+        { "term": "knock_down", "new": false, "detail": "target and adjacent foes knocked down" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 188, "name": "Flame Burst",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "all nearby foes struck for 15...120 fire damage" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near you" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 189, "name": "Rodgorts Invocation",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target and nearby foes struck for 15...120 fire damage" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...3 second[s]" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 190, "name": "Mark of Rodgort",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "target and nearby foes hexed for 10...35 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...4 second[s] whenever the hexed foe is struck for fire damage" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "the damage taken must be fire damage" },
+        { "term": "foes_in_range", "new": false, "detail": "foes near target" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever each hexed foe is struck for fire damage" } ],
+      "reads": [ "Fire Magic rank", "damage type taken" ],
+      "unusual": null },
+
+    { "id": 191, "name": "Immolate",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "20...75 fire damage" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...3 second[s]" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 192, "name": "Meteor Shower",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Meteor Shower at target foe's location for 9 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "foes adjacent to that location struck for 7...112 fire damage every 3 seconds" },
+        { "term": "knock_down", "new": false, "detail": "knocked down every 3 seconds" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 10" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the location" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "every 3 seconds; Notes: first damage and knock-down 3 seconds after cast" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": "Notes: 'the first damage and knock down event does not occur until 3 seconds after the spell has been cast' despite immediate visuals." },
+
+    { "id": 193, "name": "Phoenix",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "fiery Phoenix flies from your location to target, exploding on impact (high arc)" },
+        { "term": "deal_damage", "new": false, "detail": "target and nearby foes struck for 10...60 fire damage" },
+        { "term": "heal", "new": false, "detail": "if Overcast, allies in the blast radius healed for 20...80; Notes: not allied spirits" } ],
+      "conditions": [
+        { "term": "overcast_state", "new": false, "detail": "healing only if you are Overcast" },
+        { "term": "allies_in_range", "new": false, "detail": "allies in the blast radius" },
+        { "term": "target_creature_kind", "new": false, "detail": "healing does not affect allied spirits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank", "whether caster is Overcast" ],
+      "unusual": null },
+
+    { "id": 194, "name": "Flare",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "a flare" },
+        { "term": "deal_damage", "new": false, "detail": "20...65 fire damage if it hits; adjacent foes as well if Overcast" } ],
+      "conditions": [
+        { "term": "projectile_hits", "new": true, "detail": "flare must hit" },
+        { "term": "overcast_state", "new": false, "detail": "if Overcast, hits adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank", "whether caster is Overcast" ],
+      "unusual": null },
+
+    { "id": 195, "name": "Lava Font",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "at the location where cast, for 5 seconds; area fixed when cast (Notes)" },
+        { "term": "deal_damage", "new": false, "detail": "adjacent foes struck for 5...50 fire damage each second" } ],
+      "conditions": [ { "term": "overcast_state", "new": false, "detail": "if Overcast at cast, strikes nearby instead of adjacent; later Overcast changes do not alter the area" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "periodic", "new": false, "detail": "each second for 5 seconds" } ],
+      "reads": [ "Fire Magic rank", "whether caster is Overcast at cast" ],
+      "unusual": null },
+
+    { "id": 196, "name": "Searing Heat",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "at target foe's location for 5 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "foes near the location struck for 10...40 fire damage each second" },
+        { "term": "apply_condition", "new": false, "detail": "when it ends, foes in the area set on fire (Burning) for 3 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes near the location" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "each second for 5 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "Burning when Searing Heat ends" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 197, "name": "Fire Storm",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "at target foe's location for 10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "adjacent foes struck for 5...35 fire damage each second" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the location" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "periodic", "new": false, "detail": "each second for 10 seconds" } ],
+      "reads": [ "Fire Magic rank" ],
+      "unusual": null },
+
+    { "id": 198, "name": "Glyph of Elemental Power",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "for 25 seconds, for your next 10 spells" },
+        { "term": "change_attribute", "new": false, "detail": "elemental attributes boosted by 2" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 10 spells" } ],
+      "reads": [ "count of spells cast" ],
+      "unusual": "Anomaly: 'This skill actually behaves identically to Glyph of Energy, in that your elemental attributes are boosted for all purposes'; non-spell skills take the bonus without counting as a use, and it can trigger Prismatic Insignia armor." },
+
+    { "id": 199, "name": "Glyph of Energy",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "for your next 1...3 spell[s]; no duration" },
+        { "term": "negate_overcast", "new": true, "detail": "the next 1...3 spells do not cause Overcast (only their base overcast cost; other sources still cause it)" },
+        { "term": "change_energy_cost", "new": false, "detail": "cost 10...25 less Energy" },
+        { "term": "change_attribute", "new": false, "detail": "elemental attributes increased by 1...2" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 1...3 spells; a cancelled spell still consumes a use" } ],
+      "reads": [ "Energy Storage rank", "count of spells cast" ],
+      "unusual": "Notes: 'Has no duration (this is one of the few skills that last indefinitely without an upkeep)'; it cancels only base overcast, and a cancelled spell still consumes a use." },
+
+    { "id": 200, "name": "Glyph of Lesser Energy",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "for the next 15 seconds" },
+        { "term": "change_energy_cost", "new": false, "detail": "next 2 spells cost 10...18 less Energy" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 2 spells; charges used if cancelled or interrupted, not if the spell fails because its target died" } ],
+      "reads": [ "Energy Storage rank", "count of spells cast" ],
+      "unusual": "Notes: charges are used up if the spell is cancelled or interrupted, 'However, charges will not be used if a spell fails due to its target dying while the spell is being cast.'" }
+  ] }

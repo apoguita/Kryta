@@ -1,0 +1,498 @@
+{ "block": 1,
+  "skills": [
+    { "id": 1, "name": "Healing Signet",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "you gain 82...172 Health" },
+        { "term": "change_armor", "new": false, "detail": "you have -40 armor while using this skill; Notes: -40 armor results in double damage from skills affected by armor rating" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "armor penalty holds during the 2s activation" } ],
+      "reads": [ "Tactics rank" ],
+      "unusual": "The armor penalty applies only while the skill is being activated (\"You have -40 armor while using this skill\"). Notes: \"Heroes and henchmen retreat from combat in order to use this skill.\"" },
+
+    { "id": 2, "name": "Resurrection Signet",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "target party member returns to life with 100% Health and 25% Energy" },
+        { "term": "recharge_skill", "new": false, "detail": "this signet only recharges when you gain a morale boost (wiki recharge field: morale boost; client recharge 0s)" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be a dead party member" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_morale_boost", "new": true, "detail": "the user gains a morale boost; this is the only event that recharges the signet (Notes: not if the signet is hidden by a form with its own skill bar)" } ],
+      "reads": [ "target's maximum Health", "target's maximum Energy" ],
+      "unusual": "Recharges only on a morale boost, not with time: \"This signet only recharges when you gain a morale boost.\" Notes: a morale boost will not recharge it while hidden under a form with a form-specific skill bar, e.g. Ursan Blessing." },
+
+    { "id": 3, "name": "Signet of Capture",
+      "actions": [
+        { "term": "replace_skill", "new": false, "detail": "Signet of Capture is permanently replaced by one chosen skill from a nearby dead Boss of your profession" },
+        { "term": "grant_reward", "new": false, "detail": "if the chosen skill was elite, gain 250 XP for every level you have earned; Notes: a point of progress in the Skill Hunter title track for each new elite" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "a dead Boss within range (area radius 2000); non-fleshy bosses leave a spot on the ground" },
+        { "term": "target_creature_kind", "new": false, "detail": "Boss of your primary or current secondary profession; monster skills and other professions' skills not shown" },
+        { "term": "skill_not_known", "new": true, "detail": "the capture is refused for a skill the character already knows or from a campaign not linked to the account" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "opens a skill-pick window; the choice completes the capture" } ],
+      "reads": [ "character level", "whether the chosen skill is elite", "the dead bosses' skill bars in range", "the account's known skills and linked campaigns" ],
+      "unusual": "Opens a skill-pick window and permanently rewrites the character's skill set; up to three copies may be equipped, it is PvE-only, cannot be Echoed or learned from a tome, and zoning drops extra elites \"on the left side of the skill bar\"." },
+
+    { "id": 4, "name": "BAMPH",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "Notes: does 999 damage when it targets a foe (client scale 999/999)" },
+        { "term": "change_movement_speed", "new": false, "detail": "Notes: if it targets self it gives a speed boost" },
+        { "term": "health_regeneration", "new": false, "detail": "Notes: self-target gives extra health regeneration" },
+        { "term": "energy_regeneration", "new": false, "detail": "Notes: self-target gives energy regeneration" },
+        { "term": "immunity", "new": false, "detail": "Notes: self-target, you cannot be slowed down" } ],
+      "conditions": [
+        { "term": "target_is_self_or_foe", "new": true, "detail": "the skill does a different thing depending on whether it targets a foe or the user (from the Notes)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "The description is only \"Skill. BAMPH!\"; effects come from Notes (\"source: Izzy talk\"). It is \"an ArenaNet developer skill used in testing. It is not a usable skill on the live servers.\"" },
+
+    { "id": 5, "name": "Power Block",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "the spell or chant being cast is interrupted" },
+        { "term": "disable_skill", "new": false, "detail": "that skill and all skills of the same attribute are disabled for 1...12 seconds; Notes: only that skill if PvE-only or no linked attribute; extends only skills with a shorter disable/recharge time; disables even if interruption is prevented" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "target foe is casting a spell or chant" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank", "attribute of the interrupted skill", "remaining recharge of the target's skills" ],
+      "unusual": "Disables a whole attribute's skills, not just the interrupted one, and \"Disables skills even if interruption is prevented.\"" },
+
+    { "id": 6, "name": "Mantra of Earth",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "30...90 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "earth damage you take is reduced by 26...50 (number table: Earth damage reduction %)" },
+        { "term": "energy_gain", "new": false, "detail": "gain 2 Energy whenever you take earth damage" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "only damage of the named type (earth) counts" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you take earth damage" } ],
+      "reads": [ "Inspiration Magic rank", "damage type of incoming damage" ],
+      "unusual": null },
+
+    { "id": 7, "name": "Mantra of Flame",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "30...90 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "fire damage you take is reduced by 26...50 (number table: Fire damage reduction %)" },
+        { "term": "energy_gain", "new": false, "detail": "gain 2 Energy whenever you take fire damage" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "only fire damage counts" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you take fire damage" } ],
+      "reads": [ "Inspiration Magic rank", "damage type of incoming damage" ],
+      "unusual": null },
+
+    { "id": 8, "name": "Mantra of Frost",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "30...90 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "cold damage you take is reduced by 26...50 (number table: Cold damage reduction %)" },
+        { "term": "energy_gain", "new": false, "detail": "gain 2 Energy whenever you take cold damage" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "only cold damage counts" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you take cold damage" } ],
+      "reads": [ "Inspiration Magic rank", "damage type of incoming damage" ],
+      "unusual": null },
+
+    { "id": 9, "name": "Mantra of Lightning",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "30...90 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "lightning damage you take is reduced by 26...50 (number table: Lightning damage reduction %)" },
+        { "term": "energy_gain", "new": false, "detail": "gain 2 Energy whenever you take lightning damage" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "only lightning damage counts" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you take lightning damage" } ],
+      "reads": [ "Inspiration Magic rank", "damage type of incoming damage" ],
+      "unusual": null },
+
+    { "id": 10, "name": "Hex Breaker",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...80 seconds" },
+        { "term": "immunity", "new": false, "detail": "the next hex targeting you fails; Notes: the hex is prevented from being applied to you, initial effects (e.g. Dark Prison's Shadow Step) still happen, AoE hexes still hit others, end effects (e.g. Shatterstone) do not trigger" },
+        { "term": "deal_damage", "new": false, "detail": "the hex's caster takes 10...46 damage" },
+        { "term": "end_effect", "new": false, "detail": "the stance is used up by the first hex" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_hex_applied", "new": false, "detail": "the next time you are the target of a hex" },
+        { "term": "on_next_n", "new": false, "detail": "N = 1" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": "Notes contradict the description: \"Rather than causing the hex cast to fail as the description states, this skill prevents the hex from being applied to the user.\"" },
+
+    { "id": 11, "name": "Distortion",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "1...5 seconds" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block attacks" },
+        { "term": "pay_or_end", "new": true, "detail": "each block costs 2 Energy; if you cannot pay, Distortion ends (Notes: it still blocks once, then ends)" } ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "if you cannot pay 2 Energy the stance ends" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "whenever you block an attack this way" } ],
+      "reads": [ "Illusion Magic rank", "your current Energy" ],
+      "unusual": null },
+
+    { "id": 12, "name": "Mantra of Celerity",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "30...90 seconds (elite)" },
+        { "term": "change_attribute", "new": false, "detail": "your Fast Casting attribute increases by 50%" },
+        { "term": "pay_or_end", "new": true, "detail": "whenever you cast a spell, lose 3 Energy or Mantra of Celerity ends" } ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "cannot pay 3 Energy -> stance ends" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "whenever you cast a spell" } ],
+      "reads": [ "Fast Casting rank", "your current Energy" ],
+      "unusual": "Removed skill: \"This skill was removed before the release of Guild Wars Prophecies in 2005\"; it raises an attribute by a percentage of itself." },
+
+    { "id": 13, "name": "Mantra of Recovery",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...20 seconds (elite)" },
+        { "term": "change_recharge", "new": false, "detail": "spells you cast recharge 33% faster; Notes: stacks with Fast Casting, which applies to the remaining 66% (table: effective PvE recharge 67%...37%)" } ],
+      "conditions": [
+        { "term": "skill_type_is", "new": true, "detail": "applies only to skills of a named type (here spells)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "spells cast while in the stance" } ],
+      "reads": [ "Fast Casting rank" ],
+      "unusual": null },
+
+    { "id": 14, "name": "Mantra of Persistence",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...25 seconds" },
+        { "term": "extend_effect", "new": false, "detail": "Illusion Magic hexes you cast last 10...40% longer" } ],
+      "conditions": [
+        { "term": "skill_type_is", "new": true, "detail": "only Illusion Magic hexes" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "hexes cast while in the stance" } ],
+      "reads": [ "Inspiration Magic rank", "attribute and type of the cast skill" ],
+      "unusual": null },
+
+    { "id": 15, "name": "Mantra of Inscriptions",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...25 seconds" },
+        { "term": "change_recharge", "new": false, "detail": "signets you successfully activate recharge 10...40% faster" } ],
+      "conditions": [
+        { "term": "skill_type_is", "new": true, "detail": "only signets, and only when successfully activated" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "a signet successfully activated while in the stance" } ],
+      "reads": [ "Inspiration Magic rank" ],
+      "unusual": null },
+
+    { "id": 16, "name": "Mantra of Concentration",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "1...38 seconds" },
+        { "term": "immunity", "new": false, "detail": "the next time you would be interrupted, you are not interrupted" },
+        { "term": "end_effect", "new": false, "detail": "used up by the first prevented interrupt" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_interrupt", "new": false, "detail": "the next time you would be interrupted" },
+        { "term": "on_next_n", "new": false, "detail": "N = 1" } ],
+      "reads": [ "Inspiration Magic rank" ],
+      "unusual": null },
+
+    { "id": 17, "name": "Mantra of Resolve",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "30...90 seconds" },
+        { "term": "immunity", "new": false, "detail": "you cannot be interrupted; Notes: does not work against interrupts that recharge the affected spell, e.g. Power Block" },
+        { "term": "pay_or_end", "new": true, "detail": "each prevented interrupt costs 10...4 Energy or the stance ends; Notes: without enough Energy it still prevents one interrupt, then ends" } ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "cannot pay 10...4 Energy -> stance ends after one prevention" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_interrupt", "new": false, "detail": "each time you would have been interrupted" } ],
+      "reads": [ "Inspiration Magic rank", "your current Energy" ],
+      "unusual": "Energy loss shrinks as rank rises (10 at rank 0, 4 at rank 15), and Notes: it \"does not prevent Power Block\" (interrupts that recharge the spell)." },
+
+    { "id": 18, "name": "Mantra of Signets",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "10...40 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+3 armor for each signet you have equipped" },
+        { "term": "heal", "new": false, "detail": "gain 5...60 health whenever you use a signet" } ],
+      "conditions": [
+        { "term": "per_equipped_skill", "new": true, "detail": "scales with the number of skills of a kind on the user's skill bar (here signets)" },
+        { "term": "skill_type_is", "new": true, "detail": "heal only when the skill used is a signet" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "whenever you use a signet" },
+        { "term": "while_active", "new": false, "detail": "armor bonus" } ],
+      "reads": [ "Inspiration Magic rank", "number of signets on your skill bar" ],
+      "unusual": null },
+
+    { "id": 19, "name": "Fragility",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "target and adjacent foes, 8...20 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "5...20 damage each time a hexed foe suffers or recovers from a new condition" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes are also hexed" },
+        { "term": "condition_is_new", "new": true, "detail": "Notes: no damage when a condition is reapplied (refreshed) while already present" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_condition_applied", "new": false, "detail": "a hexed foe suffers a new condition" },
+        { "term": "on_condition_ended", "new": true, "detail": "a condition on the bearer ends or is removed (the bearer recovers from it)" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": "Triggers on both gaining and losing a condition; Notes: \"Fragility deals no damage upon reapplying a condition.\"" },
+
+    { "id": 20, "name": "Confusion",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "8...21 seconds (client duration 8/20)" },
+        { "term": "change_target", "new": false, "detail": "target foe's attacks may damage any character in range, including the target" } ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "attacks \"may\" hit any character in range; no odds given" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_made", "new": false, "detail": "each attack by the hexed foe" } ],
+      "reads": [ "Illusion Magic rank", "characters in range of the attacker" ],
+      "unusual": "Removed skill (\"removed before the release of Guild Wars Prophecies in 2005\"); the wiki duration 8...21 differs from the client's 8/20." },
+
+    { "id": 21, "name": "Inspired Enchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "removes an enchantment from target foe" },
+        { "term": "energy_gain", "new": false, "detail": "gain 3...15 Energy" },
+        { "term": "replace_skill", "new": false, "detail": "for 20 seconds Inspired Enchantment is replaced with the removed enchantment; Notes: maintained enchantments stolen this way stay active with upkeep after it ends" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: recharges instantly (causes: Recharge), including when a monster-only enchantment cannot be copied" } ],
+      "conditions": [
+        { "term": "target_has_enchantment", "new": false, "detail": "target foe is enchanted" },
+        { "term": "skill_is_copyable", "new": true, "detail": "Notes: monster-only enchantments (e.g. Demonic Agility) are not copied, though Energy is still gained" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "the 20-second replacement ends" } ],
+      "reads": [ "Inspiration Magic rank", "which enchantment was removed" ],
+      "unusual": "The skill bar slot temporarily becomes the removed enchantment; Notes: a stolen maintained enchantment \"will remain active with upkeep cost when Inspired Enchantment ends\"." },
+
+    { "id": 22, "name": "Inspired Hex",
+      "actions": [
+        { "term": "remove_hex", "new": false, "detail": "remove a hex from target ally" },
+        { "term": "energy_gain", "new": false, "detail": "gain 4...10 Energy" },
+        { "term": "replace_skill", "new": false, "detail": "for 20 seconds Inspired Hex is replaced with the removed hex; Notes: a cast of the copied hex still in progress at the end of 20 seconds fails" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: recharges instantly; not susceptible to recharge-lengthening skills like Diversion" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "target ally is hexed" },
+        { "term": "skill_is_copyable", "new": true, "detail": "Notes: monster-only hexes (e.g. Crystal Bonds) are not copied, though Energy is still gained" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "the 20-second replacement ends" } ],
+      "reads": [ "Inspiration Magic rank", "which hex was removed" ],
+      "unusual": "Notes: \"This skill is not susceptible to recharge-lengthening skills like Diversion\", and a copied hex being cast when the 20 seconds end fails." },
+
+    { "id": 23, "name": "Power Spike",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "the spell or chant is interrupted" },
+        { "term": "deal_damage", "new": false, "detail": "target foe takes 30...120 damage; Notes: damage is done even if interruption is prevented" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "target foe is casting a spell or chant" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+
+    { "id": 24, "name": "Power Leak",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "the spell or chant is interrupted" },
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 3...17 Energy; Notes: still happens if interruption is prevented" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "target foe is casting a spell or chant" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+
+    { "id": 25, "name": "Power Drain",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "the spell or chant is interrupted" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 1...31 Energy; Notes: granted even if interruption is prevented" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "target foe is casting a spell or chant" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank" ],
+      "unusual": null },
+
+    { "id": 26, "name": "Empathy",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "5...15 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "target foe takes 10...55 damage whenever it attacks (category: armor-ignoring damage); Notes: any attack triggers it, hit, missed or blocked, once per attack of multi-attack skills and per foe hit with a scythe" },
+        { "term": "change_damage_dealt", "new": false, "detail": "target's attacks deal 1...15 less damage while the target is hexed (checked when the attack lands)" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_made", "new": false, "detail": "whenever target foe attacks" } ],
+      "reads": [ "Domination Magic rank", "whether the hex is present when the attack lands" ],
+      "unusual": "Notes: the damage reduction is checked when an attack lands, so an attack started before the hex but landing after deals less, and one landing after the hex ends deals normal damage." },
+
+    { "id": 27, "name": "Shatter Delusions",
+      "actions": [
+        { "term": "remove_hex", "new": false, "detail": "remove one Mesmer hex from target foe" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "15...75 damage to target and 75% of that (11...56) to all adjacent foes (category: armor-ignoring damage)" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "a Mesmer hex was removed; otherwise no damage" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes take 75%" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank", "profession of target's hexes" ],
+      "unusual": "Notes: \"Since the foe is targeted before the hex is removed, the energy loss and damage from Mind Wrack will still trigger.\"" },
+
+    { "id": 28, "name": "Backfire",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "10 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "target foe takes 35...140 damage whenever it casts a spell (causes: Armor-ignoring Damage)" } ],
+      "conditions": [
+        { "term": "skill_type_is", "new": true, "detail": "only spells trigger it" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "Notes: triggered by successful activation, applied before the spell takes effect, so a spell removing Backfire or a heal still takes the damage" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": "Notes: damage is applied before the spell takes effect, so \"targets will take damage if they use a spell to remove Backfire; they can also die by casting a healing spell.\"" },
+
+    { "id": 29, "name": "Blackout",
+      "actions": [
+        { "term": "disable_skill", "new": false, "detail": "all of touched target foe's skills disabled for 2...8 seconds" },
+        { "term": "disable_skill", "new": false, "detail": "all of your skills disabled for 5 seconds" },
+        { "term": "interrupt", "new": false, "detail": "Notes: a skill being activated by the target fails at the end of its activation, even against anti-interruption skills" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "touch range" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": "Disables the user's own whole skill bar as a cost; Notes: acts as an unpreventable interrupt because the skill \"will fail at the end of the skill's activation time\"." },
+
+    { "id": 30, "name": "Diversion",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "6 seconds" },
+        { "term": "change_recharge", "new": false, "detail": "the next skill target foe uses takes an additional 10...56 seconds to recharge" },
+        { "term": "end_effect", "new": false, "detail": "ends after one skill; Notes: a skill that recharges instantly (or a hidden instant recharge, e.g. failed chain attacks), and Inspired Hex/Revealed Hex, end Diversion without increasing recharge" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "the next time target foe uses a skill" },
+        { "term": "on_next_n", "new": false, "detail": "N = 1" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": "Notes: instant-recharge skills end Diversion with no recharge added; other hex removal still gets its recharge increased." },
+
+    { "id": 31, "name": "Conjure Phantasm",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "4...18 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "-5 Health degeneration" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 32, "name": "Illusion of Weakness",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "no duration; Notes: lasts indefinitely without upkeep (client duration 196608)" },
+        { "term": "health_loss", "new": false, "detail": "you lose 50...240 Health; Notes: not again if recast while active; none during post-resurrection invulnerability" },
+        { "term": "end_effect", "new": false, "detail": "ends if damage drops your Health below 25% of maximum" },
+        { "term": "heal", "new": false, "detail": "when it ends you gain 50...240 Health" } ],
+      "conditions": [
+        { "term": "health_below", "new": false, "detail": "a damage packet reduces you below 25% maximum Health without killing you" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "damage that drops you below 25%" },
+        { "term": "on_effect_end", "new": false, "detail": "heal when it ends" } ],
+      "reads": [ "Illusion Magic rank", "your maximum Health", "your current Health" ],
+      "unusual": "Notes: \"Has no duration (this is one of the few skills that last indefinitely without an upkeep)\"; heroes with death penalty may kill themselves with it." },
+
+    { "id": 33, "name": "Illusionary Weaponry",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "30 seconds (elite)" },
+        { "term": "attacks_neither_hit_nor_miss", "new": true, "detail": "your melee attacks neither hit nor fail to hit; no on-hit effects, no adrenaline gain, no criticals, no chain marks" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "20...60 damage to your targets for each melee attack, done by the enchantment; blindness, miss and block cannot prevent it; twice on a double strike; each foe of a scythe or multi-attack" },
+        { "term": "change_armor", "new": false, "detail": "+5 armor for each equipped Illusion Magic skill" } ],
+      "conditions": [
+        { "term": "per_equipped_skill", "new": true, "detail": "armor scales with Illusion Magic skills on your bar" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee attacks only; Notes: Hundred Blades and Vow of Strength trigger with the appropriate weapon type" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_made", "new": false, "detail": "each melee attack" } ],
+      "reads": [ "Illusion Magic rank", "number of Illusion Magic skills on your bar" ],
+      "unusual": "Replaces the attack's outcome entirely: \"your melee attacks neither hit nor fail to hit\"; Notes: it can damage invulnerable foes (e.g. the Base Defender) via an indirect attack such as Cyclone Axe." },
+
+    { "id": 34, "name": "Sympathetic Visage",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on target ally, 4...10 seconds" },
+        { "term": "adrenaline_loss", "new": false, "detail": "all adjacent foes lose all adrenaline" },
+        { "term": "energy_loss", "new": false, "detail": "all adjacent foes lose 3 Energy" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the ally" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_being_hit", "new": false, "detail": "whenever target ally is hit by a melee attack" } ],
+      "reads": [ "Illusion Magic rank", "foes' current adrenaline" ],
+      "unusual": null },
+
+    { "id": 35, "name": "Ignorance",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "8...20 seconds" },
+        { "term": "prevent_action", "new": false, "detail": "target foe cannot use signets" } ],
+      "conditions": [
+        { "term": "skill_type_is", "new": true, "detail": "only signets are blocked" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+
+    { "id": 36, "name": "Arcane Conundrum",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "target and all adjacent foes, 5...15 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "spells take twice as long to cast (client scale 200)" },
+        { "term": "energy_gain", "new": false, "detail": "when this hex ends you gain 1...7 energy; Notes: from each foe affected; not when the hex is renewed" } ],
+      "conditions": [
+        { "term": "skill_type_is", "new": true, "detail": "only spells are slowed" },
+        { "term": "per_foe", "new": false, "detail": "energy gained per hexed foe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "when the hex ends (not on renewal)" } ],
+      "reads": [ "Illusion Magic rank", "number of foes hexed" ],
+      "unusual": "Notes: \"No energy gain happens when the hex is renewed\" - the end effect does not fire on reapplication." },
+
+    { "id": 37, "name": "Illusion of Haste",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "5...11 seconds" },
+        { "term": "remove_condition", "new": false, "detail": "you are no longer Crippled" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" },
+        { "term": "apply_condition", "new": false, "detail": "when it ends you are Crippled for 3 seconds" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "Notes: reapplying while active makes the enchantment \"end\", applies cripple, then reapplies, triggering Vow of Piety and Contagion" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": "Notes: recasting while active counts as the enchantment ending, so the end-effect Cripple is applied and enchantment-end triggers like Vow of Piety fire." },
+
+    { "id": 38, "name": "Channeling",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "8...56 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "1 Energy for each foe in the area whenever you cast a spell" } ],
+      "conditions": [
+        { "term": "per_foe", "new": false, "detail": "each foe in the area (area radius 312)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "whenever you cast a spell" } ],
+      "reads": [ "Inspiration Magic rank", "number of foes in the area" ],
+      "unusual": null },
+
+    { "id": 39, "name": "Energy Surge",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 1...10 Energy" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "7 damage per point of Energy lost to target, 75% of that to all nearby foes (category: armor-ignoring damage)" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes (area radius 240) take 75%" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank", "Energy actually lost by the target" ],
+      "unusual": "Notes: \"Primary PvP-only Mesmers will be able to use this skill, even if it is not unlocked on your account.\"" },
+
+    { "id": 40, "name": "Ether Feast",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 3 Energy" },
+        { "term": "heal", "new": false, "detail": "you are healed 20...65 for each point of Energy lost (table: maximum healing 20...65)" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank", "Energy actually lost by the target" ],
+      "unusual": null }
+  ] }

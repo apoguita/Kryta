@@ -1,0 +1,452 @@
+{ "block": 58,
+  "skills": [
+    { "id": 3426, "name": "Seven Weapon Stance",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 3...20 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "weapon attributes increased by 1...15 (Axe, Dagger, Hammer Mastery, Marksmanship, Scythe, Spear Mastery, Swordsmanship), capped at rank 20" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "for 3...20 seconds" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: it raises all seven weapon attributes 'regardless of the secondary profession selected and display them in the attributes list while the effect is active'; attributes are still capped at rank 20." },
+    { "id": 3427, "name": "Together as one",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Elite Shout for 3...15 seconds on all party members near you or near your pet" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deal 5...15 additional damage with attacks" },
+        { "term": "health_regeneration", "new": false, "detail": "gain 1...7 Health regeneration" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "party members near you or near your pet, only at the initial application; they may leave afterwards; no active pet needed" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "3...15 seconds" } ],
+      "reads": [ "Expertise rank", "positions of party members relative to you and your pet" ],
+      "unusual": "The area is centred on two points at once: 'all party members near you or near your pet'." },
+    { "id": 3428, "name": "Shadow Theft",
+      "actions": [
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to target foe" },
+        { "term": "change_attribute", "new": false, "detail": "for 5...20 seconds target foe's attributes reduced by 1...5" },
+        { "term": "change_attribute", "new": false, "detail": "for 5...20 seconds your attributes increased by 1...5 (primary attribute and primary/secondary profession attributes only, not blessing or Seven Weapon Stance attributes)" },
+        { "term": "counts_as_chain_step", "new": true, "detail": "this non-attack skill counts as a Lead Attack for chain purposes" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "5...20 seconds" } ],
+      "reads": [ "Critical Strikes rank (including its own boost when recast)" ],
+      "unusual": "Notes: 'Shadow Theft can buff itself' (rank 16 recast gives 25s and +6), and 'The attribute reduction effect persists if the caster dies.'" },
+    { "id": 3429, "name": "Weapons of Three Forges",
+      "actions": [
+        { "term": "apply_random_effect", "new": true, "detail": "each non-spirit ally in earshot gains the effect of a random Weapon Spell (chosen per ally, never a PvE-only weapon spell)" },
+        { "term": "apply_weapon_spell", "new": false, "detail": "created weapon spells last 3...20 seconds and use the caster's Spawning Power rank as their attribute" }
+      ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies in earshot" },
+        { "term": "target_creature_kind", "new": false, "detail": "spirits are not affected" },
+        { "term": "random_chance", "new": false, "detail": "which weapon spell is random per ally" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spawning Power rank" ],
+      "unusual": "Creates other skills' weapon spell effects at random; Notes: 'The created weapon spells will not list the correct duration in the effect window', and it does not trigger Wielder's Remedy since it does not target an ally." },
+    { "id": 3430, "name": "Vow of Revolution",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite Enchantment for 3...10 seconds" },
+        { "term": "energy_regeneration", "new": false, "detail": "1...6 energy regeneration" },
+        { "term": "reapply_effect", "new": true, "detail": "Renewal: the enchantment reapplies itself (restarting its duration) whenever you use a non-Dervish skill; it reapplies before new enchantments so those cover it" }
+      ],
+      "conditions": [
+        { "term": "skill_profession", "new": true, "detail": "the used skill must be a non-Dervish skill" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_skill_use", "new": false, "detail": "every time you use a non-Dervish skill" } ],
+      "reads": [ "Mysticism rank", "profession of each skill you use" ],
+      "unusual": null },
+    { "id": 3431, "name": "Heroic Refrain",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Echo on target non-spirit ally for 3...15 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "target ally gains 1...3 to all attributes (primary and secondary profession attributes only)" },
+        { "term": "reapply_effect", "new": true, "detail": "Renewal: reapplied every time a chant or shout ends on that ally" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit ally; raises minion damage but not animal companion damage" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_effect_end", "new": false, "detail": "when a chant or shout ends on that ally" } ],
+      "reads": [ "Leadership rank (which it can raise itself when self-cast)" ],
+      "unusual": "Trivia: 'This is the only skill that can increase the attribute rank of an ally.' Self-cast raises its own Leadership, reaching a +4 boost at 19." },
+    { "id": 3435, "name": "Dhuums Covenant Broken",
+      "actions": [
+        { "term": "remove_permanent_status", "new": true, "detail": "'Your mark of the unfallen has been permanently lost' - a persistent account/character status is removed" }
+      ],
+      "conditions": [
+        { "term": "caster_has_effect", "new": false, "detail": "character was opted into Dhuum's Covenant" }
+      ],
+      "triggers": [ { "term": "on_death_self", "new": false, "detail": "used by Dhuum if a character dies while opted into Dhuum's Covenant" } ],
+      "reads": [ "whether the character opted into Dhuum's Covenant" ],
+      "unusual": "A monster skill that records a permanent loss: 'You have fallen, betraying your oath to Dhuum. Your mark of the unfallen has been permanently lost.'" },
+    { "id": 3437, "name": "Farmer's Scythe (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Scythe Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...35 damage if it hits" },
+        { "term": "recharge_skill", "new": false, "detail": "this attack recharges instantly" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage only if the attack hits" },
+        { "term": "multiple_foes_hit", "new": true, "detail": "recharge only if the attack hit more than one foe" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "number of foes hit" ],
+      "unusual": null },
+    { "id": 3442, "name": "Mighty Throw (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Spear Attack" },
+        { "term": "change_projectile_speed", "new": true, "detail": "the spear moves three times faster" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage if it hits" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "damage if it hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank" ],
+      "unusual": null },
+    { "id": 3443, "name": "Frenzy (PvP)",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 8 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" },
+        { "term": "change_damage_taken", "new": false, "detail": "take 200...150% damage; damage reduction is applied after" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "8 seconds" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+    { "id": 3444, "name": "Hundred Blades (PvP)",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Elite Skill effect for 15 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "all adjacent foes take 10...30 slashing damage, before the sword's own damage" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "requires Sword" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes at the time the attack connects" }
+      ],
+      "triggers": [ { "term": "on_attack_made", "new": false, "detail": "whenever you attack with a sword, hit or not; once per foe attacked with Whirlwind Attack" }, { "term": "while_active", "new": false, "detail": "15 seconds" } ],
+      "reads": [ "Swordsmanship rank" ],
+      "unusual": null },
+    { "id": 3445, "name": "Nature's Renewal (PvP)",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Nature's Renewal, dies after 30...240 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "enchantments and hexes cast by non-spirit creatures in range take 50...75% longer to cast" },
+        { "term": "change_energy_cost", "new": false, "detail": "it costs twice as much Energy to maintain enchantments" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "creatures within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "does not affect spirits" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "while the spirit lives" } ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+    { "id": 3446, "name": "Soul Ignition",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "maintained enchantment (upkeep -1)" },
+        { "term": "reduce_overcast", "new": true, "detail": "reduce overcast at a rate of 1...2 per second" },
+        { "term": "apply_condition", "new": false, "detail": "you and all adjacent foes Burning every second, duration 1...2 matching the overcast removed" },
+        { "term": "end_effect", "new": false, "detail": "enchantment ends automatically when you have no overcast (not stated in description)" }
+      ],
+      "conditions": [
+        { "term": "overcast_state", "new": false, "detail": "ends when the user has no overcast" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" }
+      ],
+      "triggers": [ { "term": "periodic", "new": false, "detail": "every second" }, { "term": "while_active", "new": false, "detail": "while maintained" } ],
+      "reads": [ "Energy Storage rank", "your overcast" ],
+      "unusual": "Anomaly: 'the enchantment automatically ends when the user has no overcast' though not stated; it also burns the caster, and is 'the only non-Elite PvE-only skill that can be purchased from regular skill trainers'." },
+    { "id": 3447, "name": "Wastrel's Worry (PvP)",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Hex Spell for 3 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "on end, target takes 20...100 damage and adjacent foes take 75% of that damage" },
+        { "term": "end_effect", "new": false, "detail": "ends prematurely and does no damage if the foe successfully uses a skill" }
+      ],
+      "conditions": [
+        { "term": "target_lacks_effect", "new": false, "detail": "casting on a foe already hexed with it has no effect" },
+        { "term": "time_elapsed", "new": false, "detail": "damage only if it ends naturally after 3 seconds; ending early for any reason means no damage" }
+      ],
+      "triggers": [ { "term": "on_effect_end", "new": false, "detail": "after 3 seconds" }, { "term": "on_skill_use", "new": false, "detail": "target successfully activating a skill ends it (interrupted/cancelled skills do not count)" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+    { "id": 3448, "name": "Peace and Harmony (PvP)",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "target ally loses 0...4 conditions and hexes, alternating, starting with a condition" },
+        { "term": "remove_hex", "new": false, "detail": "part of the 0...4 alternating removals" },
+        { "term": "apply_enchantment", "new": false, "detail": "for 1...3 seconds" },
+        { "term": "change_effect_expiry_rate", "new": true, "detail": "conditions and hexes expire 90% faster on that ally (end effects trigger earlier)" },
+        { "term": "disable_skill", "new": false, "detail": "all your Smiting Prayers are disabled for 20 seconds" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "1...3 seconds" } ],
+      "reads": [ "Divine Favor rank" ],
+      "unusual": null },
+    { "id": 3449, "name": "Protector's Strike (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Melee Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage if it strikes a moving foe" }
+      ],
+      "conditions": [ { "term": "target_is_moving", "new": false, "detail": "foe is moving" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Strength rank", "whether target is moving" ],
+      "unusual": null },
+    { "id": 3450, "name": "Crippling Shot (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 4...14 seconds" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if it hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank" ],
+      "unusual": null },
+    { "id": 3451, "name": "Otyugh's Cry (PvP)",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "on your animal companion for 5...15 seconds" },
+        { "term": "change_armor", "new": false, "detail": "pet gains +24 armor" },
+        { "term": "unblockable", "new": false, "detail": "pet's attacks cannot be blocked" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "your animal companion" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "5...15 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+    { "id": 3452, "name": "Shadow Shroud (PvP)",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite Hex for 2...7 seconds" },
+        { "term": "prevent_targeting", "new": true, "detail": "target foe cannot be the target of enchantments, including foe-targeting enchantment spells like Ice Spear; untargeted enchantments still work" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "2...7 seconds" } ],
+      "reads": [ "Shadow Arts rank" ],
+      "unusual": null },
+    { "id": 3453, "name": "Dash (PvP)",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 3 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "run 50% faster" },
+        { "term": "change_recharge", "new": false, "detail": "every 2 points in Shadow Arts lowers recharge by 1 second (max 6 seconds)" }
+      ],
+      "conditions": [ { "term": "attribute_rank_threshold", "new": false, "detail": "each 2 Shadow Arts points" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "3 seconds" } ],
+      "reads": [ "Shadow Arts rank" ],
+      "unusual": "Its own recharge is reduced stepwise by attribute; Notes: the speed lets a character 'pass through and trigger a trap without being affected'." },
+    { "id": 3454, "name": "Shield Guardian (PvP)",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "for 1...4 seconds on all party members in earshot" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block incoming attacks" },
+        { "term": "heal", "new": false, "detail": "on block, all allies in earshot of the blocker healed for 10...35" },
+        { "term": "end_effect", "new": false, "detail": "ends on the party member that blocked only" }
+      ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "party members in earshot" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_block", "new": false, "detail": "if an attack is blocked" } ],
+      "reads": [ "Protection Prayers rank" ],
+      "unusual": null },
+    { "id": 3455, "name": "Auspicious Blow (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Hammer Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage" },
+        { "term": "energy_gain", "new": false, "detail": "gain 2...4 Energy" },
+        { "term": "unblockable", "new": false, "detail": "unblockable if target is Weakened" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if it hits" }, { "term": "target_has_condition", "new": false, "detail": "Weakness" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank" ],
+      "unusual": null },
+    { "id": 3456, "name": "\"Coward!\" (PvP)",
+      "actions": [ { "term": "knock_down", "new": false, "detail": "target foe knocked down" } ],
+      "conditions": [ { "term": "target_is_moving", "new": false, "detail": "if target foe is moving" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether target is moving" ],
+      "unusual": null },
+    { "id": 3457, "name": "Protector's Defense (PvP)",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Skill effect for 4...8 seconds" },
+        { "term": "block_chance", "new": false, "detail": "allies adjacent to you have 75% chance to block, including allied spirits" },
+        { "term": "end_effect", "new": false, "detail": "ends if you move (not on shadow step or teleport)" }
+      ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "allies adjacent; lost and regained as they leave and return" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "4...8 seconds" }, { "term": "on_movement", "new": false, "detail": "ends if you move" } ],
+      "reads": [ "Tactics rank", "positions of allies" ],
+      "unusual": "Notes: 'This is the only skill that can provide allied spirits a chance to block'; the aura follows adjacency continuously." },
+    { "id": 3458, "name": "Primal Rage (PvP)",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 1...9 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" },
+        { "term": "change_damage_taken", "new": false, "detail": "take 200...150% damage; damage reduction applies after" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "1...9 seconds" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+    { "id": 3459, "name": "Melandru's Shot (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5...25 seconds" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...25 damage if foe moving or knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 5...15 seconds if foe moving or knocked down; crippled covers bleeding" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if it hits" },
+        { "term": "target_is_moving", "new": false, "detail": "moving foe" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "or knocked-down foe" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank" ],
+      "unusual": null },
+    { "id": 3460, "name": "Tranquility (PvP)",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Tranquility, dies after 15...120 seconds" },
+        { "term": "change_effect_expiry_rate", "new": true, "detail": "enchantments cast by non-spirit creatures in range expire 10...30% faster; durations rounded down" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "does not affect spirits" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "while the spirit lives" } ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+    { "id": 3461, "name": "Soul Twisting (PvP)",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Elite Skill effect for 5...45 seconds" },
+        { "term": "change_energy_cost", "new": false, "detail": "Binding Rituals cost 15 less Energy (minimum 5)" },
+        { "term": "change_recharge", "new": false, "detail": "Binding Rituals recharge 25...50% faster" },
+        { "term": "end_effect", "new": false, "detail": "ends after 1...3 Binding Rituals" }
+      ],
+      "conditions": [ { "term": "skill_type_used", "new": true, "detail": "applies only to Binding Ritual skills" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "cannot be used while performing other actions or knocked down" }, { "term": "on_next_n", "new": false, "detail": "next 1...3 Binding Rituals" } ],
+      "reads": [ "Spawning Power rank" ],
+      "unusual": "Notes: 'Distracting Shot is the only interrupt that disables Soul Twisting's effects', while rituals interrupted by Psychic Distraction still benefit." },
+    { "id": 3462, "name": "Guided Weapon (PvP)",
+      "actions": [
+        { "term": "apply_weapon_spell", "new": false, "detail": "on target ally for 4...10 seconds" },
+        { "term": "unblockable", "new": false, "detail": "target ally's attacks cannot be blocked" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "4...10 seconds" } ],
+      "reads": [ "Communing rank" ],
+      "unusual": null },
+    { "id": 3463, "name": "Tease (PvP)",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "target foe and other foes in the area are interrupted" },
+        { "term": "energy_steal", "new": false, "detail": "steal 0...5 Energy from all foes in the area, even if interruption is prevented" }
+      ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "if target foe is using a skill" },
+        { "term": "foes_in_range", "new": false, "detail": "foes in the area" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank" ],
+      "unusual": null },
+    { "id": 3464, "name": "Flail (PvP)",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 1...15 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% slower" },
+        { "term": "end_effect", "new": false, "detail": "ends if you use a ranged attack skill" }
+      ],
+      "conditions": [ { "term": "skill_type_used", "new": true, "detail": "a ranged attack skill" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_skill_use", "new": false, "detail": "using a ranged attack skill ends it" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": null },
+    { "id": 3465, "name": "Charging Strike (PvP)",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Elite Stance for 1...10 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "run 33% faster" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "next successful melee hit does +10...80 damage" },
+        { "term": "end_effect", "new": false, "detail": "ends on that hit, or if you use a skill (melee attack skills cancel it before the bonus applies)" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "successful melee hit" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_attack_hit", "new": false, "detail": "next melee hit" }, { "term": "on_skill_use", "new": false, "detail": "ends if you use a skill" } ],
+      "reads": [ "Strength rank" ],
+      "unusual": "Notes: with a scythe hitting several foes 'only one enemy (which will not be the target) takes the bonus damage'." },
+    { "id": 3466, "name": "Infuriating Heat (PvP)",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 Spirit of Infuriating Heat, dies after 30...120 seconds" },
+        { "term": "change_adrenaline_gain", "new": false, "detail": "non-spirit creatures in range gain adrenaline 33...66% faster" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "within its range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit creatures" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "while the spirit lives" } ],
+      "reads": [ "Expertise rank" ],
+      "unusual": null },
+    { "id": 3467, "name": "Mystic Corruption (PvP)",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "all adjacent foes Diseased for 2...6 seconds, doubled if you are enchanted" },
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment for 20 seconds during which nothing happens" },
+        { "term": "remove_condition", "new": false, "detail": "when it ends, party members in earshot are cured of Disease" }
+      ],
+      "conditions": [
+        { "term": "caster_has_enchantment", "new": false, "detail": "Disease duration doubled if you are enchanted when you activate it" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" },
+        { "term": "allies_in_range", "new": false, "detail": "party members in earshot at end" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_effect_end", "new": false, "detail": "when this enchantment ends" } ],
+      "reads": [ "Mysticism rank", "whether you are enchanted" ],
+      "unusual": "Description states the enchantment explicitly does nothing for its duration: 'For 20 seconds, nothing happens.'" },
+    { "id": 3468, "name": "Harrier's Grasp (PvP)",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment for 5...20 seconds" },
+        { "term": "remove_condition", "new": false, "detail": "on cast you lose Cripple and 1 other condition" },
+        { "term": "apply_condition", "new": false, "detail": "melee attacks against moving foes Cripple them for 2...9 seconds" },
+        { "term": "end_effect", "new": false, "detail": "ends after you apply Cripple 1...3 times" }
+      ],
+      "conditions": [ { "term": "target_is_moving", "new": false, "detail": "foe moving" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_attack_hit", "new": false, "detail": "melee attacks" }, { "term": "on_next_n", "new": false, "detail": "1...3 Cripple applications" } ],
+      "reads": [ "Wind Prayers rank" ],
+      "unusual": null },
+    { "id": 3469, "name": "Mirage Cloak (PvP)",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment for 1...7 seconds" },
+        { "term": "block_chance", "new": false, "detail": "30...60% chance to block incoming attacks" },
+        { "term": "deal_damage", "new": false, "detail": "on cast, all nearby foes struck for 10...40 earth damage" }
+      ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "1...7 seconds" } ],
+      "reads": [ "Earth Prayers rank" ],
+      "unusual": null },
+    { "id": 3470, "name": "Fleeting Stability (PvP)",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment for 2...8 seconds" },
+        { "term": "immunity", "new": false, "detail": "cannot be knocked down" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" },
+        { "term": "end_effect", "new": false, "detail": "ends prematurely if it prevents a knockdown" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "can be queued while knocked down" }, { "term": "on_effect_prevented", "new": true, "detail": "when it prevents a knockdown" } ],
+      "reads": [ "Earth Prayers rank" ],
+      "unusual": null },
+    { "id": 3471, "name": "Pious Restoration (PvP)",
+      "actions": [
+        { "term": "health_gain", "new": false, "detail": "gain 80...150 Health" },
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 Dervish enchantment from yourself" },
+        { "term": "remove_hex", "new": false, "detail": "lose 1 hex if an enchantment was removed" }
+      ],
+      "conditions": [
+        { "term": "caster_has_enchantment", "new": false, "detail": "a Dervish enchantment was removed" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wind Prayers rank" ],
+      "unusual": null },
+    { "id": 3472, "name": "Whirling Charge (PvP)",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Flash Enchantment for 1...6 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" },
+        { "term": "deal_damage", "new": false, "detail": "next time you strike a foe, all other nearby foes take 10...50 cold damage (near the target for ranged attacks)" },
+        { "term": "end_effect", "new": false, "detail": "ends on that strike" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage only on hitting; no damage if removed any other way, e.g. by a teardown attack" },
+        { "term": "foes_in_range", "new": false, "detail": "other nearby foes" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_attack_hit", "new": false, "detail": "next time you strike a foe" } ],
+      "reads": [ "Wind Prayers rank" ],
+      "unusual": null },
+    { "id": 3473, "name": "Aura Slicer (PvP)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Melee Attack" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5...15 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 1...10 seconds if you are enchanted, applied after the damage; covers bleeding" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if it hits" }, { "term": "caster_has_enchantment", "new": false, "detail": "Cracked Armor if you are enchanted" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Mysticism rank", "whether you are enchanted" ],
+      "unusual": null }
+  ] }

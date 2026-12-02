@@ -1,0 +1,436 @@
+{ "block": 3,
+  "skills": [
+    { "id": 81, "name": "Arcane Thievery",
+      "actions": [
+        { "term": "disable_skill", "new": false, "detail": "one random spell of target foe is disabled for 5...35 seconds" },
+        { "term": "copy_skill", "new": false, "detail": "the disabled spell is stolen" },
+        { "term": "replace_skill", "new": false, "detail": "Arcane Thievery is replaced on your bar by that spell for 5...35 seconds; reverts if you die before the duration ends" } ],
+      "conditions": [
+        { "term": "target_has_skill_type", "new": true, "detail": "cannot be activated on a target with no spells: \"That target has no spells to steal.\"" },
+        { "term": "random_chance", "new": false, "detail": "the spell is chosen at random; already disabled or recharging spells are not distinguished" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_death_self", "new": false, "detail": "if you die before the duration ends the stolen spell reverts to Arcane Thievery, but the target's spell stays disabled" } ],
+      "reads": [ "Domination Magic rank", "target's spells on its skill bar" ],
+      "unusual": "Notes: it can steal a spell already disabled or recharging; on the caster's death the bar reverts but the target's disable runs its full duration, so two spells can be disabled at once after resurrection." },
+
+    { "id": 82, "name": "Mantra of Recall",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite enchantment on self for 20 seconds; you gain no benefit from it while it lasts" },
+        { "term": "energy_gain", "new": false, "detail": "gain 10...25 Energy when it ends" } ],
+      "conditions": [ { "term": "caster_has_enchantment", "new": false, "detail": "no energy if the enchantment is renewed before it ends; removing it early triggers the gain" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "energy gained when Mantra of Recall ends, including forced removal" } ],
+      "reads": [ "Inspiration Magic rank" ],
+      "unusual": "Trivia: \"This is the only Mantra that is not a Stance.\" Its whole effect is an end effect; renewing it before it ends loses the gain." },
+
+    { "id": 83, "name": "Animate Bone Horror",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "create_minion", "new": false, "detail": "level 1...17 bone horror, a melee attacker" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "requires a corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 84, "name": "Animate Bone Fiend",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "create_minion", "new": false, "detail": "level 1...17 bone fiend that attacks at range; attacks faster, lower armor, stays stationary (Notes)" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "requires a corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 85, "name": "Animate Bone Minions",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "create_minion", "new": false, "detail": "two level 0...12 bone minions" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "requires a corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Creates two minions from one corpse; Notes: \"This spell will trigger Explosive Growth, Boon of Creation, and Spirit's Gift twice.\"" },
+
+    { "id": 86, "name": "Grenths Balance",
+      "actions": [
+        { "term": "health_gain", "new": false, "detail": "if target has more Health, you gain half the difference (up to your maximum Health)" },
+        { "term": "health_loss", "new": false, "detail": "the foe loses an equal amount; if the foe has less Health than you, you lose half the difference" },
+        { "term": "health_gain", "new": false, "detail": "if the foe has less Health than you, the foe gains an equal amount" } ],
+      "conditions": [ { "term": "compared_to_caster", "new": false, "detail": "direction depends on whether target's Health is above or below yours" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "caster current Health", "target current Health", "caster maximum Health" ],
+      "unusual": "No attribute; the amount is half the Health difference between caster and target. Notes: on-cast health effects (Backfire, Vigorous Spirit) apply before it checks the caster's health; if they kill the caster the target still loses health." },
+
+    { "id": 87, "name": "Veratas Gaze",
+      "actions": [
+        { "term": "change_minion_master", "new": true, "detail": "if target hostile animated undead has a master, the bond is broken and it becomes hostile to all; if masterless, you become its master" },
+        { "term": "heal", "new": false, "detail": "heal it for 60...80 when you become its master" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be hostile animated undead (minion)" },
+        { "term": "minion_has_master", "new": true, "detail": "branch on whether the target minion has a master" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% failure chance with Death Magic 4 or less" },
+        { "term": "random_chance", "new": false, "detail": "50% failure chance at low rank" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank", "target minion's master" ],
+      "unusual": "Changes who controls a minion. Notes: effects already on the minion stay with their original caster (Death Nova, Dwayna's Sorrow), except Jagged Bones, which follows the current controller." },
+
+    { "id": 88, "name": "Veratas Aura",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "33% sacrifice, as a cost" },
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment on self for 120...300 seconds" },
+        { "term": "change_minion_master", "new": true, "detail": "all hostile animated undead in the area become bound to you, only at the moment of casting" },
+        { "term": "change_minion_master", "new": true, "detail": "when it ends you lose your bond with any undead bound to you (they become masterless)" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "hostile animated undead in the area" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% failure chance with Death Magic 4 or less" },
+        { "term": "random_chance", "new": false, "detail": "50% failure chance at low rank" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "binds at cast time only" },
+        { "term": "on_effect_end", "new": false, "detail": "bond lost when it ends" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Notes: \"This is the only skill that affects all hostile minions\"; the binding happens only at cast and is not a persistent aura." },
+
+    { "id": 89, "name": "Deathly Chill",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "5...50 cold damage" },
+        { "term": "deal_damage", "new": false, "detail": "additional 5...50 shadow damage" } ],
+      "conditions": [ { "term": "health_above", "new": false, "detail": "bonus if target foe's Health is above 50%" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank", "target Health percent" ],
+      "unusual": null },
+
+    { "id": 90, "name": "Veratas Sacrifice",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "15% sacrifice, as a cost" },
+        { "term": "health_regeneration", "new": false, "detail": "your undead allies gain +10 Health regeneration for 5...10 seconds" },
+        { "term": "transfer_condition", "new": false, "detail": "all conditions removed from those allies and transferred to you" },
+        { "term": "recharge_skill", "new": false, "detail": "Verata's Sacrifice instantly recharges" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "affects your undead allies" },
+        { "term": "minions_controlled", "new": true, "detail": "instant recharge if the spell is successful and you control 3 or fewer minions" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "can be used with no minions" } ],
+      "reads": [ "Death Magic rank", "number of minions you control", "conditions on your undead allies" ],
+      "unusual": "Recharges itself depending on how many minions the caster controls." },
+
+    { "id": 91, "name": "Well of Power",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "sacrifice_health", "new": false, "detail": "or sacrifice 66% health if no corpse" },
+        { "term": "create_area_effect", "new": false, "detail": "Well of Power at that location for 10...30 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "allies within the area gain 1...6 Health regeneration" },
+        { "term": "energy_regeneration", "new": false, "detail": "allies within the area gain +2 Energy regeneration" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "corpse exploited if present, else 66% health sacrificed" },
+        { "term": "position_relative", "new": false, "detail": "allies within the well's area" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for allies standing in the well" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": "Notes: \"This is the only elite well spell.\"" },
+
+    { "id": 92, "name": "Well of Blood",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "sacrifice_health", "new": false, "detail": "or sacrifice 66% health if no corpse" },
+        { "term": "create_area_effect", "new": false, "detail": "Well of Blood at that location for 8...20 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "allies in that area receive 1...6 Health regeneration" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "corpse exploited if present, else 66% health sacrificed" },
+        { "term": "position_relative", "new": false, "detail": "allies in the well's area" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for allies in the well" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 93, "name": "Well of Suffering",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "sacrifice_health", "new": false, "detail": "or sacrifice 66% health if no corpse" },
+        { "term": "create_area_effect", "new": false, "detail": "Well of Suffering at that location for 10...30 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "foes in that area suffer 1...6 Health degeneration" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "corpse exploited if present, else 66% health sacrificed" },
+        { "term": "position_relative", "new": false, "detail": "foes in the well's area" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for foes in the well" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 94, "name": "Well of the Profane",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "sacrifice_health", "new": false, "detail": "or sacrifice 66% health if no corpse" },
+        { "term": "create_area_effect", "new": false, "detail": "Well of the Profane at that location for 8...20 seconds" },
+        { "term": "remove_enchantment", "new": false, "detail": "foes in that area are stripped of all enchantments, any time the well is entered" },
+        { "term": "immunity", "new": false, "detail": "foes in the well cannot be the target of further enchantments, including foe-targeting enchantment spells like Ice Spear" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "corpse exploited if present, else 66% health sacrificed" },
+        { "term": "position_relative", "new": false, "detail": "foes in the well's area" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% failure chance with Death Magic 4 or less" },
+        { "term": "random_chance", "new": false, "detail": "50% failure chance at low rank" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_enter_area", "new": false, "detail": "removes all enchantments any time the well is entered" },
+        { "term": "while_active", "new": false, "detail": "enchantment block lasts while foe is in the well" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Notes: foes in the well cannot be targeted by enchantment spells that target a foe, like Ice Spear, so it blocks a whole skill type as a target." },
+
+    { "id": 95, "name": "Putrid Explosion",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "the corpse nearest your target explodes" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "shockwave deals 24...120 damage to foes near the corpse (category Armor-ignoring damage)" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "needs a corpse near the target" },
+        { "term": "foes_in_range", "new": false, "detail": "foes nearby the corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 96, "name": "Soul Feast",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploits nearest corpse" },
+        { "term": "health_gain", "new": false, "detail": "gain 50...280 Health" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "needs a fresh corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 97, "name": "Necrotic Traversal",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploit a random corpse" },
+        { "term": "sacrifice_health", "new": false, "detail": "or sacrifice 30...20 health" },
+        { "term": "shadow_step", "new": false, "detail": "teleport to target foe's location" },
+        { "term": "apply_condition", "new": false, "detail": "you become Diseased for 6 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "all nearby foes become Poisoned for 5...20 seconds" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "corpse exploited if present, else health sacrificed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Sacrifice amount falls with rank (30...20). Notes: \"the only shadow step skill without a recharge time.\"" },
+
+    { "id": 98, "name": "Consume Corpse",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploit a random corpse" },
+        { "term": "shadow_step", "new": false, "detail": "teleport to that corpse's location" },
+        { "term": "health_gain", "new": false, "detail": "gain 25...100 Health" },
+        { "term": "energy_gain", "new": false, "detail": "gain 5...20 Energy" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "needs a corpse" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 99, "name": "Parasitic Bond",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 20 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "target foe suffers -1 Health degeneration" },
+        { "term": "heal", "new": false, "detail": "the caster is healed for 30...120 when it ends" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "heal when the hex ends or is removed" },
+        { "term": "on_death_self", "new": false, "detail": "the hex ends prematurely if the caster dies" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": "Notes: if two casters put it on the same target, each gets its own healing packet, one when the other's would have ended." },
+
+    { "id": 100, "name": "Soul Barbs",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 30 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "target takes 15...30 damage when an enchantment or hex is cast on it" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_enchantment_applied", "new": false, "detail": "when target gains the effect of an enchantment, including renewal" },
+        { "term": "on_hex_applied", "new": false, "detail": "when target gains the effect of a hex, including renewal; conditional hexes only when their condition is met" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": "Notes: it fires when the enemy gains the effect, so enchantment spells cast on an enemy do not trigger it, and renewal by recast or self-reapplication does." },
+
+    { "id": 101, "name": "Barbs",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 30 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "target takes 4...16 more damage when hit by physical damage, as a separate packet" } ],
+      "conditions": [ { "term": "damage_type_is", "new": true, "detail": "only when the incoming damage is physical" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target takes physical damage" } ],
+      "reads": [ "Curses rank", "type of incoming damage" ],
+      "unusual": null },
+
+    { "id": 102, "name": "Shadow Strike",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "12...48 shadow damage" },
+        { "term": "life_steal", "new": false, "detail": "steal up to 12...48 Health" } ],
+      "conditions": [ { "term": "health_above", "new": false, "detail": "life steal if target foe's Health is above 50%" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank", "target Health percent" ],
+      "unusual": null },
+
+    { "id": 103, "name": "Price of Failure",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 30 seconds" },
+        { "term": "miss_chance", "new": false, "detail": "target foe has 25% chance to miss with attacks; miss hexes combine multiplicatively" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "takes 1...46 damage whenever it fails to hit (category Armor-ignoring damage)" } ],
+      "conditions": [ { "term": "random_chance", "new": false, "detail": "25% miss chance" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_miss", "new": true, "detail": "whenever the hexed foe fails to hit for any reason: miss, block, dodge, terrain" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": "Notes: \"hexes that make the target 'miss' combine multiplicatively and not additively\" (Reckless Haste plus Price of Failure = 62.5%); triggers on any failure to hit, including blocks and terrain." },
+
+    { "id": 104, "name": "Death Nova",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on target ally for 30 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "all adjacent foes take 26...100 damage, dealt by the caster" },
+        { "term": "apply_condition", "new": false, "detail": "adjacent foes Poisoned for 15 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the dying ally" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_death_ally", "new": false, "detail": "if target ally dies while enchanted" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Notes: the damage is dealt by the caster, not the target; it also exists as an environment effect in the Dragon's Lair at 0 Death Magic on foes and allies." },
+
+    { "id": 105, "name": "Deathly Swarm",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "30...90 cold damage on up to three targets in the area" },
+        { "term": "chain_to_targets", "new": true, "detail": "hits target at 1 second, a second foe near it at 2 seconds, a third foe near the second at 3 seconds; non-projectile, delayed" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "additional foes in the area of the previous target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "time_elapsed_trigger", "new": true, "detail": "each hit lands a fixed delay after activation (1, 2, 3 seconds)" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Notes: not a projectile and strikes after a delay, bouncing target to target one second apart, like Chain Lightning." },
+
+    { "id": 106, "name": "Rotting Flesh",
+      "actions": [ { "term": "apply_condition", "new": false, "detail": "target becomes Diseased for 10...25 seconds" } ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "target must be a fleshy foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 107, "name": "Virulence",
+      "actions": [ { "term": "apply_condition", "new": false, "detail": "Disease, Poison and Weakness for 3...15 seconds" } ],
+      "conditions": [ { "term": "target_has_condition", "new": false, "detail": "no effect unless target foe was already suffering from a condition" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 108, "name": "Suffering",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "target foe and all nearby foes hexed for 6...30 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "0...3 Health degeneration" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes nearby target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 109, "name": "Life Siphon",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 12...24 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "target foe suffers 1...3 Health degeneration" },
+        { "term": "health_regeneration", "new": false, "detail": "you gain 1...3 Health regeneration; multiple copies on different foes stack" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_death_self", "new": false, "detail": "hex ends on the target if the caster dies" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 110, "name": "Unholy Feast",
+      "actions": [ { "term": "life_steal", "new": false, "detail": "steal up to 10...65 Health from up to 1...4 foes in the area around you" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes in the area; number affected scales 1...4" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 111, "name": "Awaken the Blood",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 20...44 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "+2 Blood Magic and +2 Curses" },
+        { "term": "change_sacrifice_amount", "new": true, "detail": "whenever you sacrifice Health, you sacrifice 50% more than normal" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_sacrifice_health", "new": true, "detail": "whenever you sacrifice Health" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 112, "name": "Desecrate Enchantments",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe and all nearby foes take 6...60 shadow damage (category Armor-ignoring damage)" },
+        { "term": "deal_damage", "new": false, "detail": "4...20 shadow damage for each enchantment on them" } ],
+      "conditions": [
+        { "term": "per_enchantment", "new": false, "detail": "extra damage per enchantment on each foe" },
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank", "number of enchantments on each foe" ],
+      "unusual": null },
+
+    { "id": 113, "name": "Tainted Flesh",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on allies in the area for 20...44 seconds" },
+        { "term": "immunity", "new": false, "detail": "immune to Disease; also removes existing Disease when applied (Notes)" },
+        { "term": "remove_condition", "new": false, "detail": "removes existing Disease on application" },
+        { "term": "apply_condition", "new": false, "detail": "anyone striking those allies in melee becomes Diseased for 3...15 seconds" } ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "allies in the area" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_being_hit", "new": false, "detail": "when an enchanted ally is struck in melee" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Notes: removes existing Disease although the description does not say so, like other condition-immunity skills \"except for Frigid Armor\"." },
+
+    { "id": 114, "name": "Aura of the Lich",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "all corpses within earshot are exploited, regardless of minion limit" },
+        { "term": "create_minion", "new": false, "detail": "a level 1...17 bone horror plus one for each corpse exploited; extra minions over the limit die immediately" },
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 5...45 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "+1 Death Magic, applied after minions are summoned" } ],
+      "conditions": [ { "term": "per_corpse", "new": true, "detail": "one extra bone horror per corpse exploited within earshot" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank", "number of corpses within earshot" ],
+      "unusual": "Notes: \"the only way to raise a minion without any corpses being available\"; it does not target a corpse and ignores Bloodstained Insignia." },
+
+    { "id": 115, "name": "Blood Renewal",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "15% sacrifice, as a cost" },
+        { "term": "apply_enchantment", "new": false, "detail": "on self for 7 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "3...6 Health regeneration" },
+        { "term": "health_gain", "new": false, "detail": "gain 40...190 Health when it ends (concise says heals you for 40...190)" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "Health gain when Blood Renewal ends" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 116, "name": "Dark Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on target ally for 30 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "5...50 shadow damage to foes adjacent to the ally" },
+        { "term": "health_loss", "new": false, "detail": "you (the caster) lose 5...20 Health each time" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_sacrifice_health", "new": true, "detail": "whenever target ally sacrifices Health" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Notes, AI tactics: \"If triggered too rapidly in PvE, creatures will flee the AoE.\"" },
+
+    { "id": 117, "name": "Enfeeble",
+      "actions": [ { "term": "apply_condition", "new": false, "detail": "Weakness for 10...30 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 118, "name": "Enfeebling Blood",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "10% sacrifice, as a cost" },
+        { "term": "apply_condition", "new": false, "detail": "target foe and all nearby foes suffer Weakness for 5...20 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 119, "name": "Blood is Power",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "33% sacrifice, as a cost; rounded half to even, can be 0 at very low maximum health" },
+        { "term": "apply_enchantment", "new": false, "detail": "on target other ally for 10 seconds; cannot self-target" },
+        { "term": "energy_regeneration", "new": false, "detail": "3...6 Energy regeneration" } ],
+      "conditions": [ { "term": "target_is_other_ally", "new": true, "detail": "target must be an ally other than the caster" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank", "caster maximum Health (for the sacrifice)" ],
+      "unusual": "Notes: the health sacrifice \"is rounded half to even and can be as low as 0\" at low maximum health, allowing use without losing health." },
+
+    { "id": 120, "name": "Blood of the Master",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "5% sacrifice plus an additional 2% maximum Health per minion healed; can exceed 100% and kill you (48 minions = 101%)" },
+        { "term": "heal", "new": false, "detail": "all of your undead allies healed for 30...116 Health, including allied minions in other parties" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "undead allies" },
+        { "term": "per_ally", "new": false, "detail": "+2% sacrifice per minion healed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank", "number of allied minions healed", "caster maximum Health" ],
+      "unusual": "Its cost scales with the number of minions healed; Notes: \"It is even possible to kill yourself at full health by using this skill\"." }
+  ] }

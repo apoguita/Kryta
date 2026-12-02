@@ -1,0 +1,511 @@
+{ "block": 2,
+  "skills": [
+    { "id": 41, "name": "Ether Lord",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "you (the caster) lose all Energy" },
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 5...10 seconds" },
+        { "term": "energy_degeneration", "new": false, "detail": "target foe suffers 1...3 Energy degeneration" },
+        { "term": "energy_regeneration", "new": false, "detail": "you experience 1...3 Energy regeneration for the same 5...10 seconds" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "degeneration on the foe and regeneration on the caster hold for 5...10 seconds" } ],
+      "reads": [ "Inspiration Magic rank", "caster's current Energy (all of it is lost)", "energy hiding on the caster (Notes: lowers the amount the caster loses)" ],
+      "unusual": "The caster loses all own Energy as an effect of the skill; Notes: 'The amount of energy lost as the caster of Ether Lord can be lowered through energy hiding, but not the amount of energy lost by the energy degeneration.'" },
+
+    { "id": 42, "name": "Energy Burn",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 1...10 Energy" },
+        { "term": "deal_damage", "new": false, "detail": "9 damage for each point of Energy lost (the wiki number table lists 'Damage = 1 at rank 0, 10 at rank 15'; client bonus scale is 9/9)" } ],
+      "conditions": [
+        { "term": "per_energy_lost", "new": true, "detail": "an amount is multiplied by the number of Energy points the target actually lost to this skill: 9 damage per point" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank", "points of Energy the target actually lost" ],
+      "unusual": null },
+
+    { "id": 43, "name": "Clumsiness",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "for 4 seconds, target and adjacent foes are hexed with Clumsiness" },
+        { "term": "interrupt", "new": false, "detail": "the next attack of each hexed foe is interrupted" },
+        { "term": "deal_damage", "new": false, "detail": "that foe suffers 10...80 damage (concise: 'Interruption effect')" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "also hexes foes adjacent to target" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "applies the hex" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time each hexed foe attacks" },
+        { "term": "on_attack_made", "new": false, "detail": "an attack by the hexed foe" },
+        { "term": "on_interrupt", "new": false, "detail": "the damage is stated as the interruption effect" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 44, "name": "Phantom Pain",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 10 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "1...4 Health degeneration" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound for 5...20 seconds when Phantom Pain ends" },
+        { "term": "change_max_health", "new": false, "detail": "the Deep Wound lowers that foe's maximum Health by 20%" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "degeneration for the 10 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "when Phantom Pain ends the Deep Wound is applied" },
+        { "term": "on_effect_removed", "new": false, "detail": "Notes: 'Deep Wound can be applied earlier using Shatter Delusions or Drain Delusions' (the end effect also fires on removal)" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 45, "name": "Ethereal Burden",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 6...12 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target foe moves 50% slower" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 10...18 Energy when Ethereal Burden ends" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "slow for 6...12 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "energy gain when the hex ends" },
+        { "term": "on_death_foe", "new": false, "detail": "Notes: 'The energy gain does trigger upon the death of the hexed foe.'" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": "Notes: 'If you cast this skill on a target which an ally has already put Ethereal Burden on, you will gain two packets of energy. One for when theirs would have normally ended, and one when yours ends'; the wiki 'special' list says 'duplicate'." },
+
+    { "id": 46, "name": "Guilt",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 6 seconds" },
+        { "term": "fail_skill", "new": true, "detail": "the hexed foe's spell fails (the file says 'the spell fails', not that it is interrupted)" },
+        { "term": "energy_steal", "new": false, "detail": "you steal up to 5...14 Energy from that foe" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "the skill that sets off the effect must be of a given kind: here a spell" },
+        { "term": "triggering_skill_target_kind", "new": true, "detail": "the skill that sets off the effect must be aimed at a given kind of target: here a spell that targets a foe of the hexed creature (concise: 'No effect unless this foe's spell targets one of your allies')" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "applies the hex" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time target foe casts such a spell within 6 seconds" },
+        { "term": "on_spell_cast", "new": false, "detail": "the hexed foe casting a spell" } ],
+      "reads": [ "Domination Magic rank", "target's Energy ('up to')", "what the triggering spell targets" ],
+      "unusual": null },
+
+    { "id": 47, "name": "Ineptitude",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex for 4 seconds on target foe; concise: 'Also hexes foes adjacent to target'" },
+        { "term": "deal_damage", "new": false, "detail": "the attacking hexed foe takes 30...135 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Blinded for 10 seconds; Notes: 'Inflicts Blindness before the attack, usually causing it to miss.'" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target are hexed too" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "applies the hex" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time target foe or any adjacent foe attacks" },
+        { "term": "on_attack_made", "new": false, "detail": "an attack by a hexed foe; concise: 'No effect unless hexed foe attacks'" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 48, "name": "Spirit of Failure",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 30 seconds" },
+        { "term": "miss_chance", "new": false, "detail": "target foe has a 25% chance to miss with attacks" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 1...3 Energy whenever that foe fails to hit in combat" } ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "25% chance to miss" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "miss chance for 30 seconds" },
+        { "term": "on_attack_fails_to_hit", "new": true, "detail": "whenever the hexed foe's attack does not hit for any reason; Notes: 'Blocking with a skill, dodging a ranged attack, or even using the terrain to avoid being hit by a ranged attack will trigger the energy gain.'" } ],
+      "reads": [ "Inspiration Magic rank", "whether the hexed foe's attack hit" ],
+      "unusual": "Notes: 'As with blocking, \"missed\" hexes combine multiplicatively and not additively. Thus, a foe hexed with both Reckless Haste and Spirit of Failure has a 62.5% chance to miss with attacks.'" },
+
+    { "id": 49, "name": "Mind Wrack",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 5...40 seconds" },
+        { "term": "energy_loss", "new": false, "detail": "that foe loses 1 Energy each time it is the target of one of your non-hex Mesmer skills" },
+        { "term": "deal_damage", "new": false, "detail": "5...25 damage per point of Energy lost; and 15...100 damage if the foe's Energy drops to 0" },
+        { "term": "end_effect", "new": false, "detail": "Mind Wrack ends if the target foe's Energy drops to 0; Notes: 'This hex will end on the target if the caster dies.'" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "the triggering skill must be one of the caster's own non-hex Mesmer skills" },
+        { "term": "per_energy_lost", "new": true, "detail": "5...25 damage per point of Energy lost; Notes: only for the energy loss Mind Wrack itself causes, not loss caused by other skills" },
+        { "term": "energy_below", "new": false, "detail": "target's Energy must drop to 0; Notes: 'Energy lost while having less than 0 energy does not trigger Mind Wrack.'" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_targeted_by_skill", "new": true, "detail": "whenever the hexed creature is the target of a skill (here: any of the caster's non-hex Mesmer skills)" },
+        { "term": "on_energy_change", "new": false, "detail": "when the target foe's Energy drops to 0" },
+        { "term": "on_death_self", "new": false, "detail": "the death of the caster (not the hexed foe) ends the hex" } ],
+      "reads": [ "Domination Magic rank", "target's current Energy", "points of Energy lost to Mind Wrack", "type and profession of the caster's skill that targeted the foe" ],
+      "unusual": "Notes: 'This hex will end on the target if the caster dies.' and 'Energy lost while having less than 0 energy does not trigger Mind Wrack.'" },
+
+    { "id": 50, "name": "Wastrels Worry",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 3 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "after 3 seconds target foe takes 20...100 damage and all adjacent foes take 75% of that damage (table: Area Damage 15...75)" },
+        { "term": "end_effect", "new": false, "detail": "if that foe successfully uses a skill, Wastrel's Worry ends prematurely and does no damage" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target take 75% of the damage" },
+        { "term": "target_lacks_effect", "new": false, "detail": "Notes: 'Casting Wastrel's Worry on a foe already hexed with it has no effect.'" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "damage when the hex runs its full 3 seconds; Notes: 'if Wastrel's Worry ends early for any reason, the foe does not take damage.'" },
+        { "term": "on_skill_use", "new": false, "detail": "the hexed foe successfully activating a skill ends the hex; Notes: 'An interrupted/canceled skill does not count.'" } ],
+      "reads": [ "Domination Magic rank", "whether the hex ran its full duration" ],
+      "unusual": "The end effect fires only on natural expiry: Notes say 'if Wastrel's Worry ends early for any reason, the foe does not take damage', and 'Casting Wastrel's Worry on a foe already hexed with it has no effect.'" },
+
+    { "id": 51, "name": "Shame",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 6 seconds" },
+        { "term": "fail_skill", "new": true, "detail": "the hexed foe's spell fails" },
+        { "term": "energy_steal", "new": false, "detail": "you steal up to 5...14 Energy from that foe" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "the triggering skill must be a spell" },
+        { "term": "triggering_skill_target_kind", "new": true, "detail": "the spell must target an ally of the hexed foe (concise: 'No effect unless this foe's spell targeted one of its allies')" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "applies the hex" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time target foe casts such a spell within 6 seconds" },
+        { "term": "on_spell_cast", "new": false, "detail": "the hexed foe casting a spell" } ],
+      "reads": [ "Domination Magic rank", "target's Energy ('up to')", "what the triggering spell targets" ],
+      "unusual": null },
+
+    { "id": 52, "name": "Panic",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex for 1...10 second[s] on target foe and all nearby foes" },
+        { "term": "interrupt", "new": false, "detail": "when a hexed foe successfully uses a skill, all other nearby foes are interrupted" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes are hexed; the interrupt hits all other foes nearby the hexed foe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "applies the hexes" },
+        { "term": "on_skill_use", "new": false, "detail": "a hexed foe successfully activating a skill" },
+        { "term": "while_active", "new": false, "detail": "for 1...10 second[s]" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+
+    { "id": 53, "name": "Migraine",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex on target foe for 5...20 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "1...8 Health degeneration" },
+        { "term": "change_activation_time", "new": false, "detail": "target takes 100% longer to activate skills (doubles skill activation time)" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 5...20 seconds" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 54, "name": "Crippling Anguish",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex on target foe for 5...20 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target moves 50% slower" },
+        { "term": "change_attack_speed", "new": false, "detail": "target attacks 50% slower" },
+        { "term": "health_degeneration", "new": false, "detail": "1...8 Health degeneration" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 5...20 seconds" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 55, "name": "Fevered Dreams",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex on target foe for 10...25 seconds" },
+        { "term": "spread_condition", "new": false, "detail": "whenever target foe suffers from a new condition, all foes in the area suffer from that condition as well; Notes: 'Fevered Dreams will spread the Dazed it applies.'" },
+        { "term": "apply_condition", "new": false, "detail": "target foe is Dazed for 1...3 second[s] if it has two or more conditions; Notes: 'Dazed will cover the new condition.'" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "all foes in the area of the hexed foe" },
+        { "term": "target_has_condition", "new": false, "detail": "two or more conditions on target foe for the Dazed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_condition_applied", "new": false, "detail": "a new condition on the hexed foe; Notes: 'the hex will not trigger when reapplying conditions'" },
+        { "term": "while_active", "new": false, "detail": "for 10...25 seconds" } ],
+      "reads": [ "Illusion Magic rank", "number of conditions on target foe", "whether an applied condition is new to the foe or a reapplication" ],
+      "unusual": "Notes: 'the hex will not trigger when reapplying conditions' and 'Fevered Dreams will spread the Dazed it applies.'" },
+
+    { "id": 56, "name": "Soothing Images",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 8...20 seconds on target foe and all adjacent foes" },
+        { "term": "change_adrenaline_gain", "new": false, "detail": "hexed foes cannot gain adrenaline" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target are hexed too" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 8...20 seconds" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 57, "name": "Cry of Frustration",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "target foe and all foes in the area are interrupted; Notes: the area interrupt 'affects all actions (including basic attacks) and occurs even if the interrupt on the initial target was prevented'" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "target suffers 15...75 damage and foes in the area take 75% of that damage (table: Area damage 11...56); wiki causes list: 'Armor-ignoring Damage'; Notes: 'Damage is done even if interruption is prevented.'" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "only if target foe is using a skill" },
+        { "term": "foes_in_range", "new": false, "detail": "all foes in the area of the target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank", "whether target foe is using a skill" ],
+      "unusual": "Notes: the area interrupt 'affects all actions (including basic attacks) and occurs even if the interrupt on the initial target was prevented', and 'Damage is done even if interruption is prevented.'" },
+
+    { "id": 58, "name": "Signet of Midnight",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "you and target touched foe become Blinded for 15 seconds (elite touch signet, no attribute)" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 59, "name": "Signet of Weariness",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "target foe and all nearby foes lose 3...8 Energy" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness for 1...12 second[s] on target foe and all nearby foes" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "also affects foes near target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank" ],
+      "unusual": null },
+
+    { "id": 60, "name": "Signet of Illusions beta version",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "effect on the caster for 3...15 seconds" },
+        { "term": "substitute_attribute", "new": true, "detail": "a skill is computed with a different attribute than its own: the next spell you cast uses Illusion Magic as its attribute instead of its normal attribute" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "the next skill affected must be a spell" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 spell you cast within 3...15 seconds" },
+        { "term": "on_spell_cast", "new": false, "detail": "the caster's own next spell" } ],
+      "reads": [ "Illusion Magic rank (duration, and used in place of the next spell's attribute)" ],
+      "unusual": "Trivia: 'This skill was removed before the release of Guild Wars Prophecies'; it makes another spell use Illusion Magic as its attribute." },
+
+    { "id": 61, "name": "Leech Signet",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "interrupt target foe's action" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 3...15 Energy if that action was a spell; Notes: 'Grants energy even if the interruption is prevented.'" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "the action being interrupted must be a spell for the Energy gain" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_interrupt", "new": false, "detail": "concise: 'Interruption effect: you gain 3...15 Energy if the action was a spell'" } ],
+      "reads": [ "Inspiration Magic rank", "kind of action the target was performing" ],
+      "unusual": "Notes: 'Grants energy even if the interruption is prevented.'" },
+
+    { "id": 62, "name": "Signet of Humility",
+      "actions": [
+        { "term": "disable_skill", "new": false, "detail": "target foe's elite skill is disabled for 1...16 second[s] (Notes: 'This skill will disable all of the target's elite skills'); your non-Mesmer skills are disabled for 4 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank", "which of the target's skills are elite", "which of the caster's skills are non-Mesmer" ],
+      "unusual": null },
+
+    { "id": 63, "name": "Keystone Signet",
+      "actions": [
+        { "term": "recharge_skill", "new": false, "detail": "all of your signets except Keystone Signet are recharged" },
+        { "term": "apply_other_effect", "new": false, "detail": "effect on the caster for 20 seconds covering the next 0...6 signet uses" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "all other foes adjacent to your target take 15...60 damage (the page carries 'Category:Armor-ignoring damage')" },
+        { "term": "interrupt", "new": false, "detail": "all other foes adjacent to your target are interrupted" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "the skill you use must be a signet" },
+        { "term": "triggering_skill_target_kind", "new": true, "detail": "the signet must be one that targets a foe" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the signet's target, the target itself excluded" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "the recharge of other signets (concise: 'Initial Effect')" },
+        { "term": "on_next_n", "new": false, "detail": "the next 0...6 time[s] you use a signet that targets a foe, within 20 seconds" },
+        { "term": "on_skill_use", "new": false, "detail": "the caster using a signet; Notes: 'Other signets' bonus effects apply before the interrupt caused by Keystone.'" } ],
+      "reads": [ "Fast Casting rank", "which of the caster's skills are signets", "why a resurrection signet is not available (disabled by a skill, or used)" ],
+      "unusual": "Notes: 'This skill only recharges Resurrection Signet or Sunspear Rebirth Signet if they were disabled by another skill (e.g. by Distracting Shot); it will not recharge them if they were used to resurrect.' At rank 0 the count of signets is 0." },
+
+    { "id": 64, "name": "Mimic",
+      "actions": [
+        { "term": "copy_skill", "new": false, "detail": "learn the last skill used by target ally" },
+        { "term": "replace_skill", "new": false, "detail": "for 20 seconds Mimic is replaced by the skill you learned; 'You may use the skill once' (concise: 'Ends after one use')" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "replacement lasts 20 seconds or until one use" } ],
+      "reads": [ "the last skill used by target ally" ],
+      "unusual": "Trivia: 'This skill was removed before the release of Guild Wars Prophecies.' The copied skill may be used once." },
+
+    { "id": 65, "name": "Arcane Mimicry",
+      "actions": [
+        { "term": "copy_skill", "new": false, "detail": "copies the non-form elite skill from target other ally; Notes: with more than one elite 'the first elite skill from the left on their skill bar is copied'" },
+        { "term": "replace_skill", "new": false, "detail": "for 20 seconds Arcane Mimicry becomes that skill" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: 'If used on an ally without a non-form elite skill, Arcane Mimicry recharges instead.'" },
+        { "term": "disable_skill", "new": false, "detail": "Notes: 'after the copy effect ends, the skill is disabled for 60 seconds' (it 'does not recharge like other skills')" } ],
+      "conditions": [
+        { "term": "target_has_skill", "new": true, "detail": "the target's skill bar must hold a skill of a given kind: here a non-form elite skill; no effect if the target's elite is a form" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "copy lasts 20 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "when the copy effect ends the skill is disabled for 60 seconds" } ],
+      "reads": [ "target ally's skill bar, left to right", "whether the elite is a form", "which campaigns the account has (Notes: a copied skill from an unavailable campaign cannot be used by the player)" ],
+      "unusual": "Notes: 'A successful Arcane Mimicry does not recharge like other skills: after the copy effect ends, the skill is disabled for 60 seconds.' Also: copied maintained enchantments and self-renewing skills 'will continue to be maintained, active or renewable even after expiration of Arcane Mimicry copy effect', and a skill from a campaign unavailable to the account 'will be copied to the skill bar but cannot be used by the playable character'." },
+
+    { "id": 66, "name": "Spirit Shackles",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 5...20 seconds" },
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 5 Energy whenever that foe attacks" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_made", "new": false, "detail": "whenever the hexed foe attacks" },
+        { "term": "while_active", "new": false, "detail": "for 5...20 seconds" } ],
+      "reads": [ "Inspiration Magic rank" ],
+      "unusual": null },
+
+    { "id": 67, "name": "Shatter Hex",
+      "actions": [
+        { "term": "remove_hex", "new": false, "detail": "remove a hex from target ally" },
+        { "term": "deal_damage", "new": false, "detail": "if a hex is removed, foes near that ally take 30...120 damage" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "damage only if a hex is actually removed" },
+        { "term": "foes_in_range", "new": false, "detail": "foes near the target ally" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_removed", "new": false, "detail": "concise: 'Removal effect: deals 30...120 damage to foes near this ally'" } ],
+      "reads": [ "Domination Magic rank", "whether a hex was removed" ],
+      "unusual": null },
+
+    { "id": 68, "name": "Drain Enchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove an enchantment from target foe" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 8...17 Energy if an enchantment is removed" },
+        { "term": "health_gain", "new": false, "detail": "you gain 40...120 Health if an enchantment is removed" } ],
+      "conditions": [
+        { "term": "target_has_enchantment", "new": false, "detail": "gains only if an enchantment is actually removed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_removed", "new": false, "detail": "concise: 'Removal effect: you gain 8...17 Energy and 40...120 Health'" } ],
+      "reads": [ "Inspiration Magic rank", "whether an enchantment was removed" ],
+      "unusual": null },
+
+    { "id": 69, "name": "Shatter Enchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove an enchantment from target foe" },
+        { "term": "deal_damage", "new": false, "detail": "if an enchantment is removed, that foe takes 14...100 damage; Notes: 'This skill removes the enchantment before applying the damage.'" } ],
+      "conditions": [
+        { "term": "target_has_enchantment", "new": false, "detail": "damage only if an enchantment is actually removed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_removed", "new": false, "detail": "concise: 'Removal effect: deals 14...100 damage'" } ],
+      "reads": [ "Domination Magic rank", "whether an enchantment was removed" ],
+      "unusual": null },
+
+    { "id": 70, "name": "Disappear",
+      "actions": [
+        { "term": "disappear", "new": true, "detail": "'You disappear for 10 seconds.' The file gives no further statement of what disappearing does" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 10 seconds" } ],
+      "reads": [],
+      "unusual": "Trivia: 'This skill was removed before the release of Guild Wars Prophecies in 2005.' Its only stated effect is 'You disappear for 10 seconds', which the file does not define." },
+
+    { "id": 71, "name": "Unnatural Signet alpha version",
+      "actions": [
+        { "term": "end_effect", "new": false, "detail": "remove the most recent Nature Ritual" },
+        { "term": "disable_skill", "new": false, "detail": "all of your skills are disabled for 60...30 seconds (shorter at higher rank); activation 15 seconds, recharge 75" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Illusion Magic rank", "which Nature Ritual is the most recent" ],
+      "unusual": "Removed before release; Notes: 'Before this skill was removed, Nature Rituals did not summon spirits, lasted indefinitely and had an effect range over the entire map. This skill was the only way to end Nature Rituals.' Its drawback duration falls with rank (60...30 seconds)." },
+
+    { "id": 72, "name": "Elemental Resistance",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "stance on the caster for 30...90 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+40 armor against elemental damage; you lose 24...12 armor against physical damage" } ],
+      "conditions": [
+        { "term": "damage_type", "new": true, "detail": "an effect applies only against a given kind of damage: +40 armor against elemental damage, -24...12 against physical damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 30...90 seconds" } ],
+      "reads": [ "Inspiration Magic rank", "type of the incoming damage (elemental or physical)" ],
+      "unusual": null },
+
+    { "id": 73, "name": "Physical Resistance",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "stance on the caster for 30...90 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+40 armor against physical damage; you lose 24...12 armor against elemental damage" } ],
+      "conditions": [
+        { "term": "damage_type", "new": true, "detail": "+40 armor against physical damage, -24...12 against elemental damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 30...90 seconds" } ],
+      "reads": [ "Inspiration Magic rank", "type of the incoming damage (physical or elemental)" ],
+      "unusual": null },
+
+    { "id": 74, "name": "Echo",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "elite enchantment on the caster for 30 seconds" },
+        { "term": "copy_skill", "new": false, "detail": "copies the next skill you use; Notes: 'Echo's copying effect triggers first, before the effects of the skill that triggers it'" },
+        { "term": "replace_skill", "new": false, "detail": "Echo is replaced with that skill and acts as it for 30 seconds" },
+        { "term": "disable_skill", "new": false, "detail": "Notes: 'If a skill was copied, the copy remains for 30 seconds, after which Echo is disabled for 10 seconds'; 'Echo will only recharge normally if no skill was copied'" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 skill you use within 30 seconds" },
+        { "term": "on_skill_use", "new": false, "detail": "the caster's own next skill" },
+        { "term": "on_effect_end", "new": false, "detail": "when the copy ends Echo is disabled for 10 seconds" } ],
+      "reads": [ "the next skill the caster uses", "the copy duration of the copied skill if it is itself a copying skill" ],
+      "unusual": "Notes: 'If used to copy a skill that can copy another skill or spell, the copy duration of that skill is used and will bypass Echo's 30-second copy duration', and 'Echo's copying effect triggers first, before the effects of the skill that triggers it. For instance, when used to copy Blackout, the copy is disabled for 5 seconds.'" },
+
+    { "id": 75, "name": "Arcane Echo",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment on the caster for 20 seconds" },
+        { "term": "copy_skill", "new": false, "detail": "copies the next spell you cast; Notes: the copying effect 'triggers first, before the effects of the spell that triggers it'" },
+        { "term": "replace_skill", "new": false, "detail": "Arcane Echo is replaced with that spell for 20 seconds" },
+        { "term": "end_effect", "new": false, "detail": "Arcane Echo ends prematurely if you use a non-spell skill, with no effect" },
+        { "term": "disable_skill", "new": false, "detail": "Notes: 'If a spell was copied, the copy remains for 20 seconds, after which Arcane Echo is disabled for 20 seconds'; it 'will only recharge normally if no spell was copied'" } ],
+      "conditions": [
+        { "term": "triggering_skill_kind", "new": true, "detail": "a spell is copied; any skill that is not a spell ends the enchantment" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 spell cast within 20 seconds" },
+        { "term": "on_spell_cast", "new": false, "detail": "the caster's next spell is copied" },
+        { "term": "on_skill_use", "new": false, "detail": "a non-spell skill ends the enchantment" },
+        { "term": "on_effect_end", "new": false, "detail": "when the copy ends Arcane Echo is disabled for 20 seconds" } ],
+      "reads": [ "the next skill the caster uses and whether it is a spell", "the copy duration of the copied spell if it is itself a copying skill" ],
+      "unusual": "Notes: 'If used to copy a spell that can copy another skill or spell, the copy duration of that spell is used and will bypass Arcane Echo's 20-second copy duration', and 'when used to copy Gift of Health, the copy is disabled by Gift of Health's effect afterwards.'" },
+
+    { "id": 76, "name": "Imagined Burden",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe for 8...20 seconds (the client record carries area radius 156; the description names only the target foe)" },
+        { "term": "change_movement_speed", "new": false, "detail": "target foe moves 50% slower" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for 8...20 seconds" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 77, "name": "Chaos Storm",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "a Chaos Storm at target foe's location that lasts 10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "each second, foes adjacent to this location take 5...25 damage" },
+        { "term": "energy_loss", "new": false, "detail": "each second, foes adjacent to this location lose 0...2 Energy" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the storm's location" },
+        { "term": "position_relative", "new": false, "detail": "fixed at the target's initial location, not following the target" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "each second for 10 seconds" } ],
+      "reads": [ "Domination Magic rank", "target foe's location at cast" ],
+      "unusual": null },
+
+    { "id": 78, "name": "Epidemic",
+      "actions": [
+        { "term": "spread_condition", "new": false, "detail": "spread all negative conditions and their remaining durations from target foe to all foes adjacent to your target" } ],
+      "conditions": [
+        { "term": "target_has_condition", "new": false, "detail": "the conditions on target foe are what is spread" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "the conditions on target foe", "the remaining duration of each of them" ],
+      "unusual": "Notes: 'Despite the concise description stating the conditions are transferred to adjacent foes, they are not removed from the target.' The copies carry the remaining durations." },
+
+    { "id": 79, "name": "Energy Drain",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 2...9 Energy" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 3 Energy for each point of Energy lost (the wiki number table lists 'Energy gain = 2 at rank 0, 9 at rank 15'; client bonus scale is 3/3)" } ],
+      "conditions": [
+        { "term": "per_energy_lost", "new": true, "detail": "3 Energy gained per point of Energy the target lost" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank", "points of Energy the target actually lost" ],
+      "unusual": null },
+
+    { "id": 80, "name": "Energy Tap",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 4...7 Energy" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 2 Energy for each point of Energy lost (the wiki number table lists 'Energy gain = 4 at rank 0, 7 at rank 15'; client bonus scale is 2/2)" } ],
+      "conditions": [
+        { "term": "per_energy_lost", "new": true, "detail": "2 Energy gained per point of Energy the target lost" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank", "points of Energy the target actually lost" ],
+      "unusual": null }
+  ] }

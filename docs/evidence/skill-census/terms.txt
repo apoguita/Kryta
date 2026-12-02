@@ -1,0 +1,333 @@
+blocks 58, skills 2320, no description 60, unusual 1064
+terms used: 490 (from the list 164, coined 326); listed terms never used: 2
+UNUSED LIST TERMS: steal_enchantment, per_effect
+
+== coined action terms: 133, skills 219
+13	change_projectile_speed	changes how fast the attack's projectile flies | e.g. 397 Quick Shot
+10	easily_interrupted	the skill's own activation is marked easily interrupted (client flags 0x20) | e.g. 400 Precision Shot
+7	apply_echo	places an Echo-type effect (wiki type Echo) on the target ally | e.g. 1574 Enduring Harmony
+6	interact_object	manipulate a world object: open doors/gates, unlock locks, summon a ship | e.g. 516 Claim Resource
+6	reapply_effect	an effect reapplies itself when it would end (Renewal) if a condition holds | e.g. 1055 Recurring Insecurity
+6	renew_effect	the effect reapplies itself at full duration when an event happens (here whenever an enchantment on you ends) | e.g. 1505 Vow of Piety
+5	convert_damage_to_healing	damage the target would take is replaced by healing of the same amount, up to a maximum | e.g. 269 Mark of Protection
+5	change_experience_gain	multiplies the XP the party gains from combat (party bonus from a scroll) | e.g. 765 Heros Insight
+4	change_interruptibility	makes skills easier or harder to interrupt (easily interrupted / not easily interruptible) | e.g. 946 Trappers Focus
+4	change_appearance	Cosmetic change to how the bearer looks (disguise or glow) with no stated mechanical effect | e.g. 3350 Lord Archer Form
+3	pay_or_end	each time the effect triggers it costs the user a set amount of Energy; if the user cannot pay, the effect ends (it still works once first) | e.g. 11 Distortion
+3	cap_damage_per_hit	the target cannot lose more than a stated fraction of its max Health from a single attack or spell; larger damage is cut to that cap | e.g. 245 Protective Spirit
+3	prevent_targeting	the affected creature cannot be made the target of a category of skills (enchantments, or spells from foes) | e.g. 928 Shadow Shroud
+3	change_condition_duration	conditions the user applies last a percentage longer | e.g. 1200 Archers Signet
+3	cap_damage_taken	one incoming damage instance is limited to a set share of the target's maximum Health (5% of max Health) | e.g. 1750 Xinraes Weapon
+3	interact_with_object	a scripted interaction with a world object or quest creature: extracting inscriptions, opening a doorway, destroying webs and egg sacs | e.g. 2426 Decipher Inscriptions
+2	fail_skill	the affected creature's skill fails (the file says 'the spell fails', not that it is interrupted) | e.g. 46 Guilt
+2	substitute_attribute	a skill is computed with a different attribute than its own: the next spell uses Illusion Magic instead of its normal attribute | e.g. 60 Signet of Illusions beta version
+2	change_minion_master	break a minion's bond to its master (making it hostile to all) or make the caster its master; also the loss of that bond when the effect ends | e.g. 87 Veratas Gaze
+2	change_sacrifice_amount	changes how much Health the bearer sacrifices whenever a sacrifice happens (here +50%) | e.g. 111 Awaken the Blood
+2	charm_pet	binds an animal companion to the player, and it travels with them while the skill is equipped | e.g. 411 Charm Animal
+2	visual_effect_only	the skill only plays an animation or visual effect and has no stated game effect | e.g. 574 Quest skill for Coastal Exam
+2	change_allegiance	makes a whole faction friendly to the party and unattackable by it | e.g. 875 Chains of Enslavement
+2	counts_as_chain_step	a non-attack skill counts as a step of an attack chain (here as a lead attack) | e.g. 858 Dancing Daggers
+2	cause_skill_failure	the target's next skill (spell) fails outright | e.g. 979 Mistrust
+2	interact_world_object	operate a world object (open a cell, shut a pump), possibly consuming an item | e.g. 1423 Unlock Cell
+2	cannot_be_disabled	the skill is never disabled (no recharge lockout by other effects) | e.g. 1451 Hungers Bite
+2	uninterruptible	the affected creature's next skill cannot be interrupted | e.g. 1567 Song of Concentration
+2	return_to_stored_location	when the effect ends, the caster shadow steps back to the location recorded when the skill was used | e.g. 1650 Shadow Walk
+2	capture_point	captures or contests a map objective (altar or capture point) for a team, driving a capture bar or scoring a point | e.g. 1913 Claim Resource Heroes Ascent
+2	transform_into_creature	the user is replaced by a different creature | e.g. 2488 Fungal Explosion
+2	become_untargetable	enemies cannot see or target you | e.g. 2658 Hide
+2	spell_untargetable	the bearer cannot be the target of hostile spells; hostile spells that target it fail | e.g. 2857 Aegis PvP
+2	change_effect_expiry_rate	makes effects (conditions, hexes, enchantments) on a creature expire a percentage faster | e.g. 3460 Tranquility (PvP)
+1	attacks_neither_hit_nor_miss	the user's melee attacks have no hit or miss outcome at all; no on-hit effects, adrenaline or criticals, and the enchantment deals damage in their place | e.g. 33 Illusionary Weaponry
+1	disappear	'You disappear for 10 seconds'; the file does not define what disappearing does | e.g. 70 Disappear
+1	chain_to_targets	the spell strikes its target, then bounces to further foes near the previous one, each hit at a fixed delay | e.g. 105 Deathly Swarm
+1	make_skill_fail	the target's skill or spell fails (it is used but has no effect), distinct from an interrupt | e.g. 127 Mark of Subversion
+1	negate_overcast	the next spells do not cause their base Overcast (other overcast sources still apply) | e.g. 199 Glyph of Energy
+1	waive_death_penalty	Deaths under the effect incur no death penalty and do not count as deaths for PvP kill-count scoring. | e.g. 315 Vengeance
+1	zero_damage_hit	The attack registers a hit but deals no damage and shows no damage packet; hit-based effects (adrenaline, life stealing, Splinter Weapon) still occur, damage-based ones (Barbs, Sou | e.g. 325 Distracting Blow
+1	hit_additional_targets	one attack skill also attacks other foes near the target, each as a separate attack | e.g. 395 Barrage
+1	negate_critical_damage	critical hits against the bearer deal no extra damage | e.g. 371 Balanced Stance
+1	replace_attack_damage	the attack's hit deals a stated amount in place of its normal weapon damage | e.g. 399 Distracting Shot
+1	change_attack_range	changes the attack's range, for example to half the normal range | e.g. 407 Point Blank Shot
+1	ricochet_to_targets	on hit, the attack bounces on to further foes near the target | e.g. 401 Splinter Shot (monster)
+1	skill_failure_chance	a chance, set by an attribute rank, that the skill fails outright. It is not a miss chance, cannot be prevented, and the skill still recharges | e.g. 405 Oath Shot
+1	projectile_off_course	arrows in flight are blown slightly off course and are less likely to hit their intended target | e.g. 473 High Winds
+1	change_upkeep_cost	changes the energy cost of maintaining enchantments (doubled) | e.g. 476 Natures Renewal
+1	nullify_speed_boosts	speed boosts have no effect on affected creatures (also cancels Hard mode foe speed bonus) | e.g. 477 Muddy Terrain
+1	charm_animal	charm target animal so it becomes the user's animal companion | e.g. 513 Charm Animal monster skill
+1	share_energy_regeneration	a portion of the hexed creature's Energy regeneration is given to a named other creature | e.g. 542 Oracle Link
+1	pacify	creatures become non-hostile until attacked | e.g. 543 Guardian Pacify
+1	random_spell_effect	the bearer is hit by one or more spells chosen from a list, at random | e.g. 581 Domain of Elements
+1	prevent_death	the bearer cannot die while the effect lasts | e.g. 592 Rurik Must Live
+1	count_as_chain_step	a non-attack skill counts as an attack-chain step (e.g. a lead attack) for other skills' must-follow requirements | e.g. 786 Iron Palm
+1	create_corpse	spawns exploitable corpses into the world (here, the minion leaves 1...4 exploitable corpses when it dies) | e.g. 832 Animate Flesh Golem
+1	change_skill_range	the skill's own range differs from normal (here half the normal range) | e.g. 858 Dancing Daggers
+1	cap_damage_per_second	limits how much damage the holder can take per second; health lost beyond the limit is healed back once a second | e.g. 896 Amulet of Protection
+1	make_hostile	using the skill on a non-hostile creature turns it hostile | e.g. 952 Deaths Charge
+1	counts_as_attack_type	a non-attack skill counts as an attack of a given type (off-hand) for chain requirements | e.g. 974 Mantis Touch
+1	counts_as_attack_kind	A non-attack skill counts as a given attack kind (here an off-hand attack) for chain purposes | e.g. 1045 Palm Strike
+1	chain_to_nearby_target	the effect jumps from the first target to a further foe in the area of the previously affected foe, one after another | e.g. 1075 Vampiric Swarm
+1	open_barrier	opens magical barriers on the map placed by a named family | e.g. 1175 Blood of zu Heltzer
+1	chain_to_next_target	after hitting the target, the effect jumps to each nearest foe in succession with decreasing damage (10% less each time) | e.g. 1179 Dark Chain Lightning
+1	boost_all_stats	raises every stat of a creature by an unstated amount | e.g. 1185 Construct Possession
+1	change_range	the skill changes the attack's range (half the normal range) | e.g. 1192 Zojuns Shot
+1	fixed_attack_damage	the attack strikes for a stated amount in place of its normal damage | e.g. 1197 Needling Shot
+1	ignore_interrupt	the user ignores the first two interrupts received while using the skill; the counter is shared across activations and resets on a successful interrupt | e.g. 1187 Siege Turtle Attack Fort Aspenwood
+1	ignore_line_of_sight	the skill hits targets without line of sight, through physical barriers | e.g. 1187 Siege Turtle Attack Fort Aspenwood
+1	open_passage	lifts a map barrier (doors/seals) to allow passage; acts on the map, not a creature | e.g. 1190 Passage to Tahnnakai
+1	pet_travels_with_owner	while the skill is equipped, the animal companion travels with you | e.g. 1195 Heal as One
+1	set_minimum_knock_down_duration	knock-downs on foes in range last at least a given time (3 seconds) | e.g. 1252 Earthbind
+1	splash_attack	an attack that also strikes every foe near the attack's target | e.g. 1273 Impossible Odds
+1	shared_damage_absorb_pool	one pool of damage absorption (500 points) shared among several players | e.g. 1305 Shielding Urn skill
+1	spell_fail_chance	spells targeting the bearer have a percentage chance to fail | e.g. 1311 Nightmare Refuge
+1	destroy_bundle	a bundle item carried by the target is destroyed | e.g. 1420 Quake Of Ahdashim
+1	disarm_trap	disable an activated world trap before it discharges | e.g. 1418 Disarm Trap
+1	spawn_bundle	a bundle item is created in the world at the caster's location | e.g. 1422 Create Light of Seborhin
+1	block_out_of_combat_regeneration	the creature does not get out-of-combat regeneration, though it can still be healed | e.g. 1452 From Hell
+1	change_objective_state	changes a mission objective such as a capture point, rift or altar, not a creature | e.g. 1444 Summon Torment
+1	leave_mount	the user stops riding a mount creature (the junundu releases you) | e.g. 1443 Leave Junundu
+1	set_ai_priority_target	tells the caster's allies' AI to treat a target as priority; no direct battle effect | e.g. 1460 Enemies Must Die
+1	line_area_strike	Strikes all foes on the line between the caster and the target; non-target foes take the listed damage as a separate instance. | e.g. 1551 Spear of Lightning
+1	damage_cap_heal	damage over a per-second threshold is healed back after it is taken | e.g. 1586 Angelic Protection
+1	swap_positions	caster and target exchange locations by shadow stepping to each other's spot | e.g. 1653 Swap
+1	change_profession	the user switches its profession, with a new fixed skill set and apparently new equipment | e.g. 1715 Reform Carvings
+1	operate_siege_engine	the user fires a siege engine placed on the map; the shot's effect is not stated | e.g. 1717 Sunspear Siege
+1	take_control	the caster becomes the controller of a target creature that an enemy controlled (an enemy-controlled spirit) | e.g. 1743 Signet of Binding
+1	enable_harming	lets the holder damage creatures that are otherwise unharmable | e.g. 1820 Spirit Form Remains of Sahlahja
+1	attack_hits_area	melee attacks strike the target and also nearby foes | e.g. 1937 Infernal Rage
+1	change_ai_behavior	changes how AI-controlled allies behave (heroes and henchmen take the initiative in attacking) while the effect holds | e.g. 1866 Capture Point
+1	restrict_affecting_sources	only foes meeting a position rule (adjacent) can affect the creature with spells and attacks | e.g. 1939 Shroud of Ash
+1	swap_position	two creatures exchange positions (target foe and another random foe) | e.g. 1894 Touch of Aaaaarrrrrrggghhh
+1	projectile_speed	changes how fast projectiles from affected skills travel | e.g. 2002 Glyph of Swiftness
+1	return_to_origin	the caster is returned to the location it stood at before a shadow step, when the effect ends | e.g. 2052 Shadow Fang
+1	hide_from_foes	the creature hides in the Spirit World for a duration | e.g. 2122 Spirit World Retreat
+1	splash_damage	a percentage of one damage packet dealt to a target is also dealt to other foes in the area | e.g. 2104 Intensity
+1	detonate_bundle	causes a bundle held by the target to explode, producing another skill's effect | e.g. 2180 Pyroclastic Shot
+1	exempt_death_penalty	a death the skill causes does not incur a death penalty | e.g. 2217 By Urals Hammer
+1	reveal_hidden_objects	reveals hidden world objects in the area and pings remaining ones within compass range on the compass | e.g. 2212 Light of Deldrimor
+1	spell_fails	the next enemy spell that targets the bearer fails | e.g. 2249 Polymock Block
+1	break_barricade	lets the user break wooden barricades (world objects) | e.g. 2378 Ursan Force
+1	change_power_meter	raises a boss-specific Power meter (here +20 per foe struck) | e.g. 2368 Murakais Consumption
+1	call_allies	the creature calls other allies to come help it | e.g. 2482 Desperate Howl
+1	change_objective_progress	changes a quest or scenario progress value (here the flame progress bar) rather than a creature | e.g. 2398 Consume Flames
+1	switch_skill_set	the user's whole skill bar is swapped for another predefined skill set | e.g. 2486 Elemental Shift
+1	merge_creatures	two creatures combine into one | e.g. 2492 Ooze Combination
+1	create_duplicate	the user creates a duplicate of itself | e.g. 2493 Ooze Division
+1	change_hunger_meter	changes a quest-specific gauge (Toma's hunger level meter) | e.g. 2499 Feeding Frenzy
+1	client_screen_effect	causes a visual screen effect on the victim's client (drunk-like) | e.g. 2501 Tongue Lash
+1	redirect_death	when the rider's health reaches 0 the mount dies instead; the form ends and the rider reappears beside the corpse with full health and energy | e.g. 2504 Siege Devourer
+1	stack_effect	re-using the skill raises the effect to a higher version (up to 3); when a higher version expires it is replaced by the next lower one | e.g. 2509 HYAHHHHH
+1	change_bundle_state	turns the held item bundle into another form while the effect lasts, reverting when it ends (Unlit Torch to Lit Torch) | e.g. 2545 Lit Torch
+1	create_bundle	leaves an item bundle in the world that can be picked up (a Rock bundle where the strike lands) | e.g. 2663 Siege Strike
+1	recall_followers	orders specific allied followers to fall back to the caster's location | e.g. 2670 Form Up and Advance
+1	restrict_account_access	an account-level bar from joining PvP until the effect expires | e.g. 2546 Dishonorable
+1	change_title_progress	multiplies points earned toward a title track (double Party Animal points from festive items) | e.g. 2712 Party Time
+1	deny_reward	using the skill withholds a reward the party would otherwise get (no boss Morale Boost) | e.g. 2755 Jade Brotherhood Bomb
+1	unkillable_while_bar	the caster cannot be killed while a separate on-screen bar (depleted by damage to the real caster) remains | e.g. 2835 Grand Illusion
+1	new_cap_damage_per_hit	caps the damage a creature can take from any single attack or spell at a fixed amount | e.g. 2924 Oath of Protection
+1	new_cap_damage_per_second	limits the total health a creature can lose per second; the excess is healed back once every second | e.g. 2928 UNUSED Amulet of Protection
+1	enforce_minimum_duration	an effect applied by any source lasts at least a set time (knock-downs in range last at least 3 seconds) | e.g. 3015 Earthbind PvP
+1	resurrect_bonus	raises the Health and Energy that allies resurrected by other skills return with, by percentage points added to the resurrection skill's own levels | e.g. 3033 We Shall Return PvP
+1	capture_creature	attempt to capture a creature (a weakened Skeleton of Dhuum) | e.g. 3076 Everlasting Mobstopper skill
+1	chain_to_new_targets	each successive strike of one attack goes to a new target, each foe struck only once, until a strike cap or no eligible target near the last strike | e.g. 3084 Reaping of Dhuum
+1	channel_to_objective	the skill adds progress to an encounter objective (putting Dhuum to Rest) instead of affecting a creature | e.g. 3087 Dhuums Rest
+1	ban_account	bans or blocks the player's account (an out-of-game enforcement effect) | e.g. 3198 Impending Dhuum
+1	replace_attack_outcome	melee attacks neither hit nor miss; the skill's own fixed damage replaces all normal attack damage and effects | e.g. 3181 Illusionary Weaponry PvP
+1	extend_visual_effect	Lengthens the duration of purely visual effects (fireworks such as Sparklers) | e.g. 3369 Party Mode
+1	apply_random_effect	grants each recipient the effect of a randomly chosen skill from a pool (random weapon spell per ally) | e.g. 3429 Weapons of Three Forges
+1	reduce_overcast	removes overcast at a rate per second | e.g. 3446 Soul Ignition
+1	remove_permanent_status	permanently removes a persistent character status (the mark of the unfallen) | e.g. 3435 Dhuums Covenant Broken
+== coined condition terms: 145, skills 317
+17	damage_type_is	the effect applies only to damage of a named type (earth, fire, cold, lightning) | e.g. 6 Mantra of Earth
+16	projectile_hits	a launched projectile must actually hit its target (it can miss) for the damage or effect to apply | e.g. 171 Stoning
+14	attack_kind	the kind of attack concerned (melee, projectile, attack skill as opposed to a plain attack) decides whether the effect applies | e.g. 362 Warriors Cunning
+10	skill_kind	the skill being used is of a stated kind or profession (e.g. a Monk enchantment, a Monk spell) | e.g. 256 Blessed Aura
+9	skill_type_is	the effect applies only to skills of a named type or attribute (spells, signets, Illusion Magic hexes) | e.g. 15 Mantra of Inscriptions
+9	skill_kind_filter	the effect applies only to skills of a given kind or property (non-spear attacks, half-ranged spells, elite skills, non-Assassin skills, attack skills, stances and enchantments) | e.g. 1605 Wild Throw
+8	removal_succeeded	an action happens only if the skill's own removal actually removed something | e.g. 143 Strip Enchantment
+7	triggering_skill_kind	the skill that sets off the effect must be of a given kind (a spell, a signet, a non-hex Mesmer skill) | e.g. 46 Guilt
+7	used_skill_matches	the skill being used/cast (which fires or is modified by the effect) must be of a given kind: a spell, a non-spell, an attribute line such as Water/Air Magic, an elemental spell, o | e.g. 208 Water Attunement
+7	own_removal_succeeded	A follow-up effect happens only if the skill's own removal of one of the caster's Dervish enchantments actually removed one ("if an enchantment was removed in this way"). | e.g. 1529 Pious Restoration
+6	skill_is_type	the modifier applies only to skills of a named type (Preparations, Signets, enchantments/hexes, resurrection skills, non-attack skills) | e.g. 469 Primal Echoes
+5	in_area	the effect applies while the character is inside a defined map area, not near a caster | e.g. 580 Domain of Energy Draining
+5	skill_property	applies only when the used or incoming skill has a given property (non-Illusion spell, shout or chant, Necromancer skill targeting a foe, Water Magic hex, elemental-attribute spell | e.g. 1346 Signet of Illusions
+5	damage_source_kind	depends on the source or type of the incoming damage (siege weapon, elemental) | e.g. 1474 Storms Embrace
+4	per_energy_lost	an amount is multiplied by the Energy points the target actually lost to this skill (e.g. 9 damage per point) | e.g. 42 Energy Burn
+4	damage_would_be_fatal	the incoming damage, degeneration, health loss or sacrifice would kill the target | e.g. 246 Divine Intervention
+4	skill_category	The skill that triggers or is affected must belong to a given profession, attribute or skill type (e.g. Protection Prayers or Divine Favor spells, Monk spells, non-adrenal skills). | e.g. 310 Divine Spirit
+4	per_recharging_skill	Scales with the number of the caster's own skills of a kind (here dagger attacks) that are currently recharging | e.g. 1020 Blades of Steel
+4	used_skill_type	the effect applies only when the skill used by the bearer is of a given type (non-attack, non-hex, bow attack, attack skill) | e.g. 2137 Confusing Images
+4	summon_limit	only one creature of a named group (Asura Summon) can be active at a time | e.g. 2224 Summon Mursaat
+4	title_displayed	applies while the character displays a given title; also to their heroes | e.g. 2373 Heart of the Norn
+3	per_equipped_skill	the size scales with how many skills of a kind are on the user's skill bar | e.g. 18 Mantra of Signets
+3	triggering_skill_target_kind	the triggering skill must be aimed at a given kind of target (a spell that targets a foe, or an ally, of the hexed creature; a signet that targets a foe) | e.g. 51 Shame
+3	skill_is_of_attribute	the skill being used must belong to a named attribute line (e.g. Earth Magic) for the effect to fire | e.g. 169 Earth Attunement
+3	interrupted_action_kind	The extra effect depends on the kind of action that was interrupted (here: only if it was a skill). | e.g. 340 Disrupting Chop
+3	per_spirit	the action repeats once for each allied spirit destroyed | e.g. 980 Feast of Souls
+3	skill_type_filter	the effect applies only to or is consumed only by skills of a given type (off-hand/dual attacks, snowballs) | e.g. 987 Way of the Empty Palm
+3	new_per_allied_creature_kind	size or target count scales with the number of a named allied minion kind present (Phantom/Thunder/Fire Bits) | e.g. 2916 NOX Phantom
+2	skill_is_copyable	the removed effect is copied to the skill bar only if it is not monster-only | e.g. 21 Inspired Enchantment
+2	damage_type	an effect applies only against a given kind of damage (elemental or physical) | e.g. 72 Elemental Resistance
+2	effect_source_profession	the effect counted or excluded belongs to a given profession (Monk enchantments, Necromancer enchantments) | e.g. 141 Rend Enchantments
+2	own_minion_available	a minion under the caster's own control exists (nearest one is used); other allies' minions do not count | e.g. 138 Dark Bond
+2	skill_target_kind	the triggering skill's target is of a given kind (targets a foe; targets an ally of the user; untargeted does not count) | e.g. 127 Mark of Subversion
+2	limited_target_count	the skill strikes at most a fixed number of additional foes (up to two) | e.g. 223 Chain Lightning
+2	action_succeeded	A later action in the same skill happens, or scales, only if an earlier action of that skill actually took effect (e.g. damage only if a hex was removed). | e.g. 302 Smite Hex
+2	has_animal_companion	whether the caster has (or must not have) an animal companion | e.g. 412 Call of Protection
+2	caster_is_casting	true only while the caster is casting a spell | e.g. 957 Spell Shield
+2	per_own_skill	the size scales with the count of the caster's own bar skills meeting a criterion (recharging Divine Favor skills, non-attack skills disabled) | e.g. 991 Deny Hexes
+2	target_is_dead	the effect applies only to a dead creature (resurrection) | e.g. 1195 Heal as One
+2	target_profession	effect depends on the target's primary or secondary profession | e.g. 1270 Fingers of Chaos
+2	caster_is_moving	the caster (self) is moving | e.g. 1370 Storm Djinns Haste
+2	ended_prematurely	the effect ended before its full duration (removed), not by expiry | e.g. 1392 Watchful Healing
+2	skill_attribute_is	a modifier applies only to skills of a named attribute line | e.g. 1393 Healers Boon
+2	objective_captured	the effect is applied to a party after it captures a map objective such as a shrine | e.g. 1668 Northern Health Shrine Bonus
+2	pet_alive	the effect does nothing unless the caster's animal companion is alive | e.g. 1721 Rampage as One
+2	multiple_foes_hit	the attack hit more than one foe | e.g. 2015 Farmers Scythe
+2	skill_targets_other_ally	the spell or skill must target an ally other than the caster | e.g. 2095 Selfless Spirit kurzick
+2	damage_source	the outcome depends on which source or skill the incoming damage comes from | e.g. 2151 Temporal Sheen
+2	caster_is_drunk	the user is drunk (alcohol level) when activating the skill | e.g. 2218 Drunken Master
+2	in_region	applies only in a named territory or set of instances | e.g. 2372 Edification
+2	target_is_named_npc	effect is stronger when the target is one specific named NPC (Mad King Thorn) | e.g. 2762 Sugar Infusion
+2	skill_profession	the effect applies only to a later skill of a named profession (and kind of target) | e.g. 3231 Barbed Signet PvP
+2	kill_by_direct_damage	the effect fires only when the kill was made through direct damage | e.g. 3282 Victorious Renewal
+2	skill_type_used	the effect applies to or reacts to a skill of a given type (Binding Ritual, ranged attack skill) | e.g. 3461 Soul Twisting (PvP)
+1	condition_is_new	only a newly gained condition counts; reapplying one already present does not trigger | e.g. 19 Fragility
+1	skill_not_known	the chosen skill must not be known already and its campaign must be linked to the account | e.g. 3 Signet of Capture
+1	target_is_self_or_foe	the skill does a different thing depending on whether it targets a foe or the user | e.g. 4 BAMPH
+1	target_has_skill	the target's skill bar must hold a skill of a given kind, here a non-form elite skill | e.g. 65 Arcane Mimicry
+1	minion_has_master	branch on whether the target minion currently has a master | e.g. 87 Veratas Gaze
+1	minions_controlled	the number of minions the caster controls (here 3 or fewer) gates an effect | e.g. 90 Veratas Sacrifice
+1	per_corpse	scales by the number of corpses exploited | e.g. 114 Aura of the Lich
+1	target_has_skill_type	target must have at least one skill of a given type (spells) on its bar or the skill cannot be activated | e.g. 81 Arcane Thievery
+1	target_is_other_ally	the target must be an ally other than the caster (cannot self-target) | e.g. 119 Blood is Power
+1	healing_source_kind	only some healing sources are affected, here 'skills with the word heal in the description' | e.g. 129 Defile Flesh
+1	target_is_not_caster	the skill cannot be used on the caster itself (other allies only) | e.g. 157 Blood Ritual
+1	attacker_has_hex	the damage reduction applies only to damage from a foe that is itself under a given hex type (Water Magic hex) | e.g. 236 Mist Form
+1	incoming_is_projectile	the block chance applies only to incoming projectiles | e.g. 233 Swirling Aura
+1	per_skill_on_bar	Scales with the number of skills of a given kind on the user's skill bar (here: melee attack skills). | e.g. 345 Defensive Stance
+1	per_skill_recharged	an amount counted once for each skill this skill actually recharged | e.g. 389 Flourish
+1	used_skill_kind	the kind of skill the bearer uses decides whether the effect ends; e.g. only an adrenal skill ends it | e.g. 376 Disciplined Stance
+1	infused_armor_count	effect size depends on how many armor pieces the target has infused | e.g. 546 Spectral Agony1
+1	skill_category_filter	the effect applies only to skills of a stated class, such as Assassin skills or attack skills | e.g. 572 Deadly Paradox
+1	attribute_line_of_next_skill	the next skill used must belong to a named attribute line and target an ally to consume the effect | e.g. 847 Boon Signet
+1	consumable_used	the effect is only gained by using a named consumable item | e.g. 857 Adventurers Insight
+1	monk_enchantment_removed	a cost or effect applies per removed enchantment of a given profession (Monk) | e.g. 863 Order of Apostasy
+1	target_moving_faster_than_normal	the struck foe's movement speed is above normal, not merely moving | e.g. 844 Churning Earth
+1	target_is_using_skill	the target is activating any skill (not only a spell) at the moment this skill is cast | e.g. 898 Overload
+1	ally_is_dead	true if any party member is dead | e.g. 940 Cry of Lament
+1	target_is_alive	the effect only happens if the chosen target is alive at the time | e.g. 925 Recall
+1	boss_caster	the caster is a boss, which halves casting time and doubles damage | e.g. 971 Argos Cry
+1	spell_targets_ally	only a spell directly targeting one of the caster's allies qualifies; self-centered spells do not | e.g. 979 Mistrust
+1	action_target_health_lower	the creature the hexed foe attacks or casts on has less Health than the hexed foe | e.g. 1066 Spoil Victor
+1	damage_packet_above	a single incoming damage packet exceeds a threshold, checked before other damage reductions | e.g. 1114 Spirit Bond
+1	in_outpost	whether the bearer is in an outpost; the effect persists there but its degeneration is not suffered | e.g. 1149 The Chalice of Corruption
+1	not_critical_hit	applies only to hits that are not critical hits | e.g. 1172 Turtle Shell
+1	creature_is_boss	the effect is stronger (double damage) when the creature is a boss | e.g. 1176 Afflicted Soul Explosion
+1	incoming_attack_kind	the effect applies only to a kind of incoming attack (weapon projectiles, not projectile spells) | e.g. 1196 Zojuns Haste
+1	pet_available	part of the effect depends on whether the user has a living pet | e.g. 1195 Heal as One
+1	per_controlled_creature	amount scales with the number of summoned creatures (spirits, minions) the caster controls within earshot, up to a cap | e.g. 1238 Signet of Creation
+1	source_creature_kind	the effect fires only when the attacker or source is a given kind of creature (a spirit) | e.g. 1237 Painful Bond
+1	count_target_skillbar_skills	scales per skill of a given type that the target has equipped on its skill bar (adrenaline skills) | e.g. 1269 Signet of Rage
+1	party_player_count	depends on how many human players are in the party | e.g. 1271 Echoing Banishment
+1	required_action_not_done	penalty applies unless the hexed foe performs a demanded action before the hex expires | e.g. 1272 Suicidal Impulse
+1	effect_ran_full_duration	end effect only happens if the effect expired naturally and was not removed early | e.g. 1311 Nightmare Refuge
+1	target_has_elite	the target has an elite skill on its bar to copy | e.g. 1339 Symbols of Inspiration
+1	has_master	the minion must have a controller; masterless minions do not get the effect | e.g. 1351 Animate Shambling Horror
+1	hex_ended_early	the effect ends before its full duration (removed prematurely), not on natural expiry | e.g. 1343 Ether Phantom
+1	same_party_as_target	affects agents in the same party as the target, including a minion master's minions | e.g. 1349 Mirror of Disenchantment
+1	target_has_dead_pet	the target foe's pet is dead | e.g. 1363 Signet of Sorrow
+1	attack_is_melee	the hitting attack must be a melee attack | e.g. 1414 Enraging Charge
+1	hit_count_so_far	the magnitude grows with the number of hits already received under the effect | e.g. 1399 Shield of Absorption
+1	source_is_foe	the triggering event must come from a foe | e.g. 1395 Balthazars Pendulum
+1	target_isolated_from_allies	target foe must not be near any of its own allies | e.g. 1412 Youre All Alone
+1	activating_this_skill	applies only while the skill itself is being activated | e.g. 1470 Barbed Arrows
+1	per_damage_taken	scales with damage taken within a recent time window (per 100 damage in last 4 seconds) | e.g. 1453 Pains Embrace
+1	damage_per_second_above	damage taken within one second exceeds a threshold (250...80); health sacrifice does not count | e.g. 1586 Angelic Protection
+1	spell_targets_recipient	only spells cast by other allies that target the effect's recipient count | e.g. 1594 Help Me
+1	attacker_has_enchantment	the effect applies only against an attack whose attacker (not the skill's target) is under an enchantment | e.g. 1683 Pensive Guardian
+1	interrupted_skill_type	an extra outcome depends on what kind of action was interrupted (here: only if it was a spell) | e.g. 1726 Magebane Shot
+1	garrison_in_range	requires nearby garrison structures that supply the siege fire | e.g. 1855 Kournan Siege
+1	self_is_attacking	the caster itself must be attacking for the effect to apply | e.g. 1764 Attackers Insight
+1	mode_is_hard	applies only when the zone is in Hard mode | e.g. 1915 Hard Mode NPC Buff
+1	target_beyond_min_range	skill cannot be used on a target inside a minimum range (nearby or closer); fails silently before activation | e.g. 1864 Burning Breath
+1	per_signet_equipped	the amount scales with how many signets the caster has on the skill bar | e.g. 1992 Signet of Distraction
+1	melee_attack	the effect applies only to melee attacks, not ranged ones | e.g. 1997 Withering Aura
+1	damage_type_received	the effect fires only when the damage taken is of a named type (here elemental) | e.g. 2001 Ward of Weakness
+1	skill_attribute_line	the effect applies only to skills of one named attribute line | e.g. 2005 Smiters Boon
+1	touch_range	the target must be within touch range | e.g. 2011 Grapple
+1	effect_not_ended_early	the action happens only if the effect runs its full duration and is not ended prematurely | e.g. 2061 Patient Spirit
+1	per_point_gained	the effect scales per point of Energy the target regained from this skill | e.g. 2055 Aneurysm
+1	effect_is_profession	the effect involved must belong to a given profession (e.g. a Dervish enchantment) | e.g. 2098 Aura of Holy Might kurzick
+1	spell_cost_below	applies only to spells whose Energy cost is below a threshold (less than 2 Energy) | e.g. 2255 Polymock Mind Wreck
+1	action_targets_caster	only a spell/action by the hexed foe that targets the hex's caster triggers the effect | e.g. 2287 Polymock Guilt
+1	per_skill_recharging	scales for each skill of a given kind (here glyphs) the target currently has recharging | e.g. 2295 Polymock Signet of Revenge
+1	ended_by_expiry	the action happens only if the effect ran out its full duration rather than being removed | e.g. 2329 Crystal Snare
+1	caster_drunk	caster is drunk from alcohol at activation | e.g. 2360 Feel No Pain
+1	power_meter_full	used after the caster's Power meter is filled | e.g. 2371 Murakais Storm of Souls
+1	standing_on_terrain	target stands on a given terrain type (lava) | e.g. 2364 Lava Blast
+1	brawling_knocked_out	usable only while in the Brawling 'knocked out' state | e.g. 2343 STAND UP
+1	hard_mode	the outcome depends on whether the area is in Normal or Hard mode | e.g. 2484 Metamorphosis
+1	skill_family	the effect applies only to skills of a named family (e.g. Volfen skills) | e.g. 2383 Volfen Agility
+1	earned_experience	the kill must give the user at least 1 XP for the trigger to fire | e.g. 2416 Air of Superiority
+1	account_dishonor_points	the account has accumulated 10 or more dishonor points; the duration is one minute per point | e.g. 2546 Dishonorable
+1	location_restricted	the skill can only be used in a specific map or zone | e.g. 2537 Courageous Was Saidra
+1	resource_bar_filled	usable only after a separate meter (the Rage Bar, filled by kills) has been filled once | e.g. 2655 Dragon Empire Rage
+1	new_damage_amount_above	the action happens only when a single incoming damage instance exceeds a threshold (more than 50 damage) | e.g. 2892 Spirit Bond PvP
+1	new_named_ally_alive	the effect holds only while a specific named allied creature (the Bodyguard) is alive | e.g. 2924 Oath of Protection
+1	new_skill_attribute_line	applies only to skills of a given attribute line (Smiting Prayers) | e.g. 2895 Smiters Boon PvP
+1	new_target_not_using_skill	bonus applies if the target foe is not currently using any skill | e.g. 2925 Sloth Hunters Shot PvP
+1	companion_dead	the user's animal companion is dead | e.g. 3144 Heal as One PvP
+1	morale_threshold	the outcome depends on the target's Death Penalty (morale) reaching a stated level | e.g. 3083 Touch of Dhuum
+1	per_skill_equipped	scales with the number of skills of a kind equipped on the skill bar (each signet) | e.g. 3179 Mantra of Signets PvP
+1	npc_outnumber_attackers	usable only when defending NPCs outnumber the attackers | e.g. 3205 Entourage
+1	title_rank	Outcome depends on the bearer's rank in a title (Party Animal) | e.g. 3369 Party Mode
+1	would_be_fatal	The incoming damage or health loss would kill the bearer (any cause, checked before damage reduction) | e.g. 3380 Ill Be Back1
+== coined trigger terms: 48, skills 124
+17	on_bundle_dropped	fires when a bundle item is dropped on the ground | e.g. 508 Dwarven Powder Keg
+13	on_bundle_drop	the skill activates when a held bundle (Urn of Saint Viktor) is dropped | e.g. 1106 Shield of Saint Viktor
+7	on_morale_boost	the user gains a morale boost; here it is the only thing that recharges the skill | e.g. 2 Resurrection Signet
+6	on_death_in_area	any non-spirit creature (ally or foe) dies within the spirit's range | e.g. 464 Edge of Extinction
+5	after_delay	an action happens a fixed delay after the starting event (knock-down 2-3 seconds after the spear is dropped) | e.g. 967 Spear of Archemorus Level 2
+5	on_power_up_box_hit	fires when the user hits a Power Up Box (randomly recharges the skill) | e.g. 1921 Super Rollerbeetle
+5	always_on	passive monster skill that is permanently in effect, never used | e.g. 2082 Burning Immunity
+4	on_attack_fail	an attack or arrow misses or is blocked, or otherwise fails to hit | e.g. 430 Marksman's Wager
+4	on_trap_triggered	the effect starts when a placed trap is triggered | e.g. 458 Barbed Trap
+4	always_on_passive	an always-active unseen buff that is never used and cannot be prevented or disabled | e.g. 3176 Strong Natural Resistance
+3	on_delay_elapsed	fires once, a fixed time after the skill is used (3 seconds after the rift opens) | e.g. 910 Spirit Rift
+3	on_creature_created	fires whenever the caster creates a creature (minion, spirit, Asura summon, Ebon Vanguard Assassin), once per creature created | e.g. 1229 Explosive Growth
+3	on_checkpoint_pass	fires when the user passes through a race checkpoint (recharges the skill) | e.g. 1918 Ram
+3	passive	always in effect on the creature, never used (special: Passive) | e.g. 2151 Temporal Sheen
+2	on_sacrifice_health	whenever the bearer sacrifices Health | e.g. 116 Dark Aura
+2	on_health_sacrifice	fires each time the affected creature sacrifices Health | e.g. 253 Scourge Sacrifice
+2	activation_midpoint	the effect lands halfway through the activation time rather than at its end | e.g. 530 Giant Stomp
+2	on_kill_timeout	an effect ends when the party has not killed a foe (or a boss) for a set time | e.g. 767 Berserkers Insight
+2	recharge_on_morale_boost	the skill does not recharge over time; it only recharges when the user gains a Morale Boost | e.g. 1124 Star Shine
+2	bundle_dropped	the skill or effect fires when a bundle item is dropped, not when used from a skill bar | e.g. 1389 Light of Seborhin
+2	new_on_objective_captured	effect is applied to the party when a map objective (a shrine) is captured | e.g. 2957 Western Health Shrine Bonus
+2	skill_equipped	an effect that holds merely because the skill is on the skill bar, not because it is used | e.g. 3068 Charm Animal Codex
+1	on_condition_ended	a condition on the bearer ends or is removed | e.g. 19 Fragility
+1	on_attack_fails_to_hit	whenever the affected creature's attack does not hit for any reason (miss, block, dodge, terrain) | e.g. 48 Spirit of Failure
+1	on_targeted_by_skill	whenever the affected creature is the target of a skill (here the caster's non-hex Mesmer skills) | e.g. 49 Mind Wrack
+1	on_attack_miss	whenever the bearer fails to hit with an attack for any reason (miss, block, dodge, terrain) | e.g. 103 Price of Failure
+1	time_elapsed_trigger	an action lands a fixed delay after activation rather than at once (1, 2, 3 seconds) | e.g. 105 Deathly Swarm
+1	on_adrenaline_gain	Fires whenever the holder gains adrenaline. | e.g. 343 For Great Justice
+1	on_being_blocked	when the caster's own attack is blocked by its target (the attacker's side of a block) | e.g. 386 Seeking Blade
+1	time_after_drop	fires after a delay (about two seconds) following a bundle drop, if the drop does not form a bridge | e.g. 507 Entanglement
+1	applied_by_other_skill	skill is never cast directly; another skill applies it | e.g. 532 Healing Breeze Agnars Rage
+1	on_contact	fires when a creature is struck by a spawned moving object (bubble) | e.g. 544 Soul Vortex
+1	on_targeted_by_hostile_spell	fires whenever the effect holder is the target of a hostile spell, after the cast but before the spell's effect | e.g. 1084 Sliver Armor
+1	time_elapsed_delay	a later part of the effect happens a fixed time after activation (second and third hits 1 and 2 seconds later) | e.g. 1075 Vampiric Swarm
+1	on_quest_event	the effect is applied or removed by quest state (accepting, completing or abandoning a quest) | e.g. 1149 The Chalice of Corruption
+1	delayed	the action happens a fixed time after its trigger (3 seconds after the drop) | e.g. 1222 Lively Was Naomei
+1	while_equipped	holds for as long as the skill is on the skill bar, without being used | e.g. 1195 Heal as One
+1	on_projectile_impact	the effect happens when a projectile arrives and can miss moving targets | e.g. 1433 Corsairs Net
+1	on_being_targeted	fires when the bearer becomes the target of a skill or attack | e.g. 1449 Last Rites of Torment
+1	on_attack_missed	fires when an attack fails to hit, including a dagger attack used out of chain order | e.g. 1640 Foxs Promise
+1	on_object_explodes	fires when a placed object (a dropped Charr Explosive crystal) explodes | e.g. 1911 Volatile Charr Crystal
+1	on_hit_by_skill	fires when the bundle holder is hit by a specific other skill | e.g. 2185 Powder Keg Explosion
+1	drop_bundle_trigger	the skill fires as the result of dropping a bundle item | e.g. 2240 Gelatinous Material Explosion
+1	time_elapsed_deadline	a fixed timer (10 seconds) after which the outcome is decided (recover or pass out) | e.g. 2343 STAND UP
+1	time_delay	the action happens several seconds after use and proceeds even if the user is killed first | e.g. 2484 Metamorphosis
+1	on_dialog_answer	the skill is activated by an NPC when the player talks to it and answers Yes | e.g. 2516 Mount
+1	on_player_report_or_leave	applied when teammates repeatedly report the player for leeching or the player abandons a PvP team | e.g. 2546 Dishonorable
+1	on_effect_prevented	when the effect prevents something (a knockdown) from happening | e.g. 3470 Fleeting Stability (PvP)

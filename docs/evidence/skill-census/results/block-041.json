@@ -1,0 +1,478 @@
+{ "block": 41,
+  "skills": [
+    { "id": 2134, "name": "Charging Spirit",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "stance for 5 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "run 25% faster" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "next attack that successfully hits deals +50 damage" },
+        { "term": "knock_down", "new": false, "detail": "all adjacent foes are knocked down when that attack hits" },
+        { "term": "end_effect", "new": false, "detail": "the hit causes this skill to end" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "the next attack must successfully hit" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "next attack that hits: +50 damage, adjacent knock-down, stance ends" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 hit" } ],
+      "reads": [ "fixed values (monster skill): 25%, +50, 5 seconds" ],
+      "unusual": null },
+
+    { "id": 2135, "name": "Trampling Ox",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "dual attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "5...20 damage if it hits" },
+        { "term": "knock_down", "new": false, "detail": "knocks down the foe if it is Crippled" } ],
+      "conditions": [
+        { "term": "chain_position", "new": false, "detail": "must follow an off-hand attack" },
+        { "term": "weapon_equipped", "new": false, "detail": "daggers" },
+        { "term": "attack_hits", "new": false, "detail": "if it hits" },
+        { "term": "target_has_condition", "new": false, "detail": "target is Crippled; Notes: a cripple applied by this same attack (e.g. Grenth's Grasp) also triggers the knock down" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Dagger Mastery rank", "whether target is Crippled (checked after on-hit conditions are applied)" ],
+      "unusual": "Notes: \"If cripple is applied with this skill (e.g. through Grenth's Grasp), the knock down will also trigger\" - the condition check runs after other on-hit effects of the same attack." },
+
+    { "id": 2136, "name": "Smoke Powder Defense",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "stance for 8 seconds" },
+        { "term": "change_damage_taken", "new": false, "detail": "the next time you are struck, take half damage (first packet of damage only)" },
+        { "term": "apply_condition", "new": false, "detail": "all adjacent foes Blinded for 2...6 seconds" },
+        { "term": "end_effect", "new": false, "detail": "Notes: the incoming damage ends the stance" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "Notes: triggered by any incoming damage, not conditions or life steal" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time you are struck" } ],
+      "reads": [ "Shadow Arts rank", "the first damage packet received" ],
+      "unusual": "Notes: \"triggered by any incoming damage (not conditions or life steal)\" although the description says \"struck\"." },
+
+    { "id": 2137, "name": "Confusing Images",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 2...10 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "target foe takes twice as long to activate non-attack skills" } ],
+      "conditions": [
+        { "term": "used_skill_type", "new": true, "detail": "the effect applies only to skills of a given type used by the bearer (here: non-attack skills)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Illusion Magic rank", "type of skill the target activates" ],
+      "unusual": null },
+
+    { "id": 2138, "name": "Hexers Vigor",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment for 10 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "1...8 Health regeneration" },
+        { "term": "end_effect", "new": false, "detail": "ends if you cast a non-hex skill" } ],
+      "conditions": [
+        { "term": "used_skill_type", "new": true, "detail": "ends only when the skill you use is not a hex" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "regeneration" },
+        { "term": "on_skill_use", "new": false, "detail": "using a non-hex skill ends it" } ],
+      "reads": [ "Soul Reaping rank", "type of the skill you use" ],
+      "unusual": null },
+
+    { "id": 2139, "name": "Masochism",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment for 10...40 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "+2 Death Magic and Soul Reaping" },
+        { "term": "sacrifice_health", "new": false, "detail": "sacrifice 5...3% of maximum Health when you cast a spell" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "attribute bonus" },
+        { "term": "on_spell_cast", "new": false, "detail": "each spell cast sacrifices Health" } ],
+      "reads": [ "Soul Reaping rank (raised by this skill itself)", "your maximum Health" ],
+      "unusual": "The sacrifice shrinks as rank rises (\"Sacrifice % = 5 at rank 0, 3 at rank 15\"), and it raises Soul Reaping, its own attribute; Hero Usage: heroes recast it \"thereby making use of its potential to boost its own strength\"." },
+
+    { "id": 2140, "name": "Piercing Trap",
+      "actions": [
+        { "term": "create_trap", "new": false, "detail": "trap that ends after 90 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "all nearby foes struck for 5...50 piercing damage (first packet)" },
+        { "term": "deal_damage", "new": false, "detail": "foes with Cracked Armor struck for an additional 15...60 damage (second packet)" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill the user is easily interrupted" } ],
+      "conditions": [
+        { "term": "target_has_condition", "new": false, "detail": "Cracked Armor, checked after the first packet; Notes: in a Well of Ruin the first packet inflicts Cracked Armor and so the bonus triggers" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "trap is set" },
+        { "term": "on_enter_area", "new": false, "detail": "when the trap is triggered" } ],
+      "reads": [ "Wilderness Survival rank", "whether each foe has Cracked Armor after the first packet" ],
+      "unusual": "Notes: \"Damage is dealt in two packets\"; a Well of Ruin turns the first packet into Cracked Armor so the second packet also hits." },
+
+    { "id": 2141, "name": "Companionship",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "you are healed for 30...120 if you have less Health than your pet" },
+        { "term": "pet_action", "new": false, "detail": "your pet is healed for 30...120 if it has less Health than you; pet healed on a tie" } ],
+      "conditions": [
+        { "term": "compared_to_caster", "new": false, "detail": "your Health compared with your pet's Health; exact tie heals the pet" },
+        { "term": "target_creature_kind", "new": false, "detail": "Notes: no effect if the pet is dead" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank", "your Health", "your pet's Health" ],
+      "unusual": null },
+
+    { "id": 2142, "name": "Feral Aggression",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "effect on your pet for 5...20 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "pet attacks 33% faster" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "pet deals 3...10 additional damage" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 2143, "name": "Disrupting Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "bow attack; arrow leaves the bow 1/4 second into the activation" },
+        { "term": "interrupt", "new": false, "detail": "target foe's action is interrupted if this attack hits" },
+        { "term": "deal_damage", "new": false, "detail": "10...40 damage if that action was a skill" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_casting", "new": false, "detail": "the interrupted action was a skill; Notes: damage dealt even if interruption is prevented, but not if Daze interrupted first" },
+        { "term": "weapon_equipped", "new": false, "detail": "bow" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" },
+        { "term": "on_interrupt", "new": false, "detail": "the bonus damage is the interruption effect" } ],
+      "reads": [ "Marksmanship rank", "whether target is using a skill" ],
+      "unusual": "Notes: \"Deals additional damage even if skill interruption is prevented\", but if the target has Daze \"the Daze will interrupt the target before the skill does, and no additional damage will be dealt\"." },
+
+    { "id": 2144, "name": "Volley",
+      "actions": [
+        { "term": "end_effect", "new": false, "detail": "all your Preparations are removed" },
+        { "term": "make_attack", "new": false, "detail": "bow attack at target foe" },
+        { "term": "extra_attack", "new": false, "detail": "arrows also shot at up to 3 foes adjacent to the target; each arrow is a separate attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "arrows strike for 1...10 damage if they hit" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "per arrow" },
+        { "term": "weapon_equipped", "new": false, "detail": "bow" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank", "foes adjacent to the target (up to 3)" ],
+      "unusual": "Notes: \"Each of Volley's arrows counts as a separate attack\"; on-hit effects \"usually trigger multiple times, although some take effect only once or not at all\"." },
+
+    { "id": 2145, "name": "Expert Focus",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "preparation for 24 seconds" },
+        { "term": "change_energy_cost", "new": false, "detail": "bow attack skills cost 1...2 less Energy (base cost only)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "bow attack skills deal 1...10 extra damage" } ],
+      "conditions": [
+        { "term": "used_skill_type", "new": true, "detail": "applies only to bow attack skills" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Expertise rank", "base Energy cost of the bow attack skill" ],
+      "unusual": "Notes: \"The energy cost reduction applies to base cost only; as a result, sometimes the skill will not save any energy due to Expertise\" (a table of net costs follows)." },
+
+    { "id": 2146, "name": "Pious Fury",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 of your Dervish enchantments" },
+        { "term": "apply_stance", "new": false, "detail": "stance for 1...7 second[s]" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 25% faster" },
+        { "term": "extend_effect", "new": false, "detail": "this stance lasts twice as long if an enchantment was removed" } ],
+      "conditions": [
+        { "term": "caster_has_enchantment", "new": false, "detail": "a Dervish enchantment was removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Mysticism rank", "whether an enchantment was removed" ],
+      "unusual": null },
+
+    { "id": 2147, "name": "Crippling Victory",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "scythe attack, 6 adrenaline" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled 3...8 seconds on each foe hit (Notes)" },
+        { "term": "deal_damage", "new": false, "detail": "all adjacent foes take 10...30 earth damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "compared_to_caster", "new": false, "detail": "you have more Health than target foe" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "your Health", "target foe's Health" ],
+      "unusual": null },
+
+    { "id": 2148, "name": "Sundering Weapon",
+      "actions": [
+        { "term": "apply_weapon_spell", "new": false, "detail": "on target ally for 4...10 seconds" },
+        { "term": "armor_penetration", "new": false, "detail": "next 3 attacks have 10% armor penetration (sets base to 10%, does not stack)" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 5...20 seconds, applied before the attack skill hits" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_made", "new": false, "detail": "the ally's attacks" },
+        { "term": "on_next_n", "new": false, "detail": "next 3 attacks" } ],
+      "reads": [ "Communing rank" ],
+      "unusual": "Notes: it \"sets base armor penetration directly to 10%, and therefore does not stack\"; Cracked Armor \"applies before the attack skill hits\" so the attack benefits." },
+
+    { "id": 2149, "name": "Weapon of Renewal",
+      "actions": [
+        { "term": "apply_weapon_spell", "new": false, "detail": "on target ally for 5...20 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "ally gains 1...7 Energy" } ],
+      "conditions": [
+        { "term": "used_skill_type", "new": true, "detail": "the hit must be with an attack skill" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "next time ally hits with an attack skill" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 time" } ],
+      "reads": [ "Spawning Power rank" ],
+      "unusual": null },
+
+    { "id": 2150, "name": "Maiming Spear",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 5...20 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "foe is Bleeding" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "whether target is Bleeding" ],
+      "unusual": null },
+
+    { "id": 2151, "name": "Temporal Sheen",
+      "actions": [
+        { "term": "immunity", "new": false, "detail": "monster is immune to damage from all sources except Flux Energy; life drain, life steal, health loss unaffected; Deep Wound still reduces total health" } ],
+      "conditions": [
+        { "term": "damage_source", "new": true, "detail": "the outcome depends on which source/skill the damage comes from (here only Flux Energy damages)" } ],
+      "triggers": [
+        { "term": "passive", "new": true, "detail": "always in effect on the monster, never used" } ],
+      "reads": [ "source of incoming damage" ],
+      "unusual": "Immune to all damage \"except Flux Energy\"; Notes: life draining, life stealing and health loss \"are unaffected, since they are not damage\"." },
+
+    { "id": 2152, "name": "Flux Overload",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "1,337 damage to nearby foes" } ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "a charged Flux Matrix bundle" } ],
+      "triggers": [
+        { "term": "on_bundle_dropped", "new": true, "detail": "Notes: the skill is the result of dropping a charged Flux Matrix bundle" } ],
+      "reads": [ "fixed 1,337" ],
+      "unusual": "Notes: \"This skill is the result of dropping a charged Flux Matrix bundle\" - fires on dropping a bundle." },
+
+    { "id": 2153, "name": "A pool of water",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is only \"Skill.\" (client amounts scale 2, duration 7)" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "passive", "new": true, "detail": "special: Passive" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2156, "name": "Vitality Transfer",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "target ally healed for 100 Health" },
+        { "term": "deal_damage", "new": false, "detail": "the nearest foe takes 100 damage" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "the nearest foe; Notes: no apparent maximum range" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "which foe is nearest" ],
+      "unusual": "Notes: \"There does not appear to be a maximum range on the 'nearest foe'.\"" },
+
+    { "id": 2157, "name": "Golem Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack, 6 adrenaline" },
+        { "term": "deal_damage", "new": false, "detail": "180 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed for 3 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "fixed values" ],
+      "unusual": null },
+
+    { "id": 2158, "name": "Bloodstone Slash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "life_steal", "new": false, "detail": "steals 75 Health" } ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "fixed 75" ],
+      "unusual": null },
+
+    { "id": 2160, "name": "Chaotic Energy",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "5 chaotic energy sources strike up to 5 foes, 125 damage per strike" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "up to 5 foes (client area radius 1200)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "fixed values" ],
+      "unusual": null },
+
+    { "id": 2161, "name": "Golem Fire Shield",
+      "actions": [
+        { "term": "immunity", "new": false, "detail": "immune to the damage and effects from fire darts" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "while in the area of the worker golem" },
+        { "term": "damage_source", "new": true, "detail": "only damage and effects from fire darts" } ],
+      "triggers": [
+        { "term": "passive", "new": true, "detail": "special: Passive" },
+        { "term": "while_active", "new": false, "detail": "while in the area" } ],
+      "reads": [ "your position relative to the worker golem", "source of incoming damage" ],
+      "unusual": "Immunity to one named damage source (\"fire darts\") granted by standing in another creature's area, used in one quest." },
+
+    { "id": 2165, "name": "Diamondshard Grave",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "140 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 10 seconds" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_effect_end", "new": false, "detail": "caused when the Diamondshard Mist effect ends" } ],
+      "reads": [ "fixed values" ],
+      "unusual": null },
+
+    { "id": 2167, "name": "Diamondshard Mist",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Diamondshard Mist effect in the affected areas" },
+        { "term": "change_movement_speed", "new": false, "detail": "concise: while in this area, you move 33% slower" },
+        { "term": "end_effect", "new": false, "detail": "after 10 seconds the effect ends, causing Diamondshard Grave" } ],
+      "conditions": [
+        { "term": "time_elapsed", "new": false, "detail": "10 seconds" },
+        { "term": "position_relative", "new": false, "detail": "while in this area" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "slow while in area" },
+        { "term": "on_effect_end", "new": false, "detail": "ending triggers Diamondshard Grave" } ],
+      "reads": [ "whether you are inside the area" ],
+      "unusual": "Notes: \"after 10 seconds, the effect ends, causing Diamondshard Grave\" - one skill's ending casts another skill." },
+
+    { "id": 2174, "name": "Aspect of Oak",
+      "actions": [
+        { "term": "prevent_damage", "new": false, "detail": "prevents the next 300 damage this creature would take (client duration 20)" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "absorbs until 300 is used" } ],
+      "reads": [ "damage taken so far against the 300 pool" ],
+      "unusual": null },
+
+    { "id": 2176, "name": "Tremor",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "shout" },
+        { "term": "knock_down", "new": false, "detail": "all foes within earshot knocked down for 4 seconds" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "earshot only; Notes: standing at the edge of its danger zone avoids it" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "foe distance" ],
+      "unusual": null },
+
+    { "id": 2179, "name": "Sundering Soulcrush",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "50 damage to a single target plus 50 for each foe adjacent to the target" } ],
+      "conditions": [
+        { "term": "per_foe", "new": false, "detail": "each foe adjacent to the target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of foes adjacent to the target" ],
+      "unusual": null },
+
+    { "id": 2180, "name": "Pyroclastic Shot",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "concise: projectile" },
+        { "term": "deal_damage", "new": false, "detail": "80 damage to target foe and all adjacent foes (not armor-ignoring)" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled and Burning for 7 seconds" },
+        { "term": "detonate_bundle", "new": true, "detail": "causes any powder keg in target's hands to explode (Powder Keg Explosion)" } ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "target holds a powder keg" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "target's armor", "whether target holds a powder keg" ],
+      "unusual": "Notes: \"This skill can not be disabled\" and it explodes a powder keg bundle held by the target." },
+
+    { "id": 2181, "name": "Explosive Force",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "\"The powder keg explodes, causing huge rocks to fall from above\"; no damage or target stated (client scale 50, area radius 240)" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2184, "name": "Rolling Shift",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "attack" },
+        { "term": "transform_body", "new": false, "detail": "creature shifts form; changes the shape of the Disc of Chaos" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2185, "name": "Powder Keg Explosion",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "knocks down the target holding the keg" },
+        { "term": "deal_damage", "new": false, "detail": "50 damage" } ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "target is carrying a Powder Keg" } ],
+      "triggers": [
+        { "term": "on_hit_by_skill", "new": true, "detail": "occurs when the bundle holder is hit by a specific other skill (Cyndr's Pyroclastic Shot)" } ],
+      "reads": [ "whether target carries a Powder Keg" ],
+      "unusual": "Notes: it occurs only when Pyroclastic Shot is used on a player carrying a Powder Keg - a bundle exploding in the holder's hands." },
+
+    { "id": 2186, "name": "Signet of Deadly Corruption",
+      "actions": [
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "5...35 damage per condition on target foe, maximum 130 (table: armor-ignoring)" } ],
+      "conditions": [
+        { "term": "per_condition", "new": false, "detail": "each condition on that foe; zero conditions deals an instance of 0 damage" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Deadly Arts rank", "number of conditions on target" ],
+      "unusual": "Notes: \"If the target has zero conditions, the skill will deal an instance of 0 damage.\"" },
+
+    { "id": 2187, "name": "Way of the Master",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment for 60 seconds" },
+        { "term": "critical_chance", "new": false, "detail": "additional 3...33% chance to land a critical hit" } ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "while holding a non-dagger weapon" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Critical Strikes rank", "equipped weapon type" ],
+      "unusual": null },
+
+    { "id": 2188, "name": "Defile Defenses",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 5...20 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "30...120 damage when the foe blocks" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "the next time target foe blocks" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 block" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 2189, "name": "Angorodons Gaze",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "steal 10...50 Health from target foe" },
+        { "term": "energy_gain", "new": false, "detail": "gain 3...12 Energy if you have a condition" } ],
+      "conditions": [
+        { "term": "caster_has_condition", "new": false, "detail": "you are suffering from a condition" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Soul Reaping rank", "whether you have a condition" ],
+      "unusual": null },
+
+    { "id": 2190, "name": "Magnetic Surge",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe takes 15...75 damage" },
+        { "term": "apply_enchantment", "new": false, "detail": "if Overcast, all allies in earshot enchanted for 1...5 second[s]" },
+        { "term": "block_chance", "new": false, "detail": "enchanted allies block the next attack against them" } ],
+      "conditions": [
+        { "term": "overcast_state", "new": false, "detail": "you are Overcast" },
+        { "term": "allies_in_range", "new": false, "detail": "allies in earshot" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_being_attacked", "new": false, "detail": "the next attack against each ally" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 attack" } ],
+      "reads": [ "Earth Magic rank", "your Overcast state" ],
+      "unusual": "An Enchantment Spell that targets a foe and deals damage; the enchantment goes to allies only if the caster is Overcast." },
+
+    { "id": 2191, "name": "Slippery Ground",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "target and adjacent foes are knocked down" } ],
+      "conditions": [
+        { "term": "target_has_condition", "new": false, "detail": "foe is Blind" },
+        { "term": "target_is_moving", "new": false, "detail": "or foe is moving" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "Water Magic less than 5 gives failure chance" },
+        { "term": "random_chance", "new": false, "detail": "50% chance of failure" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether each foe is Blind or moving" ],
+      "unusual": null }
+  ] }

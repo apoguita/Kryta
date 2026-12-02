@@ -1,0 +1,432 @@
+{ "block": 37,
+  "skills": [
+    { "id": 1857, "name": "Wandering Mind",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is (monster only); special: Passive" },
+        { "term": "create_ally", "new": false, "detail": "per Notes: Awakened Gray Giants using it will spawn an Awakened Head" },
+        { "term": "transform_body", "new": false, "detail": "per Notes: possibly places the disguise (Lose your Head) that changes their model" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "passive skill" } ],
+      "reads": [],
+      "unusual": "No description (monster only); Notes say it is supposed to spawn an Awakened Head and possibly place a disguise that changes the giant's model. Trivia: unique icon suggests it was once meant to be visible to players." },
+
+    { "id": 1861, "name": "Choking Breath",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "target foe and all adjacent foes are interrupted" },
+        { "term": "knock_down", "new": false, "detail": "any interrupted foe who was casting a spell is knocked down for 4 seconds" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "knock-down only for an interrupted foe who was casting a spell" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether each interrupted foe was casting a spell" ],
+      "unusual": null },
+
+    { "id": 1862, "name": "Junundu Bite",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "375 piercing damage to touched foe" },
+        { "term": "health_gain", "new": false, "detail": "gain 500 Health if the foe struck is knocked down" } ],
+      "conditions": [
+        { "term": "target_is_knocked_down", "new": false, "detail": "health gain only if target is knocked down" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch skill" } ],
+      "reads": [ "whether target is knocked down" ],
+      "unusual": "Notes: used right after Junundu Smash, or while in Junundu Tunnel, the knock-down is applied before the bite finishes, so the health is gained." },
+
+    { "id": 1863, "name": "Blinding Breath",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "all adjacent foes struck for 400 damage (Notes: does not ignore armor, damage type unknown)" },
+        { "term": "apply_condition", "new": false, "detail": "Blinded for 15 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "all adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1864, "name": "Burning Breath",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "spit a burning projectile at target foe" },
+        { "term": "deal_damage", "new": false, "detail": "250 fire damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 5 seconds if it hits" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage and burning only if the projectile hits" },
+        { "term": "target_beyond_min_range", "new": true, "detail": "cannot be used on nearby foes; Notes: targeting a foe in nearby or shorter range fails before activation without a warning message" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "distance to target" ],
+      "unusual": "Has a minimum range: it cannot be used on foes in nearby range or closer, and fails silently before activating." },
+
+    { "id": 1865, "name": "Junundu Wail",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "resurrect all dead junundu within earshot, at full health and energy (Notes)" },
+        { "term": "health_gain", "new": false, "detail": "gain 500 Health for each junundu in range" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "only junundu; Notes: dead pets, heroes not in Junundu form and Junundu Young are not counted" },
+        { "term": "foes_in_range", "new": false, "detail": "health gain only if there are no enemies within earshot" },
+        { "term": "per_ally", "new": false, "detail": "500 Health per junundu in range; the user is counted" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of junundu within earshot", "whether enemies are within earshot" ],
+      "unusual": null },
+
+    { "id": 1866, "name": "Capture Point",
+      "actions": [
+        { "term": "change_ai_behavior", "new": true, "detail": "while within range of the capture point, heroes and henchmen take the initiative in attacking targets" },
+        { "term": "capture_point", "new": true, "detail": "Notes: a red/blue bar counts one pip per player or NPC near the Altar of Lyssa; enough attackers drain it, then it switches colour and fills until captured" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "while within the range of the capture point" },
+        { "term": "per_ally", "new": false, "detail": "each player or NPC near represents one pip of the capture bar" } ],
+      "triggers": [ { "term": "on_enter_area", "new": false, "detail": "effect appears when you get close to the Altar of Lyssa (Grand Court of Sebelkeh)" } ],
+      "reads": [ "number of each team near the capture point" ],
+      "unusual": "A mission-objective effect: it changes hero and henchman AI to take the initiative while near the capture point and drives a capture bar." },
+
+    { "id": 1868, "name": "Charm Animal",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "charm target animal; the animal companion travels with you whenever Charm Animal is equipped" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be an animal" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1875, "name": "Words of Madness",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "120 damage" },
+        { "term": "knock_down", "new": false, "detail": "target foe is knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed for 10 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "Notes: Abaddon uses it every 10 seconds" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1876, "name": "Unknown Junundu Ability",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "You have not taught your junundu to perform this skill; Notes: it cannot actually be activated" },
+        { "term": "replace_skill", "new": false, "detail": "Notes: after killing the Elder Siege Wurms in Horde of Darkness it is replaced permanently with Junundu Siege" } ],
+      "conditions": [],
+      "triggers": [],
+      "reads": [],
+      "unusual": "A placeholder elite that cannot be activated, shares recharge, activation and cost with Junundu Siege, is permanently replaced by it after a quest step, and does not count toward the Skill Hunter title." },
+
+    { "id": 1881, "name": "Bonds of Torment",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex on target foe; duration field 30 but Notes say it has no duration and lasts until removed or the Greater Darkness is killed" },
+        { "term": "deal_damage", "new": false, "detail": "all foes hexed with Bonds of Torment take cold damage equal to the damage the caster took" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "only foes hexed with Bonds of Torment" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "any time the caster takes damage" },
+        { "term": "while_active", "new": false, "detail": "for as long as the hex lasts" } ],
+      "reads": [ "damage the caster took" ],
+      "unusual": "Notes: the hex has no duration and lasts until manually removed or the caster (The Greater Darkness) is killed; damage to the caster is mirrored onto every hexed foe." },
+
+    { "id": 1882, "name": "Shadow Smash",
+      "actions": [
+        { "term": "extra_weapon_damage", "new": false, "detail": "additional 150 damage if the attack hits" },
+        { "term": "shadow_step", "new": false, "detail": "target foe unwillingly Shadow Steps in a random direction" } ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if this creature's attack hits" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "constant passive effect on all of Mallyx's attacks" },
+        { "term": "while_active", "new": false, "detail": "passive" } ],
+      "reads": [],
+      "unusual": "Forces the struck foe to Shadow Step unwillingly to a random place, as a passive on every attack." },
+
+    { "id": 1884, "name": "Consume Torment",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "all conditions removed from caster" },
+        { "term": "remove_hex", "new": false, "detail": "all hexes removed from caster" },
+        { "term": "health_gain", "new": false, "detail": "caster gains 300 Health for each condition or hex removed" } ],
+      "conditions": [
+        { "term": "per_condition", "new": false, "detail": "300 Health per condition removed" },
+        { "term": "per_hex", "new": false, "detail": "300 Health per hex removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of conditions and hexes removed" ],
+      "unusual": null },
+
+    { "id": 1885, "name": "Banish Enchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "all enchantments removed from target foe" },
+        { "term": "disable_skill", "new": false, "detail": "for each enchantment removed, one skill is disabled on all foes for 6 seconds" } ],
+      "conditions": [ { "term": "per_enchantment", "new": false, "detail": "one skill disabled per enchantment removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of enchantments removed" ],
+      "unusual": "Removing enchantments from one foe disables skills on all foes, one per enchantment removed (client duration field is 16 while the text says 6 seconds)." },
+
+    { "id": 1886, "name": "Summoning Shadows",
+      "actions": [
+        { "term": "shadow_step", "new": false, "detail": "all of caster's foes unwillingly Shadow Step to positions adjacent to the caster" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_effect_end", "new": false, "detail": "after 3 seconds (end effect)" } ],
+      "reads": [],
+      "unusual": "Notes: teleports foes of Mallyx to him even those outside the gate; it pulls every foe, with no stated range limit beyond area radius 5000." },
+
+    { "id": 1887, "name": "Lightbringers Insight",
+      "actions": [
+        { "term": "grant_reward", "new": false, "detail": "for 10 minutes your party gains triple XP from combat" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "Notes: gained when a party member uses a Scroll of the Lightbringer" },
+        { "term": "while_active", "new": false, "detail": "10 minutes" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1893, "name": "Enraged",
+      "actions": [
+        { "term": "change_damage_dealt", "new": false, "detail": "+50% damage below 70% Health, an additional +50% below 30% Health" } ],
+      "conditions": [
+        { "term": "health_below", "new": false, "detail": "below 70% Health; below 30% Health for the additional +50%" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "this creature's Health percentage" ],
+      "unusual": null },
+
+    { "id": 1894, "name": "Touch of Aaaaarrrrrrggghhh",
+      "actions": [
+        { "term": "change_attribute", "new": false, "detail": "target foe's attributes are set to 0 for 20 seconds" },
+        { "term": "swap_position", "new": true, "detail": "target foe and another random foe swap positions; Notes: may swap with a miniature within aggro range of the target" } ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "the other foe is chosen at random" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Swaps the positions of two foes, and Notes say it can swap the target with a miniature within aggro range; despite its name it is not a touch skill." },
+
+    { "id": 1895, "name": "Wild Smash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "attack" },
+        { "term": "knock_down", "new": false, "detail": "target foe is knocked down" },
+        { "term": "end_effect", "new": false, "detail": "any stances in use by target foe end" },
+        { "term": "disable_skill", "new": false, "detail": "the ended stances are disabled for 5 seconds" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" } ],
+      "conditions": [ { "term": "target_has_effect", "new": false, "detail": "stances currently in use by target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1896, "name": "Unyielding Anguish",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "caster resurrects the nearest Anguished Soul" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "only an Anguished Soul, the nearest" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "nearest Anguished Soul" ],
+      "unusual": null },
+
+    { "id": 1897, "name": "Jadoths Storm of Judgment",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "interrupt", "new": false, "detail": "target foe and up to 3 foes within earshot are interrupted" },
+        { "term": "deal_damage", "new": false, "detail": "60 holy damage to each" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "up to 3 foes within earshot" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear (weapon mask 0x40)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1900, "name": "Side Step",
+      "actions": [
+        { "term": "shadow_step", "new": false, "detail": "Shadow Step to a random location in the area" },
+        { "term": "health_gain", "new": false, "detail": "gain 250 Health" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1901, "name": "Jack Frost",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "create a level 5 Jack Frost that dies after 60 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "the creature deals 50 damage with snowballs" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: unique among binding rituals, the spirit is vulnerable to hexes and attacks with a spell (spell range, unaffected by height, cannot be blocked); Yuletide sets primary attributes to 0 so Spawning Power cannot affect it." },
+
+    { "id": 1904, "name": "Steady Aim",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "for 10 seconds on each ally within earshot" },
+        { "term": "change_projectile_speed", "new": true, "detail": "the next snowball each ally throws moves 100% faster" } ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "each ally within earshot" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "the next time each ally throws a snowball (1 time), within 10 seconds" } ],
+      "reads": [],
+      "unusual": "Changes the travel speed of a projectile (snowball) by 100%." },
+
+    { "id": 1910, "name": "Charm Animal White Mantle",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "description: charm target animal, which travels with you whenever Charm Animal is equipped" },
+        { "term": "create_ally", "new": false, "detail": "Notes: actually spawns a level 15 pet Elder White Tiger rather than charming an existing one" } ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "target animal (per description)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: the description says it charms a target animal but it actually spawns a level 15 pet Elder White Tiger." },
+
+    { "id": 1911, "name": "Volatile Charr Crystal",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "nearby foes take 100 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding and Burning for 10 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes" } ],
+      "triggers": [
+        { "term": "on_object_explodes", "new": true, "detail": "when this crystal explodes; Notes: the skill is the result of dropping a Charr Explosive bundle" } ],
+      "reads": [],
+      "unusual": "A signet that fires when a dropped bundle (Charr Explosive) explodes, not when used." },
+
+    { "id": 1913, "name": "Claim Resource Heroes Ascent",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is (monster only)" },
+        { "term": "capture_point", "new": true, "detail": "Notes: successful activation captures the altar for the Hero's team; holding it a further 30 seconds gains a point" } ],
+      "conditions": [
+        { "term": "time_elapsed", "new": false, "detail": "point gained if the altar is held a further 30 seconds" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "3 second activation" } ],
+      "reads": [],
+      "unusual": "No description (monster only); Notes say it captures the King of the Hill altar and that this skill can not be disabled." },
+
+    { "id": 1915, "name": "Hard Mode NPC Buff",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is (monster only)" },
+        { "term": "change_attack_speed", "new": false, "detail": "Notes: buffs attack rate (no number given)" },
+        { "term": "change_activation_time", "new": false, "detail": "Notes: buffs activation time (no number given)" },
+        { "term": "change_movement_speed", "new": false, "detail": "Notes: buffs movement speed (no number given)" } ],
+      "conditions": [
+        { "term": "mode_is_hard", "new": true, "detail": "placed on all creatures hostile to the player's party in most zones when in Hard mode" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "passive" } ],
+      "reads": [ "whether the zone is in Hard mode" ],
+      "unusual": "No description (monster only); Notes say it is applied to all hostile creatures in Hard mode and buffs attack rate, activation time and movement speed." },
+
+    { "id": 1918, "name": "Ram",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "all adjacent enemy rollerbeetles knocked down, for 2 seconds" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: can only be recharged by passing through a checkpoint (recharge 2147483647s)" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "enemy rollerbeetles only" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_checkpoint_pass", "new": true, "detail": "the skill recharges when the user passes through a race checkpoint" } ],
+      "reads": [],
+      "unusual": "Never recharges on its own (recharge 2147483647s); Notes: only recharged by passing through a checkpoint." },
+
+    { "id": 1919, "name": "Harden Shell",
+      "actions": [
+        { "term": "immunity", "new": false, "detail": "for 4 seconds you cannot be knocked down" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only recharged by passing through a checkpoint" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_checkpoint_pass", "new": true, "detail": "recharges when passing through a checkpoint" } ],
+      "reads": [],
+      "unusual": "Recharge 2147483647s; Notes: only recharged by passing through a checkpoint." },
+
+    { "id": 1920, "name": "Rollerbeetle Dash",
+      "actions": [
+        { "term": "change_movement_speed", "new": false, "detail": "for 5 seconds you move extremely fast (no number given)" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only recharged by passing through a checkpoint" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_checkpoint_pass", "new": true, "detail": "recharges when passing through a checkpoint" } ],
+      "reads": [],
+      "unusual": "Recharge 2147483647s; Notes: only recharged by passing through a checkpoint." },
+
+    { "id": 1921, "name": "Super Rollerbeetle",
+      "actions": [
+        { "term": "change_movement_speed", "new": false, "detail": "for 10 seconds you move extremely fast" },
+        { "term": "immunity", "new": false, "detail": "cannot be knocked down for 10 seconds" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only randomly recharged by hitting a Power Up Box" } ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "recharge on a Power Up Box hit is random" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_power_up_box_hit", "new": true, "detail": "the skill may randomly be recharged when the user hits a Power Up Box" } ],
+      "reads": [],
+      "unusual": "Recharge 2147483647s; Notes: only randomly recharged by hitting a Power Up Box." },
+
+    { "id": 1922, "name": "Rollerbeetle Echo",
+      "actions": [
+        { "term": "copy_skill", "new": false, "detail": "for 20 seconds, this skill is replaced with the next skill you use" },
+        { "term": "replace_skill", "new": false, "detail": "Rollerbeetle Echo acts as that skill for 30 seconds" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only randomly recharged by hitting a Power Up Box" } ],
+      "conditions": [ { "term": "random_chance", "new": false, "detail": "recharge on a Power Up Box hit is random" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "the next skill you use within 20 seconds" },
+        { "term": "on_power_up_box_hit", "new": true, "detail": "may randomly recharge when hitting a Power Up Box" } ],
+      "reads": [ "the next skill used" ],
+      "unusual": "Recharge 2147483647s; Notes: only randomly recharged by hitting a Power Up Box." },
+
+    { "id": 1923, "name": "Distracting Lunge",
+      "actions": [
+        { "term": "disable_skill", "new": false, "detail": "all of target rollerbeetle's skills disabled for 5 seconds" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only randomly recharged by hitting a Power Up Box" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target rollerbeetle" },
+        { "term": "random_chance", "new": false, "detail": "recharge on a Power Up Box hit is random" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_power_up_box_hit", "new": true, "detail": "may randomly recharge when hitting a Power Up Box" } ],
+      "reads": [],
+      "unusual": "Recharge 2147483647s; Notes: only randomly recharged by hitting a Power Up Box." },
+
+    { "id": 1924, "name": "Rollerbeetle Blast",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "target rollerbeetle is knocked down (client duration 2)" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only randomly recharged by hitting a Power Up Box" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target rollerbeetle" },
+        { "term": "random_chance", "new": false, "detail": "recharge on a Power Up Box hit is random" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_power_up_box_hit", "new": true, "detail": "may randomly recharge when hitting a Power Up Box" } ],
+      "reads": [],
+      "unusual": "Recharge 2147483647s; Notes: only randomly recharged by hitting a Power Up Box." },
+
+    { "id": 1925, "name": "Spit Rocks",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Notes: three projectiles shot in succession at target rollerbeetle, each dealing 0 damage" },
+        { "term": "knock_down", "new": false, "detail": "target knocked down if they hit; only one projectile has to hit" },
+        { "term": "recharge_skill", "new": false, "detail": "Notes: only randomly recharged by hitting a Power Up Box" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "knock-down if at least one projectile hits" },
+        { "term": "target_creature_kind", "new": false, "detail": "target rollerbeetle" },
+        { "term": "random_chance", "new": false, "detail": "recharge on a Power Up Box hit is random" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_power_up_box_hit", "new": true, "detail": "may randomly recharge when hitting a Power Up Box" } ],
+      "reads": [ "whether any of the three projectiles hit" ],
+      "unusual": "Fires three 0-damage projectiles, of which only one needs to hit to knock down; recharges only randomly from a Power Up Box." },
+
+    { "id": 1935, "name": "Torturous Embers",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "melee attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+30 damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled, Blindness, Bleeding, Weakness, Cracked Armor and Dazed (no duration given)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if this attack hits" },
+        { "term": "weapon_equipped", "new": false, "detail": "melee weapon (weapon mask 0xb9)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1937, "name": "Infernal Rage",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "for 45 seconds" },
+        { "term": "change_max_health", "new": false, "detail": "+1,000 maximum Health" },
+        { "term": "change_attack_speed", "new": false, "detail": "attacks 33% faster" },
+        { "term": "attack_hits_area", "new": true, "detail": "melee attacks hit target and nearby foes" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes of the target" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "45 seconds" },
+        { "term": "on_attack_made", "new": false, "detail": "each melee attack" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1938, "name": "Putrid Flames",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "all adjacent foes struck for 100 fire damage" },
+        { "term": "apply_condition", "new": false, "detail": "Poisoned and Diseased for 10 seconds" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "all adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 1939, "name": "Shroud of Ash",
+      "actions": [
+        { "term": "restrict_affecting_sources", "new": true, "detail": "only foes adjacent to this creature can affect it with spells and attacks (client duration 10)" } ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "foe must be adjacent to this creature" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "client duration 10" } ],
+      "reads": [ "distance of each foe from this creature" ],
+      "unusual": "Makes the creature unaffectable by spells and attacks from any foe that is not adjacent to it." }
+  ] }

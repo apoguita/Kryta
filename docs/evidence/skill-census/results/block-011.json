@@ -1,0 +1,513 @@
+{ "block": 11,
+  "skills": [
+    { "id": 401, "name": "Splinter Shot (monster)",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "strikes for +1...11 damage" },
+        { "term": "ricochet_to_targets", "new": true, "detail": "if it hits, the attack ricochets to up to two more foes near your target (aoe: nearby)" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "ricochet only if Splinter Shot hits" },
+        { "term": "foes_in_range", "new": false, "detail": "up to two more foes near the target" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank", "foes near the target" ],
+      "unusual": "Monster-only version; Trivia: 'actually the older version of Splinter Shot, originally intended for inclusion as a normal skill in Prophecies.'" },
+
+    { "id": 402, "name": "Determined Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "recharge_skill", "new": false, "detail": "if it fails to hit, all of your attack skills are recharged" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage on hit; recharge only if it fails to hit" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_fail", "new": true, "detail": "the attack fails to hit (miss, block, blocked line of sight, blind per Notes)" }
+      ],
+      "reads": [ "Marksmanship rank", "whether the attack hit" ],
+      "unusual": null },
+
+    { "id": 403, "name": "Called Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "change_projectile_speed", "new": true, "detail": "the arrow moves 3 times faster (causes: Increased Projectile Speed)" },
+        { "term": "unblockable", "new": false, "detail": "cannot be blocked" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'The speed and arc of Called Shot are not altered by Read the Wind, Favorable Winds, and/or the type of bow.'" },
+
+    { "id": 404, "name": "Poison Arrow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "apply_condition", "new": false, "detail": "Poisoned for 5...20 seconds" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if Poison Arrow hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 405, "name": "Oath Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "recharge_skill", "new": false, "detail": "on hit, all of your skills except Oath Shot are recharged (Notes: Resurrection Signet, Sunspear Rebirth Signet, Celestial skills only if disabled by another skill)" },
+        { "term": "disable_skill", "new": false, "detail": "on miss, all of your skills are disabled for 10...4 seconds" },
+        { "term": "skill_failure_chance", "new": true, "detail": "50% fail chance with Expertise 7 or less; Notes: a fail chance, not a miss chance, cannot be prevented by Asuran Scan, and the skill still goes into recharge" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "recharge on hit, disable on miss" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% fail chance unless Expertise 8 or higher" },
+        { "term": "random_chance", "new": false, "detail": "50%" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_fail", "new": true, "detail": "if it misses" }
+      ],
+      "reads": [ "Expertise rank", "whether the attack hit" ],
+      "unusual": "Notes: 'The 50% miss chance is actually a 50% fail chance and cannot be prevented with effects such as Asuran Scan. Oath Shot will still go into recharge, unlike in regular attack skill failure.' Also does not recharge resurrection/Celestial skills that were used successfully." },
+
+    { "id": 406, "name": "Debilitating Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "energy_loss", "new": false, "detail": "target loses 1...10 Energy" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if Debilitating Shot hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank" ],
+      "unusual": null },
+
+    { "id": 407, "name": "Point Blank Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "change_attack_range", "new": true, "detail": "the arrow has half the normal range (wiki range: half)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Expertise rank", "bow style and height (Notes)" ],
+      "unusual": null },
+
+    { "id": 408, "name": "Concussion Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "this attack deals only 1...16 damage (number table: Armor-ignoring damage 1...16)" },
+        { "term": "interrupt", "new": false, "detail": "interrupts the spell being cast" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed for 5...20 seconds; Notes: not reapplied on an already-dazed target, applied even if interruption is prevented" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if Concussion Shot hits" },
+        { "term": "target_is_casting", "new": false, "detail": "target foe is casting a spell" },
+        { "term": "target_lacks_effect", "new": false, "detail": "Dazed not reapplied if target is already Dazed" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank", "whether target is casting a spell" ],
+      "unusual": "Notes: Daze is inflicted 'even if that foe is using a skill that prevents interruption (i.e Mantra of Concentration)', and 'dazed will not be reapplied' on an already-dazed target; the attack replaces weapon damage with only 1...16 damage." },
+
+    { "id": 409, "name": "Punishing Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...20 damage" },
+        { "term": "interrupt", "new": false, "detail": "target is interrupted" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if Punishing Shot hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank" ],
+      "unusual": null },
+
+    { "id": 410, "name": "Call of Ferocity",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "effect on your animal companions" },
+        { "term": "armor_penetration", "new": false, "detail": "pet attacks have base 5%...50% armor penetration" },
+        { "term": "change_attack_speed", "new": false, "detail": "pets attack 25% faster" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "description says 30 seconds, concise and client say 60 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Removed before release (Trivia). Its description says 'For the next 30 seconds' while the concise text and client duration say 60." },
+
+    { "id": 411, "name": "Charm Animal",
+      "actions": [
+        { "term": "charm_pet", "new": true, "detail": "charm target animal to become your animal companion; it travels with you whenever Charm Animal is equipped (Notes: stays if the skill is replaced until you rezone)" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be a charmable animal, not an ally or an already charmed pet" },
+        { "term": "compared_to_caster", "new": false, "detail": "cannot charm an animal more than 4 levels above you" },
+        { "term": "has_animal_companion", "new": true, "detail": "activates only if you do not have an animal companion" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "10 second activation" } ],
+      "reads": [ "target level vs your level" ],
+      "unusual": "Trivia: 'the longest activation out of all the skills usable by players' (10s); it binds a pet to the skill bar, and the charmed target 'will become hostile and could be killed'. PvP players start with an Elder Wolf." },
+
+    { "id": 412, "name": "Call of Protection",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "120 seconds on your animal companion" },
+        { "term": "change_damage_taken", "new": false, "detail": "pet has 5...20 base damage reduction" }
+      ],
+      "conditions": [ { "term": "has_animal_companion", "new": true, "detail": "cannot be activated unless you are traveling with a pet" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "120 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 413, "name": "Call of Elemental Protection",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "60 seconds on your animal companions" },
+        { "term": "change_damage_taken", "new": false, "detail": "1...14 base damage reduction (number table says 1...16)" },
+        { "term": "change_armor", "new": false, "detail": "+20...32 armor against all elemental damage (number table says 20...35)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "60 seconds" } ],
+      "reads": [ "Beast Mastery rank", "damage type (elemental)" ],
+      "unusual": "Removed before release; the number table (1...16, 20...35) disagrees with the description and client amounts (1...14, 20...32)." },
+
+    { "id": 414, "name": "Call of Vitality",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "60 seconds on your animal companions" },
+        { "term": "change_damage_taken", "new": false, "detail": "1...14 base damage reduction" },
+        { "term": "change_max_health", "new": false, "detail": "+50...280 health" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "60 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Removed before the release of Prophecies (Trivia)." },
+
+    { "id": 415, "name": "Call of Haste",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "30 seconds on your animal companion" },
+        { "term": "change_attack_speed", "new": false, "detail": "33% faster attack speed" },
+        { "term": "change_movement_speed", "new": false, "detail": "moves 33% faster; Notes: pet base speed bonus not counted against it, effectively 66.2% faster than players" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "30 seconds" } ],
+      "reads": [],
+      "unusual": "Notes: pets already move 25% faster than players and this is 'not counted against them when being given a movement speed bonus', an exception to the normal speed-bonus rule." },
+
+    { "id": 416, "name": "Call of Healing",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "60 seconds on your animal companions" },
+        { "term": "change_damage_taken", "new": false, "detail": "1...14 base damage reduction" },
+        { "term": "health_regeneration", "new": false, "detail": "regenerate 1...4 health each second" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "60 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Removed before the release of Prophecies (Trivia)." },
+
+    { "id": 417, "name": "Call of Resilience",
+      "actions": [
+        { "term": "remove_hex", "new": false, "detail": "purge animal companion of all hexes" },
+        { "term": "remove_condition", "new": false, "detail": "purge animal companion of all conditions" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Removed before the release of Prophecies (Trivia)." },
+
+    { "id": 418, "name": "Call of Feeding",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "60 seconds on your animal companions" },
+        { "term": "change_damage_taken", "new": false, "detail": "1...14 base damage reduction" },
+        { "term": "health_gain", "new": false, "detail": "pets gain 5...20 health when their attacks hit" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "pet attacks hit" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "60 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "each pet attack that hits" }
+      ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Replaced by Predator's Pounce before release (Trivia)." },
+
+    { "id": 419, "name": "Call of the Hunter",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "60 seconds on your animal companions" },
+        { "term": "armor_penetration", "new": false, "detail": "pet attacks have 5...50% base armor penetration" },
+        { "term": "change_damage_taken", "new": false, "detail": "1...14 base damage reduction" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "60 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Removed before release; field energy is 10 while the client record says energy 5." },
+
+    { "id": 420, "name": "Call of Brutality",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "30 seconds on your animal companions" },
+        { "term": "armor_penetration", "new": false, "detail": "pet attacks have 5...50% base armor penetration" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "pet attacks deal +1...14 damage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "30 seconds" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Removed before release; field recharge is 55 while the client record says 25s." },
+
+    { "id": 421, "name": "Call of Disruption",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "30 seconds on your animal companions" },
+        { "term": "armor_penetration", "new": false, "detail": "pet attacks have 5...50% base armor penetration" },
+        { "term": "interrupt", "new": false, "detail": "8...20% chance of interrupting spells when pet attacks hit" }
+      ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "8...20%" },
+        { "term": "target_is_casting", "new": false, "detail": "interrupts spells" },
+        { "term": "attack_hits", "new": false, "detail": "when they hit" }
+      ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "30 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "pet attack hits" }
+      ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": "Removed before release; field recharge is 55 while the client record says 25s." },
+
+    { "id": 422, "name": "Revive Animal",
+      "actions": [
+        { "term": "resurrect", "new": false, "detail": "all allied animal companions in the area come back with 10...94 Health (% Health); aoe nearby" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "dead allied animal companions" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 423, "name": "Symbiotic Bond",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "120...300 seconds on your animal companion" },
+        { "term": "health_regeneration", "new": false, "detail": "pet gains 1...3 Health regeneration" },
+        { "term": "redirect_damage", "new": false, "detail": "half of all damage dealt to the pet is redirected to you; Notes: computed after pet armor, before other damage reduction; typeless" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "120...300 seconds" },
+        { "term": "on_damage_taken", "new": false, "detail": "each time the pet takes damage" }
+      ],
+      "reads": [ "Beast Mastery rank", "damage dealt to the pet after its armor" ],
+      "unusual": "Notes: redirected damage is 'calculated after the pet's armor, but before other damage reduction' and 'is typeless'; being a shout, you cannot end it." },
+
+    { "id": 424, "name": "Throw Dirt",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "touched foe and foes adjacent to the target become Blinded for 3...15 seconds" }
+      ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes adjacent to target (aoe adjacent)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch skill" } ],
+      "reads": [ "Expertise rank" ],
+      "unusual": null },
+
+    { "id": 425, "name": "Dodge",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...11 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" },
+        { "term": "block_chance", "new": false, "detail": "27...75 chance to block incoming projectiles (Notes: ranged weapon attacks, not projectile spells)" },
+        { "term": "end_effect", "new": false, "detail": "Dodge ends if you attack" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...11 seconds" },
+        { "term": "on_attack_made", "new": false, "detail": "ends when you attack" }
+      ],
+      "reads": [ "Expertise rank" ],
+      "unusual": null },
+
+    { "id": 426, "name": "Savage Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "interrupt", "new": false, "detail": "target's action is interrupted" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+13...28 damage if the action was a spell; Notes: dealt even if spell interruption is prevented" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if Savage Shot hits" },
+        { "term": "target_is_casting", "new": false, "detail": "extra damage if the interrupted action was a spell" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank", "kind of action interrupted" ],
+      "unusual": null },
+
+    { "id": 427, "name": "Antidote Signet",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "remove Poison, Disease and Blindness from yourself, and one additional condition" }
+      ],
+      "conditions": [ { "term": "caster_has_condition", "new": false, "detail": "conditions on yourself" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "conditions on yourself" ],
+      "unusual": null },
+
+    { "id": 428, "name": "Incendiary Arrows",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "extra_attack", "new": false, "detail": "shoot arrows at target foe and up to 2 foes near your target (aoe nearby); Notes: may hit foes behind you" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...3 second[s]" }
+      ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "up to 2 foes near the target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: 'the only bow attack that can hit several foes without removing the current preparation'." },
+
+    { "id": 429, "name": "Melandru's Arrows",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "18 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "arrows cause Bleeding for 3...25 seconds when they hit" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "8...28 damage against a target under an enchantment" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "whenever your arrows hit" },
+        { "term": "target_has_enchantment", "new": false, "detail": "bonus damage if target is enchanted" }
+      ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "18 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "each arrow that hits" }
+      ],
+      "reads": [ "Wilderness Survival rank", "whether target is enchanted" ],
+      "unusual": null },
+
+    { "id": 430, "name": "Marksman's Wager",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "18 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "gain 5...10 Energy whenever your arrows hit" },
+        { "term": "energy_loss", "new": false, "detail": "lose 10 Energy whenever your arrows fail to strike" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "gain on hit, loss on failure" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "18 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "each arrow hit (multi-arrow attacks count each arrow per Notes)" },
+        { "term": "on_attack_fail", "new": true, "detail": "each arrow that fails to strike" }
+      ],
+      "reads": [ "Expertise rank", "number of arrows hitting or failing" ],
+      "unusual": null },
+
+    { "id": 431, "name": "Ignite Arrows",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "24 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "arrows explode, dealing 3...18 fire damage to target and all adjacent foes; Notes: armor-respecting, not an attack, happens before the arrow hits and regardless of hit/miss/block, once per arrow" }
+      ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the landing area" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "24 seconds" },
+        { "term": "on_attack_made", "new": false, "detail": "each arrow shot, whether it hits or not" }
+      ],
+      "reads": [ "Wilderness Survival rank", "number of arrows fired" ],
+      "unusual": "Notes: the explosion 'occurs regardless of whether the arrow actually hits', fires 'before the arrow itself hits', is 'not an attack' so attack damage bonuses do not apply, but is increased by Ebon Battle Standard of Honor." },
+
+    { "id": 432, "name": "Read the Wind",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "24 seconds" },
+        { "term": "change_projectile_speed", "new": true, "detail": "arrows move twice as fast; Notes: sets a single flight time and flatter arc for standard arrows from any bow" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "3...10 extra damage" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "24 seconds" } ],
+      "reads": [ "Marksmanship rank" ],
+      "unusual": "Notes: with Favorable Winds the bonus damage stacks, but 'Arrow arc reduction and speed increase only stack when Favorable Winds is applied last.'" },
+
+    { "id": 433, "name": "Kindle Arrows",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "24 seconds" },
+        { "term": "convert_damage_type", "new": false, "detail": "your arrows deal fire damage" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "additional 3...24 fire damage, armor-affected, dealt separately from arrow damage (Notes)" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "24 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "arrows that hit" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 434, "name": "Choking Gas",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "1...12 seconds" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "arrows deal 1...8 more damage" },
+        { "term": "create_area_effect", "new": false, "detail": "spread Choking Gas to all adjacent foes on impact" },
+        { "term": "interrupt", "new": false, "detail": "Choking Gas interrupts foes attempting to cast spells; Notes: regardless of whether the arrows hit" }
+      ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "foes casting spells are interrupted" },
+        { "term": "foes_in_range", "new": false, "detail": "adjacent foes" }
+      ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "1...12 seconds" },
+        { "term": "on_attack_made", "new": false, "detail": "on impact, hit or not" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: duration shorter than its recharge, 'unlike most preparations'; works only with a bow though the concise text does not say so." },
+
+    { "id": 435, "name": "Apply Poison",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "24 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "foes struck by your physical attacks become Poisoned for 3...15 seconds; applied after the strike (Notes)" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "foes struck" },
+        { "term": "weapon_equipped", "new": false, "detail": "physical attacks = attacks with a martial weapon, any weapon (Notes)" }
+      ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "24 seconds" },
+        { "term": "on_attack_hit", "new": false, "detail": "each physical attack that strikes" }
+      ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": "Notes: 'the only preparation that affects weapons besides bows'." },
+
+    { "id": 436, "name": "Comfort Animal",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heal your animal companion for 40...120 Health (number table says 40...140)" },
+        { "term": "resurrect", "new": false, "detail": "if dead, companion resurrected with 10...58 Health" },
+        { "term": "charm_pet", "new": true, "detail": "animal companion travels with you while Comfort Animal is equipped" }
+      ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "resurrection if your companion is dead" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank", "whether pet is dead" ],
+      "unusual": "Number table Healing 40...140 disagrees with the description's 40...120; range slightly larger than compass range (Notes)." },
+
+    { "id": 437, "name": "Bestial Pounce",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "your animal companion attempts a Bestial Pounce" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deals 5...20 damage" },
+        { "term": "knock_down", "new": false, "detail": "foe casting a spell is knocked down" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if the attack strikes" },
+        { "term": "target_is_casting", "new": false, "detail": "foe casting a spell" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 438, "name": "Maiming Strike",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "your animal companion attempts a Maiming Strike" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deals 5...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 3...15 seconds" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "if that attack hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 439, "name": "Feral Lunge",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "your animal companion attempts a Feral Lunge" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deals 5...35 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5...25 seconds if the foe is attacking" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if the attack strikes" },
+        { "term": "target_is_attacking", "new": false, "detail": "foe who is attacking" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank" ],
+      "unusual": null },
+
+    { "id": 440, "name": "Scavenger Strike",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "your animal companion attempts a Scavenger Strike" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "deals 10...25 damage" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 3...15 Energy" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "if the attack strikes" },
+        { "term": "target_has_condition", "new": false, "detail": "foe suffering a condition" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Beast Mastery rank", "whether target has a condition" ],
+      "unusual": null }
+  ] }

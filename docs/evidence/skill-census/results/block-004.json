@@ -1,0 +1,445 @@
+{ "block": 4,
+  "skills": [
+    { "id": 121, "name": "Spiteful Spirit",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex on target foe for 10...25 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "15...45 shadow damage to the hexed foe and all adjacent allies of that foe" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_attack_made", "new": false, "detail": "whenever target foe attacks" },
+        { "term": "on_skill_use", "new": false, "detail": "whenever target foe uses a skill" },
+        { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": "Damage lands on the hexed foe's own adjacent allies, not the caster's foes as seen from the caster; Notes: more powerful in hard mode from foes' faster attack and activation." },
+
+    { "id": 122, "name": "Malign Intervention",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 5...20 seconds" },
+        { "term": "change_healing_received", "new": false, "detail": "target foe receives 20% less benefit from healing; Notes: healing modifiers stack multiplicatively" },
+        { "term": "create_minion", "new": false, "detail": "a level 1...17 masterless bone horror is summoned" } ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "Notes: requires the target to leave an exploitable corpse, but does not exploit it" } ],
+      "triggers": [
+        { "term": "on_death_foe", "new": false, "detail": "if target foe dies while hexed" },
+        { "term": "while_active", "new": false, "detail": "healing reduction for the hex duration" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": "Creates a masterless minion; Notes: being masterless it 'will not trigger skills that depend on summoned creature creation such as Boon of Creation' and gains nothing from Spawning Power." },
+
+    { "id": 123, "name": "Insidious Parasite",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 5...15 seconds" },
+        { "term": "life_steal", "new": false, "detail": "caster steals up to 15...45 Health from the hexed foe, every hit; Notes: occurs before the attack damage is received" },
+        { "term": "end_effect", "new": false, "detail": "Notes: hex ends on the target if the caster dies" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "whenever the hexed foe hits with an attack" },
+        { "term": "on_death_self", "new": false, "detail": "caster's death ends the hex" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 124, "name": "Spinal Shivers",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 10...40 seconds" },
+        { "term": "interrupt", "new": false, "detail": "the hexed foe is interrupted" },
+        { "term": "energy_loss", "new": false, "detail": "the caster loses 8...3 Energy per interrupt" },
+        { "term": "end_effect", "new": false, "detail": "if the caster cannot pay the Energy, Spinal Shivers ends; also ends if caster dies (Notes)" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "the damage received is of a given type (here cold damage)" },
+        { "term": "target_is_casting", "new": false, "detail": "the foe is using a skill when struck" },
+        { "term": "energy_below", "new": false, "detail": "caster lacking the 8...3 Energy ends the hex instead" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target foe is struck for cold damage while using a skill" },
+        { "term": "on_death_self", "new": false, "detail": "caster death ends the hex" } ],
+      "reads": [ "Curses rank", "damage type received by target", "caster's current Energy" ],
+      "unusual": "An ongoing cost paid by the caster on each trigger: 'you lose 8...3 Energy or Spinal Shivers ends'; the cost falls as rank rises." },
+
+    { "id": 125, "name": "Wither",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex for 5...35 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "2...4 Health degeneration" },
+        { "term": "energy_degeneration", "new": false, "detail": "-1 Energy degeneration" },
+        { "term": "deal_damage", "new": false, "detail": "15...75 damage when target foe's Energy reaches 0" },
+        { "term": "end_effect", "new": false, "detail": "Wither ends when the foe's Energy reaches 0" } ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "target foe's Energy reaches 0" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "degeneration for the hex duration" },
+        { "term": "on_energy_change", "new": false, "detail": "when target foe's Energy reaches 0" } ],
+      "reads": [ "Curses rank", "target's current Energy" ],
+      "unusual": null },
+
+    { "id": 126, "name": "Life Transfer",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex on target foe and adjacent foes for 6...12 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "3...8 Health degeneration on hexed foes" },
+        { "term": "health_regeneration", "new": false, "detail": "caster gains it as 3...8 Health regeneration, for each hexed foe (Notes)" },
+        { "term": "end_effect", "new": false, "detail": "Notes: hex ends on the target if the caster dies; regeneration ends for caster if the hex ends on target" } ],
+      "conditions": [
+        { "term": "per_foe", "new": false, "detail": "Notes: the caster gains regeneration for each hexed foe" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "for the hex duration" },
+        { "term": "on_effect_removed", "new": false, "detail": "caster's regeneration ends if the hex is removed from the target" },
+        { "term": "on_death_self", "new": false, "detail": "caster death ends the hex" } ],
+      "reads": [ "Blood Magic rank", "number of hexed foes" ],
+      "unusual": "Notes: the regeneration the caster gains 'does not appear in your Effects Monitor' and is tied to the hex on the target; Notes: at 20 Blood Magic it can cause maximum degeneration and regeneration on its own." },
+
+    { "id": 127, "name": "Mark of Subversion",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 6 seconds" },
+        { "term": "make_skill_fail", "new": true, "detail": "the target's spell fails (is cast but has no effect)" },
+        { "term": "life_steal", "new": false, "detail": "steal up to 10...92 Health from that foe" },
+        { "term": "end_effect", "new": false, "detail": "only 'the next time': consumed by one trigger" } ],
+      "conditions": [
+        { "term": "skill_target_kind", "new": true, "detail": "the triggering skill's target is of a given kind (here: an ally of the hexed foe, including itself; untargeted spells do not trigger)" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "the next time target foe casts a spell (N = 1)" },
+        { "term": "on_spell_cast", "new": false, "detail": "target foe casts an ally-targeted spell" } ],
+      "reads": [ "Blood Magic rank", "target of the foe's spell" ],
+      "unusual": "Notes: 'triggered by any ally-targeted spell, even if the caster targets itself. It is not triggered by untargeted spells that affect the caster or the caster's allies.'" },
+
+    { "id": 128, "name": "Soul Leech",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex for 10 seconds" },
+        { "term": "life_steal", "new": false, "detail": "steal up to 16...80 Health from that foe" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_spell_cast", "new": false, "detail": "whenever target foe casts a spell" },
+        { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": "Notes: 'Unlike Backfire, the AI will cast until death while under the effects of this hex.'" },
+
+    { "id": 129, "name": "Defile Flesh",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "10% sacrifice, as a cost" },
+        { "term": "apply_hex", "new": false, "detail": "hex for 5...35 seconds" },
+        { "term": "change_healing_received", "new": false, "detail": "target foe gains only two-thirds Health from healing (33% reduction)" } ],
+      "conditions": [
+        { "term": "healing_source_kind", "new": true, "detail": "only some healing sources are affected: concise says 'Only skills with the word heal in the description are affected'" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Curses rank", "whether the healing skill's description contains the word heal" ],
+      "unusual": "Concise description: 'Only skills with the word \"heal\" in the description are affected.'" },
+
+    { "id": 130, "name": "Demonic Flesh",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "self enchantment for 30...60 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "5...20 shadow damage to all other foes adjacent to you" } ],
+      "conditions": [
+        { "term": "skill_target_kind", "new": true, "detail": "the skill used targets a foe" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the caster, excluding the foe the triggering skill was used on" } ],
+      "triggers": [
+        { "term": "on_skill_use", "new": false, "detail": "whenever you use a skill that targets a foe; Notes: does not trigger on failed dagger attack skills" },
+        { "term": "while_active", "new": false, "detail": "for the enchantment duration" } ],
+      "reads": [ "Blood Magic rank", "target of the used skill" ],
+      "unusual": "Notes: 'does not damage the foe you used the triggering skill on, even if that foe is also adjacent to you'." },
+
+    { "id": 131, "name": "Barbed Signet",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "8% sacrifice, as a cost" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 3...15 seconds on target foe and all adjacent foes" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 132, "name": "Plague Signet",
+      "actions": [
+        { "term": "transfer_condition", "new": false, "detail": "transfer all negative conditions from yourself to target foe with 100...200 (%) of their remaining durations" } ],
+      "conditions": [
+        { "term": "caster_has_condition", "new": false, "detail": "conditions on caster to transfer" },
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% failure chance with Curses 4 or less" },
+        { "term": "random_chance", "new": false, "detail": "50% failure chance below the threshold" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank", "conditions on caster and their remaining durations" ],
+      "unusual": "Transferred durations are scaled to 100...200% of what remains; Notes: 'Primary PvP-only Necromancers will be able to use this skill, even if it is not unlocked on your account.'" },
+
+    { "id": 133, "name": "Dark Pact",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "10% sacrifice, as a cost" },
+        { "term": "deal_damage", "new": false, "detail": "20...60 shadow damage to target foe" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 134, "name": "Order of Pain",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "17% sacrifice, as a cost" },
+        { "term": "apply_enchantment", "new": false, "detail": "enchants all party members for 5 seconds" },
+        { "term": "change_damage_dealt", "new": false, "detail": "3...16 more damage when a party member hits a foe with physical damage" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "the hit deals physical damage" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "whenever a party member hits a foe with physical damage" },
+        { "term": "while_active", "new": false, "detail": "5 seconds" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": "Notes: 'Foes in Hard Mode will use this skill even if they are the only member left of their team.'" },
+
+    { "id": 135, "name": "Faintheartedness",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 4...18 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "target foe attacks 50% slower" },
+        { "term": "health_degeneration", "new": false, "detail": "1...3 Health degeneration" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 136, "name": "Shadow of Fear",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex target foe and all adjacent foes for 5...30 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "they attack 50% slower" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 137, "name": "Rigor Mortis",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 8...20 seconds" },
+        { "term": "block_chance", "new": false, "detail": "target foe cannot block (causes: Unblockable)" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 138, "name": "Dark Bond",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "self enchantment for 30...60 seconds" },
+        { "term": "redirect_damage", "new": false, "detail": "your closest minion suffers 75% of damage you receive" } ],
+      "conditions": [
+        { "term": "own_minion_available", "new": true, "detail": "a minion under the caster's control exists; Notes: other allied minions are not used" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "whenever you receive damage" },
+        { "term": "while_active", "new": false, "detail": "for the enchantment duration" } ],
+      "reads": [ "Blood Magic rank (duration only)", "nearest own minion" ],
+      "unusual": "Notes: 'Dark Bond only transfers damage to minions under the caster's control, not other allied minions.'" },
+
+    { "id": 139, "name": "Infuse Condition",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "self enchantment for 15...60 seconds" },
+        { "term": "transfer_condition", "new": false, "detail": "each condition you receive is transferred to your closest minion instead" } ],
+      "conditions": [
+        { "term": "own_minion_available", "new": true, "detail": "a closest minion of the caster exists" } ],
+      "triggers": [
+        { "term": "on_condition_applied", "new": false, "detail": "whenever you receive a condition" },
+        { "term": "while_active", "new": false, "detail": "for the enchantment duration" } ],
+      "reads": [ "Death Magic rank (duration only)", "nearest own minion" ],
+      "unusual": "Notes: 'You do not gain conditions, but you do lose them' (triggers Fragility once, not Contagion); 'the only way to prevent Dazed and the interrupt from its application'." },
+
+    { "id": 140, "name": "Malaise",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 5...35 seconds" },
+        { "term": "energy_degeneration", "new": false, "detail": "-1 Energy degeneration on target foe" },
+        { "term": "health_degeneration", "new": false, "detail": "the caster suffers -1 Health degeneration" },
+        { "term": "deal_damage", "new": false, "detail": "5...50 damage when target foe's Energy reaches 0" },
+        { "term": "end_effect", "new": false, "detail": "Malaise ends when the foe's Energy reaches 0" } ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "target foe's Energy reaches 0" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "degeneration for the hex duration" },
+        { "term": "on_energy_change", "new": false, "detail": "when target foe's Energy reaches 0" } ],
+      "reads": [ "Curses rank", "target's current Energy" ],
+      "unusual": "A hex that also puts Health degeneration on its own caster for its duration." },
+
+    { "id": 141, "name": "Rend Enchantments",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove 5...9 enchantments from target foe" },
+        { "term": "health_loss", "new": false, "detail": "caster loses 55...25 Health for each Monk enchantment removed" } ],
+      "conditions": [
+        { "term": "per_enchantment", "new": false, "detail": "for each Monk enchantment removed" },
+        { "term": "effect_source_profession", "new": true, "detail": "the effect belongs to a given profession (here Monk enchantments)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank", "profession of each removed enchantment" ],
+      "unusual": "Cost scales with the profession of what is removed: 'For each Monk enchantment removed, you lose 55...25 Health.'" },
+
+    { "id": 142, "name": "Lingering Curse",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "elite hex on target foe and all nearby foes for 6...30 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "1...4 Health degeneration" },
+        { "term": "change_healing_received", "new": false, "detail": "25% less benefit from healing" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for the hex duration" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 143, "name": "Strip Enchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove 0...2 enchantment[s] from target foe" },
+        { "term": "life_steal", "new": false, "detail": "steal 5...65 Health if an enchantment is removed" } ],
+      "conditions": [
+        { "term": "removal_succeeded", "new": true, "detail": "the action happens only if the skill's own removal removed something" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": "Removes 0 enchantments at rank 0, so the life steal cannot happen at low rank." },
+
+    { "id": 144, "name": "Chilblains",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "you become Poisoned for 10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "foes in the area of your target are struck for 10...44 cold damage" },
+        { "term": "remove_enchantment", "new": false, "detail": "each such foe loses 1...2 enchantment[s]" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 145, "name": "Signet of Agony",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "10% sacrifice, as a cost" },
+        { "term": "apply_condition", "new": false, "detail": "you suffer Bleeding for 25 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "all nearby foes take 10...70 damage" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 146, "name": "Offering of Blood",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "20% sacrifice, as a cost" },
+        { "term": "energy_gain", "new": false, "detail": "gain 8...20 Energy" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 147, "name": "Dark Fury",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "17% sacrifice, as a cost" },
+        { "term": "apply_enchantment", "new": false, "detail": "enchants party members for 5 seconds" },
+        { "term": "adrenaline_gain", "new": false, "detail": "one hit (strike) of adrenaline each time the party member hits with an attack" } ],
+      "conditions": [
+        { "term": "attribute_rank_threshold", "new": false, "detail": "50% failure chance with Blood Magic of 4 or less" },
+        { "term": "random_chance", "new": false, "detail": "50% failure chance below the threshold" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "whenever any party member hits with an attack" },
+        { "term": "while_active", "new": false, "detail": "5 seconds" } ],
+      "reads": [ "Blood Magic rank (failure chance only)" ],
+      "unusual": null },
+
+    { "id": 148, "name": "Order of the Vampire",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "17% sacrifice, as a cost" },
+        { "term": "apply_enchantment", "new": false, "detail": "enchants all party members for 5 seconds" },
+        { "term": "life_steal", "new": false, "detail": "the party member steals up to 3...16 Health" } ],
+      "conditions": [
+        { "term": "target_lacks_effect", "new": false, "detail": "party member is not under the effects of another Necromancer enchantment" },
+        { "term": "effect_source_profession", "new": true, "detail": "the excluding enchantment is a Necromancer enchantment" },
+        { "term": "damage_type_is", "new": true, "detail": "hit deals physical damage; Notes: only physical attack damage, not other physical damage such as Ursan Strike" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "whenever the party member hits a foe with physical damage" },
+        { "term": "while_active", "new": false, "detail": "5 seconds" } ],
+      "reads": [ "Blood Magic rank", "party member's other Necromancer enchantments" ],
+      "unusual": "Excludes party members 'under the effects of another Necromancer enchantment'; Notes: only physical attack damage triggers it, not other physical damage (e.g. Ursan Strike)." },
+
+    { "id": 149, "name": "Plague Sending",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "10% sacrifice, as a cost" },
+        { "term": "transfer_condition", "new": false, "detail": "transfer 1...3 negative condition[s] and remaining duration[s] from yourself to target foe and all adjacent foes" } ],
+      "conditions": [
+        { "term": "caster_has_condition", "new": false, "detail": "conditions on caster to transfer" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank", "conditions on caster" ],
+      "unusual": "Notes: 'won't fail if your target dies while you are casting it, resulting in removal of conditions and health still being sacrificed.'" },
+
+    { "id": 150, "name": "Mark of Pain",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 30 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "10...40 shadow damage to foes adjacent to the hexed foe (category Armor-ignoring damage); the hexed foe itself is not damaged" } ],
+      "conditions": [
+        { "term": "damage_type_is", "new": true, "detail": "target takes physical damage" } ],
+      "triggers": [
+        { "term": "on_damage_taken", "new": false, "detail": "whenever target foe takes physical damage; Notes: even a packet of 0 damage" },
+        { "term": "while_active", "new": false, "detail": "30 seconds" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": "Notes: 'Damage triggers when the target receives a physical damage packet, even a packet of 0 damage'; 'causes the area damage over time scatter effect'." },
+
+    { "id": 151, "name": "Feast of Corruption",
+      "actions": [
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "16...80 shadow damage to target foe and all adjacent foes (category Armor-ignoring damage)" },
+        { "term": "life_steal", "new": false, "detail": "steal up to 8...40 Health from each struck foe suffering from a hex" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "each struck foe that is hexed" },
+        { "term": "per_foe", "new": false, "detail": "life steal per hexed struck foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank", "hexes on each struck foe" ],
+      "unusual": "Notes: 'will not fail if the target dies while it is being activated.'" },
+
+    { "id": 152, "name": "Taste of Death",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "steal up to 100...400 Health from target animated undead ally" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be an animated undead ally (minion)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Death Magic rank", "minion's remaining Health" ],
+      "unusual": "Life steal taken from one's own ally (a minion); Notes: can only heal for the health the target has left, minion health = level*20+80." },
+
+    { "id": 153, "name": "Vampiric Gaze",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "steal up to 18...60 Health from target foe" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 154, "name": "Plague Touch",
+      "actions": [
+        { "term": "transfer_condition", "new": false, "detail": "transfer 1...3 negative condition[s] and remaining duration[s] from yourself to target touched foe" } ],
+      "conditions": [
+        { "term": "caster_has_condition", "new": false, "detail": "conditions on caster to transfer" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Curses rank", "conditions on caster" ],
+      "unusual": null },
+
+    { "id": 155, "name": "Vile Touch",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "touch target foe to deal 20...65 damage" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Death Magic rank" ],
+      "unusual": null },
+
+    { "id": 156, "name": "Vampiric Touch",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "touch target foe to steal up to 29...74 Health" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 157, "name": "Blood Ritual",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "17% sacrifice, as a cost" },
+        { "term": "apply_enchantment", "new": false, "detail": "touch enchantment on target ally for 8...14 seconds" },
+        { "term": "energy_regeneration", "new": false, "detail": "+3 Energy regeneration" } ],
+      "conditions": [
+        { "term": "target_is_not_caster", "new": true, "detail": "the skill cannot be used on the caster (other allies only)" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for the enchantment duration" } ],
+      "reads": [ "Blood Magic rank (duration only)" ],
+      "unusual": null },
+
+    { "id": 158, "name": "Touch of Agony",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "10% sacrifice, as a cost" },
+        { "term": "deal_damage", "new": false, "detail": "target touched foe takes 20...58 shadow damage" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Blood Magic rank" ],
+      "unusual": null },
+
+    { "id": 159, "name": "Weaken Armor",
+      "actions": [
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 5...20 seconds on target foe and foes adjacent to your target" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank" ],
+      "unusual": null },
+
+    { "id": 160, "name": "Windborne Speed",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment on target ally for 5...13 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target ally moves 33% faster" } ],
+      "conditions": [],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "for the enchantment duration" } ],
+      "reads": [ "Air Magic rank (duration only)" ],
+      "unusual": null }
+  ] }

@@ -30,6 +30,7 @@ about that project, not as a current Kryta decision or proof of Kryta's implemen
 | Client-facing protocol and behaviour | The project or live recording that carries the most complete packet contract for the feature (Rule 0 in `AGENTS.md`). ASURA was the source of truth until parity with it was reached and is now one source among the others; `docs/port/09-parity-audit.md` records its port. Cite the source. |
 | What the client actually does | The game client and Eden are the client sources (owner, 2026-11-23): Eden is a reverse-engineered game client and can be used for testing too. The running client and recordings are evidence; report a disagreement with the port. Interpret each capture by its layer as described in `docs/port/02-wire.md`. |
 | Guild Wars rules and owner decisions | `docs/game-rules.md` and the applicable active Kryta documents; trace facts to their stated evidence. |
+| How a game mechanic works, as the game explains it to a player | The Guild Wars Wiki: the scrape of the whole wiki for the pages on mechanics, and `research/wiki-skills/` for the skill pages in their source form. See "Sources for the skill system and for the mechanics". A wiki page says what a player observes; it is not a recording and not server code. |
 | Other implementations, prototypes and historical documents | Research and leads, not automatic authority for Kryta's structure, behaviour, current status or implementation. Resolve conflicts against the applicable sources above and ask the owner when the rules require it. |
 
 This division does not make ASURA proof of complete live-game parity. A working ASURA behaviour,
@@ -104,7 +105,7 @@ Preforged's full checkout is approximately 113 GB, mainly capture data, and was 
 was not checked out. The source extraction omits `data/` and `bin/`; additional storage is needed to
 expand the complete checkout. Do not treat the partial working tree as complete.
 
-## Sources for the skill system
+## Sources for the skill system and for the mechanics
 
 Added on 2026-12-01 with `docs/port/28-skill-system.md`, which says what each was read for and how
 far.
@@ -117,3 +118,4 @@ far.
 | Preforged's skill table dump | `research/preforged/bin/skills/skill-constants-8e50edfb83515fabfec50bfd9d17968e8635a39b4c3e796e311bbc5cd15e5878.json` | The skill table of a current client: 3,495 rows of 164 bytes, raw and labelled, keyed to the executable's SHA-256 and build timestamp 1790796237. The only full current copy on this machine. | the file names its client |
 | The Guild Wars Wiki, skill pages | `research/wiki-skills/` | 63 saved answers from `https://wiki.guildwars.com/api.php` (2026-11-30) and 2,347 parsed records in `parsed/skills.json`. The wiki blocks addresses that ask too much; work from the saved copy. | pages as of 2026-11-30 |
 | The skill research reports | `research/skill-mechanics/` | What each project holds and sends for a skill, with file and line for every claim, and the instructions the readers were given (`BRIEF.md`). Research output, not a source: it is ignored by Git with the rest of `research/`, and `docs/port/28-skill-system.md` is the record of it. | 2026-12-01 |
+| A scrape of the whole Guild Wars Wiki | none: read on GitHub, [frenkey-derp/scraped_wiki](https://github.com/frenkey-derp/scraped_wiki/tree/main/pages), and not cloned (owner, 2026-12-01: "its ok not to clone and to acess on git") | 24,875 wiki pages as the HTML a reader sees, under `pages/`, one file for each page named by its title, and 2,802 images under `images/`. It is every kind of page and not only skills: the pages that explain a mechanic - Damage, Damage calculation, Armor rating, Health, Energy, Adrenaline, Condition, Hex, Enchantment, Effect, Attribute, Aftercast, Critical hit, Knockdown, Interrupt, Health regeneration, Aggro - are all there, which `research/wiki-skills/` does not hold. The owner: an old scrape, "its data its mostly up to dateat leats where mechanics related". It has no skill history pages, no licence file and no description. A witness for how a mechanic works as the game shows it; the wiki is a witness the ledger accepts (`docs/game-rules.md`, "Evidenced") | one commit, `3991eaee3c83`, 2025-11-21 |

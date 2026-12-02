@@ -1,0 +1,450 @@
+{ "block": 31,
+  "skills": [
+    { "id": 1523, "name": "Meditation",
+      "actions": [
+        { "term": "adrenaline_loss", "new": false, "detail": "lose all adrenaline" },
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment on self for 20 seconds" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1...4 Energy every time an enchantment on you ends" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "lose all adrenaline, apply enchantment" },
+        { "term": "on_effect_end", "new": false, "detail": "every time an enchantment on you ends; Notes: Meditation will not trigger itself when it ends" },
+        { "term": "while_active", "new": false, "detail": "for 20 seconds" } ],
+      "reads": [ "Mysticism rank", "current adrenaline (all lost)" ],
+      "unusual": "Notes: \"Meditation will not trigger itself when it ends\" - an exception to its own trigger on any enchantment ending." },
+    { "id": 1524, "name": "Eremites Zeal",
+      "actions": [
+        { "term": "energy_gain", "new": false, "detail": "gain 1...3 Energy for each foe within earshot, maximum 8 Energy, on cast and again when the enchantment ends" },
+        { "term": "apply_enchantment", "new": false, "detail": "10 second enchantment on self that 'does nothing' for its duration" } ],
+      "conditions": [
+        { "term": "per_foe", "new": false, "detail": "1...3 Energy for each foe within earshot, capped at 8" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "initial energy gain" },
+        { "term": "on_effect_end", "new": false, "detail": "when this enchantment ends, energy gain again" } ],
+      "reads": [ "Mysticism rank", "number of foes within earshot" ],
+      "unusual": "The enchantment explicitly \"does nothing\" for 10 seconds and exists only to carry an end effect that repeats the initial effect." },
+    { "id": 1525, "name": "Natural Healing",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "you are healed for 50...170 Health" },
+        { "term": "change_activation_time", "new": false, "detail": "activates 50% faster if you are not enchanted" } ],
+      "conditions": [
+        { "term": "caster_lacks_effect", "new": false, "detail": "you are not enchanted -> 50% faster activation" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wind Prayers rank", "whether caster is enchanted" ],
+      "unusual": null },
+    { "id": 1526, "name": "Imbue Health",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "target other ally healed for 5...50 (percent) of your current Health, maximum 300 Health; cannot self-target" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Mysticism rank", "caster's current Health" ],
+      "unusual": null },
+    { "id": 1527, "name": "Mystic Healing",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "you are healed for 5...65; all enchanted party members healed for 5...65" } ],
+      "conditions": [
+        { "term": "target_has_enchantment", "new": false, "detail": "party members are healed only if enchanted; Notes: caster is healed twice if enchanted" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wind Prayers rank", "which party members are enchanted" ],
+      "unusual": "Notes: \"This spell has infinite range and affects all party members regardless of where they are in the instance\" and \"The caster is healed twice if they are enchanted.\"" },
+    { "id": 1528, "name": "Dwaynas Touch",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "touched ally healed for 60 Health for each enchantment on you, maximum 60...240" } ],
+      "conditions": [
+        { "term": "per_enchantment", "new": false, "detail": "60 per enchantment on caster; Notes table: 1 to 5 enchantments needed for maximum by Wind Prayers rank" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Wind Prayers rank (sets the maximum)", "number of enchantments on caster" ],
+      "unusual": null },
+    { "id": 1529, "name": "Pious Restoration",
+      "actions": [
+        { "term": "health_gain", "new": false, "detail": "gain 80...150 Health" },
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 Dervish enchantment from yourself" },
+        { "term": "remove_hex", "new": false, "detail": "lose 1...3 hexes if an enchantment was removed" } ],
+      "conditions": [
+        { "term": "own_removal_succeeded", "new": true, "detail": "the follow-up effect happens only if the skill's own removal of one of your Dervish enchantments actually removed one" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wind Prayers rank", "whether caster has a Dervish enchantment" ],
+      "unusual": null },
+    { "id": 1530, "name": "Signet of Pious Light",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 Dervish enchantment from yourself" },
+        { "term": "heal", "new": false, "detail": "target ally healed for 30...150" },
+        { "term": "change_recharge", "new": false, "detail": "this signet recharges 75% faster if an enchantment was removed" } ],
+      "conditions": [
+        { "term": "own_removal_succeeded", "new": true, "detail": "75% faster recharge only if a Dervish enchantment was removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Earth Prayers rank", "whether caster has a Dervish enchantment" ],
+      "unusual": null },
+    { "id": 1531, "name": "Intimidating Aura",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment on self for 60 seconds" },
+        { "term": "change_max_health", "new": false, "detail": "+40...100 max Health" },
+        { "term": "change_damage_taken", "new": false, "detail": "take 1...10 less damage from foes with less Health than you" } ],
+      "conditions": [
+        { "term": "compared_to_caster", "new": false, "detail": "damage reduction only from foes with less Health than you" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "60 seconds" } ],
+      "reads": [ "Mysticism rank", "attacker's Health compared with caster's Health" ],
+      "unusual": null },
+    { "id": 1532, "name": "Mystic Sandstorm",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "sandstorm at your location lasting 3 seconds (twice as long if enchanted)" },
+        { "term": "deal_damage", "new": false, "detail": "each second foes nearby the location take 10...40 earth damage; attacking foes take an additional 10...20" } ],
+      "conditions": [
+        { "term": "caster_has_enchantment", "new": false, "detail": "if enchanted when cast, lasts twice as long" },
+        { "term": "target_is_attacking", "new": false, "detail": "attacking foes take an additional 10...20 damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "each second for 3 (or 6) seconds" } ],
+      "reads": [ "Earth Prayers rank", "whether caster is enchanted at cast", "whether each foe is attacking" ],
+      "unusual": "A spell costing adrenaline (120 units / 5 strikes) instead of energy; Trivia: one of only three spells that require adrenaline instead of energy." },
+    { "id": 1533, "name": "Winds of Disenchantment",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "lose 1 Dervish enchantment; if removed, all nearby foes lose 1 enchantment" },
+        { "term": "deal_damage", "new": false, "detail": "nearby foes take 20...80 cold damage, dealt after the enchantment removal (Notes)" } ],
+      "conditions": [
+        { "term": "own_removal_succeeded", "new": true, "detail": "foe effects only if a Dervish enchantment was removed from you" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Wind Prayers rank", "whether caster has a Dervish enchantment" ],
+      "unusual": null },
+    { "id": 1534, "name": "Rending Touch",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "15...65 cold damage to target foe" },
+        { "term": "remove_enchantment", "new": false, "detail": "you lose 1 Dervish enchantment; if removed, target foe loses 1 enchantment" },
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 2 strikes of adrenaline if an enchantment was removed" } ],
+      "conditions": [
+        { "term": "own_removal_succeeded", "new": true, "detail": "foe enchantment removal and adrenaline only if your Dervish enchantment was removed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Mysticism rank", "whether caster has a Dervish enchantment" ],
+      "unusual": "A spell that grants adrenaline (2 strikes) to the caster." },
+    { "id": 1535, "name": "Crippling Sweep",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "scythe attack" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 3...12 seconds on hit" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "3...15 extra damage if that foe is moving" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "extra damage" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "whether target is moving" ],
+      "unusual": null },
+    { "id": 1536, "name": "Wounding Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite scythe attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding 5...20 seconds; Deep Wound 5...20 seconds if an enchantment is removed" },
+        { "term": "remove_enchantment", "new": false, "detail": "you lose 1 Dervish enchantment on hit" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "own_removal_succeeded", "new": true, "detail": "Deep Wound only if a Dervish enchantment was removed" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "whether caster has a Dervish enchantment" ],
+      "unusual": null },
+    { "id": 1537, "name": "Wearying Strike",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "scythe attack" },
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 Dervish enchantment from yourself" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound 3...10 seconds on target if removed; you suffer Weakness 10 seconds if not removed" } ],
+      "conditions": [
+        { "term": "own_removal_succeeded", "new": true, "detail": "success -> Deep Wound on foe; failure -> Weakness on self" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "description does not say 'if this attack hits'" } ],
+      "reads": [ "Scythe Mastery rank", "whether caster has a Dervish enchantment" ],
+      "unusual": "Has a self-penalty branch: you are Weakened for 10 seconds if the enchantment removal fails." },
+    { "id": 1538, "name": "Lyssas Assault",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "scythe attack doing 50% normal damage" },
+        { "term": "interrupt", "new": false, "detail": "interrupts an action if it hits" },
+        { "term": "disable_skill", "new": false, "detail": "interrupted skill disabled for additional 1...10 seconds if you are enchanted" },
+        { "term": "change_damage_dealt", "new": false, "detail": "attack does 50% normal damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "caster_has_enchantment", "new": false, "detail": "additional disable" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "whether caster is enchanted" ],
+      "unusual": null },
+    { "id": 1539, "name": "Chilling Victory",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "scythe attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+3...15 damage" },
+        { "term": "deal_damage", "new": false, "detail": "10...30 cold damage to each foe hit with less Health than you and to all foes adjacent to it" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "compared_to_caster", "new": false, "detail": "foe hit has less Health than you" },
+        { "term": "per_foe", "new": false, "detail": "for each foe hit meeting the condition" },
+        { "term": "weapon_equipped", "new": false, "detail": "scythe" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Scythe Mastery rank", "each hit foe's Health compared with caster's Health" ],
+      "unusual": null },
+    { "id": 1540, "name": "Conviction",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "flash enchantment on self for 10 seconds" },
+        { "term": "change_armor", "new": false, "detail": "+10 armor if you have a condition" },
+        { "term": "health_regeneration", "new": false, "detail": "+1...3 Health regeneration for each condition you suffer" },
+        { "term": "remove_condition", "new": false, "detail": "cured of 1...2 conditions when it ends" } ],
+      "conditions": [
+        { "term": "caster_has_condition", "new": false, "detail": "armor bonus" },
+        { "term": "per_condition", "new": false, "detail": "regeneration per condition on caster" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "10 seconds" },
+        { "term": "on_effect_end", "new": false, "detail": "condition removal; Notes: not removed if the enchantment is reapplied before it ends; when removed by own attack's teardown, conditions are cured before the hit lands" } ],
+      "reads": [ "Earth Prayers rank", "number of conditions on caster" ],
+      "unusual": "Notes: \"conditions are not removed if the enchantment is reapplied before it ends\" - reapplication does not count as ending." },
+    { "id": 1541, "name": "Enchanted Haste",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "flash enchantment on self for 7 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster" },
+        { "term": "remove_condition", "new": false, "detail": "lose 1 condition if the enchantment ends prematurely" } ],
+      "conditions": [
+        { "term": "ended_prematurely", "new": true, "detail": "the end effect happens only if the effect is removed before its full duration runs out" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "7 seconds" },
+        { "term": "on_effect_removed", "new": false, "detail": "ends prematurely" } ],
+      "reads": [ "whether the enchantment ended before its duration" ],
+      "unusual": "No attribute; the end effect fires only on premature ending, not on natural expiry." },
+    { "id": 1542, "name": "Pious Concentration",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "5...20 seconds" },
+        { "term": "immunity", "new": false, "detail": "you cannot be interrupted" },
+        { "term": "remove_enchantment", "new": false, "detail": "each time you would have been interrupted, lose 1 Dervish enchantment" },
+        { "term": "end_effect", "new": false, "detail": "or Pious Concentration ends if no Dervish enchantment to lose" } ],
+      "conditions": [
+        { "term": "caster_has_enchantment", "new": false, "detail": "Dervish enchantment is paid if present; otherwise the stance ends; Notes: negates at least one interrupt even with no enchantments" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...20 seconds" },
+        { "term": "on_interrupt", "new": false, "detail": "each time you would have been interrupted" } ],
+      "reads": [ "Earth Prayers rank", "whether caster has a Dervish enchantment" ],
+      "unusual": "Notes: negates the interrupt of Power Block but the skill hit is still disabled, so it \"is going to fail channeling at the last moment\"." },
+    { "id": 1543, "name": "Pious Haste",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "1...7 seconds" },
+        { "term": "remove_enchantment", "new": false, "detail": "remove 1 Dervish enchantment from yourself" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster, or 50% faster if an enchantment was removed" } ],
+      "conditions": [
+        { "term": "own_removal_succeeded", "new": true, "detail": "50% instead of 25%" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Mysticism rank", "whether caster has a Dervish enchantment" ],
+      "unusual": "Notes: the 50% speed boost \"is enough to allow a character to pass through and trigger a trap without being affected\"." },
+    { "id": 1544, "name": "Whirling Charge",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "flash enchantment on self for 1...6 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" },
+        { "term": "deal_damage", "new": false, "detail": "next time you strike a foe, all other nearby foes take 10...60 cold damage" },
+        { "term": "end_effect", "new": false, "detail": "this enchantment ends on that strike" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "strike a foe" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "the next time you strike a foe (N=1)" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Wind Prayers rank" ],
+      "unusual": "Notes: no damage if removed by a teardown or any means other than hitting; with ranged weapons the damage hits foes near the target rather than near yourself." },
+    { "id": 1545, "name": "Test of Faith",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "15...75 cold damage" },
+        { "term": "remove_enchantment", "new": false, "detail": "takes 1 enchantment from target foe" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed 2...6 seconds if that foe was not enchanted" } ],
+      "conditions": [
+        { "term": "target_lacks_effect", "new": false, "detail": "foe was not enchanted -> Dazed" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "touch range" } ],
+      "reads": [ "Wind Prayers rank", "whether target is enchanted" ],
+      "unusual": "A spell costing adrenaline (125 units / 5 strikes) instead of energy; Trivia: one of only three such spells." },
+    { "id": 1546, "name": "Blazing Spear",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...25 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Burning 1...3 seconds" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank" ],
+      "unusual": null },
+    { "id": 1547, "name": "Mighty Throw",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "change_projectile_speed", "new": true, "detail": "your spear moves three times faster (wiki cause: Increased Projectile Speed)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "Notes: damage connects at half the listed activation time" } ],
+      "reads": [ "Spear Mastery rank" ],
+      "unusual": null },
+    { "id": 1548, "name": "Cruel Spear",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "elite spear attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...50 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound 5...20 seconds if target is not moving" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "Deep Wound only if target is NOT moving" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "whether target is moving" ],
+      "unusual": null },
+    { "id": 1549, "name": "Harriers Toss",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage, additional 5...40 if foe is moving" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "additional damage" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "whether target is moving" ],
+      "unusual": null },
+    { "id": 1550, "name": "Unblockable Throw",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank" ],
+      "unusual": "Notes: \"Since this is an attack skill, the activation time is actually 1/2 seconds\" while the listed activation is 1." },
+    { "id": 1551, "name": "Spear of Lightning",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack against target, whole attack deals lightning damage (Notes)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...20 lightning damage" },
+        { "term": "convert_damage_type", "new": false, "detail": "Notes: the whole attack deals lightning damage, not only the bonus" },
+        { "term": "armor_penetration", "new": false, "detail": "25% armor penetration" },
+        { "term": "line_area_strike", "new": true, "detail": "strikes all foes on the line between you and your target; non-target foes take the listed lightning damage as a separate instance" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "position_relative", "new": false, "detail": "foes between you and your target" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "positions of foes between caster and target" ],
+      "unusual": "Notes: one of only two skills using a line-shaped area of effect; counts as an attack only against the target, other foes take a separate damage instance." },
+    { "id": 1552, "name": "Wearying Spear",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" },
+        { "term": "apply_condition", "new": false, "detail": "you are Weakened for 5 seconds (applied when the attack hits, Notes)" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "spear" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank" ],
+      "unusual": null },
+    { "id": 1553, "name": "Anthem of Fury",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "10 seconds on party members within earshot" },
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 2...5 strikes of adrenaline the next time they use an attack skill" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next attack skill successfully activated (Notes)" },
+        { "term": "on_skill_use", "new": false, "detail": "attack skill" } ],
+      "reads": [ "Leadership rank" ],
+      "unusual": "Notes: \"Primary PvP-only Paragons will be able to use this skill, even if it is not unlocked on their account.\"" },
+    { "id": 1554, "name": "Crippling Anthem",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "10 seconds on allies within earshot" },
+        { "term": "apply_condition", "new": false, "detail": "next attack skill causes Crippled 5...15 seconds" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" },
+        { "term": "attack_hits", "new": false, "detail": "Notes: triggers and ends the next time an attack skill successfully hits" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next attack skill that hits" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Command rank" ],
+      "unusual": null },
+    { "id": 1555, "name": "Defensive Anthem",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "4...10 seconds on party members within earshot" },
+        { "term": "block_chance", "new": false, "detail": "50% chance to block incoming attacks" },
+        { "term": "end_effect", "new": false, "detail": "ends for that member if they hit with an attack skill" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" },
+        { "term": "random_chance", "new": false, "detail": "50% block" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "4...10 seconds" },
+        { "term": "on_being_attacked", "new": false, "detail": "block roll" },
+        { "term": "on_attack_hit", "new": false, "detail": "ends when that member hits with an attack skill" } ],
+      "reads": [ "Leadership rank" ],
+      "unusual": null },
+    { "id": 1556, "name": "Godspeed",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "5...20 seconds on allies within earshot" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 25% faster while under the effects of an enchantment" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" },
+        { "term": "target_has_enchantment", "new": false, "detail": "speed only while enchanted; Notes: effect stays on even when enchantments end, speed returns when another is applied" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "5...20 seconds" } ],
+      "reads": [ "Command rank", "whether each ally is enchanted" ],
+      "unusual": null },
+    { "id": 1557, "name": "Anthem of Flame",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "10 seconds on party members within earshot" },
+        { "term": "apply_condition", "new": false, "detail": "next attack skill also causes Burning 1...5 seconds" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members within earshot" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next attack skill used" },
+        { "term": "on_skill_use", "new": false, "detail": "attack skill" } ],
+      "reads": [ "Leadership rank" ],
+      "unusual": null },
+    { "id": 1558, "name": "Go for the Eyes",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "10 seconds on allies within earshot" },
+        { "term": "critical_chance", "new": false, "detail": "next attack has an additional 30...100 chance to critical" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next attack made; Notes: affects attacks already in flight; the shout seems to end before the attack hits" },
+        { "term": "on_attack_made", "new": false, "detail": "" } ],
+      "reads": [ "Command rank" ],
+      "unusual": "Notes: \"this shout will affect attacks already in-flight when used\" and \"seems to end before the attack hits, triggering relevant Finales before the attack connects\"." },
+    { "id": 1559, "name": "Anthem of Envy",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "10 seconds on allies within earshot" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "next attack skill deals +10...25 damage against foes with more than 50% Health" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" },
+        { "term": "health_above", "new": false, "detail": "target foe above 50% Health" },
+        { "term": "attack_hits", "new": false, "detail": "Notes: triggers and ends when an attack skill hits a foe above 50%; only one foe takes the bonus if it hits several" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next qualifying attack skill hit" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Command rank", "target foe's Health percent" ],
+      "unusual": "Notes: \"If the same attack skill hits multiple foes, only one foe takes the bonus damage.\"" },
+    { "id": 1560, "name": "Song of Power",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "5...20 seconds on allies within earshot" },
+        { "term": "energy_regeneration", "new": false, "detail": "+4 Energy regeneration" },
+        { "term": "end_effect", "new": false, "detail": "ends for that ally when it uses a skill" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "5...20 seconds" },
+        { "term": "on_skill_use", "new": false, "detail": "ends when the ally uses a skill" } ],
+      "reads": [ "Motivation rank (duration)" ],
+      "unusual": null },
+    { "id": 1561, "name": "Zealous Anthem",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "10 seconds on allies within earshot" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1...8 Energy the next time the ally uses an attack skill" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next attack skill successfully activated (Notes)" },
+        { "term": "on_skill_use", "new": false, "detail": "attack skill" } ],
+      "reads": [ "Motivation rank" ],
+      "unusual": null },
+    { "id": 1562, "name": "Aria of Zeal",
+      "actions": [
+        { "term": "apply_chant_effect", "new": false, "detail": "10 seconds on allies within earshot" },
+        { "term": "energy_gain", "new": false, "detail": "gain 1...6 Energy the next time the ally uses a Spell" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" } ],
+      "triggers": [
+        { "term": "on_next_n", "new": false, "detail": "next spell used" },
+        { "term": "on_spell_cast", "new": false, "detail": "" } ],
+      "reads": [ "Motivation rank" ],
+      "unusual": null }
+  ] }

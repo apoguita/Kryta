@@ -1,0 +1,578 @@
+{ "block": "block-040.md", "skills": [
+
+{ "id": 2082, "name": "Burning Immunity",
+  "kind": "passive monster skill", "costs": [], "targets": "no target (always in effect)",
+  "variant": null, "applies_when": [],
+  "clauses": [],
+  "lasting": [
+    { "name": "Burning Immunity", "kind": "passive", "on": ["this creature"], "granted_by": "always in effect (passive monster skill)",
+      "for": [], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "immunity", "by": [ { "part": "base", "value": "Burning", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["the page does not say"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2083, "name": "Mandragors Charge",
+  "kind": "half range spell (monster skill)", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "shadow step to: target foe", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "initial effect", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "knock down", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "on use", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "60", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "half range", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["named Savage Charge during the Eye of the North Sneak Peek Weekend"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2086, "name": "Snaring Web",
+  "kind": "hex spell (monster skill)", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "Snaring Web hits", "if": [], "do": "put lasting effect: Snaring Web", "to": "target foe and foes near target", "amount": [], "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "launched as a projectile", "uncertain": null },
+    { "n": 2, "when": "Snaring Web hits", "if": [], "do": "apply condition: Crippled", "to": "target foe and foes near target", "amount": [], "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: Crippled is applied as a separate condition and has to be removed independently", "uncertain": null } ],
+  "lasting": [
+    { "name": "Snaring Web", "kind": "hex", "on": ["target foe", "foes near target"],
+      "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "skill activation time", "by": [ { "part": "percent", "value": "100% slower", "from": "fixed" } ], "applies_to": "skills", "if": [], "note": "" } ],
+      "ends": ["after 15 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2087, "name": "Ceiling Collapse",
+  "kind": "spell (monster skill)", "costs": ["10 Energy"], "targets": "the page does not say",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "deal damage", "to": "all foes within earshot", "amount": [ { "part": "base", "value": "50", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "debris falls from the ceiling", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "interrupt", "to": "all foes within earshot", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2088, "name": "Trample",
+  "kind": "touch skill (monster skill)", "costs": ["5 Energy"], "targets": "touched foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "knock down", "to": "target touched foe and all adjacent foes", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "deal damage", "to": "target touched foe and all adjacent foes", "amount": [ { "part": "base", "value": "80", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: deals some form of armor-ignoring physical damage", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2089, "name": "Wurm Bile",
+  "kind": "hex spell (monster skill)", "costs": ["5 Energy"], "targets": "the page does not say",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Wurm Bile", "to": "nearby foes", "amount": [], "for": [ { "part": "base", "value": "20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "every second", "if": [], "do": "deal damage", "to": "the hexed foe", "amount": [ { "part": "base", "value": "40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Wurm Bile", "note": "Notes: 800 damage in total before conditions", "uncertain": null },
+    { "n": 3, "when": "when Wurm Bile ends", "if": [], "do": "apply condition: one random", "to": "the affected creature", "amount": [], "for": [ { "part": "base", "value": "12 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": "Wurm Bile", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Wurm Bile", "kind": "hex", "on": ["nearby foes"],
+      "for": [ { "part": "base", "value": "20 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [],
+      "ends": ["after 20 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2090, "name": "Ground Cover",
+  "kind": "passive monster skill", "costs": [], "targets": "no target (always in effect)",
+  "variant": null, "applies_when": [],
+  "clauses": [],
+  "lasting": [
+    { "name": "Ground Cover", "kind": "passive", "on": ["this creature"], "granted_by": "always in effect (passive monster skill)",
+      "for": [], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block chance", "by": [ { "part": "percent", "value": "50%", "from": "scale" } ], "applies_to": "attacks", "if": ["while moving"], "note": "" } ],
+      "ends": ["the page does not say"], "renews": null, "removable": "no: the Notes say it cannot be prevented or disabled", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2091, "name": "Shadow Sanctuary kurzick",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "apply condition: Blind", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: Shadow Sanctuary", "to": "you", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Shadow Sanctuary", "kind": "enchantment", "on": ["you"],
+      "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "health regeneration", "by": [ { "part": "base", "value": "7...10", "from": "scale" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "armor", "by": [ { "part": "base", "value": "+40", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 10 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2092, "name": "Ether Nightmare kurzick",
+  "kind": "hex spell", "costs": ["10 Energy"], "targets": "target foe",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "lose energy", "to": "target foe", "amount": [ { "part": "base", "value": "5...8", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: Ether Nightmare", "to": "target foe and all foes in the area", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The page does not say whether the foes in the area are hexed or only suffer the degeneration; read as the same lasting effect on all of them." } ],
+  "lasting": [
+    { "name": "Ether Nightmare", "kind": "hex", "on": ["target foe", "foes in the area"],
+      "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "health degeneration", "by": [ { "part": "per each", "of": "point of Energy lost in this way", "value": "-1", "from": "bonus" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 10 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2093, "name": "Signet of Corruption kurzick",
+  "kind": "signet", "costs": [], "targets": "target foe",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "deal damage", "to": "target foe and all nearby foes", "amount": [ { "part": "base", "value": "20...30", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "affected foe suffering from a condition or hex", "value": "2", "from": "bonus" }, { "part": "cap", "of": "energy", "value": "12...20", "from": "duration" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon", "an earlier version: the Trivia say the skill has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2094, "name": "Elemental Lord kurzick",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Elemental Lord", "to": "you", "amount": [], "for": [ { "part": "base", "value": "40...60 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "each time you cast a spell", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "10 ranks of Energy Storage", "value": "1", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Elemental Lord", "note": "Notes: rounded down; no energy below rank 10, at most 2 at rank 20 or higher", "uncertain": "The page's 1 appears twice (attribute boost and energy gain) and the client's bonus is 1; both are named bonus." },
+    { "n": 3, "when": "each time you cast a spell", "if": [], "do": "heal", "to": "you", "amount": [ { "part": "percent", "of": "the spell's Energy cost", "value": "100...300%", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Elemental Lord", "note": "Notes: only the base cost of the spell counts, without modifiers such as Glyph of Lesser Energy or Quickening Zephyr", "uncertain": null } ],
+  "lasting": [
+    { "name": "Elemental Lord", "kind": "enchantment", "on": ["you"],
+      "for": [ { "part": "base", "value": "40...60 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "attribute ranks", "by": [ { "part": "base", "value": "+1", "from": "bonus" } ], "applies_to": "elemental attributes", "if": [], "note": "" } ],
+      "ends": ["after 40...60 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the Notes say the effect stacks with other skills that boost attributes" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon", "an earlier version: the Trivia say its functionality has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2095, "name": "Selfless Spirit kurzick",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Selfless Spirit", "to": "you", "amount": [], "for": [ { "part": "base", "value": "15...20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Selfless Spirit", "kind": "enchantment", "on": ["you"],
+      "for": [ { "part": "base", "value": "15...20 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "energy cost", "by": [ { "part": "base", "value": "-3", "from": "scale" } ], "applies_to": "spells", "if": ["the spell targets another ally"], "note": "" } ],
+      "ends": ["after 15...20 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2096, "name": "Triple Shot kurzick",
+  "kind": "bow attack", "costs": ["10 Energy"], "targets": "target foe",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "shoot arrows: 3 simultaneously", "to": "target foe", "amount": [ { "part": "base", "of": "arrows", "value": "3", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "deal less damage", "to": "this attack", "amount": [ { "part": "percent", "value": "40...25%", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "the reduction falls as rank rises; Notes: bonus damage (Conjure spells, Glass Arrows, certain weapon spells) is not reduced", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon", "an earlier version: the Trivia say the skill has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2097, "name": "Save Yourselves kurzick",
+  "kind": "shout", "costs": ["8 Adrenaline"], "targets": "no target",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Save Yourselves", "to": "all other party members in earshot", "amount": [], "for": [ { "part": "base", "value": "4...6 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The description says 'all other party members'; the aoe field says earshot, so earshot is read as the range." } ],
+  "lasting": [
+    { "name": "Save Yourselves", "kind": "shout", "on": ["all other party members"],
+      "for": [ { "part": "base", "value": "4...6 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "armor", "by": [ { "part": "base", "value": "+100", "from": "scale" } ], "applies_to": null, "if": [], "note": "Notes: reduces non-armor-ignoring damage by 82.3%" } ],
+      "ends": ["after 4...6 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon", "an earlier version: the Trivia say the skill has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": "The Trivia say its maximum effect is reached at allegiance rank 5 instead of 6, unlike other allegiance skills." },
+
+{ "id": 2098, "name": "Aura of Holy Might kurzick",
+  "kind": "enchantment spell", "costs": ["10 Energy"], "targets": "no target",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Aura of Holy Might", "to": "you", "amount": [], "for": [ { "part": "base", "value": "45 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "whenever you lose a Dervish enchantment", "if": [], "do": "deal holy damage", "to": "all adjacent foes", "amount": [ { "part": "base", "value": "20...25", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Aura of Holy Might", "note": "Notes: this skill triggers itself when it ends", "uncertain": null } ],
+  "lasting": [
+    { "name": "Aura of Holy Might", "kind": "enchantment", "on": ["you"],
+      "for": [ { "part": "base", "value": "45 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [],
+      "ends": ["after 45 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon", "an earlier version: the Trivia say its functionality has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2099, "name": "Spear of Fury kurzick",
+  "kind": "spear attack", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "30...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The page says 'this attack deals 30...40 damage' without saying whether it adds to or replaces the spear's damage; read as adding." },
+    { "n": 2, "when": "the attack hits", "if": ["the foe is suffering from a condition"], "do": "gain adrenaline", "to": "you", "amount": [ { "part": "base", "value": "3...6 strikes", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: Anthem of Weariness, Anthem of Flame and \"Find Their Weakness!\" trigger before Spear of Fury", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2100, "name": "Summon Spirits kurzick",
+  "kind": "spell", "costs": ["5 Energy"], "targets": "no target",
+  "variant": { "is": "Kurzick version", "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions" }, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": ["the spirit is within compass range"], "do": "shadow step to: your location", "to": "all spirits you control", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: unlike other shadow steps, it does not cancel skills the spirits were activating; on or below a bridge the spirits may land on either side", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "gain health", "to": "all spirits you control", "amount": [ { "part": "base", "value": "60...100", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "on use", "if": ["more than one spirit of the same type is within compass range"], "do": "destroy creature: all but the nearest of the same type", "to": "the other spirits of that type", "amount": [], "for": [], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "from the Notes: the nearest shadow steps, the others are destroyed", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Allegiance rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["Luxon version: the same skill on the same page, with a different icon", "an earlier version: the Trivia say its functionality has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": "The Notes say that when several spirits of the same type are in compass range, the nearest is moved and the others are destroyed; and that an area damage-over-time spell on a spirit sometimes moves with it." },
+
+{ "id": 2101, "name": "Critical Agility",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Critical Agility", "to": "you", "amount": [], "for": [ { "part": "base", "value": "4 seconds", "from": "duration" }, { "part": "per each", "of": "rank of Critical Strikes", "value": "1 second", "from": "fixed" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "number table: 4 at rank 0, 19 at rank 15", "uncertain": null } ],
+  "lasting": [
+    { "name": "Critical Agility", "kind": "enchantment", "on": ["you"],
+      "for": [ { "part": "base", "value": "4 seconds", "from": "duration" }, { "part": "per each", "of": "rank of Critical Strikes", "value": "1 second", "from": "fixed" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "attack speed", "by": [ { "part": "percent", "value": "33% faster", "from": "scale" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "armor", "by": [ { "part": "base", "value": "+15...25", "from": "bonus" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after its duration"], "renews": "reapplies itself every time you land a critical hit; Notes: each refresh's duration is affected by enchantment-extending modifications on your equipment", "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2102, "name": "Cry of Pain",
+  "kind": "spell", "costs": ["10 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "interrupt", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": ["that foe was suffering from a Mesmer hex"], "do": "deal damage", "to": "target foe and all foes in the area", "amount": [ { "part": "base", "value": "25...50", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "armor-ignoring (number table); Notes: applied whether or not a skill was interrupted", "uncertain": null },
+    { "n": 3, "when": "on use", "if": ["that foe was suffering from a Mesmer hex"], "do": "put lasting effect: Cry of Pain degeneration", "to": "target foe and all foes in the area", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: applied whether or not a skill was interrupted", "uncertain": null } ],
+  "lasting": [
+    { "name": "Cry of Pain degeneration", "kind": "the page does not say (the Notes say it is not a hex)", "on": ["target foe", "foes in the area"],
+      "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "health degeneration", "by": [ { "part": "base", "value": "3...5", "from": "bonus" } ], "applies_to": null, "if": [], "note": "Notes: affects spirits" } ],
+      "ends": ["after 10 seconds"], "renews": "a second Cry of Pain renews the duration", "removable": "no: the Notes say it cannot be removed", "stacking": "does not stack; a second Cry of Pain renews the duration" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version, before the June 18, 2009 update"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2103, "name": "Necrosis",
+  "kind": "skill", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": ["target foe is suffering from a condition or hex"], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "60...90", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "armor-ignoring (number table)", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version: the Trivia say the skill has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2104, "name": "Intensity",
+  "kind": "skill", "costs": ["5 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Intensity", "to": "you", "amount": [], "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next time you deal elemental damage with a spell to a target", "if": [], "do": "deal damage", "to": "all other foes in the area", "amount": [ { "part": "percent", "of": "that damage", "value": "60...70%", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Intensity", "note": "Notes: the damage ignores armor; triggers on one elemental damage packet from a spell; untargeted spells can trigger it; Conjure spells and non-spell damage do not", "uncertain": null } ],
+  "lasting": [
+    { "name": "Intensity", "kind": "the page does not say", "on": ["you"],
+      "for": [ { "part": "base", "value": "10 seconds", "from": "duration" } ],
+      "charges": [ { "part": "base", "value": "1", "from": "fixed" } ], "counts": [],
+      "while_active": [],
+      "ends": ["after 10 seconds", "after it triggers once"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] }, { "rule": "can be used while moving or activating a skill", "if": [], "amount": [] } ],
+  "page_disagrees": ["The description says damage dealt 'to a target' and 'to all other foes'; the concise description says 'other targets', and the Notes say the concise one is correct and untargeted spells such as Inferno can trigger it."],
+  "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version: the Trivia say its functionality has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2105, "name": "Seed of Life",
+  "kind": "enchantment spell", "costs": ["5 Energy"], "targets": "target other ally",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Seed of Life", "to": "target other ally", "amount": [], "for": [ { "part": "base", "value": "2...5 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "whenever target ally takes damage", "if": [], "do": "heal", "to": "the target's party members in compass range of the target", "amount": [ { "part": "per each", "of": "rank in Divine Favor", "value": "2", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Seed of Life", "note": "number table: 0 at rank 0, 30 at rank 15; Notes: it is the target's party members, not the caster's; if on a minion, all allied minions are healed instead; triggers even when the damage is 0", "uncertain": null } ],
+  "lasting": [
+    { "name": "Seed of Life", "kind": "enchantment", "on": ["target other ally"],
+      "for": [ { "part": "base", "value": "2...5 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [],
+      "ends": ["after 2...5 seconds", "when the target leaves the caster's compass range"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] }, { "rule": "cannot target self", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version: the Trivia say the skill has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2107, "name": "Whirlwind Attack",
+  "kind": "melee attack", "costs": ["6 Adrenaline"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "hit additional foes", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "attacks target and adjacent foes; Notes: a single attack that can hit multiple foes; the foes hit are those adjacent to the user; with a scythe each target is hit only once", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "deal damage", "to": "each foe hit", "amount": [ { "part": "base", "value": "13...20", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "number table calls it '+ Damage'; Notes: misses kiting foes, including the target, that have moved away", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": ["The description says it attacks 'target and adjacent foes'; the Notes say the foes hit are those adjacent to the user, not the target."],
+  "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an older icon, used until the July 17, 2007 update"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2108, "name": "Never Rampage Alone",
+  "kind": "skill", "costs": ["15 Energy"], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Never Rampage Alone", "to": "you and your pet", "amount": [], "for": [ { "part": "base", "value": "18...25 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Never Rampage Alone", "kind": "the page does not say", "on": ["you", "your pet"],
+      "for": [ { "part": "base", "value": "18...25 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "attack speed", "by": [ { "part": "percent", "value": "25% faster", "from": "scale" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "health regeneration", "by": [ { "part": "base", "value": "1...3", "from": "bonus" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["after 18...25 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] }, { "rule": "requires your pet to be alive", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version: the Trivia say the skill has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2109, "name": "Eternal Aura",
+  "kind": "enchantment spell", "costs": ["15 Energy"], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Eternal Aura", "to": "you", "amount": [], "for": [ { "part": "base", "value": "no duration", "from": "code" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "client duration 196608", "uncertain": null },
+    { "n": 2, "when": "when this enchantment ends", "if": [], "do": "resurrect", "to": "all party members in the area", "amount": [ { "part": "percent", "of": "health", "value": "40...50%", "from": "scale" }, { "part": "percent", "of": "energy", "value": "20...30%", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Eternal Aura", "note": "Notes: revives instantly", "uncertain": null },
+    { "n": 3, "when": "when this enchantment ends", "if": ["it was ended by the caster's death"], "do": "resurrect", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": 2, "inside": "Eternal Aura", "note": "from the Notes", "uncertain": "The Notes do not say the caster's health and energy; read as the same as clause 2." } ],
+  "lasting": [
+    { "name": "Eternal Aura", "kind": "enchantment", "on": ["you"],
+      "for": [ { "part": "base", "value": "no duration", "from": "code" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "maximum health", "by": [ { "part": "base", "value": "+100", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["when removed", "when the caster dies"], "renews": null, "removable": "the Notes say enchantment removal skills or teardown skills end it on command", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version: the Trivia say its functionality has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": "The Notes say it has no duration and lasts indefinitely without an upkeep, and that when ended by the caster's death it also resurrects the caster." },
+
+{ "id": 2110, "name": "Vampirism",
+  "kind": "binding ritual", "costs": ["10 Energy"], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "summon creature: Spirit of Vampirism", "to": "your location", "amount": [ { "part": "base", "of": "level", "value": "4...14", "from": "scale" } ], "for": [ { "part": "base", "value": "75...150 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: the spirit uses the Vampirism attack skill", "uncertain": "The page does not say where the spirit is created; read as at your location." },
+    { "n": 2, "when": "the spirit's attack hits", "if": [], "do": "steal health", "to": "the foe the spirit attacks", "amount": [ { "part": "maximum", "value": "10...20", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Spirit of Vampirism", "note": "Notes: these attacks steal life, so the spirit gets no bonus damage from Signet of Ghostly Might", "uncertain": null },
+    { "n": 3, "when": "the spirit's attack hits", "if": [], "do": "heal", "to": "you", "amount": [ { "part": "base", "value": "10...20", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Spirit of Vampirism", "note": "Notes: always the same amount, whatever health is left on the target; extra life stealing from Spiritleech Aura gives no extra healing to you", "uncertain": null } ],
+  "lasting": [
+    { "name": "Spirit of Vampirism", "kind": "spirit", "on": ["your location"],
+      "for": [ { "part": "base", "value": "75...150 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "level", "by": [ { "part": "base", "value": "4...14", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": ["dies after 75...150 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": ["an earlier version: the Trivia say its functionality has changed since its introduction"],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2111, "name": "Vampirism attack",
+  "kind": "ranged attack (spirit monster skill)", "costs": [], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "steal health", "to": "target foe", "amount": [ { "part": "maximum", "value": "10...20", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "the number table also lists Healing 10 at rank 0; used by the Spirit of Vampirism created by the Ritualist skill Vampirism", "uncertain": "The page does not say 'if it hits'; read as on hit, as for an attack." } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2112, "name": "Theres Nothing to Fear",
+  "kind": "shout", "costs": ["15 Energy"], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: There's Nothing to Fear", "to": "all party members within earshot", "amount": [], "for": [ { "part": "base", "value": "4 seconds", "from": "duration" }, { "part": "per each", "of": "2 ranks in Leadership", "value": "1 second", "from": "fixed" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "number table: duration 4 at rank 0, 11.25 at rank 15", "uncertain": null },
+    { "n": 2, "when": "when this shout ends", "if": [], "do": "heal", "to": "affected party members", "amount": [ { "part": "base", "value": "35...60", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "There's Nothing to Fear", "note": "Notes: if recast while still active, the healing does not happen", "uncertain": null } ],
+  "lasting": [
+    { "name": "There's Nothing to Fear", "kind": "shout", "on": ["party members within earshot"],
+      "for": [ { "part": "base", "value": "4 seconds", "from": "duration" }, { "part": "per each", "of": "2 ranks in Leadership", "value": "1 second", "from": "fixed" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "damage taken", "by": [ { "part": "percent", "value": "20...35% less", "from": "scale" } ], "applies_to": null, "if": [], "note": "Notes: combines with other reductions by multiplying the remaining damage" } ],
+      "ends": ["after its duration", "when recast while active (the healing does not happen)"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Sunspear rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2116, "name": "Sneak Attack",
+  "kind": "melee attack", "costs": ["5 Energy"], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "apply condition: Blind", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "5...8 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: with a scythe, all foes struck are Blinded", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "count as: lead attack", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Trivia: the only melee attack that is a lead attack without requiring daggers", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "PvE only", "if": [], "amount": [] }, { "rule": "ranks from: Ebon Vanguard rank", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2117, "name": "Firebomb Explosion",
+  "kind": "signet (bundle effect)", "costs": [], "targets": "no target (caused when a Fire Bomb bundle explodes)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "when the firebomb explodes", "if": [], "do": "deal fire damage", "to": "all nearby foes", "amount": [ { "part": "base", "value": "200", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: Fire Bombs are created by the Firebomb skill of Ilsundur, Lord of Fire", "uncertain": null },
+    { "n": 2, "when": "when the firebomb explodes", "if": [], "do": "apply condition: Burning", "to": "all nearby foes", "amount": [], "for": [ { "part": "base", "value": "5 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2118, "name": "Firebomb",
+  "kind": "skill (monster skill)", "costs": [], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "launch projectile: firebomb", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "slow-moving", "uncertain": null },
+    { "n": 2, "when": "the projectile hits", "if": [], "do": "give bundle: Fire Bomb", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "from the Notes; Ilsundur may also target allies that cannot hold bundles, such as minions or Asura summons", "uncertain": null },
+    { "n": 3, "when": "the projectile misses", "if": [], "do": "leave bundle on the ground: Fire Bomb", "to": "the place where it hit", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "from the Notes", "uncertain": null },
+    { "n": 4, "when": "after a set amount of time", "if": [], "do": "cause skill: Firebomb Explosion", "to": "the fire bomb", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "from the Notes; the page does not give the time", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "cannot recharge slower than normal", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": ["bonus scale 800/800"], "unusual": "It launches a projectile that becomes a bundle on the target or on the ground, which later explodes as another skill." },
+
+{ "id": 2119, "name": "Shield of Fire",
+  "kind": "skill (monster skill)", "costs": [], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Shield of Fire", "to": "this creature", "amount": [], "for": [ { "part": "base", "value": "20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The page's 20 seconds equals both the client's scale 20 and duration 20; read as duration." },
+    { "n": 2, "when": "whenever damage is dealt to this creature", "if": [], "do": "deal damage", "to": "the attacker", "amount": [ { "part": "base", "value": "all damage dealt to this creature", "from": "other" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Shield of Fire", "note": "Notes: health degeneration and life stealing avoid its effects", "uncertain": null } ],
+  "lasting": [
+    { "name": "Shield of Fire", "kind": "the page does not say", "on": ["this creature"],
+      "for": [ { "part": "base", "value": "20 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [],
+      "ends": ["after 20 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "cannot recharge slower than normal", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": ["scale 20/20"], "unusual": null },
+
+{ "id": 2120, "name": "Respawn",
+  "kind": "passive monster skill", "costs": [], "targets": "the page does not say",
+  "variant": null, "applies_when": [],
+  "clauses": [],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The page states no effect ('(monster only)'); the Notes guess it is probably used to reattach AI to a resurrected monster." },
+
+{ "id": 2121, "name": "Marked For Death",
+  "kind": "passive monster skill", "costs": [], "targets": "no target (passive)",
+  "variant": null, "applies_when": [],
+  "clauses": [],
+  "lasting": [
+    { "name": "Marked For Death", "kind": "passive", "on": ["you"], "granted_by": "the page does not say",
+      "for": [], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "preferred target of your enemies", "by": [ { "part": "base", "value": "yes", "from": "fixed" } ], "applies_to": null, "if": [], "note": "Notes: probably used as a foe behaviour driver" } ],
+      "ends": ["the page does not say"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "It makes its bearer the preferred target of enemies, a rule on the AI's choice of target." },
+
+{ "id": 2122, "name": "Spirit World Retreat",
+  "kind": "hex spell (monster skill)", "costs": ["5 Energy"], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "hide in: the Spirit World", "to": "this creature", "amount": [], "for": [ { "part": "base", "value": "3 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: Spirit World Retreat", "to": "all foes", "amount": [], "for": [ { "part": "base", "value": "3 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The page says 'all foes' with no range; the client's area radius is 1000." },
+    { "n": 3, "when": "on use", "if": [], "do": "gain health", "to": "this creature", "amount": [ { "part": "per each", "of": "foe hexed", "value": "75", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Spirit World Retreat", "kind": "hex", "on": ["all foes"],
+      "for": [ { "part": "base", "value": "3 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "energy degeneration", "by": [ { "part": "base", "value": "-2", "from": "scale" } ], "applies_to": null, "if": [], "note": "Notes: actually causes -4 energy degeneration" } ],
+      "ends": ["after 3 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "cannot be interrupted, disabled or delayed by hex spells such as Migraine", "if": [], "amount": [] }, { "rule": "can be interrupted", "if": ["during Tracking the Nornbear"], "amount": [] } ],
+  "page_disagrees": ["The description says -2 Energy degeneration; the Notes say it actually causes -4."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The caster hides in the Spirit World for 3 seconds." },
+
+{ "id": 2123, "name": "Long Claws",
+  "kind": "passive monster skill", "costs": [], "targets": "no target (always in effect)",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "this creature lands a critical hit", "if": [], "do": "apply condition: Deep Wound", "to": "the foe hit", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Long Claws", "note": "the page does not give the duration", "uncertain": null },
+    { "n": 2, "when": "this creature lands a critical hit", "if": [], "do": "apply condition: Bleeding", "to": "the foe hit", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Long Claws", "note": "the page does not give the duration", "uncertain": null } ],
+  "lasting": [
+    { "name": "Long Claws", "kind": "passive", "on": ["this creature"], "granted_by": "always in effect (passive monster skill)",
+      "for": [], "charges": [], "counts": [],
+      "while_active": [],
+      "ends": ["the page does not say"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": ["duration 10/10"], "unusual": null },
+
+{ "id": 2124, "name": "Shattered Spirit",
+  "kind": "melee attack (monster skill)", "costs": [], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove hex: 2", "to": "target boss", "amount": [ { "part": "base", "of": "hexes", "value": "2", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "the page says 'target boss'", "uncertain": "The page does not say 'if it hits'; read as on use." },
+    { "n": 2, "when": "on use", "if": [], "do": "deal more damage", "to": "this attack", "amount": [ { "part": "per each", "of": "hex removed in this way", "value": "50", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "It removes hexes from the target it attacks, which the page calls 'target boss', and deals more damage for each one removed." },
+
+{ "id": 2125, "name": "Spirit Roar",
+  "kind": "shout (monster skill)", "costs": [], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "deal holy damage", "to": "nearby foes", "amount": [ { "part": "base", "value": "50", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": ["the foe has an enchantment on it"], "do": "deal more holy damage", "to": "affected foes", "amount": [ { "part": "base", "value": "25", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "", "uncertain": "The description gives 25 once for a foe with an enchantment; the concise gives 25 for each enchantment. The description's reading is used." } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": ["The description says 25 more holy damage to foes that have an enchantment; the concise description says 25 more for each enchantment on them."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2126, "name": "Spirit Senses",
+  "kind": "stance (monster skill)", "costs": [], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Spirit Senses", "to": "this creature", "amount": [], "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "this creature's attack hits", "if": [], "do": "steal health", "to": "the foe hit", "amount": [ { "part": "base", "value": "75", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Spirit Senses", "note": "", "uncertain": "The page says its attacks 'steal 75 Health' without 'if it hits'; read as on hit." } ],
+  "lasting": [
+    { "name": "Spirit Senses", "kind": "stance", "on": ["this creature"],
+      "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ], "charges": [], "counts": [],
+      "while_active": [
+        { "change": "immunity", "by": [ { "part": "base", "value": "Blind", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "immunity", "by": [ { "part": "base", "value": "Weakness", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "attacks can be blocked", "by": [ { "part": "base", "value": "no", "from": "fixed" } ], "applies_to": "attacks", "if": [], "note": "" } ],
+      "ends": ["after 15 seconds"], "renews": null, "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 2127, "name": "Unseen Aggression",
+  "kind": "melee attack (monster skill)", "costs": [], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "225", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes (2): actually deals 450 damage due to the boss double damage bonus", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "knock down", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": ["The description says 225 damage; the Notes say it actually deals 450 because of the boss double damage bonus."],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null }
+
+] }

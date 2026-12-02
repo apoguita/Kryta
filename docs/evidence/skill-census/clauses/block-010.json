@@ -1,0 +1,609 @@
+{ "block": "block-010.md", "skills": [
+{ "id": 361, "name": "Dolyak Signet",
+  "kind": "signet", "costs": [], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Dolyak Signet", "to": "you", "amount": [], "for": [ { "part": "base", "value": "8...20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Dolyak Signet", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "8...20 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "armor", "by": [ { "part": "base", "value": "+10...40", "from": "scale" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "can be knocked down", "by": [ { "part": "base", "value": "no", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "-75%", "from": "bonus" } ], "applies_to": null, "if": [], "note": "movement is slowed by 75%" } ],
+      "ends": [ "after 8...20 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 362, "name": "Warrior's Cunning",
+  "kind": "skill", "costs": [ "10 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Warrior's Cunning", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Warrior's Cunning", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "your attacks can be blocked", "by": [ { "part": "base", "value": "no", "from": "fixed" } ], "applies_to": "melee attacks", "if": [], "note": "" } ],
+      "ends": [ "after 5...11 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The Trivia says the functionality has changed since its introduction and points to the skill history; the older version is not described in the block." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 363, "name": "Shield Bash",
+  "kind": "skill", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Shield Bash", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next melee attack skill is used against you", "if": [ "you are wielding a shield" ], "do": "block: this attack", "to": "the attacker's melee attack skill", "amount": [], "for": [], "applies_to": "melee attack skills", "modifies_clause": null, "inside": "Shield Bash", "note": "", "uncertain": null },
+    { "n": 3, "when": "the next melee attack skill is used against you", "if": [ "you are wielding a shield" ], "do": "knock down", "to": "the attacker", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Shield Bash", "note": "Notes: if the melee attack skill cannot be blocked, the attacker is still knocked down.", "uncertain": null },
+    { "n": 4, "when": "the next melee attack skill is used against you", "if": [ "you are wielding a shield" ], "do": "disable skill: that skill", "to": "the attacker's melee attack skill", "amount": [], "for": [ { "part": "base", "value": "an additional 15 seconds", "from": "scale" } ], "applies_to": null, "modifies_clause": null, "inside": "Shield Bash", "note": "Notes: if the melee attack skill cannot be blocked, the skill still suffers the increased recharge.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Shield Bash", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [ { "part": "base", "value": "1 melee attack skill", "from": "fixed" } ], "counts": [],
+      "while_active": [],
+      "ends": [ "after 5...11 seconds", "after the next melee attack skill used against you" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [
+    { "rule": "no effect unless you are wielding a shield", "if": [], "amount": [] },
+    { "rule": "can be used while knocked down", "if": [], "amount": [] } ],
+  "page_disagrees": [ "The description says the next melee attack skill is blocked, the attacker knocked down and the skill disabled; the Notes say that against a melee attack skill that cannot be blocked the knock-down and disable still happen." ],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 364, "name": "\"Charge!\"",
+  "kind": "elite shout", "costs": [ "5 Energy" ], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove condition: Crippled", "to": "allies in earshot", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: \"Charge!\"", "to": "allies in earshot", "amount": [], "for": [ { "part": "base", "value": "5...13 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "\"Charge!\"", "kind": "shout effect", "on": [ "allies in earshot" ],
+      "for": [ { "part": "base", "value": "5...13 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+33%", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": [ "after 5...13 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [
+    { "rule": "elite", "if": [], "amount": [] },
+    { "rule": "usable even if not unlocked on the account", "if": [ "primary PvP-only warrior" ], "amount": [] } ],
+  "page_disagrees": [ "The description says allies in earshot; the Hero Usage section says the number of allies does not matter, despite the description, and heroes use it only with 3 or more party members." ],
+  "heroai_disagrees": [],
+  "ai_usage": [ "Heroes appropriately use \"Charge!\" to boost the party's speed. They will not use \"Charge!\" if all party members are already under the effects of another movement increasing skill, e.g. \"Fall Back!\". They will only use this skill if there are 3 or more party members. Number of allies does not matter, despite the skill's description." ],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 365, "name": "\"Victory Is Mine!\"",
+  "kind": "elite shout", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "gain health", "to": "you", "amount": [ { "part": "per each", "of": "condition on target foe", "value": "10...68", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "condition on target foe", "value": "3...7", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 366, "name": "\"Fear Me!\"",
+  "kind": "shout", "costs": [ "4 adrenaline" ], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "lose energy", "to": "nearby foes", "amount": [ { "part": "base", "value": "2...6", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "put lasting effect: \"Fear Me!\"", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...15 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "\"Fear Me!\"", "kind": "shout effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "1...15 second[s]", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "critical hit chance", "by": [ { "part": "percent", "value": "+5...30", "from": "bonus" } ], "applies_to": "melee attacks", "if": [ "against stationary foes" ], "note": "" } ],
+      "ends": [ "after 1...15 second[s]" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "fully charged at exactly 80 units of adrenaline (3 strikes and 5 units)", "if": [], "amount": [] } ],
+  "page_disagrees": [ "The adrenaline field says 4; the Notes say it requires exactly 80 units, 3 strikes and 5 units." ],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 367, "name": "\"Shields Up!\"",
+  "kind": "shout", "costs": [ "10 Energy" ], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: \"Shields Up!\"", "to": "you and party members within earshot", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "\"Shields Up!\"", "kind": "shout effect", "on": [ "you", "party members within earshot" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "armor", "by": [ { "part": "base", "value": "+60", "from": "scale" } ], "applies_to": "projectile attacks", "if": [], "note": "Notes: about 65% damage reduction from projectile attacks." } ],
+      "ends": [ "after 5...11 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 368, "name": "\"I Will Survive!\"",
+  "kind": "shout", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: \"I Will Survive!\"", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "\"I Will Survive!\"", "kind": "shout effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "health regeneration", "by": [ { "part": "per each", "of": "condition you are suffering", "value": "+3", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": [ "after 5...11 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 369, "name": "\"Don't Believe Their Lies!\"",
+  "kind": "shout", "costs": [ "10 Energy" ], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "reduce duration: hexes", "to": "other allies in the area", "amount": [ { "part": "percent", "value": "50%", "from": "scale" } ], "for": [], "applies_to": "hexes", "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "cannot self-target", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The page marks the skill as removed: it was removed before the release of Guild Wars Prophecies." },
+
+{ "id": 370, "name": "Berserker Stance",
+  "kind": "stance", "costs": [ "10 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Berserker Stance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "8...14 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Berserker Stance", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "8...14 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "attack speed", "by": [ { "part": "percent", "value": "+33%", "from": "scale" } ], "applies_to": null, "if": [], "note": "Notes: attack skills benefit from the faster attack speed." },
+        { "change": "adrenaline gain", "by": [ { "part": "percent", "value": "+100%", "from": "bonus" } ], "applies_to": null, "if": [], "note": "Notes: attack skills do not benefit from the 100% bonus adrenaline." } ],
+      "ends": [ "after 8...14 seconds", "when you use a skill (Notes: as the skill finishes activation, apparently before the activation itself)" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "Notes: because the stance ends before the using skill's activation, that skill (Barbarous Slice, Standing Slash, the \"Dance with Death\" inscription) does not count you as in a stance." },
+
+{ "id": 371, "name": "Balanced Stance",
+  "kind": "stance", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Balanced Stance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "8...20 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Balanced Stance", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "8...20 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "can be knocked down", "by": [ { "part": "base", "value": "no", "from": "fixed" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "take extra damage from critical hits", "by": [ { "part": "base", "value": "no", "from": "fixed" } ], "applies_to": "critical attacks", "if": [], "note": "" } ],
+      "ends": [ "after 8...20 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 372, "name": "Gladiator's Defense",
+  "kind": "elite stance", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Gladiator's Defense", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "you block a melee attack this way", "if": [], "do": "deal damage", "to": "the attacker", "amount": [ { "part": "base", "value": "5...35", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Gladiator's Defense", "note": "the number table calls it armor-ignoring damage; the description says the attacker suffers damage", "uncertain": null } ],
+  "lasting": [
+    { "name": "Gladiator's Defense", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block chance", "by": [ { "part": "percent", "value": "75%", "from": "scale" } ], "applies_to": "incoming attacks", "if": [], "note": "" } ],
+      "ends": [ "after 5...11 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 373, "name": "Deflect Arrows",
+  "kind": "stance", "costs": [ "5 adrenaline" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Deflect Arrows", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "you block a projectile attack", "if": [], "do": "apply condition: Bleeding", "to": "adjacent foes", "amount": [], "for": [ { "part": "base", "value": "5...15 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": "Deflect Arrows", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Deflect Arrows", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block chance", "by": [ { "part": "percent", "value": "75%", "from": "scale" } ], "applies_to": "attacks", "if": [], "note": "" } ],
+      "ends": [ "after 1...6 second[s]" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 374, "name": "Warrior's Endurance",
+  "kind": "elite skill", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Warrior's Endurance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...35 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "each time you hit with a melee attack", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "base", "of": "energy", "value": "3", "from": "scale" }, { "part": "cap", "of": "your energy", "value": "10...25", "from": "bonus" } ], "for": [], "applies_to": "melee attacks", "modifies_clause": null, "inside": "Warrior's Endurance", "note": "", "uncertain": "The description says it cannot raise your Energy above 10...25 (a cap); the concise says no gain if you have more than 10...25 Energy (a threshold). The cap reading from the description was chosen." } ],
+  "lasting": [
+    { "name": "Warrior's Endurance", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...35 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [],
+      "ends": [ "after 5...35 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [ "The description says it cannot raise your Energy above 10...25; the concise description says no Energy gain if you have more than 10...25 Energy." ],
+  "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The page has a PvP version (field has-pvp: y); it is not described in the block." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 375, "name": "Dwarven Battle Stance",
+  "kind": "elite stance", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Dwarven Battle Stance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "your attack skills hit", "if": [ "you are wielding a hammer" ], "do": "interrupt", "to": "the foe hit", "amount": [], "for": [], "applies_to": "attack skills", "modifies_clause": null, "inside": "Dwarven Battle Stance", "note": "Notes: the interrupt lands before the attack skill does; it does not apply to a target in aftercast delay.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Dwarven Battle Stance", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "attack speed", "by": [ { "part": "percent", "value": "+33%", "from": "scale" } ], "applies_to": null, "if": [ "you are wielding a hammer" ], "note": "" },
+        { "change": "armor", "by": [ { "part": "base", "value": "+40", "from": "bonus" } ], "applies_to": null, "if": [ "you are wielding a hammer" ], "note": "" } ],
+      "ends": [ "after 5...11 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] }, { "rule": "no effect unless you have a hammer equipped", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 376, "name": "Disciplined Stance",
+  "kind": "stance", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Disciplined Stance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...4 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Disciplined Stance", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "1...4 second[s]", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "armor", "by": [ { "part": "base", "value": "+10", "from": "bonus" } ], "applies_to": null, "if": [], "note": "" },
+        { "change": "block chance", "by": [ { "part": "percent", "value": "75%", "from": "scale" } ], "applies_to": "attacks", "if": [], "note": "" } ],
+      "ends": [ "after 1...4 second[s]", "when you use an adrenal skill" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [],
+  "ai_usage": [ "Heroes use this skill in combat below 80% health." ],
+  "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 377, "name": "Wary Stance",
+  "kind": "stance", "costs": [ "10 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Wary Stance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "you successfully block an attack skill", "if": [], "do": "gain adrenaline", "to": "you", "amount": [ { "part": "per each", "of": "successful block", "value": "the page does not say", "from": "other" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Wary Stance", "note": "Notes: auto attacks do not trigger the effect; an attack skill that misses instead does not trigger it.", "uncertain": null },
+    { "n": 3, "when": "you successfully block an attack skill", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "successful block", "value": "5", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Wary Stance", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Wary Stance", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block attack skills used against you", "by": [ { "part": "base", "value": "yes", "from": "fixed" } ], "applies_to": "attack skills", "if": [], "note": "Notes: does not block pet attacks; attack skills can still miss instead." } ],
+      "ends": [ "after 1...6 second[s]", "when you use a skill" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [ "bonus scale 35/35" ], "unusual": null },
+
+{ "id": 378, "name": "Shield Stance",
+  "kind": "stance", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Shield Stance", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Shield Stance", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "1...6 second[s]", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block chance", "by": [ { "part": "percent", "value": "75%", "from": "scale" } ], "applies_to": "incoming attacks", "if": [ "you are wielding a shield" ], "note": "" },
+        { "change": "damage taken", "by": [ { "part": "per each", "of": "rank of Strength", "value": "-2", "from": "fixed" }, { "part": "cap", "value": "15 damage reduction", "from": "bonus" } ], "applies_to": null, "if": [ "you are wielding a shield" ], "note": "" } ],
+      "ends": [ "after 1...6 second[s]" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "no effect unless you have a shield equipped", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The damage reduction scales with your rank of Strength, an attribute other than the skill's own (Tactics)." },
+
+{ "id": 379, "name": "Bull's Charge",
+  "kind": "elite stance", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Bull's Charge", "to": "you", "amount": [], "for": [ { "part": "base", "value": "1...7 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "you strike a foe in melee", "if": [ "the foe is moving" ], "do": "knock down", "to": "that foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Bull's Charge", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Bull's Charge", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "1...7 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "movement speed", "by": [ { "part": "percent", "value": "+50%", "from": "scale" } ], "applies_to": null, "if": [], "note": "" } ],
+      "ends": [ "after 1...7 seconds", "when you use a skill" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 380, "name": "Bonetti's Defense",
+  "kind": "stance", "costs": [ "8 adrenaline" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Bonetti's Defense", "to": "you", "amount": [], "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "you successfully block a melee attack", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "melee attack blocked", "value": "5", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Bonetti's Defense", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Bonetti's Defense", "kind": "stance", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "5...11 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [
+        { "change": "block chance", "by": [ { "part": "percent", "value": "75%", "from": "scale" } ], "applies_to": "melee and projectile attacks", "if": [], "note": "" } ],
+      "ends": [ "after 5...11 seconds", "when you use a skill" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 381, "name": "Hundred Blades",
+  "kind": "elite skill", "costs": [ "5 Energy" ], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Hundred Blades", "to": "you", "amount": [], "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "you attack with a sword", "if": [], "do": "deal slashing damage", "to": "all adjacent foes", "amount": [ { "part": "base", "value": "10...35", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Hundred Blades", "note": "Notes: triggers on attack, so you do not have to hit; with Whirlwind Attack it triggers for each adjacent foe attacked; this damage is inflicted before the damage from your sword; foes that moved away before the attack connects avoid it.", "uncertain": null } ],
+  "lasting": [
+    { "name": "Hundred Blades", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "15 seconds", "from": "duration" } ],
+      "charges": [], "counts": [],
+      "while_active": [],
+      "ends": [ "after 15 seconds" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [ "The page's target is untargeted; HeroAI records it as Enemy / Offensive." ], "ai_usage": [],
+  "versions": [ "The page has a PvP version (field has-pvp: y); it is not described in the block.", "The Trivia says the skill was non-elite before the release of Prophecies and that its functionality has changed since its introduction; the older versions are not described." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 382, "name": "Sever Artery",
+  "kind": "sword attack", "costs": [ "3 adrenaline" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "apply condition: Bleeding", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "5...25 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: the last part of the description (losing Health over time) is superfluous.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 383, "name": "Galrath Slash",
+  "kind": "sword attack", "costs": [ "7 adrenaline" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+1...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "The page marks this skill as a duplicate (special: Duplicate; duplicate: yes)." },
+
+{ "id": 384, "name": "Gash",
+  "kind": "sword attack", "costs": [ "5 adrenaline" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [ "target foe is Bleeding" ], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+5...20", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [ "target foe is Bleeding" ], "do": "apply condition: Deep Wound", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "5...20 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "the description says Deep Wound lowers that foe's maximum Health by 20%", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 385, "name": "Final Thrust",
+  "kind": "sword attack", "costs": [ "8 adrenaline" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "lose adrenaline: all", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: you lose all adrenaline after you hit (no adrenaline from the hit) and even if the attack misses.", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+5...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "the attack hits", "if": [ "target foe was below 50% Health" ], "thresholds": [ { "part": "base", "value": "50%", "from": "bonus" } ], "do": "double damage", "to": "target foe", "amount": [ { "part": "base", "value": "5...40 more damage", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": 2, "inside": null, "note": "Notes: only the additional damage this skill adds is doubled, not base damage or buffs.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The Trivia describes a variant used by the Luxon Guard and Kurzick Guard in towns and outposts: a two second activation time, no adrenaline required, and an additional 32 damage." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 386, "name": "Seeking Blade",
+  "kind": "sword attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+1...20", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack is blocked", "if": [], "do": "apply condition: Bleeding", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "25 seconds", "from": "fixed" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 3, "when": "the attack is blocked", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "1...20", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": "It acts when the attack is blocked instead of when it hits." },
+
+{ "id": 387, "name": "Riposte",
+  "kind": "skill", "costs": [ "4 adrenaline" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Riposte", "to": "you", "amount": [], "for": [ { "part": "base", "value": "8 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next melee attack against you", "if": [ "you have a sword equipped" ], "do": "block: this attack", "to": "the attacker's melee attack", "amount": [], "for": [], "applies_to": "melee attacks", "modifies_clause": null, "inside": "Riposte", "note": "Notes: one attack triggers Riposte, Deadly Riposte and Auspicious Parry/Gladiator's Defense if all are active.", "uncertain": null },
+    { "n": 3, "when": "the next melee attack against you", "if": [ "you have a sword equipped" ], "do": "deal damage", "to": "the attacker", "amount": [ { "part": "base", "value": "20...80", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Riposte", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Riposte", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "8 seconds", "from": "duration" } ],
+      "charges": [ { "part": "base", "value": "1 melee attack", "from": "fixed" } ], "counts": [],
+      "while_active": [],
+      "ends": [ "after 8 seconds", "after the next melee attack against you" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "no effect unless you have a sword equipped", "if": [], "amount": [] }, { "rule": "fully charged at exactly 80 units of adrenaline (3 strikes and 5 units)", "if": [], "amount": [] } ],
+  "page_disagrees": [ "The adrenaline field says 4; the Notes say it requires exactly 80 units, 3 strikes and 5 units." ],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [ "bonus scale 1/10" ], "unusual": null },
+
+{ "id": 388, "name": "Deadly Riposte",
+  "kind": "skill", "costs": [ "5 Energy" ], "targets": "self",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "put lasting effect: Deadly Riposte", "to": "you", "amount": [], "for": [ { "part": "base", "value": "8 seconds", "from": "duration" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the next melee attack against you", "if": [ "you have a sword equipped" ], "do": "block: this attack", "to": "the attacker's melee attack", "amount": [], "for": [], "applies_to": "melee attacks", "modifies_clause": null, "inside": "Deadly Riposte", "note": "", "uncertain": null },
+    { "n": 3, "when": "the next melee attack against you", "if": [ "you have a sword equipped" ], "do": "deal damage", "to": "the attacker", "amount": [ { "part": "base", "value": "15...90", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": "Deadly Riposte", "note": "", "uncertain": null },
+    { "n": 4, "when": "the next melee attack against you", "if": [ "you have a sword equipped" ], "do": "apply condition: Bleeding", "to": "the attacker", "amount": [], "for": [ { "part": "base", "value": "3...25 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": "Deadly Riposte", "note": "", "uncertain": null } ],
+  "lasting": [
+    { "name": "Deadly Riposte", "kind": "effect", "on": [ "you" ],
+      "for": [ { "part": "base", "value": "8 seconds", "from": "duration" } ],
+      "charges": [ { "part": "base", "value": "1 melee attack", "from": "fixed" } ], "counts": [],
+      "while_active": [],
+      "ends": [ "after 8 seconds", "after the next melee attack against you" ], "renews": null,
+      "removable": "the page does not say", "stacking": "the page does not say" } ],
+  "self_rules": [ { "rule": "no effect unless you have a sword equipped", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 389, "name": "Flourish",
+  "kind": "elite skill", "costs": [ "5 Energy" ], "targets": "no target",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "recharge skills: your attack skills", "to": "your attack skills", "amount": [], "for": [], "applies_to": "attack skills", "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "gain energy", "to": "you", "amount": [ { "part": "per each", "of": "skill recharged by Flourish", "value": "2...7", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 390, "name": "Savage Slash",
+  "kind": "sword attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "interrupt", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [ "the action was a spell" ], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+1...40", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: deals the additional damage even if spell interruption is prevented.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [ "The concise description calls the extra damage an interruption effect; the Notes say it is dealt even if spell interruption is prevented." ],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 391, "name": "Hunter's Shot",
+  "kind": "bow attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "apply condition: Bleeding", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "3...25 seconds", "from": "scale" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The Trivia says the functionality has changed since its introduction and points to the skill revision history; the older version is not described in the block." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 392, "name": "Pin Down",
+  "kind": "bow attack", "costs": [ "15 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "apply condition: Crippled", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "3...15 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 393, "name": "Crippling Shot",
+  "kind": "elite bow attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "apply condition: Crippled", "to": "target foe", "amount": [], "for": [ { "part": "base", "value": "4...14 second[s]", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: used with Apply Poison, Poison Tip Signet or Barbed Arrows, the Crippled condition is covered by the other condition.", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "make unblockable", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The page has a PvP version (field has-pvp: y); it is not described in the block." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 394, "name": "Power Shot",
+  "kind": "bow attack", "costs": [ "10 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "25...50", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "the number table calls it armor-ignoring damage", "uncertain": "The description says target foe takes 25...50 damage, not 'more' damage; it is read as damage from this skill, without saying whether it adds to the bow's damage." } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The Trivia says the skill was named Called Shot during early development." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 395, "name": "Barrage",
+  "kind": "elite bow attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "remove preparation: all", "to": "you", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "shoot arrows", "to": "target foe and foes adjacent to your target", "amount": [ { "part": "maximum", "of": "adjacent foes", "value": "up to 5", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: each arrow counts as a separate attack; effects that trigger on attack or hit can trigger multiple times, though some have no effect or affect only the first arrow; shout and chant conditions or damage boosts go randomly to one foe hit.", "uncertain": null },
+    { "n": 3, "when": "the arrows hit", "if": [], "do": "deal damage", "to": "each foe hit", "amount": [ { "part": "base", "value": "+5...20", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 396, "name": "Dual Shot",
+  "kind": "bow attack", "costs": [ "10 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "shoot arrows", "to": "target foe", "amount": [ { "part": "base", "of": "arrows", "value": "2", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "the arrows are shot simultaneously; Notes: triggers Empathy only once", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "deal less damage", "to": "this attack", "amount": [ { "part": "percent", "value": "25% less", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": 1, "inside": null, "note": "Notes: bonus damage (Conjure spells, Glass Arrows, certain weapon spells) is not reduced.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [],
+  "unused_client_amounts": [ "scale 16/16" ], "unusual": null },
+
+{ "id": 397, "name": "Quick Shot",
+  "kind": "elite bow attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "on use", "if": [], "do": "change projectile speed", "to": "this attack", "amount": [ { "part": "base", "value": "twice as fast", "from": "fixed" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "elite", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The Trivia says the skill was not elite during the beta of Prophecies." ],
+  "unused_client_amounts": [], "unusual": null },
+
+{ "id": 398, "name": "Penetrating Attack",
+  "kind": "bow attack", "costs": [ "10 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+5...25", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "add armor penetration", "to": "this attack", "amount": [ { "part": "percent", "value": "10%", "from": "bonus" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": "The description puts the armor penetration in the 'if it hits' sentence; it is read as applying to this attack." } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "the arrow leaves the bow partway into the activation, as attack skills hit halfway through their stated activation time", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [],
+  "versions": [ "The page has a PvP version (field has-pvp: y); it is not described in the block." ],
+  "unused_client_amounts": [], "unusual": "The page marks this skill as a duplicate (special: Duplicate)." },
+
+{ "id": 399, "name": "Distracting Shot",
+  "kind": "bow attack", "costs": [ "5 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "interrupt", "to": "target foe", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "mode": "replaces", "amount": [ { "part": "base", "value": "only 1...16", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "the number table calls it armor-ignoring damage", "uncertain": null },
+    { "n": 3, "when": "the attack hits", "if": [ "the interrupted action was a skill" ], "do": "disable skill: that skill", "to": "the interrupted skill", "amount": [], "for": [ { "part": "base", "value": "an additional 20 seconds", "from": "bonus" } ], "applies_to": null, "modifies_clause": null, "inside": null, "note": "Notes: not disabled if the skill is easily interrupted (including Dazed), interrupted first by an effect such as Choking Gas or Spinal Shivers, or prevented from being interrupted.", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "the arrow leaves the bow 1/4 second into the activation", "if": [], "amount": [] }, { "rule": "3/4 second aftercast delay", "if": [], "amount": [] } ],
+  "page_disagrees": [], "heroai_disagrees": [], "ai_usage": [], "versions": [ "The Trivia says that before the May 29, 2008 game update the skill received no bonus damage from some preparations." ],
+  "unused_client_amounts": [], "unusual": "The Notes state a 3/4 second aftercast delay, while the client record gives 1.5s." },
+
+{ "id": 400, "name": "Precision Shot",
+  "kind": "bow attack", "costs": [ "10 Energy" ], "targets": "target foe",
+  "variant": null, "applies_when": [],
+  "clauses": [
+    { "n": 1, "when": "the attack hits", "if": [], "do": "deal damage", "to": "target foe", "amount": [ { "part": "base", "value": "+3...10", "from": "scale" } ], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null },
+    { "n": 2, "when": "on use", "if": [], "do": "make unblockable", "to": "this attack", "amount": [], "for": [], "applies_to": null, "modifies_clause": null, "inside": null, "note": "", "uncertain": null } ],
+  "lasting": [],
+  "self_rules": [ { "rule": "easily interrupted", "if": [], "amount": [] }, { "rule": "actual activation is half the listed amount (1/2 second)", "if": [], "amount": [] } ],
+  "page_disagrees": [ "The activation field says 1 second; the Notes say the actual activation is 1/2 second." ],
+  "heroai_disagrees": [], "ai_usage": [], "versions": [ "The Trivia says the skill was called 'Seeking Shot' during early development." ],
+  "unused_client_amounts": [], "unusual": null }
+] }

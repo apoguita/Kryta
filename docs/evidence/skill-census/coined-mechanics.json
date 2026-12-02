@@ -1,0 +1,4198 @@
+[
+ {
+  "name": "easily_interrupted",
+  "kind": "action",
+  "definition": "A flag on the skill itself: while the user activates it, the activation is easier (or, for one row, harder) to interrupt.",
+  "doubt": "change_interruptibility is placed here for its row at 1476 Tripwire / 1445 Signal Flare (the skill's own activation) and also in change_bearer_interruptibility for its row at 946 Trappers Focus (an effect on other skills).",
+  "skills": [
+   {
+    "id": 400,
+    "name": "Precision Shot"
+   },
+   {
+    "id": 457,
+    "name": "Dust Trap"
+   },
+   {
+    "id": 458,
+    "name": "Barbed Trap"
+   },
+   {
+    "id": 459,
+    "name": "Flame Trap"
+   },
+   {
+    "id": 460,
+    "name": "Healing Spring"
+   },
+   {
+    "id": 461,
+    "name": "Spike Trap"
+   },
+   {
+    "id": 854,
+    "name": "Snare"
+   },
+   {
+    "id": 946,
+    "name": "Trappers Focus"
+   },
+   {
+    "id": 959,
+    "name": "Ethereal Light"
+   },
+   {
+    "id": 1211,
+    "name": "Vipers Nest"
+   },
+   {
+    "id": 1445,
+    "name": "Signal Flare"
+   },
+   {
+    "id": 1476,
+    "name": "Tripwire"
+   },
+   {
+    "id": 1729,
+    "name": "Smoke Trap"
+   },
+   {
+    "id": 2140,
+    "name": "Piercing Trap"
+   }
+  ]
+ },
+ {
+  "name": "change_bearer_interruptibility",
+  "kind": "action",
+  "definition": "An effect that makes the bearer's skills easier or harder to interrupt while it lasts.",
+  "doubt": "change_interruptibility also appears in easily_interrupted, where its other row means the skill's own activation flag.",
+  "skills": [
+   {
+    "id": 946,
+    "name": "Trappers Focus"
+   },
+   {
+    "id": 959,
+    "name": "Ethereal Light"
+   },
+   {
+    "id": 1445,
+    "name": "Signal Flare"
+   },
+   {
+    "id": 1476,
+    "name": "Tripwire"
+   }
+  ]
+ },
+ {
+  "name": "uninterruptible",
+  "kind": "action",
+  "definition": "The affected creature's next skill or spell cannot be interrupted at all.",
+  "doubt": "Kept apart from change_bearer_interruptibility because 'cannot be interrupted' is not 'harder to interrupt'.",
+  "skills": [
+   {
+    "id": 1567,
+    "name": "Song of Concentration"
+   },
+   {
+    "id": 2250,
+    "name": "Polymock Glyph of Concentration"
+   }
+  ]
+ },
+ {
+  "name": "ignore_interrupt",
+  "kind": "action",
+  "definition": "The user ignores a counted number of interrupts while using the skill; the counter is shared across activations and resets on a successful interrupt.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1187,
+    "name": "Siege Turtle Attack Fort Aspenwood"
+   }
+  ]
+ },
+ {
+  "name": "skill_fails",
+  "kind": "action",
+  "definition": "The affected creature's own skill (often its next spell) is used but fails and has no effect; the file distinguishes this from an interrupt.",
+  "doubt": "cause_skill_failure is placed here for its row at 979 Mistrust and also in incoming_skill_fails for its row at 3031 Cant Touch This PvP.",
+  "skills": [
+   {
+    "id": 46,
+    "name": "Guilt"
+   },
+   {
+    "id": 51,
+    "name": "Shame"
+   },
+   {
+    "id": 127,
+    "name": "Mark of Subversion"
+   },
+   {
+    "id": 979,
+    "name": "Mistrust"
+   },
+   {
+    "id": 3031,
+    "name": "Cant Touch This PvP"
+   }
+  ]
+ },
+ {
+  "name": "incoming_skill_fails",
+  "kind": "action",
+  "definition": "Skills of a given kind that foes use against the bearer fail (for the next N such skills).",
+  "doubt": "cause_skill_failure also appears in skill_fails, where its other row means the target's own next skill fails.",
+  "skills": [
+   {
+    "id": 979,
+    "name": "Mistrust"
+   },
+   {
+    "id": 2249,
+    "name": "Polymock Block"
+   },
+   {
+    "id": 3031,
+    "name": "Cant Touch This PvP"
+   }
+  ]
+ },
+ {
+  "name": "spell_fail_chance",
+  "kind": "action",
+  "definition": "Spells that target the bearer have a percentage chance to fail.",
+  "doubt": "Could be incoming_skill_fails with the starting condition random_chance; kept apart because the row states it as one mechanic.",
+  "skills": [
+   {
+    "id": 1311,
+    "name": "Nightmare Refuge"
+   }
+  ]
+ },
+ {
+  "name": "skill_failure_chance",
+  "kind": "action",
+  "definition": "The user's own skill has a chance, set by an attribute rank, to fail outright; it is not a miss chance, cannot be prevented, and the skill still recharges.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 405,
+    "name": "Oath Shot"
+   }
+  ]
+ },
+ {
+  "name": "prevent_targeting",
+  "kind": "action",
+  "definition": "The bearer cannot be made the target of a category of skills (enchantments, or hostile spells; such spells fail).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 928,
+    "name": "Shadow Shroud"
+   },
+   {
+    "id": 957,
+    "name": "Spell Shield"
+   },
+   {
+    "id": 2857,
+    "name": "Aegis PvP"
+   },
+   {
+    "id": 2862,
+    "name": "Shadow Form PvP"
+   },
+   {
+    "id": 3452,
+    "name": "Shadow Shroud (PvP)"
+   }
+  ]
+ },
+ {
+  "name": "become_untargetable",
+  "kind": "action",
+  "definition": "The user cannot be seen or targeted by enemies at all for a duration.",
+  "doubt": "hide_from_foes (2122 Spirit World Retreat) only says the creature hides in the Spirit World; that it is untargetable is a reading, not stated.",
+  "skills": [
+   {
+    "id": 2122,
+    "name": "Spirit World Retreat"
+   },
+   {
+    "id": 2658,
+    "name": "Hide"
+   },
+   {
+    "id": 3084,
+    "name": "Reaping of Dhuum"
+   }
+  ]
+ },
+ {
+  "name": "disappear",
+  "kind": "action",
+  "definition": "The user disappears for a time; the file does not define what disappearing does.",
+  "doubt": "Undefined in the source; may be become_untargetable.",
+  "skills": [
+   {
+    "id": 70,
+    "name": "Disappear"
+   }
+  ]
+ },
+ {
+  "name": "restrict_affecting_sources",
+  "kind": "action",
+  "definition": "Only foes meeting a position rule (adjacent) can affect the creature with spells and attacks.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1939,
+    "name": "Shroud of Ash"
+   }
+  ]
+ },
+ {
+  "name": "renew_effect",
+  "kind": "action",
+  "definition": "Renewal: the effect reapplies itself at full duration when a named event happens (a chant or shout ends, an enchantment ends) or when it would end and a condition holds.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1055,
+    "name": "Recurring Insecurity"
+   },
+   {
+    "id": 1361,
+    "name": "Recurring Scourge"
+   },
+   {
+    "id": 1505,
+    "name": "Vow of Piety"
+   },
+   {
+    "id": 1576,
+    "name": "Burning Refrain"
+   },
+   {
+    "id": 1578,
+    "name": "Mending Refrain"
+   },
+   {
+    "id": 1580,
+    "name": "Bladeturn Refrain"
+   },
+   {
+    "id": 1774,
+    "name": "Aggressive Refrain"
+   },
+   {
+    "id": 2075,
+    "name": "Hasty Refrain"
+   },
+   {
+    "id": 3029,
+    "name": "Bladeturn Refrain PvP"
+   },
+   {
+    "id": 3149,
+    "name": "Mending Refrain PvP"
+   },
+   {
+    "id": 3430,
+    "name": "Vow of Revolution"
+   },
+   {
+    "id": 3431,
+    "name": "Heroic Refrain"
+   }
+  ]
+ },
+ {
+  "name": "chain_to_targets",
+  "kind": "action",
+  "definition": "After striking its target the skill jumps to a further foe near the previously struck one, in succession (each foe once, sometimes with a delay or decreasing damage).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 105,
+    "name": "Deathly Swarm"
+   },
+   {
+    "id": 1075,
+    "name": "Vampiric Swarm"
+   },
+   {
+    "id": 1179,
+    "name": "Dark Chain Lightning"
+   },
+   {
+    "id": 3084,
+    "name": "Reaping of Dhuum"
+   }
+  ]
+ },
+ {
+  "name": "attack_hits_nearby_foes",
+  "kind": "action",
+  "definition": "One attack also strikes other foes near the attack's target.",
+  "doubt": "hit_additional_targets says each extra foe is a separate attack, and ricochet_to_targets says the attack bounces; either may be its own mechanic.",
+  "skills": [
+   {
+    "id": 395,
+    "name": "Barrage"
+   },
+   {
+    "id": 401,
+    "name": "Splinter Shot (monster)"
+   },
+   {
+    "id": 1273,
+    "name": "Impossible Odds"
+   },
+   {
+    "id": 1937,
+    "name": "Infernal Rage"
+   }
+  ]
+ },
+ {
+  "name": "splash_damage",
+  "kind": "action",
+  "definition": "A percentage of one damage packet dealt to a target is also dealt to other foes in the area.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2104,
+    "name": "Intensity"
+   }
+  ]
+ },
+ {
+  "name": "line_area_strike",
+  "kind": "action",
+  "definition": "Strikes all foes on the line between the caster and the target; non-target foes take the listed damage as a separate instance.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1551,
+    "name": "Spear of Lightning"
+   }
+  ]
+ },
+ {
+  "name": "cap_damage_per_hit",
+  "kind": "action",
+  "definition": "The creature cannot lose more than a stated amount or fraction of its maximum Health from a single attack or spell; larger damage is cut to the cap.",
+  "doubt": "cap_damage_taken is placed here for its rows at 1750 Xinraes Weapon and 3016 Shelter PvP (per instance) and also in cap_damage_per_second for its row at 3356 Solidarity.",
+  "skills": [
+   {
+    "id": 245,
+    "name": "Protective Spirit"
+   },
+   {
+    "id": 263,
+    "name": "Protective Bond"
+   },
+   {
+    "id": 982,
+    "name": "Shelter"
+   },
+   {
+    "id": 1750,
+    "name": "Xinraes Weapon"
+   },
+   {
+    "id": 2924,
+    "name": "Oath of Protection"
+   },
+   {
+    "id": 3016,
+    "name": "Shelter PvP"
+   },
+   {
+    "id": 3356,
+    "name": "Solidarity"
+   }
+  ]
+ },
+ {
+  "name": "cap_damage_per_second",
+  "kind": "action",
+  "definition": "Limits the damage a creature can take per second; damage beyond the limit is healed back once a second.",
+  "doubt": "cap_damage_taken also appears in cap_damage_per_hit; only its row at 3356 Solidarity is per second, and that row does not say the excess is healed back.",
+  "skills": [
+   {
+    "id": 896,
+    "name": "Amulet of Protection"
+   },
+   {
+    "id": 1586,
+    "name": "Angelic Protection"
+   },
+   {
+    "id": 1750,
+    "name": "Xinraes Weapon"
+   },
+   {
+    "id": 2928,
+    "name": "UNUSED Amulet of Protection"
+   },
+   {
+    "id": 3016,
+    "name": "Shelter PvP"
+   },
+   {
+    "id": 3356,
+    "name": "Solidarity"
+   }
+  ]
+ },
+ {
+  "name": "convert_damage_to_healing",
+  "kind": "action",
+  "definition": "Damage (or life steal) the creature would take is gained as Health instead, sometimes up to a maximum or only for a damage type.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 269,
+    "name": "Mark of Protection"
+   },
+   {
+    "id": 307,
+    "name": "Reversal of Fortune"
+   },
+   {
+    "id": 536,
+    "name": "Crystal Hibernation"
+   },
+   {
+    "id": 1123,
+    "name": "Life Sheath"
+   },
+   {
+    "id": 2243,
+    "name": "Gelatinous Absorption"
+   }
+  ]
+ },
+ {
+  "name": "shared_damage_absorb_pool",
+  "kind": "action",
+  "definition": "One pool of damage absorption (500 points) is shared among several players.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1305,
+    "name": "Shielding Urn skill"
+   }
+  ]
+ },
+ {
+  "name": "negate_critical_damage",
+  "kind": "action",
+  "definition": "Critical hits against the bearer deal no extra damage.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 371,
+    "name": "Balanced Stance"
+   }
+  ]
+ },
+ {
+  "name": "zero_damage_hit",
+  "kind": "action",
+  "definition": "The attack registers a hit but deals no damage and shows no damage packet; hit-based effects still occur, damage-based ones do not.",
+  "doubt": "Could be replace_attack_damage with zero; kept apart because the row states the hit/damage split of follow-on effects.",
+  "skills": [
+   {
+    "id": 325,
+    "name": "Distracting Blow"
+   }
+  ]
+ },
+ {
+  "name": "replace_attack_damage",
+  "kind": "action",
+  "definition": "The attack's hit deals a stated fixed amount in place of its normal weapon damage.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 399,
+    "name": "Distracting Shot"
+   },
+   {
+    "id": 1197,
+    "name": "Needling Shot"
+   }
+  ]
+ },
+ {
+  "name": "attacks_neither_hit_nor_miss",
+  "kind": "action",
+  "definition": "The user's melee attacks have no hit or miss outcome; no on-hit effects, adrenaline or criticals, and the skill's own fixed damage replaces them.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 33,
+    "name": "Illusionary Weaponry"
+   },
+   {
+    "id": 3181,
+    "name": "Illusionary Weaponry PvP"
+   }
+  ]
+ },
+ {
+  "name": "change_projectile_speed",
+  "kind": "action",
+  "definition": "Changes how fast an attack's or a skill's projectile flies, and sometimes its arc.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 397,
+    "name": "Quick Shot"
+   },
+   {
+    "id": 403,
+    "name": "Called Shot"
+   },
+   {
+    "id": 432,
+    "name": "Read the Wind"
+   },
+   {
+    "id": 472,
+    "name": "Favorable Winds"
+   },
+   {
+    "id": 909,
+    "name": "Focused Shot"
+   },
+   {
+    "id": 1197,
+    "name": "Needling Shot"
+   },
+   {
+    "id": 1198,
+    "name": "Broad Head Arrow"
+   },
+   {
+    "id": 1467,
+    "name": "Arcing Shot"
+   },
+   {
+    "id": 1547,
+    "name": "Mighty Throw"
+   },
+   {
+    "id": 1784,
+    "name": "Swift Javelin"
+   },
+   {
+    "id": 1904,
+    "name": "Steady Aim"
+   },
+   {
+    "id": 2002,
+    "name": "Glyph of Swiftness"
+   },
+   {
+    "id": 2969,
+    "name": "Read the Wind PvP"
+   },
+   {
+    "id": 3442,
+    "name": "Mighty Throw (PvP)"
+   }
+  ]
+ },
+ {
+  "name": "projectile_off_course",
+  "kind": "action",
+  "definition": "Projectiles in flight are blown slightly off course and are less likely to hit their intended target.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 473,
+    "name": "High Winds"
+   }
+  ]
+ },
+ {
+  "name": "change_skill_range",
+  "kind": "action",
+  "definition": "The skill's or the attack's range differs from normal (for example half the normal range).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 407,
+    "name": "Point Blank Shot"
+   },
+   {
+    "id": 858,
+    "name": "Dancing Daggers"
+   },
+   {
+    "id": 1192,
+    "name": "Zojuns Shot"
+   }
+  ]
+ },
+ {
+  "name": "substitute_attribute",
+  "kind": "action",
+  "definition": "A skill or attack is computed with a different attribute than its own (Illusion Magic, Channeling Magic).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 60,
+    "name": "Signet of Illusions beta version"
+   },
+   {
+    "id": 1786,
+    "name": "Weapon of Mastery"
+   }
+  ]
+ },
+ {
+  "name": "counts_as_chain_step",
+  "kind": "action",
+  "definition": "A non-attack skill counts as a given attack kind or step of an attack chain (lead, off-hand) for other skills' chain requirements.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 786,
+    "name": "Iron Palm"
+   },
+   {
+    "id": 858,
+    "name": "Dancing Daggers"
+   },
+   {
+    "id": 974,
+    "name": "Mantis Touch"
+   },
+   {
+    "id": 1045,
+    "name": "Palm Strike"
+   },
+   {
+    "id": 3428,
+    "name": "Shadow Theft"
+   }
+  ]
+ },
+ {
+  "name": "change_sacrifice_amount",
+  "kind": "action",
+  "definition": "Changes or multiplies how much Health the bearer sacrifices whenever a sacrifice happens.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 111,
+    "name": "Awaken the Blood"
+   },
+   {
+    "id": 253,
+    "name": "Scourge Sacrifice"
+   }
+  ]
+ },
+ {
+  "name": "change_upkeep_cost",
+  "kind": "action",
+  "definition": "Changes the Energy cost of maintaining enchantments.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 476,
+    "name": "Natures Renewal"
+   }
+  ]
+ },
+ {
+  "name": "pay_or_end",
+  "kind": "action",
+  "definition": "Each time the effect triggers it costs the user a set amount of Energy; if the user cannot pay, the effect ends (it still works once first).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 11,
+    "name": "Distortion"
+   },
+   {
+    "id": 12,
+    "name": "Mantra of Celerity"
+   },
+   {
+    "id": 17,
+    "name": "Mantra of Resolve"
+   }
+  ]
+ },
+ {
+  "name": "negate_overcast",
+  "kind": "action",
+  "definition": "The next spells do not cause their base Overcast (other overcast sources still apply).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 199,
+    "name": "Glyph of Energy"
+   }
+  ]
+ },
+ {
+  "name": "reduce_overcast",
+  "kind": "action",
+  "definition": "Removes existing overcast at a rate per second.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3446,
+    "name": "Soul Ignition"
+   }
+  ]
+ },
+ {
+  "name": "share_energy_regeneration",
+  "kind": "action",
+  "definition": "A portion of the hexed creature's Energy regeneration is given to a named other creature.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 542,
+    "name": "Oracle Link"
+   }
+  ]
+ },
+ {
+  "name": "nullify_speed_boosts",
+  "kind": "action",
+  "definition": "Speed boosts have no effect on affected creatures (also cancels the Hard mode foe speed bonus).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 477,
+    "name": "Muddy Terrain"
+   }
+  ]
+ },
+ {
+  "name": "block_out_of_combat_regeneration",
+  "kind": "action",
+  "definition": "The creature does not get out-of-combat regeneration, though it can still be healed.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1452,
+    "name": "From Hell"
+   }
+  ]
+ },
+ {
+  "name": "boost_all_stats",
+  "kind": "action",
+  "definition": "Raises every stat of a creature by an unstated amount.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1185,
+    "name": "Construct Possession"
+   }
+  ]
+ },
+ {
+  "name": "change_effect_expiry_rate",
+  "kind": "action",
+  "definition": "Effects of a class (conditions, or conditions, hexes and enchantments) on the affected creature expire a percentage faster or slower.",
+  "doubt": "change_condition_duration is placed here for its rows at 1766 Featherfoot Grace and 2072 Pure Was Li Ming (conditions on the bearer) and also in change_applied_condition_duration for its row at 1200 Archers Signet (conditions the user applies).",
+  "skills": [
+   {
+    "id": 1200,
+    "name": "Archers Signet"
+   },
+   {
+    "id": 1766,
+    "name": "Featherfoot Grace"
+   },
+   {
+    "id": 2072,
+    "name": "Pure Was Li Ming"
+   },
+   {
+    "id": 3448,
+    "name": "Peace and Harmony (PvP)"
+   },
+   {
+    "id": 3460,
+    "name": "Tranquility (PvP)"
+   }
+  ]
+ },
+ {
+  "name": "change_applied_condition_duration",
+  "kind": "action",
+  "definition": "Conditions the user applies to others last a percentage longer.",
+  "doubt": "change_condition_duration also appears in change_effect_expiry_rate, where its other rows mean conditions on the bearer.",
+  "skills": [
+   {
+    "id": 1200,
+    "name": "Archers Signet"
+   },
+   {
+    "id": 1766,
+    "name": "Featherfoot Grace"
+   },
+   {
+    "id": 2072,
+    "name": "Pure Was Li Ming"
+   }
+  ]
+ },
+ {
+  "name": "enforce_minimum_duration",
+  "kind": "action",
+  "definition": "An effect applied by any source (knock-downs on creatures in range) lasts at least a set time.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1252,
+    "name": "Earthbind"
+   },
+   {
+    "id": 3015,
+    "name": "Earthbind PvP"
+   }
+  ]
+ },
+ {
+  "name": "stack_effect",
+  "kind": "action",
+  "definition": "Re-using the skill raises its effect to a higher version (up to 3); when a higher version expires it is replaced by the next lower one.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2509,
+    "name": "HYAHHHHH"
+   }
+  ]
+ },
+ {
+  "name": "apply_echo",
+  "kind": "action",
+  "definition": "Places an Echo-type effect (wiki type Echo) on the target.",
+  "doubt": "Could be the starting term apply_other_effect; kept apart because Echo is a named effect type as stance and glyph are.",
+  "skills": [
+   {
+    "id": 1574,
+    "name": "Enduring Harmony"
+   },
+   {
+    "id": 1575,
+    "name": "Blazing Finale"
+   },
+   {
+    "id": 1576,
+    "name": "Burning Refrain"
+   },
+   {
+    "id": 1577,
+    "name": "Finale of Restoration"
+   },
+   {
+    "id": 1578,
+    "name": "Mending Refrain"
+   },
+   {
+    "id": 1579,
+    "name": "Purifying Finale"
+   },
+   {
+    "id": 1580,
+    "name": "Bladeturn Refrain"
+   }
+  ]
+ },
+ {
+  "name": "apply_random_skill_effect",
+  "kind": "action",
+  "definition": "The recipient gets the effect of a skill chosen at random from a pool or list.",
+  "doubt": "random_spell_effect hits the bearer with hostile spells; apply_random_effect grants allies a weapon spell. Same selection mechanic, opposite purpose.",
+  "skills": [
+   {
+    "id": 581,
+    "name": "Domain of Elements"
+   },
+   {
+    "id": 3429,
+    "name": "Weapons of Three Forges"
+   }
+  ]
+ },
+ {
+  "name": "prevent_death",
+  "kind": "action",
+  "definition": "The bearer cannot die while the effect lasts (in one row, while a separate on-screen bar remains).",
+  "doubt": "unkillable_while_bar adds its own depleting bar; it may be a separate mechanic.",
+  "skills": [
+   {
+    "id": 592,
+    "name": "Rurik Must Live"
+   },
+   {
+    "id": 2835,
+    "name": "Grand Illusion"
+   }
+  ]
+ },
+ {
+  "name": "redirect_death",
+  "kind": "action",
+  "definition": "When the rider's Health reaches 0 the mount dies instead; the form ends and the rider reappears beside the corpse with full Health and Energy.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2504,
+    "name": "Siege Devourer"
+   }
+  ]
+ },
+ {
+  "name": "waive_death_penalty",
+  "kind": "action",
+  "definition": "A death under or caused by the effect incurs no death penalty (and in one row does not count as a death for PvP scoring).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 315,
+    "name": "Vengeance"
+   },
+   {
+    "id": 2217,
+    "name": "By Urals Hammer"
+   }
+  ]
+ },
+ {
+  "name": "resurrect_bonus",
+  "kind": "action",
+  "definition": "Raises the Health and Energy that allies resurrected by other skills return with, added to the resurrection skill's own levels.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3033,
+    "name": "We Shall Return PvP"
+   }
+  ]
+ },
+ {
+  "name": "cannot_be_disabled",
+  "kind": "action",
+  "definition": "The skill is never disabled (no recharge lockout by other effects).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1450,
+    "name": "Abaddons Conspiracy"
+   },
+   {
+    "id": 1451,
+    "name": "Hungers Bite"
+   }
+  ]
+ },
+ {
+  "name": "ignore_line_of_sight",
+  "kind": "action",
+  "definition": "The skill hits targets without line of sight, through physical barriers.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1187,
+    "name": "Siege Turtle Attack Fort Aspenwood"
+   }
+  ]
+ },
+ {
+  "name": "enable_harming",
+  "kind": "action",
+  "definition": "Lets the holder damage creatures that are otherwise unharmable.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1820,
+    "name": "Spirit Form Remains of Sahlahja"
+   }
+  ]
+ },
+ {
+  "name": "change_allegiance",
+  "kind": "action",
+  "definition": "Changes whether creatures are hostile: foes or a faction become friendly or non-hostile, or a non-hostile creature turns hostile.",
+  "doubt": "make_hostile is the opposite direction and pacify ends on attack; both are kept here as hostility changes, but either may be its own mechanic.",
+  "skills": [
+   {
+    "id": 543,
+    "name": "Guardian Pacify"
+   },
+   {
+    "id": 875,
+    "name": "Chains of Enslavement"
+   },
+   {
+    "id": 952,
+    "name": "Deaths Charge"
+   },
+   {
+    "id": 3073,
+    "name": "The Mad Kings Influence"
+   }
+  ]
+ },
+ {
+  "name": "take_control_of_creature",
+  "kind": "action",
+  "definition": "Changes a controlled creature's master: the caster becomes its controller, or its bond to its master is broken.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 87,
+    "name": "Veratas Gaze"
+   },
+   {
+    "id": 88,
+    "name": "Veratas Aura"
+   },
+   {
+    "id": 1743,
+    "name": "Signet of Binding"
+   }
+  ]
+ },
+ {
+  "name": "capture_creature",
+  "kind": "action",
+  "definition": "Attempts to capture a creature (a weakened Skeleton of Dhuum).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3076,
+    "name": "Everlasting Mobstopper skill"
+   }
+  ]
+ },
+ {
+  "name": "charm_pet",
+  "kind": "action",
+  "definition": "Charms a target animal so it becomes the user's animal companion.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 411,
+    "name": "Charm Animal"
+   },
+   {
+    "id": 436,
+    "name": "Comfort Animal"
+   },
+   {
+    "id": 513,
+    "name": "Charm Animal monster skill"
+   }
+  ]
+ },
+ {
+  "name": "pet_travels_with_owner",
+  "kind": "action",
+  "definition": "While the skill is equipped, the animal companion travels with the user.",
+  "doubt": "charm_pet's row at 411 also mentions this; kept apart because Heal as One does it without charming.",
+  "skills": [
+   {
+    "id": 1195,
+    "name": "Heal as One"
+   }
+  ]
+ },
+ {
+  "name": "summon_allies_to_caster",
+  "kind": "action",
+  "definition": "Allied creatures are called or ordered to come to the caster's location.",
+  "doubt": "recall_followers is an order to named followers to fall back; call_allies is a monster calling help. May be two mechanics.",
+  "skills": [
+   {
+    "id": 2482,
+    "name": "Desperate Howl"
+   },
+   {
+    "id": 2670,
+    "name": "Form Up and Advance"
+   }
+  ]
+ },
+ {
+  "name": "direct_allied_ai",
+  "kind": "action",
+  "definition": "Changes how AI-controlled allies behave (treat a target as priority, take the initiative in attacking) with no direct battle effect.",
+  "doubt": "A target mark and a behaviour mode may be two mechanics.",
+  "skills": [
+   {
+    "id": 1460,
+    "name": "Enemies Must Die"
+   },
+   {
+    "id": 1866,
+    "name": "Capture Point"
+   }
+  ]
+ },
+ {
+  "name": "create_corpse",
+  "kind": "action",
+  "definition": "Spawns exploitable corpses into the world.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 832,
+    "name": "Animate Flesh Golem"
+   }
+  ]
+ },
+ {
+  "name": "create_duplicate",
+  "kind": "action",
+  "definition": "The user creates a duplicate of itself.",
+  "doubt": "May be the starting term create_ally; kept apart because the new creature is a copy of the user.",
+  "skills": [
+   {
+    "id": 2493,
+    "name": "Ooze Division"
+   }
+  ]
+ },
+ {
+  "name": "merge_creatures",
+  "kind": "action",
+  "definition": "Two creatures combine into one.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2492,
+    "name": "Ooze Combination"
+   }
+  ]
+ },
+ {
+  "name": "swap_positions",
+  "kind": "action",
+  "definition": "Two creatures exchange locations.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1653,
+    "name": "Swap"
+   },
+   {
+    "id": 1894,
+    "name": "Touch of Aaaaarrrrrrggghhh"
+   }
+  ]
+ },
+ {
+  "name": "return_to_stored_location",
+  "kind": "action",
+  "definition": "When the effect ends, the caster is returned to a location recorded earlier (where the skill was used or where it stood before a shadow step).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1650,
+    "name": "Shadow Walk"
+   },
+   {
+    "id": 1654,
+    "name": "Shadow Meld"
+   },
+   {
+    "id": 2052,
+    "name": "Shadow Fang"
+   }
+  ]
+ },
+ {
+  "name": "leave_mount",
+  "kind": "action",
+  "definition": "The user stops riding a mount creature.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1443,
+    "name": "Leave Junundu"
+   }
+  ]
+ },
+ {
+  "name": "change_profession",
+  "kind": "action",
+  "definition": "The user switches its profession, with a new fixed skill set and apparently new equipment.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1715,
+    "name": "Reform Carvings"
+   }
+  ]
+ },
+ {
+  "name": "switch_skill_set",
+  "kind": "action",
+  "definition": "The user's whole skill bar is swapped for another predefined skill set.",
+  "doubt": "change_profession also swaps the skill set; kept apart because this row changes no profession.",
+  "skills": [
+   {
+    "id": 2486,
+    "name": "Elemental Shift"
+   }
+  ]
+ },
+ {
+  "name": "create_bundle",
+  "kind": "action",
+  "definition": "A bundle item that can be picked up is created in the world (at the caster or where a strike lands).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1422,
+    "name": "Create Light of Seborhin"
+   },
+   {
+    "id": 2663,
+    "name": "Siege Strike"
+   }
+  ]
+ },
+ {
+  "name": "destroy_bundle",
+  "kind": "action",
+  "definition": "A bundle item carried by the target is destroyed.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1420,
+    "name": "Quake Of Ahdashim"
+   }
+  ]
+ },
+ {
+  "name": "detonate_bundle",
+  "kind": "action",
+  "definition": "A bundle held by the target explodes, producing another skill's effect.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2180,
+    "name": "Pyroclastic Shot"
+   }
+  ]
+ },
+ {
+  "name": "change_bundle_state",
+  "kind": "action",
+  "definition": "The held bundle turns into another form while the effect lasts and reverts when it ends.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2545,
+    "name": "Lit Torch"
+   }
+  ]
+ },
+ {
+  "name": "interact_world_object",
+  "kind": "action",
+  "definition": "A scripted manipulation of a world object or quest creature: open doors, gates, cells or barriers, unlock locks, summon a ship, break barricades, destroy webs.",
+  "doubt": "break_barricade grants the user an ability to break barricades rather than acting once.",
+  "skills": [
+   {
+    "id": 516,
+    "name": "Claim Resource"
+   },
+   {
+    "id": 523,
+    "name": "Claim Resource7"
+   },
+   {
+    "id": 526,
+    "name": "Claim Resource8"
+   },
+   {
+    "id": 527,
+    "name": "Claim Resource9"
+   },
+   {
+    "id": 565,
+    "name": "Claim Resource10"
+   },
+   {
+    "id": 590,
+    "name": "Knock"
+   },
+   {
+    "id": 1175,
+    "name": "Blood of zu Heltzer"
+   },
+   {
+    "id": 1190,
+    "name": "Passage to Tahnnakai"
+   },
+   {
+    "id": 1423,
+    "name": "Unlock Cell"
+   },
+   {
+    "id": 1424,
+    "name": "Stop Pump"
+   },
+   {
+    "id": 2378,
+    "name": "Ursan Force"
+   },
+   {
+    "id": 2409,
+    "name": "Extract Inscription"
+   },
+   {
+    "id": 2426,
+    "name": "Decipher Inscriptions"
+   },
+   {
+    "id": 2429,
+    "name": "Asuran Flame Staff"
+   }
+  ]
+ },
+ {
+  "name": "disarm_trap",
+  "kind": "action",
+  "definition": "Disables an activated world trap before it discharges.",
+  "doubt": "May be interact_world_object.",
+  "skills": [
+   {
+    "id": 1418,
+    "name": "Disarm Trap"
+   }
+  ]
+ },
+ {
+  "name": "operate_siege_engine",
+  "kind": "action",
+  "definition": "The user fires a siege engine placed on the map; the shot's effect is not stated.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1717,
+    "name": "Sunspear Siege"
+   }
+  ]
+ },
+ {
+  "name": "reveal_hidden_objects",
+  "kind": "action",
+  "definition": "Reveals hidden world objects in the area and pings remaining ones on the compass.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2212,
+    "name": "Light of Deldrimor"
+   }
+  ]
+ },
+ {
+  "name": "capture_objective",
+  "kind": "action",
+  "definition": "Captures, contests or changes the state of a map objective (capture point, altar, rift) for a team.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1444,
+    "name": "Summon Torment"
+   },
+   {
+    "id": 1866,
+    "name": "Capture Point"
+   },
+   {
+    "id": 1913,
+    "name": "Claim Resource Heroes Ascent"
+   }
+  ]
+ },
+ {
+  "name": "change_objective_progress",
+  "kind": "action",
+  "definition": "Changes a quest, scenario or encounter progress value or gauge rather than a creature.",
+  "doubt": "change_hunger_meter is a quest gauge tied to one NPC (Toma); it may belong with change_power_meter.",
+  "skills": [
+   {
+    "id": 2398,
+    "name": "Consume Flames"
+   },
+   {
+    "id": 2499,
+    "name": "Feeding Frenzy"
+   },
+   {
+    "id": 3087,
+    "name": "Dhuums Rest"
+   }
+  ]
+ },
+ {
+  "name": "change_power_meter",
+  "kind": "action",
+  "definition": "Raises a boss-specific Power meter.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2368,
+    "name": "Murakais Consumption"
+   }
+  ]
+ },
+ {
+  "name": "change_experience_gain",
+  "kind": "action",
+  "definition": "Multiplies the experience the party gains from combat.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 765,
+    "name": "Heros Insight"
+   },
+   {
+    "id": 767,
+    "name": "Berserkers Insight"
+   },
+   {
+    "id": 768,
+    "name": "Slayers Insight"
+   },
+   {
+    "id": 894,
+    "name": "Rampagers Insight"
+   },
+   {
+    "id": 895,
+    "name": "Hunters Insight"
+   }
+  ]
+ },
+ {
+  "name": "change_title_progress",
+  "kind": "action",
+  "definition": "Multiplies points earned toward a title track.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2712,
+    "name": "Party Time"
+   }
+  ]
+ },
+ {
+  "name": "deny_reward",
+  "kind": "action",
+  "definition": "Using the skill withholds a reward the party would otherwise get (no boss Morale Boost).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2755,
+    "name": "Jade Brotherhood Bomb"
+   }
+  ]
+ },
+ {
+  "name": "restrict_account",
+  "kind": "action",
+  "definition": "An account-level, out-of-game sanction: a bar from joining PvP until the effect expires, or a ban.",
+  "doubt": "A timed PvP bar and a ban may be two mechanics.",
+  "skills": [
+   {
+    "id": 2546,
+    "name": "Dishonorable"
+   },
+   {
+    "id": 3198,
+    "name": "Impending Dhuum"
+   }
+  ]
+ },
+ {
+  "name": "remove_permanent_status",
+  "kind": "action",
+  "definition": "Permanently removes a persistent character status (the mark of the unfallen).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3435,
+    "name": "Dhuums Covenant Broken"
+   }
+  ]
+ },
+ {
+  "name": "cosmetic_effect_only",
+  "kind": "action",
+  "definition": "The skill only plays an animation or changes how the bearer looks, with no stated game effect.",
+  "doubt": "visual_effect_only may be the starting term no_effect_stated.",
+  "skills": [
+   {
+    "id": 574,
+    "name": "Quest skill for Coastal Exam"
+   },
+   {
+    "id": 587,
+    "name": "Fake Spell"
+   },
+   {
+    "id": 3350,
+    "name": "Lord Archer Form"
+   },
+   {
+    "id": 3351,
+    "name": "Bodyguard Form"
+   },
+   {
+    "id": 3352,
+    "name": "Guild Thief Form"
+   },
+   {
+    "id": 3369,
+    "name": "Party Mode"
+   }
+  ]
+ },
+ {
+  "name": "client_screen_effect",
+  "kind": "action",
+  "definition": "Causes a visual screen effect on the victim's client (drunk-like).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2501,
+    "name": "Tongue Lash"
+   }
+  ]
+ },
+ {
+  "name": "extend_visual_effect",
+  "kind": "action",
+  "definition": "Lengthens the duration of purely visual effects (fireworks).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3369,
+    "name": "Party Mode"
+   }
+  ]
+ },
+ {
+  "name": "damage_type_is",
+  "kind": "condition",
+  "definition": "The effect applies only to damage of a named type or class (earth, fire, cold, lightning, holy, physical, elemental).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 6,
+    "name": "Mantra of Earth"
+   },
+   {
+    "id": 7,
+    "name": "Mantra of Flame"
+   },
+   {
+    "id": 8,
+    "name": "Mantra of Frost"
+   },
+   {
+    "id": 9,
+    "name": "Mantra of Lightning"
+   },
+   {
+    "id": 72,
+    "name": "Elemental Resistance"
+   },
+   {
+    "id": 73,
+    "name": "Physical Resistance"
+   },
+   {
+    "id": 101,
+    "name": "Barbs"
+   },
+   {
+    "id": 124,
+    "name": "Spinal Shivers"
+   },
+   {
+    "id": 134,
+    "name": "Order of Pain"
+   },
+   {
+    "id": 148,
+    "name": "Order of the Vampire"
+   },
+   {
+    "id": 150,
+    "name": "Mark of Pain"
+   },
+   {
+    "id": 190,
+    "name": "Mark of Rodgort"
+   },
+   {
+    "id": 206,
+    "name": "Armor of Frost"
+   },
+   {
+    "id": 239,
+    "name": "Ward Against Harm"
+   },
+   {
+    "id": 250,
+    "name": "Essence Bond"
+   },
+   {
+    "id": 535,
+    "name": "Jagged Crystal Skin"
+   },
+   {
+    "id": 536,
+    "name": "Crystal Hibernation"
+   },
+   {
+    "id": 554,
+    "name": "Undead sensitivity to Light"
+   },
+   {
+    "id": 2001,
+    "name": "Ward of Weakness"
+   },
+   {
+    "id": 3288,
+    "name": "Rage of the Djinn"
+   }
+  ]
+ },
+ {
+  "name": "damage_source_is",
+  "kind": "condition",
+  "definition": "The effect depends on what source the damage comes from (a siege weapon, a named skill, a spell, a spirit).",
+  "doubt": "damage_source_kind rows at 1474 and 2104 also name a damage type, overlapping damage_type_is.",
+  "skills": [
+   {
+    "id": 1237,
+    "name": "Painful Bond"
+   },
+   {
+    "id": 1452,
+    "name": "From Hell"
+   },
+   {
+    "id": 1474,
+    "name": "Storms Embrace"
+   },
+   {
+    "id": 1623,
+    "name": "Skin of Stone"
+   },
+   {
+    "id": 2104,
+    "name": "Intensity"
+   },
+   {
+    "id": 2151,
+    "name": "Temporal Sheen"
+   },
+   {
+    "id": 2161,
+    "name": "Golem Fire Shield"
+   },
+   {
+    "id": 2525,
+    "name": "Selvetarms Blessing"
+   }
+  ]
+ },
+ {
+  "name": "skill_kind_is",
+  "kind": "condition",
+  "definition": "The skill used, triggering or affected must be of a given type, attribute line, family or profession (spells, signets, Earth Magic, Monk enchantments, non-attack skills).",
+  "doubt": "Readers mixed skill type, attribute line and profession inside single rows (skill_category, skill_property), so they are not split here. attribute_line_of_next_skill also requires the next skill to target an ally.",
+  "skills": [
+   {
+    "id": 13,
+    "name": "Mantra of Recovery"
+   },
+   {
+    "id": 14,
+    "name": "Mantra of Persistence"
+   },
+   {
+    "id": 15,
+    "name": "Mantra of Inscriptions"
+   },
+   {
+    "id": 18,
+    "name": "Mantra of Signets"
+   },
+   {
+    "id": 28,
+    "name": "Backfire"
+   },
+   {
+    "id": 35,
+    "name": "Ignorance"
+   },
+   {
+    "id": 36,
+    "name": "Arcane Conundrum"
+   },
+   {
+    "id": 46,
+    "name": "Guilt"
+   },
+   {
+    "id": 49,
+    "name": "Mind Wrack"
+   },
+   {
+    "id": 51,
+    "name": "Shame"
+   },
+   {
+    "id": 60,
+    "name": "Signet of Illusions beta version"
+   },
+   {
+    "id": 61,
+    "name": "Leech Signet"
+   },
+   {
+    "id": 63,
+    "name": "Keystone Signet"
+   },
+   {
+    "id": 75,
+    "name": "Arcane Echo"
+   },
+   {
+    "id": 164,
+    "name": "Elemental Attunement"
+   },
+   {
+    "id": 169,
+    "name": "Earth Attunement"
+   },
+   {
+    "id": 184,
+    "name": "Fire Attunement"
+   },
+   {
+    "id": 201,
+    "name": "Glyph of Concentration"
+   },
+   {
+    "id": 202,
+    "name": "Glyph of Sacrifice"
+   },
+   {
+    "id": 203,
+    "name": "Glyph of Renewal"
+   },
+   {
+    "id": 208,
+    "name": "Water Attunement"
+   },
+   {
+    "id": 216,
+    "name": "Iron Mist"
+   },
+   {
+    "id": 225,
+    "name": "Air Attunement"
+   },
+   {
+    "id": 236,
+    "name": "Mist Form"
+   },
+   {
+    "id": 256,
+    "name": "Blessed Aura"
+   },
+   {
+    "id": 268,
+    "name": "Unyielding Aura"
+   },
+   {
+    "id": 284,
+    "name": "Divine Boon"
+   },
+   {
+    "id": 310,
+    "name": "Divine Spirit"
+   },
+   {
+    "id": 317,
+    "name": "Battle Rage"
+   },
+   {
+    "id": 376,
+    "name": "Disciplined Stance"
+   },
+   {
+    "id": 449,
+    "name": "Practiced Stance"
+   },
+   {
+    "id": 454,
+    "name": "Tigers Fury"
+   },
+   {
+    "id": 469,
+    "name": "Primal Echoes"
+   },
+   {
+    "id": 471,
+    "name": "Frozen Soil"
+   },
+   {
+    "id": 476,
+    "name": "Natures Renewal"
+   },
+   {
+    "id": 572,
+    "name": "Deadly Paradox"
+   },
+   {
+    "id": 847,
+    "name": "Boon Signet"
+   },
+   {
+    "id": 987,
+    "name": "Way of the Empty Palm"
+   },
+   {
+    "id": 1007,
+    "name": "Yellow Snow"
+   },
+   {
+    "id": 1008,
+    "name": "Hidden Rock"
+   },
+   {
+    "id": 1197,
+    "name": "Needling Shot"
+   },
+   {
+    "id": 1209,
+    "name": "Bestial Fury"
+   },
+   {
+    "id": 1212,
+    "name": "Equinox"
+   },
+   {
+    "id": 1217,
+    "name": "Ritual Lord"
+   },
+   {
+    "id": 1218,
+    "name": "Cruel Was Daoshen"
+   },
+   {
+    "id": 1220,
+    "name": "Attuned Was Songkai"
+   },
+   {
+    "id": 1223,
+    "name": "Anguished Was Lingwah"
+   },
+   {
+    "id": 1346,
+    "name": "Signet of Illusions"
+   },
+   {
+    "id": 1358,
+    "name": "Ulcerous Lungs"
+   },
+   {
+    "id": 1364,
+    "name": "Signet of Suffering"
+   },
+   {
+    "id": 1368,
+    "name": "Chilling Winds"
+   },
+   {
+    "id": 1378,
+    "name": "Master of Magic"
+   },
+   {
+    "id": 1393,
+    "name": "Healers Boon"
+   },
+   {
+    "id": 1394,
+    "name": "Healers Covenant"
+   },
+   {
+    "id": 1407,
+    "name": "Lions Comfort"
+   },
+   {
+    "id": 1408,
+    "name": "Rage of the Ntouka"
+   },
+   {
+    "id": 1475,
+    "name": "Trappers Speed"
+   },
+   {
+    "id": 1605,
+    "name": "Wild Throw"
+   },
+   {
+    "id": 1638,
+    "name": "Deadly Haste"
+   },
+   {
+    "id": 1639,
+    "name": "Assassins Remedy"
+   },
+   {
+    "id": 1640,
+    "name": "Foxs Promise"
+   },
+   {
+    "id": 1642,
+    "name": "Hidden Caltrops"
+   },
+   {
+    "id": 1644,
+    "name": "Wastrels Collapse"
+   },
+   {
+    "id": 1650,
+    "name": "Shadow Walk"
+   },
+   {
+    "id": 1655,
+    "name": "Price of Pride"
+   },
+   {
+    "id": 1657,
+    "name": "Signet of Clumsiness"
+   },
+   {
+    "id": 2005,
+    "name": "Smiters Boon"
+   },
+   {
+    "id": 2137,
+    "name": "Confusing Images"
+   },
+   {
+    "id": 2138,
+    "name": "Hexers Vigor"
+   },
+   {
+    "id": 2145,
+    "name": "Expert Focus"
+   },
+   {
+    "id": 2149,
+    "name": "Weapon of Renewal"
+   },
+   {
+    "id": 2200,
+    "name": "Signet of Mystic Speed"
+   },
+   {
+    "id": 2350,
+    "name": "Summoning Lord"
+   },
+   {
+    "id": 2383,
+    "name": "Volfen Agility"
+   },
+   {
+    "id": 2895,
+    "name": "Smiters Boon PvP"
+   },
+   {
+    "id": 3231,
+    "name": "Barbed Signet PvP"
+   },
+   {
+    "id": 3430,
+    "name": "Vow of Revolution"
+   },
+   {
+    "id": 3461,
+    "name": "Soul Twisting (PvP)"
+   },
+   {
+    "id": 3464,
+    "name": "Flail (PvP)"
+   }
+  ]
+ },
+ {
+  "name": "spell_cost_below",
+  "kind": "condition",
+  "definition": "Applies only to spells whose Energy cost is below a threshold.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2255,
+    "name": "Polymock Mind Wreck"
+   }
+  ]
+ },
+ {
+  "name": "healing_source_kind",
+  "kind": "condition",
+  "definition": "Only some healing sources are affected, here skills with the word heal in the description.",
+  "doubt": "May be skill_kind_is; kept apart because the filter is on the description text.",
+  "skills": [
+   {
+    "id": 129,
+    "name": "Defile Flesh"
+   }
+  ]
+ },
+ {
+  "name": "effect_profession_is",
+  "kind": "condition",
+  "definition": "The effect counted, removed or excluded must belong to a given profession (a Monk or Dervish enchantment).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 141,
+    "name": "Rend Enchantments"
+   },
+   {
+    "id": 148,
+    "name": "Order of the Vampire"
+   },
+   {
+    "id": 2098,
+    "name": "Aura of Holy Might kurzick"
+   }
+  ]
+ },
+ {
+  "name": "skill_target_kind",
+  "kind": "condition",
+  "definition": "The triggering or used skill must be aimed at a given kind of target (a foe, an ally of the hexed creature, the effect's recipient, the hex's caster, an ally other than its caster).",
+  "doubt": "skill_targets_other_ally (2095 Selfless Spirit kurzick) may instead be a restriction on the skill's own target, i.e. target_is_other_ally.",
+  "skills": [
+   {
+    "id": 46,
+    "name": "Guilt"
+   },
+   {
+    "id": 51,
+    "name": "Shame"
+   },
+   {
+    "id": 63,
+    "name": "Keystone Signet"
+   },
+   {
+    "id": 127,
+    "name": "Mark of Subversion"
+   },
+   {
+    "id": 130,
+    "name": "Demonic Flesh"
+   },
+   {
+    "id": 979,
+    "name": "Mistrust"
+   },
+   {
+    "id": 1594,
+    "name": "Help Me"
+   },
+   {
+    "id": 2095,
+    "name": "Selfless Spirit kurzick"
+   },
+   {
+    "id": 2105,
+    "name": "Seed of Life"
+   },
+   {
+    "id": 2287,
+    "name": "Polymock Guilt"
+   }
+  ]
+ },
+ {
+  "name": "target_is_other_ally",
+  "kind": "condition",
+  "definition": "The skill's own target must be an ally other than the caster (it cannot self-target).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 119,
+    "name": "Blood is Power"
+   },
+   {
+    "id": 157,
+    "name": "Blood Ritual"
+   }
+  ]
+ },
+ {
+  "name": "target_is_self_or_foe",
+  "kind": "condition",
+  "definition": "The skill does a different thing depending on whether it targets a foe or the user.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 4,
+    "name": "BAMPH"
+   }
+  ]
+ },
+ {
+  "name": "per_equipped_skill",
+  "kind": "condition",
+  "definition": "The size scales with how many skills of a kind are equipped on a skill bar (the user's, or in one row the target's).",
+  "doubt": "count_target_skillbar_skills counts the target's bar, not the user's.",
+  "skills": [
+   {
+    "id": 18,
+    "name": "Mantra of Signets"
+   },
+   {
+    "id": 33,
+    "name": "Illusionary Weaponry"
+   },
+   {
+    "id": 345,
+    "name": "Defensive Stance"
+   },
+   {
+    "id": 1269,
+    "name": "Signet of Rage"
+   },
+   {
+    "id": 1992,
+    "name": "Signet of Distraction"
+   },
+   {
+    "id": 2195,
+    "name": "Symbolic Strike"
+   },
+   {
+    "id": 3179,
+    "name": "Mantra of Signets PvP"
+   }
+  ]
+ },
+ {
+  "name": "per_recharging_skill",
+  "kind": "condition",
+  "definition": "The amount scales with the number of skills of a kind (the caster's or the target's) that are currently recharging or disabled.",
+  "doubt": "per_own_skill (991 Deny Hexes) also counts disabled skills.",
+  "skills": [
+   {
+    "id": 990,
+    "name": "Expunge Enchantments"
+   },
+   {
+    "id": 991,
+    "name": "Deny Hexes"
+   },
+   {
+    "id": 1020,
+    "name": "Blades of Steel"
+   },
+   {
+    "id": 1264,
+    "name": "Doom"
+   },
+   {
+    "id": 1707,
+    "name": "Words of Madness Qwytzylkak"
+   },
+   {
+    "id": 2295,
+    "name": "Polymock Signet of Revenge"
+   },
+   {
+    "id": 3051,
+    "name": "Enraged Lunge PvP"
+   }
+  ]
+ },
+ {
+  "name": "scales_with_own_result",
+  "kind": "condition",
+  "definition": "An amount is multiplied by what this skill's own earlier action achieved: Energy the target lost or regained, skills recharged, corpses exploited, enchantments removed, spirits destroyed.",
+  "doubt": "per_spirit is placed here for its row at 980 Feast of Souls (per spirit destroyed) and also in per_spirit_in_range for its rows at 1234 and 2689 (spirits within earshot). The counted quantity differs by row (an amount of Energy versus a count of things).",
+  "skills": [
+   {
+    "id": 42,
+    "name": "Energy Burn"
+   },
+   {
+    "id": 49,
+    "name": "Mind Wrack"
+   },
+   {
+    "id": 79,
+    "name": "Energy Drain"
+   },
+   {
+    "id": 80,
+    "name": "Energy Tap"
+   },
+   {
+    "id": 114,
+    "name": "Aura of the Lich"
+   },
+   {
+    "id": 389,
+    "name": "Flourish"
+   },
+   {
+    "id": 863,
+    "name": "Order of Apostasy"
+   },
+   {
+    "id": 980,
+    "name": "Feast of Souls"
+   },
+   {
+    "id": 1234,
+    "name": "Mend Body and Soul"
+   },
+   {
+    "id": 2055,
+    "name": "Aneurysm"
+   },
+   {
+    "id": 2689,
+    "name": "Mend Body and Soul Togo"
+   }
+  ]
+ },
+ {
+  "name": "per_spirit_in_range",
+  "kind": "condition",
+  "definition": "The effect repeats or scales once for each spirit within earshot of the caster.",
+  "doubt": "per_spirit also appears in scales_with_own_result, where its other row counts spirits destroyed.",
+  "skills": [
+   {
+    "id": 980,
+    "name": "Feast of Souls"
+   },
+   {
+    "id": 1234,
+    "name": "Mend Body and Soul"
+   },
+   {
+    "id": 2689,
+    "name": "Mend Body and Soul Togo"
+   }
+  ]
+ },
+ {
+  "name": "target_has_skill",
+  "kind": "condition",
+  "definition": "The target's skill bar must hold a skill of a given kind (a spell, an elite skill, a non-form elite skill).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 65,
+    "name": "Arcane Mimicry"
+   },
+   {
+    "id": 81,
+    "name": "Arcane Thievery"
+   },
+   {
+    "id": 1339,
+    "name": "Symbols of Inspiration"
+   }
+  ]
+ },
+ {
+  "name": "skill_is_copyable",
+  "kind": "condition",
+  "definition": "A removed effect is copied to the skill bar only if its skill is not monster-only.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 21,
+    "name": "Inspired Enchantment"
+   },
+   {
+    "id": 22,
+    "name": "Inspired Hex"
+   }
+  ]
+ },
+ {
+  "name": "skill_not_known",
+  "kind": "condition",
+  "definition": "The chosen skill must not be known already and its campaign must be linked to the account.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3,
+    "name": "Signet of Capture"
+   }
+  ]
+ },
+ {
+  "name": "condition_is_new",
+  "kind": "condition",
+  "definition": "Only a newly gained condition counts; reapplying one already present does not.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 19,
+    "name": "Fragility"
+   }
+  ]
+ },
+ {
+  "name": "removal_succeeded",
+  "kind": "condition",
+  "definition": "A later action of the skill happens, or scales, only if an earlier action of the same skill (usually its removal) actually took effect.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 143,
+    "name": "Strip Enchantment"
+   },
+   {
+    "id": 302,
+    "name": "Smite Hex"
+   },
+   {
+    "id": 303,
+    "name": "Convert Hexes"
+   },
+   {
+    "id": 1482,
+    "name": "Reclaim Essence"
+   },
+   {
+    "id": 1485,
+    "name": "Eremites Attack"
+   },
+   {
+    "id": 1486,
+    "name": "Reap Impurities"
+   },
+   {
+    "id": 1487,
+    "name": "Twin Moon Sweep"
+   },
+   {
+    "id": 1489,
+    "name": "Irresistible Sweep"
+   },
+   {
+    "id": 1490,
+    "name": "Pious Assault"
+   },
+   {
+    "id": 1529,
+    "name": "Pious Restoration"
+   },
+   {
+    "id": 1530,
+    "name": "Signet of Pious Light"
+   },
+   {
+    "id": 1533,
+    "name": "Winds of Disenchantment"
+   },
+   {
+    "id": 1534,
+    "name": "Rending Touch"
+   },
+   {
+    "id": 1536,
+    "name": "Wounding Strike"
+   },
+   {
+    "id": 1537,
+    "name": "Wearying Strike"
+   },
+   {
+    "id": 1543,
+    "name": "Pious Haste"
+   },
+   {
+    "id": 1599,
+    "name": "Its Just a Flesh Wound"
+   }
+  ]
+ },
+ {
+  "name": "projectile_hits",
+  "kind": "condition",
+  "definition": "A launched projectile (spell or attack) must actually hit its target, as it can miss, for the effect to apply.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 171,
+    "name": "Stoning"
+   },
+   {
+    "id": 172,
+    "name": "Stone Daggers"
+   },
+   {
+    "id": 194,
+    "name": "Flare"
+   },
+   {
+    "id": 213,
+    "name": "Shard Storm"
+   },
+   {
+    "id": 214,
+    "name": "Ice Spear"
+   },
+   {
+    "id": 230,
+    "name": "Lightning Javelin"
+   },
+   {
+    "id": 237,
+    "name": "Water Trident"
+   },
+   {
+    "id": 2273,
+    "name": "Polymock Frozen Trident"
+   },
+   {
+    "id": 2277,
+    "name": "Polymock Stone Daggers"
+   },
+   {
+    "id": 2282,
+    "name": "Polymock Fireball"
+   },
+   {
+    "id": 2297,
+    "name": "Polymock Stoning"
+   },
+   {
+    "id": 2299,
+    "name": "Polymock Shock Arrow"
+   },
+   {
+    "id": 2301,
+    "name": "Polymock Piercing Light Spear"
+   },
+   {
+    "id": 3299,
+    "name": "Phased Plasma Burst"
+   },
+   {
+    "id": 3300,
+    "name": "Plasma Shot"
+   },
+   {
+    "id": 3302,
+    "name": "Sky Net"
+   }
+  ]
+ },
+ {
+  "name": "limited_target_count",
+  "kind": "condition",
+  "definition": "The skill strikes at most a fixed number of additional foes.",
+  "doubt": "Reads as a cap on chain_to_targets rather than a condition; kept as the reader filed it.",
+  "skills": [
+   {
+    "id": 223,
+    "name": "Chain Lightning"
+   },
+   {
+    "id": 237,
+    "name": "Water Trident"
+   }
+  ]
+ },
+ {
+  "name": "attack_kind",
+  "kind": "condition",
+  "definition": "The kind of attack concerned (melee, projectile, weapon projectile versus projectile spell, attack skill versus plain attack) decides whether the effect applies.",
+  "doubt": "incoming_is_projectile (233 Swirling Aura) does not say whether projectile spells count.",
+  "skills": [
+   {
+    "id": 233,
+    "name": "Swirling Aura"
+   },
+   {
+    "id": 362,
+    "name": "Warriors Cunning"
+   },
+   {
+    "id": 363,
+    "name": "Shield Bash"
+   },
+   {
+    "id": 366,
+    "name": "Fear Me"
+   },
+   {
+    "id": 367,
+    "name": "Shields Up"
+   },
+   {
+    "id": 372,
+    "name": "Gladiators Defense"
+   },
+   {
+    "id": 373,
+    "name": "Deflect Arrows"
+   },
+   {
+    "id": 374,
+    "name": "Warriors Endurance"
+   },
+   {
+    "id": 375,
+    "name": "Dwarven Battle Stance"
+   },
+   {
+    "id": 377,
+    "name": "Wary Stance"
+   },
+   {
+    "id": 379,
+    "name": "Bulls Charge"
+   },
+   {
+    "id": 380,
+    "name": "Bonettis Defense"
+   },
+   {
+    "id": 387,
+    "name": "Riposte"
+   },
+   {
+    "id": 388,
+    "name": "Deadly Riposte"
+   },
+   {
+    "id": 1196,
+    "name": "Zojuns Haste"
+   },
+   {
+    "id": 1414,
+    "name": "Enraging Charge"
+   },
+   {
+    "id": 1997,
+    "name": "Withering Aura"
+   },
+   {
+    "id": 2208,
+    "name": "Burning Shield"
+   }
+  ]
+ },
+ {
+  "name": "not_critical_hit",
+  "kind": "condition",
+  "definition": "Applies only to hits that are not critical hits.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1172,
+    "name": "Turtle Shell"
+   }
+  ]
+ },
+ {
+  "name": "attacker_has_effect",
+  "kind": "condition",
+  "definition": "The effect applies only against damage or an attack from a creature that is itself under a given hex or enchantment.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 236,
+    "name": "Mist Form"
+   },
+   {
+    "id": 1683,
+    "name": "Pensive Guardian"
+   }
+  ]
+ },
+ {
+  "name": "source_is_foe",
+  "kind": "condition",
+  "definition": "The triggering event must come from a foe.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1395,
+    "name": "Balthazars Pendulum"
+   }
+  ]
+ },
+ {
+  "name": "damage_would_be_fatal",
+  "kind": "condition",
+  "definition": "The incoming damage, degeneration, Health loss or sacrifice would kill the creature, checked before reduction.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 246,
+    "name": "Divine Intervention"
+   },
+   {
+    "id": 1390,
+    "name": "Judges Intervention"
+   },
+   {
+    "id": 1587,
+    "name": "Angelic Bond"
+   },
+   {
+    "id": 3298,
+    "name": "Ill Be Back"
+   },
+   {
+    "id": 3380,
+    "name": "Ill Be Back1"
+   }
+  ]
+ },
+ {
+  "name": "damage_packet_above",
+  "kind": "condition",
+  "definition": "A single incoming damage instance exceeds a threshold, checked before other reductions.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1114,
+    "name": "Spirit Bond"
+   },
+   {
+    "id": 2892,
+    "name": "Spirit Bond PvP"
+   }
+  ]
+ },
+ {
+  "name": "damage_per_second_above",
+  "kind": "condition",
+  "definition": "Damage taken within one second exceeds a threshold; Health sacrifice does not count.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1586,
+    "name": "Angelic Protection"
+   }
+  ]
+ },
+ {
+  "name": "per_damage_taken",
+  "kind": "condition",
+  "definition": "Scales with damage taken within a recent time window (per 100 damage in the last 4 seconds).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1453,
+    "name": "Pains Embrace"
+   }
+  ]
+ },
+ {
+  "name": "hit_count_so_far",
+  "kind": "condition",
+  "definition": "The magnitude grows with the number of hits already received under the effect.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1399,
+    "name": "Shield of Absorption"
+   }
+  ]
+ },
+ {
+  "name": "interrupted_action_kind",
+  "kind": "condition",
+  "definition": "A further effect depends on the kind of action that was interrupted (a skill, a spell, any action).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 340,
+    "name": "Disrupting Chop"
+   },
+   {
+    "id": 390,
+    "name": "Savage Slash"
+   },
+   {
+    "id": 399,
+    "name": "Distracting Shot"
+   },
+   {
+    "id": 1726,
+    "name": "Magebane Shot"
+   }
+  ]
+ },
+ {
+  "name": "minion_has_master",
+  "kind": "condition",
+  "definition": "Branches on whether a minion currently has a controller; masterless minions are treated differently.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 87,
+    "name": "Veratas Gaze"
+   },
+   {
+    "id": 1351,
+    "name": "Animate Shambling Horror"
+   }
+  ]
+ },
+ {
+  "name": "count_controlled_creatures",
+  "kind": "condition",
+  "definition": "The number of creatures (minions, spirits, a named kind of bit) the caster controls gates or scales the effect.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 90,
+    "name": "Veratas Sacrifice"
+   },
+   {
+    "id": 1238,
+    "name": "Signet of Creation"
+   },
+   {
+    "id": 2916,
+    "name": "NOX Phantom"
+   },
+   {
+    "id": 2917,
+    "name": "NOX Thunder"
+   },
+   {
+    "id": 2920,
+    "name": "NOX Fire"
+   }
+  ]
+ },
+ {
+  "name": "own_minion_available",
+  "kind": "condition",
+  "definition": "A minion under the caster's own control exists (the nearest is used); other allies' minions do not count.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 138,
+    "name": "Dark Bond"
+   },
+   {
+    "id": 139,
+    "name": "Infuse Condition"
+   }
+  ]
+ },
+ {
+  "name": "summon_limit",
+  "kind": "condition",
+  "definition": "Only one creature of a named group can be active at a time.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2224,
+    "name": "Summon Mursaat"
+   },
+   {
+    "id": 2225,
+    "name": "Summon Ruby Djinn"
+   },
+   {
+    "id": 2226,
+    "name": "Summon Ice Imp"
+   },
+   {
+    "id": 2227,
+    "name": "Summon Naga Shaman"
+   }
+  ]
+ },
+ {
+  "name": "pet_alive",
+  "kind": "condition",
+  "definition": "Whether the user has a living animal companion (or, negated, whether it is dead or absent).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 411,
+    "name": "Charm Animal"
+   },
+   {
+    "id": 412,
+    "name": "Call of Protection"
+   },
+   {
+    "id": 1195,
+    "name": "Heal as One"
+   },
+   {
+    "id": 1721,
+    "name": "Rampage as One"
+   },
+   {
+    "id": 2108,
+    "name": "Never Rampage Alone"
+   },
+   {
+    "id": 3144,
+    "name": "Heal as One PvP"
+   }
+  ]
+ },
+ {
+  "name": "target_has_dead_pet",
+  "kind": "condition",
+  "definition": "The target foe's pet is dead.",
+  "doubt": "Same check as pet_alive applied to the target's pet; kept apart because the owner differs.",
+  "skills": [
+   {
+    "id": 1363,
+    "name": "Signet of Sorrow"
+   }
+  ]
+ },
+ {
+  "name": "in_area",
+  "kind": "condition",
+  "definition": "The effect applies, or the skill can be used, only inside a named map area, zone or territory.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 580,
+    "name": "Domain of Energy Draining"
+   },
+   {
+    "id": 581,
+    "name": "Domain of Elements"
+   },
+   {
+    "id": 582,
+    "name": "Domain of Health Draining"
+   },
+   {
+    "id": 583,
+    "name": "Domain of Slow"
+   },
+   {
+    "id": 875,
+    "name": "Chains of Enslavement"
+   },
+   {
+    "id": 2372,
+    "name": "Edification"
+   },
+   {
+    "id": 2373,
+    "name": "Heart of the Norn"
+   },
+   {
+    "id": 2537,
+    "name": "Courageous Was Saidra"
+   }
+  ]
+ },
+ {
+  "name": "in_outpost",
+  "kind": "condition",
+  "definition": "Whether the bearer is in an outpost; there the effect persists but its degeneration is not suffered.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1149,
+    "name": "The Chalice of Corruption"
+   }
+  ]
+ },
+ {
+  "name": "standing_on_terrain",
+  "kind": "condition",
+  "definition": "The target stands on a given terrain type (lava).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2364,
+    "name": "Lava Blast"
+   }
+  ]
+ },
+ {
+  "name": "garrison_in_range",
+  "kind": "condition",
+  "definition": "Requires nearby garrison structures that supply the siege fire.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1855,
+    "name": "Kournan Siege"
+   }
+  ]
+ },
+ {
+  "name": "hard_mode",
+  "kind": "condition",
+  "definition": "The outcome depends on whether the zone is in Normal or Hard mode.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1915,
+    "name": "Hard Mode NPC Buff"
+   },
+   {
+    "id": 2484,
+    "name": "Metamorphosis"
+   }
+  ]
+ },
+ {
+  "name": "caster_is_drunk",
+  "kind": "condition",
+  "definition": "The user is drunk (alcohol level above 0) when activating the skill.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2218,
+    "name": "Drunken Master"
+   },
+   {
+    "id": 2360,
+    "name": "Feel No Pain"
+   },
+   {
+    "id": 2423,
+    "name": "Dwarven Stability"
+   }
+  ]
+ },
+ {
+  "name": "title_displayed",
+  "kind": "condition",
+  "definition": "Applies while the character displays a given title; also to their heroes.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2372,
+    "name": "Edification"
+   },
+   {
+    "id": 2373,
+    "name": "Heart of the Norn"
+   },
+   {
+    "id": 2424,
+    "name": "Stout Hearted"
+   },
+   {
+    "id": 2427,
+    "name": "Rebel Yell"
+   }
+  ]
+ },
+ {
+  "name": "title_rank",
+  "kind": "condition",
+  "definition": "The outcome depends on the bearer's rank in a title.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3369,
+    "name": "Party Mode"
+   }
+  ]
+ },
+ {
+  "name": "creature_is_boss",
+  "kind": "condition",
+  "definition": "The creature concerned (the caster, or the creature affected) is a boss, which changes the effect's size or timing.",
+  "doubt": "creature_is_boss may be the starting target_creature_kind; boss_caster is about the caster, not the target.",
+  "skills": [
+   {
+    "id": 971,
+    "name": "Argos Cry"
+   },
+   {
+    "id": 1176,
+    "name": "Afflicted Soul Explosion"
+   }
+  ]
+ },
+ {
+  "name": "target_is_named_npc",
+  "kind": "condition",
+  "definition": "The target is one specific named character.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2762,
+    "name": "Sugar Infusion"
+   },
+   {
+    "id": 3381,
+    "name": "Annihilator Strike"
+   }
+  ]
+ },
+ {
+  "name": "named_ally_alive",
+  "kind": "condition",
+  "definition": "The effect holds only while a specific named allied creature is alive.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2924,
+    "name": "Oath of Protection"
+   }
+  ]
+ },
+ {
+  "name": "target_alive_state",
+  "kind": "condition",
+  "definition": "The effect happens only if the chosen target is alive, or only if it is dead.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 925,
+    "name": "Recall"
+   },
+   {
+    "id": 1195,
+    "name": "Heal as One"
+   },
+   {
+    "id": 1222,
+    "name": "Lively Was Naomei"
+   }
+  ]
+ },
+ {
+  "name": "ally_is_dead",
+  "kind": "condition",
+  "definition": "True if any party member is dead.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 940,
+    "name": "Cry of Lament"
+   }
+  ]
+ },
+ {
+  "name": "caster_is_casting",
+  "kind": "condition",
+  "definition": "True only while the caster is casting a spell (or a given kind of skill).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 957,
+    "name": "Spell Shield"
+   },
+   {
+    "id": 3003,
+    "name": "Armor of Unfeeling PvP"
+   }
+  ]
+ },
+ {
+  "name": "activating_this_skill",
+  "kind": "condition",
+  "definition": "Applies only while the skill itself is being activated.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1470,
+    "name": "Barbed Arrows"
+   }
+  ]
+ },
+ {
+  "name": "caster_is_attacking",
+  "kind": "condition",
+  "definition": "The caster itself must be attacking for the effect to apply.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1764,
+    "name": "Attackers Insight"
+   }
+  ]
+ },
+ {
+  "name": "caster_is_moving",
+  "kind": "condition",
+  "definition": "The skill's owner itself is moving.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1370,
+    "name": "Storm Djinns Haste"
+   },
+   {
+    "id": 2090,
+    "name": "Ground Cover"
+   }
+  ]
+ },
+ {
+  "name": "target_is_using_skill",
+  "kind": "condition",
+  "definition": "The target is (or is not) activating any skill, not only a spell, at that moment.",
+  "doubt": "Kept apart from the starting target_is_casting because the rows say any skill, not only a spell.",
+  "skills": [
+   {
+    "id": 898,
+    "name": "Overload"
+   },
+   {
+    "id": 2925,
+    "name": "Sloth Hunters Shot PvP"
+   }
+  ]
+ },
+ {
+  "name": "target_moving_faster_than_normal",
+  "kind": "condition",
+  "definition": "The struck foe's movement speed is above normal, not merely moving.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 844,
+    "name": "Churning Earth"
+   }
+  ]
+ },
+ {
+  "name": "effect_ended_early",
+  "kind": "condition",
+  "definition": "The effect ended before its full duration (it was removed), not on natural expiry.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1343,
+    "name": "Ether Phantom"
+   },
+   {
+    "id": 1392,
+    "name": "Watchful Healing"
+   },
+   {
+    "id": 1541,
+    "name": "Enchanted Haste"
+   }
+  ]
+ },
+ {
+  "name": "effect_ran_full_duration",
+  "kind": "condition",
+  "definition": "The effect expired naturally after its full duration and was not removed early.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1311,
+    "name": "Nightmare Refuge"
+   },
+   {
+    "id": 2061,
+    "name": "Patient Spirit"
+   },
+   {
+    "id": 2329,
+    "name": "Crystal Snare"
+   }
+  ]
+ },
+ {
+  "name": "multiple_foes_hit",
+  "kind": "condition",
+  "definition": "The attack hit more than one foe.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2015,
+    "name": "Farmers Scythe"
+   },
+   {
+    "id": 3437,
+    "name": "Farmer's Scythe (PvP)"
+   }
+  ]
+ },
+ {
+  "name": "target_distance_requirement",
+  "kind": "condition",
+  "definition": "The target must be within a stated short range (touch range) or beyond a minimum range for the skill to be used.",
+  "doubt": "A maximum and a minimum range may be two mechanics; touch_range may be the starting position_relative.",
+  "skills": [
+   {
+    "id": 1864,
+    "name": "Burning Breath"
+   },
+   {
+    "id": 2011,
+    "name": "Grapple"
+   }
+  ]
+ },
+ {
+  "name": "target_isolated_from_allies",
+  "kind": "condition",
+  "definition": "The target foe must not be near any of its own allies.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1412,
+    "name": "Youre All Alone"
+   }
+  ]
+ },
+ {
+  "name": "same_party_as_target",
+  "kind": "condition",
+  "definition": "Affects creatures in the same party as the target, including a minion master's minions.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1349,
+    "name": "Mirror of Disenchantment"
+   }
+  ]
+ },
+ {
+  "name": "target_profession",
+  "kind": "condition",
+  "definition": "The effect depends on the target's primary or secondary profession.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1270,
+    "name": "Fingers of Chaos"
+   },
+   {
+    "id": 1271,
+    "name": "Echoing Banishment"
+   }
+  ]
+ },
+ {
+  "name": "party_player_count",
+  "kind": "condition",
+  "definition": "Depends on how many human players are in the party.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1271,
+    "name": "Echoing Banishment"
+   }
+  ]
+ },
+ {
+  "name": "required_action_not_done",
+  "kind": "condition",
+  "definition": "A penalty applies unless the hexed foe performs a demanded action before the hex expires.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1272,
+    "name": "Suicidal Impulse"
+   }
+  ]
+ },
+ {
+  "name": "action_target_health_lower",
+  "kind": "condition",
+  "definition": "The creature the hexed foe attacks or casts on has less Health than the hexed foe.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1066,
+    "name": "Spoil Victor"
+   }
+  ]
+ },
+ {
+  "name": "infused_armor_count",
+  "kind": "condition",
+  "definition": "The effect's size depends on how many armor pieces the target has infused.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 546,
+    "name": "Spectral Agony1"
+   }
+  ]
+ },
+ {
+  "name": "special_meter_full",
+  "kind": "condition",
+  "definition": "Usable only after a separate meter (a Power meter, a Rage Bar filled by kills) has been filled.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2371,
+    "name": "Murakais Storm of Souls"
+   },
+   {
+    "id": 2655,
+    "name": "Dragon Empire Rage"
+   }
+  ]
+ },
+ {
+  "name": "brawling_knocked_out",
+  "kind": "condition",
+  "definition": "Usable only while in the Brawling knocked out state.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2343,
+    "name": "STAND UP"
+   }
+  ]
+ },
+ {
+  "name": "earned_experience",
+  "kind": "condition",
+  "definition": "The kill must give the user at least 1 XP for the trigger to fire.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2416,
+    "name": "Air of Superiority"
+   }
+  ]
+ },
+ {
+  "name": "kill_by_direct_damage",
+  "kind": "condition",
+  "definition": "The effect fires only when the kill was made through direct damage.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3282,
+    "name": "Victorious Renewal"
+   },
+   {
+    "id": 3283,
+    "name": "A Dying Curse"
+   }
+  ]
+ },
+ {
+  "name": "morale_threshold",
+  "kind": "condition",
+  "definition": "The outcome depends on the target's Death Penalty (morale) reaching a stated level.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3083,
+    "name": "Touch of Dhuum"
+   }
+  ]
+ },
+ {
+  "name": "account_dishonor_points",
+  "kind": "condition",
+  "definition": "The account has accumulated 10 or more dishonor points; the duration is one minute per point.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2546,
+    "name": "Dishonorable"
+   }
+  ]
+ },
+ {
+  "name": "npc_outnumber_attackers",
+  "kind": "condition",
+  "definition": "Usable only when defending NPCs outnumber the attackers.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3205,
+    "name": "Entourage"
+   }
+  ]
+ },
+ {
+  "name": "on_bundle_dropped",
+  "kind": "trigger",
+  "definition": "Fires when a held bundle item is dropped, not when used from the skill bar.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 508,
+    "name": "Dwarven Powder Keg"
+   },
+   {
+    "id": 509,
+    "name": "Seed of Resurrection"
+   },
+   {
+    "id": 772,
+    "name": "Generous Was Tsungrai"
+   },
+   {
+    "id": 773,
+    "name": "Mighty Was Vorizun"
+   },
+   {
+    "id": 788,
+    "name": "Blind Was Mingson"
+   },
+   {
+    "id": 789,
+    "name": "Grasping Was Kuurong"
+   },
+   {
+    "id": 966,
+    "name": "Spear of Archemorus Level 1"
+   },
+   {
+    "id": 967,
+    "name": "Spear of Archemorus Level 2"
+   },
+   {
+    "id": 968,
+    "name": "Spear of Archemorus Level 3"
+   },
+   {
+    "id": 969,
+    "name": "Spear of Archemorus Level 4"
+   },
+   {
+    "id": 970,
+    "name": "Spear of Archemorus Level 5"
+   },
+   {
+    "id": 1106,
+    "name": "Shield of Saint Viktor"
+   },
+   {
+    "id": 1218,
+    "name": "Cruel Was Daoshen"
+   },
+   {
+    "id": 1219,
+    "name": "Protective Was Kaolai"
+   },
+   {
+    "id": 1221,
+    "name": "Resilient Was Xiko"
+   },
+   {
+    "id": 1222,
+    "name": "Lively Was Naomei"
+   },
+   {
+    "id": 1223,
+    "name": "Anguished Was Lingwah"
+   },
+   {
+    "id": 1305,
+    "name": "Shielding Urn skill"
+   },
+   {
+    "id": 1389,
+    "name": "Light of Seborhin"
+   },
+   {
+    "id": 1422,
+    "name": "Create Light of Seborhin"
+   },
+   {
+    "id": 1607,
+    "name": "Aura of the Staff of the Mists"
+   },
+   {
+    "id": 1732,
+    "name": "Destructive Was Glaive"
+   },
+   {
+    "id": 2152,
+    "name": "Flux Overload"
+   },
+   {
+    "id": 2240,
+    "name": "Gelatinous Material Explosion"
+   },
+   {
+    "id": 2419,
+    "name": "Healing Salve"
+   },
+   {
+    "id": 2536,
+    "name": "Invigorating Mist"
+   },
+   {
+    "id": 2537,
+    "name": "Courageous Was Saidra"
+   },
+   {
+    "id": 2665,
+    "name": "Barbed Bomb"
+   },
+   {
+    "id": 2667,
+    "name": "Balm Bomb"
+   },
+   {
+    "id": 2668,
+    "name": "Explosives"
+   },
+   {
+    "id": 2669,
+    "name": "Rations"
+   },
+   {
+    "id": 2673,
+    "name": "Stun Bomb"
+   },
+   {
+    "id": 3404,
+    "name": "Gift of Battle"
+   }
+  ]
+ },
+ {
+  "name": "after_delay",
+  "kind": "trigger",
+  "definition": "An action happens once, a fixed time after its starting event (activation, a drop, an object's creation), not at once.",
+  "doubt": "time_elapsed_deadline (2343 STAND UP) is a timer at which an outcome is decided; time_delay says the action proceeds even if the user dies first; time_after_drop also requires that the drop forms no bridge.",
+  "skills": [
+   {
+    "id": 105,
+    "name": "Deathly Swarm"
+   },
+   {
+    "id": 507,
+    "name": "Entanglement"
+   },
+   {
+    "id": 910,
+    "name": "Spirit Rift"
+   },
+   {
+    "id": 967,
+    "name": "Spear of Archemorus Level 2"
+   },
+   {
+    "id": 968,
+    "name": "Spear of Archemorus Level 3"
+   },
+   {
+    "id": 969,
+    "name": "Spear of Archemorus Level 4"
+   },
+   {
+    "id": 970,
+    "name": "Spear of Archemorus Level 5"
+   },
+   {
+    "id": 1075,
+    "name": "Vampiric Swarm"
+   },
+   {
+    "id": 1222,
+    "name": "Lively Was Naomei"
+   },
+   {
+    "id": 2117,
+    "name": "Firebomb Explosion"
+   },
+   {
+    "id": 2118,
+    "name": "Firebomb"
+   },
+   {
+    "id": 2289,
+    "name": "Polymock Spirit Rift"
+   },
+   {
+    "id": 2343,
+    "name": "STAND UP"
+   },
+   {
+    "id": 2484,
+    "name": "Metamorphosis"
+   }
+  ]
+ },
+ {
+  "name": "activation_midpoint",
+  "kind": "trigger",
+  "definition": "The effect lands halfway through the activation time rather than at its end.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 530,
+    "name": "Giant Stomp"
+   },
+   {
+    "id": 531,
+    "name": "Agnars Rage"
+   }
+  ]
+ },
+ {
+  "name": "on_morale_boost",
+  "kind": "trigger",
+  "definition": "Fires when the user gains a Morale Boost; for these skills it is the only thing that recharges them.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2,
+    "name": "Resurrection Signet"
+   },
+   {
+    "id": 1060,
+    "name": "Celestial Haste"
+   },
+   {
+    "id": 1072,
+    "name": "Star Servant"
+   },
+   {
+    "id": 1100,
+    "name": "Celestial Storm"
+   },
+   {
+    "id": 1124,
+    "name": "Star Shine"
+   },
+   {
+    "id": 1140,
+    "name": "Storm of Swords"
+   },
+   {
+    "id": 1207,
+    "name": "Celestial Stance"
+   },
+   {
+    "id": 1241,
+    "name": "Celestial Summoning"
+   },
+   {
+    "id": 1816,
+    "name": "Sunspear Rebirth Signet"
+   }
+  ]
+ },
+ {
+  "name": "passive",
+  "kind": "trigger",
+  "definition": "Always in effect on the creature, never used, and cannot be prevented or disabled.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2082,
+    "name": "Burning Immunity"
+   },
+   {
+    "id": 2090,
+    "name": "Ground Cover"
+   },
+   {
+    "id": 2120,
+    "name": "Respawn"
+   },
+   {
+    "id": 2121,
+    "name": "Marked For Death"
+   },
+   {
+    "id": 2123,
+    "name": "Long Claws"
+   },
+   {
+    "id": 2151,
+    "name": "Temporal Sheen"
+   },
+   {
+    "id": 2153,
+    "name": "A pool of water"
+   },
+   {
+    "id": 2161,
+    "name": "Golem Fire Shield"
+   },
+   {
+    "id": 3150,
+    "name": "Lesser Flame Sentinel Resistance"
+   },
+   {
+    "id": 3176,
+    "name": "Strong Natural Resistance"
+   },
+   {
+    "id": 3177,
+    "name": "Elite Regeneration"
+   },
+   {
+    "id": 3178,
+    "name": "Elite Regeneration1"
+   }
+  ]
+ },
+ {
+  "name": "while_equipped",
+  "kind": "trigger",
+  "definition": "Holds for as long as the skill is on the skill bar, without being used.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1195,
+    "name": "Heal as One"
+   },
+   {
+    "id": 3045,
+    "name": "Comfort Animal PvP"
+   },
+   {
+    "id": 3068,
+    "name": "Charm Animal Codex"
+   }
+  ]
+ },
+ {
+  "name": "on_attack_fails_to_hit",
+  "kind": "trigger",
+  "definition": "Fires whenever an attack fails to hit for any reason (miss, block, dodge, terrain, out of chain order).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 48,
+    "name": "Spirit of Failure"
+   },
+   {
+    "id": 103,
+    "name": "Price of Failure"
+   },
+   {
+    "id": 402,
+    "name": "Determined Shot"
+   },
+   {
+    "id": 405,
+    "name": "Oath Shot"
+   },
+   {
+    "id": 430,
+    "name": "Marksman's Wager"
+   },
+   {
+    "id": 893,
+    "name": "Seeking Arrows"
+   },
+   {
+    "id": 1640,
+    "name": "Foxs Promise"
+   }
+  ]
+ },
+ {
+  "name": "on_being_blocked",
+  "kind": "trigger",
+  "definition": "Fires when the user's own attack is blocked by its target (the attacker's side of a block).",
+  "doubt": "Narrower than on_attack_fails_to_hit (block only).",
+  "skills": [
+   {
+    "id": 386,
+    "name": "Seeking Blade"
+   }
+  ]
+ },
+ {
+  "name": "on_being_targeted",
+  "kind": "trigger",
+  "definition": "Fires whenever the bearer becomes the target of a skill, spell or attack (in one row, after the cast but before the spell's effect).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 49,
+    "name": "Mind Wrack"
+   },
+   {
+    "id": 1084,
+    "name": "Sliver Armor"
+   },
+   {
+    "id": 1449,
+    "name": "Last Rites of Torment"
+   }
+  ]
+ },
+ {
+  "name": "on_hit_by_skill",
+  "kind": "trigger",
+  "definition": "Fires when the bundle holder is hit by a specific other skill.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2185,
+    "name": "Powder Keg Explosion"
+   }
+  ]
+ },
+ {
+  "name": "on_health_sacrifice",
+  "kind": "trigger",
+  "definition": "Fires whenever the bearer sacrifices Health.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 111,
+    "name": "Awaken the Blood"
+   },
+   {
+    "id": 116,
+    "name": "Dark Aura"
+   },
+   {
+    "id": 253,
+    "name": "Scourge Sacrifice"
+   },
+   {
+    "id": 3054,
+    "name": "Masochism PvP"
+   }
+  ]
+ },
+ {
+  "name": "on_adrenaline_gain",
+  "kind": "trigger",
+  "definition": "Fires whenever the holder gains adrenaline.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 343,
+    "name": "For Great Justice"
+   }
+  ]
+ },
+ {
+  "name": "on_condition_ended",
+  "kind": "trigger",
+  "definition": "Fires when a condition on the bearer ends or is removed.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 19,
+    "name": "Fragility"
+   }
+  ]
+ },
+ {
+  "name": "on_death_in_area",
+  "kind": "trigger",
+  "definition": "Fires when any creature (ally, foe, minion, spirit; in one row non-spirit only) dies within an area.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 464,
+    "name": "Edge of Extinction"
+   },
+   {
+    "id": 966,
+    "name": "Spear of Archemorus Level 1"
+   },
+   {
+    "id": 967,
+    "name": "Spear of Archemorus Level 2"
+   },
+   {
+    "id": 968,
+    "name": "Spear of Archemorus Level 3"
+   },
+   {
+    "id": 969,
+    "name": "Spear of Archemorus Level 4"
+   },
+   {
+    "id": 970,
+    "name": "Spear of Archemorus Level 5"
+   }
+  ]
+ },
+ {
+  "name": "on_creature_created",
+  "kind": "trigger",
+  "definition": "Fires once per creature the caster creates (minion, spirit, summon).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1229,
+    "name": "Explosive Growth"
+   },
+   {
+    "id": 1230,
+    "name": "Boon of Creation"
+   },
+   {
+    "id": 1480,
+    "name": "Spirits Gift"
+   }
+  ]
+ },
+ {
+  "name": "on_trap_triggered",
+  "kind": "trigger",
+  "definition": "The effect starts when a placed trap is triggered.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 457,
+    "name": "Dust Trap"
+   },
+   {
+    "id": 458,
+    "name": "Barbed Trap"
+   },
+   {
+    "id": 459,
+    "name": "Flame Trap"
+   },
+   {
+    "id": 461,
+    "name": "Spike Trap"
+   }
+  ]
+ },
+ {
+  "name": "on_contact",
+  "kind": "trigger",
+  "definition": "Fires when a creature is struck by a spawned moving object.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 544,
+    "name": "Soul Vortex"
+   }
+  ]
+ },
+ {
+  "name": "on_projectile_impact",
+  "kind": "trigger",
+  "definition": "The effect happens when a projectile arrives, and it can miss moving targets.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1433,
+    "name": "Corsairs Net"
+   }
+  ]
+ },
+ {
+  "name": "on_object_explodes",
+  "kind": "trigger",
+  "definition": "Fires when a placed object (a dropped explosive crystal) explodes.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1911,
+    "name": "Volatile Charr Crystal"
+   }
+  ]
+ },
+ {
+  "name": "applied_by_other_skill",
+  "kind": "trigger",
+  "definition": "The skill is never cast directly; another skill applies it.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 532,
+    "name": "Healing Breeze Agnars Rage"
+   }
+  ]
+ },
+ {
+  "name": "on_kill_timeout",
+  "kind": "trigger",
+  "definition": "The effect ends when the party has not killed a foe (or a boss) for a set time.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 767,
+    "name": "Berserkers Insight"
+   },
+   {
+    "id": 768,
+    "name": "Slayers Insight"
+   }
+  ]
+ },
+ {
+  "name": "on_quest_event",
+  "kind": "trigger",
+  "definition": "The effect is applied or removed by quest state (accepting, completing or abandoning a quest).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1149,
+    "name": "The Chalice of Corruption"
+   }
+  ]
+ },
+ {
+  "name": "on_checkpoint_pass",
+  "kind": "trigger",
+  "definition": "Fires when the user passes through a race checkpoint (recharges the skill).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1918,
+    "name": "Ram"
+   },
+   {
+    "id": 1919,
+    "name": "Harden Shell"
+   },
+   {
+    "id": 1920,
+    "name": "Rollerbeetle Dash"
+   }
+  ]
+ },
+ {
+  "name": "on_power_up_box_hit",
+  "kind": "trigger",
+  "definition": "Fires when the user hits a Power Up Box (randomly recharges the skill).",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 1921,
+    "name": "Super Rollerbeetle"
+   },
+   {
+    "id": 1922,
+    "name": "Rollerbeetle Echo"
+   },
+   {
+    "id": 1923,
+    "name": "Distracting Lunge"
+   },
+   {
+    "id": 1924,
+    "name": "Rollerbeetle Blast"
+   },
+   {
+    "id": 1925,
+    "name": "Spit Rocks"
+   }
+  ]
+ },
+ {
+  "name": "on_dialog_answer",
+  "kind": "trigger",
+  "definition": "The skill is activated by an NPC when the player talks to it and answers Yes.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2516,
+    "name": "Mount"
+   }
+  ]
+ },
+ {
+  "name": "on_player_report_or_leave",
+  "kind": "trigger",
+  "definition": "Applied when teammates repeatedly report the player for leeching or the player abandons a PvP team.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 2546,
+    "name": "Dishonorable"
+   }
+  ]
+ },
+ {
+  "name": "on_effect_prevented",
+  "kind": "trigger",
+  "definition": "Fires when the effect prevents something (a knock-down) from happening.",
+  "doubt": null,
+  "skills": [
+   {
+    "id": 3470,
+    "name": "Fleeting Stability (PvP)"
+   }
+  ]
+ },
+ {
+  "name": "on_objective_captured",
+  "kind": "trigger",
+  "definition": "The effect is applied to a party when it captures a map objective (a shrine).",
+  "doubt": "condition objective_captured changes kind to trigger: its row describes the event that applies the effect, not a test.",
+  "skills": [
+   {
+    "id": 1668,
+    "name": "Northern Health Shrine Bonus"
+   },
+   {
+    "id": 1669,
+    "name": "Southern Health Shrine Bonus"
+   },
+   {
+    "id": 2957,
+    "name": "Western Health Shrine Bonus"
+   },
+   {
+    "id": 2958,
+    "name": "Eastern Health Shrine Bonus"
+   }
+  ]
+ },
+ {
+  "name": "on_consumable_used",
+  "kind": "trigger",
+  "definition": "The effect is gained only by using a named consumable item.",
+  "doubt": "condition consumable_used changes kind to trigger: its row describes how the effect is gained, not a test.",
+  "skills": [
+   {
+    "id": 857,
+    "name": "Adventurers Insight"
+   }
+  ]
+ }
+]

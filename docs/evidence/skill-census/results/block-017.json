@@ -1,0 +1,438 @@
+{ "block": 17,
+  "skills": [
+    { "id": 843, "name": "Gust",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Elite Enchantment Spell on you and target ally, 5...11 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "you and target ally move 33% faster" },
+        { "term": "deal_damage", "new": false, "detail": "on cast, all foes adjacent to you and your target take 15...70 cold damage; Notes: foes suffer two damage packets if the caster is targeted" },
+        { "term": "knock_down", "new": false, "detail": "foes struck while attacking or moving are knocked down" },
+        { "term": "change_target", "new": false, "detail": "Notes: if a foe is targeted, the enchantment automatically targets the ally nearest to the foe" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "struck foe attacking -> knocked down" },
+        { "term": "target_is_moving", "new": false, "detail": "struck foe moving -> knocked down" },
+        { "term": "position_relative", "new": false, "detail": "foes adjacent to you and to your target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "damage is an initial effect when cast" } ],
+      "reads": [ "Air Magic rank", "whether struck foes are attacking or moving", "whether the target is a foe or an ally" ],
+      "unusual": "Notes: a doublecast skill that hits around both caster and target, so 'Foes suffer two damage packets if the caster is targeted'; when a foe is targeted the enchantment re-targets 'the ally nearest to the foe'." },
+
+    { "id": 844, "name": "Churning Earth",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Churning Earth at target foe's location for 5 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "10...40 earth damage each second to foes near that location" },
+        { "term": "knock_down", "new": false, "detail": "struck foe moving faster than normal is knocked down" } ],
+      "conditions": [
+        { "term": "target_moving_faster_than_normal", "new": true, "detail": "struck foe's movement speed is above normal (speed-boosted), not merely moving" } ],
+      "triggers": [ { "term": "periodic", "new": false, "detail": "each second for 5 seconds" } ],
+      "reads": [ "Earth Magic rank", "whether a struck foe moves faster than normal" ],
+      "unusual": null },
+
+    { "id": 845, "name": "Liquid Flame",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe struck for 7...112 fire damage" },
+        { "term": "deal_damage", "new": false, "detail": "nearby foes also struck for 7...112 fire damage if the condition holds" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "target attacking -> nearby foes also struck" },
+        { "term": "target_is_casting", "new": false, "detail": "target casting a spell -> nearby foes also struck" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank", "whether target is attacking or casting" ],
+      "unusual": null },
+
+    { "id": 846, "name": "Steam",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "20...60 cold damage" },
+        { "term": "apply_condition", "new": false, "detail": "Blind for 5...10 seconds if target is on fire" },
+        { "term": "deal_damage", "new": false, "detail": "additional 20...60 fire damage if target is on fire" } ],
+      "conditions": [ { "term": "target_has_condition", "new": false, "detail": "target is Burning" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether target is Burning" ],
+      "unusual": null },
+
+    { "id": 847, "name": "Boon Signet",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heal target ally for 20...80 Health" },
+        { "term": "apply_other_effect", "new": false, "detail": "an effect with no duration that lasts until consumed (Notes: lasts indefinitely without an upkeep)" },
+        { "term": "change_healing_done", "new": false, "detail": "next Healing or Protection Prayer spell that targets an ally heals for an additional 20...100 Health; the spell need not have innate healing" },
+        { "term": "end_effect", "new": false, "detail": "Notes: ends with no effect upon using a Healing Prayers resurrection spell" } ],
+      "conditions": [
+        { "term": "attribute_line_of_next_skill", "new": true, "detail": "the next skill must belong to a named attribute line (Healing Prayers or Protection Prayers) and be a spell that targets an ally; untargeted spells (Aegis, Heal Party, Light of Deliverance) neither trigger nor end it" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "the heal" },
+        { "term": "on_next_n", "new": false, "detail": "the next qualifying spell cast (N = 1)" } ],
+      "reads": [ "Divine Favor rank", "attribute line and targeting of the next spell cast" ],
+      "unusual": "Notes: 'one of the few skills that last indefinitely without an upkeep'; it 'Ends with no effect upon using a Healing Prayers resurrection spell', and untargeted spells do not trigger or end it." },
+
+    { "id": 848, "name": "Reverse Hex",
+      "actions": [
+        { "term": "remove_hex", "new": false, "detail": "remove one hex from target ally" },
+        { "term": "apply_enchantment", "new": false, "detail": "for 5...10 seconds, only if a hex was removed" },
+        { "term": "change_damage_taken", "new": false, "detail": "the next time target ally would take damage, that damage is reduced by 5...50" } ],
+      "conditions": [ { "term": "target_has_hex", "new": false, "detail": "no effect unless ally is hexed; enchantment only if a hex was removed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "hex removal" },
+        { "term": "on_next_n", "new": false, "detail": "the next time target ally would take damage (N = 1)" } ],
+      "reads": [ "Protection Prayers rank", "whether target is hexed" ],
+      "unusual": null },
+
+    { "id": 849, "name": "Lacerating Chop",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Axe Attack, adrenaline 120 units (5 strikes per wiki field; Notes: 4 strikes and 20 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5...20 seconds if it strikes a knocked down foe" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "for the Bleeding" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe (weapon mask 0x1)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank", "whether target is knocked down" ],
+      "unusual": null },
+
+    { "id": 850, "name": "Fierce Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Hammer Attack, adrenaline 140 units (Notes: 5 strikes and 15 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "Deep Wound for 1...8 second[s] if target was suffering from Weakness" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "target Weakened" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer (weapon mask 0x10)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank", "whether target is Weakened" ],
+      "unusual": null },
+
+    { "id": 851, "name": "Sun and Moon Slash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Sword Attack on target foe, adrenaline 200 units (8 strikes)" },
+        { "term": "extra_attack", "new": false, "detail": "attack target foe twice; Notes: both attacks hit simultaneously, unlike Dual attacks" },
+        { "term": "unblockable", "new": false, "detail": "these attacks cannot be blocked" } ],
+      "conditions": [ { "term": "weapon_equipped", "new": false, "detail": "sword (weapon mask 0x80)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'both attacks from this skill hit simultaneously, meaning both hits will connect even through skills such as Shield Bash or Shield of Judgment'." },
+
+    { "id": 852, "name": "Splinter Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Bow Attack" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+3...15 damage if it hits" },
+        { "term": "deal_damage", "new": false, "detail": "if blocked, all foes in the area of your target take 5...65 damage; Notes: the target does not take this damage" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "for the +damage" },
+        { "term": "attack_is_blocked", "new": false, "detail": "for the area damage" },
+        { "term": "weapon_equipped", "new": false, "detail": "bow (weapon mask 0x2)" } ],
+      "triggers": [
+        { "term": "on_attack_hit", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "when this attack is blocked" } ],
+      "reads": [ "Marksmanship rank", "whether the attack was blocked" ],
+      "unusual": "Rewards being blocked: 'If Splinter Shot is blocked, all foes in the area to your target take 5...65 damage', and Notes say the target itself does not take it." },
+
+    { "id": 853, "name": "Melandrus Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Bow Attack" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5...25 seconds if it hits" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...25 damage if target is moving or knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 5...15 seconds if target is moving or knocked down; Notes: crippled covers bleeding" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "or knocked down" },
+        { "term": "target_is_knocked_down", "new": false, "detail": "or moving" },
+        { "term": "weapon_equipped", "new": false, "detail": "bow (weapon mask 0x2)" } ],
+      "triggers": [ { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank", "whether target is moving or knocked down" ],
+      "unusual": null },
+
+    { "id": 854, "name": "Snare",
+      "actions": [
+        { "term": "create_trap", "new": false, "detail": "trap that ends after 90 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "when triggered, all nearby foes become Crippled for 3...15 seconds" },
+        { "term": "easily_interrupted", "new": true, "detail": "while activating this skill, you are easily interrupted" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes when triggered" } ],
+      "triggers": [ { "term": "on_enter_area", "new": false, "detail": "when Snare is triggered" } ],
+      "reads": [ "Wilderness Survival rank" ],
+      "unusual": null },
+
+    { "id": 855, "name": "Chomper",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is only 'Spell. Chomper'" },
+        { "term": "kill", "new": false, "detail": "Notes: instantly kills you if hit by an object striking from the ceiling in Sorrow's Furnace" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_being_hit", "new": false, "detail": "Notes: hit by an object striking from the ceiling" } ],
+      "reads": [],
+      "unusual": "Monster skill with no real description; Notes say it 'will instantly kill you if hit by an object striking from the ceiling while in Sorrow's Furnace'." },
+
+    { "id": 856, "name": "Kilroy Stonekin",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "on you; Notes: normal duration 60 seconds" },
+        { "term": "change_recharge", "new": false, "detail": "your skills recharge 50% faster" },
+        { "term": "change_energy_cost", "new": false, "detail": "your spells cost 50% less Energy" },
+        { "term": "change_movement_speed", "new": false, "detail": "movement speed increased by 50%" },
+        { "term": "remove_hex", "new": false, "detail": "on cast, removes all hexes on allies in the area (spirit range)" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies in the area; Notes: affects animal companions and Flesh Golems, but not other minions" },
+        { "term": "target_creature_kind", "new": false, "detail": "Notes: animal companions and Flesh Golems are affected, other minions are not" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'This skill will affect animal companions and Flesh Golems, but not other minions' - an exception singling out one minion kind." },
+
+    { "id": 857, "name": "Adventurers Insight",
+      "actions": [
+        { "term": "grant_reward", "new": false, "detail": "for 10 minutes your party gains +50% XP from combat" } ],
+      "conditions": [ { "term": "consumable_used", "new": true, "detail": "Notes: only gained when a party member uses the consumable Scroll of Adventurer's Insight" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "of the scroll" } ],
+      "reads": [],
+      "unusual": "A Party Bonus granted by a consumable scroll rather than a skill bar skill." },
+
+    { "id": 858, "name": "Dancing Daggers",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "three Dancing Daggers at target foe" },
+        { "term": "deal_damage", "new": false, "detail": "each strikes for 5...35 earth damage if they hit" },
+        { "term": "change_skill_range", "new": true, "detail": "the skill has half the normal range" },
+        { "term": "counts_as_chain_step", "new": true, "detail": "this spell counts as a lead attack (chain step 1)" } ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "each projectile only damages if it hits" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Deadly Arts rank" ],
+      "unusual": "A Spell that 'counts as a lead attack', and has 'half the normal range'." },
+
+    { "id": 859, "name": "Conjure Nightmare",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "for 2...16 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "-8 Health degeneration" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Illusion Magic rank" ],
+      "unusual": null },
+
+    { "id": 860, "name": "Signet of Disruption",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "interrupt the spell; if target is hexed, any non-spell skill can be interrupted" },
+        { "term": "deal_damage", "new": false, "detail": "10...51 damage; Notes: damage is done even if interruption is prevented" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "target casting a spell (or using any skill if hexed)" },
+        { "term": "target_has_hex", "new": false, "detail": "widens the interrupt to any skill" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank", "whether target is hexed", "what target is activating" ],
+      "unusual": "Notes: 'Damage is done even if interruption is prevented.'" },
+
+    { "id": 861, "name": "Dissipation",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe and adjacent foes take 15...75 damage" },
+        { "term": "apply_hex", "new": false, "detail": "on each affected foe that had more Health than you, for 5...10 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "-3 Health degeneration" } ],
+      "conditions": [
+        { "term": "compared_to_caster", "new": false, "detail": "affected foe had more Health than you" },
+        { "term": "position_relative", "new": false, "detail": "adjacent to target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Curses rank", "each foe's Health compared with yours" ],
+      "unusual": null },
+
+    { "id": 862, "name": "Ravenous Gaze",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "8% sacrifice, as a cost" },
+        { "term": "deal_damage", "new": false, "detail": "20...40 damage to target foe and all nearby foes" },
+        { "term": "life_steal", "new": false, "detail": "steal 20...40 Health from target and all nearby foes" } ],
+      "conditions": [ { "term": "foes_in_range", "new": false, "detail": "nearby foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank", "number of nearby foes" ],
+      "unusual": null },
+
+    { "id": 863, "name": "Order of Apostasy",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchants all party members for 5 seconds" },
+        { "term": "remove_enchantment", "new": false, "detail": "whenever a party member hits a foe with physical damage, that foe loses one enchantment" },
+        { "term": "change_max_health", "new": false, "detail": "for each Monk enchantment removed, you lose 10...3 maximum Health (table: % Health loss 10 at rank 0, 3 at rank 15)" } ],
+      "conditions": [ { "term": "monk_enchantment_removed", "new": true, "detail": "the cost applies per removed enchantment that belongs to the Monk profession" } ],
+      "triggers": [
+        { "term": "on_damage_dealt", "new": false, "detail": "whenever a party member hits a foe with physical damage" },
+        { "term": "while_active", "new": false, "detail": "5 seconds" } ],
+      "reads": [ "Curses rank", "damage type dealt", "profession of the removed enchantment" ],
+      "unusual": "The cost scales down with rank (10...3) and is paid in maximum Health only for removed Monk enchantments." },
+
+    { "id": 864, "name": "Oppressive Gaze",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe and adjacent foes take 10...30 shadow damage" },
+        { "term": "apply_condition", "new": false, "detail": "Poisoned and Weakened for 3...12 seconds on foes already suffering a condition; Notes: weakness covers poison" } ],
+      "conditions": [ { "term": "target_has_condition", "new": false, "detail": "foe already suffering from a condition" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank", "whether each foe has a condition" ],
+      "unusual": null },
+
+    { "id": 865, "name": "Lightning Hammer",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...100 lightning damage" },
+        { "term": "armor_penetration", "new": false, "detail": "25% armor penetration" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 5...20 seconds, applied after calculating damage" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Air Magic rank" ],
+      "unusual": "Notes: 'Unlike the full description states, this skill will not cause the target to apply Cracked Armor to another target'; Cracked Armor is applied after damage." },
+
+    { "id": 866, "name": "Vapor Blade",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "15...135 cold damage, half if target has any enchantments" },
+        { "term": "cause_overcast", "new": false, "detail": "field overcast: 5" } ],
+      "conditions": [ { "term": "target_has_enchantment", "new": false, "detail": "halves damage" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank", "whether target is enchanted" ],
+      "unusual": null },
+
+    { "id": 867, "name": "Healing Light",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heal target ally for 40...120 Health" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 1...3 Energy if target has an enchantment" } ],
+      "conditions": [ { "term": "target_has_enchantment", "new": false, "detail": "for the energy gain" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Healing Prayers rank", "whether target is enchanted" ],
+      "unusual": null },
+
+    { "id": 868, "name": "Aim True",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "all nearby allies, 5...10 seconds" },
+        { "term": "unblockable", "new": false, "detail": "the next attack by each affected ally cannot be blocked" } ],
+      "conditions": [ { "term": "allies_in_range", "new": false, "detail": "nearby allies" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next attack of each ally (N = 1)" } ],
+      "reads": [ "Tactics rank" ],
+      "unusual": null },
+
+    { "id": 869, "name": "Coward",
+      "actions": [ { "term": "knock_down", "new": false, "detail": "if target foe is moving, that foe is knocked down" } ],
+      "conditions": [ { "term": "target_is_moving", "new": false, "detail": "" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "Elite Shout, 100 adrenaline units (4 strikes)" } ],
+      "reads": [ "whether target is moving" ],
+      "unusual": null },
+
+    { "id": 870, "name": "Pestilence",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 spirit, dies after 30...180 seconds" },
+        { "term": "spread_condition", "new": false, "detail": "when any creature within its range dies, conditions on that creature spread to any creature in the area already suffering a condition; spirits are not affected" } ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "the dying creature is within the spirit's range" },
+        { "term": "target_has_condition", "new": false, "detail": "recipients must already suffer a condition" },
+        { "term": "target_creature_kind", "new": false, "detail": "spirits are not affected" } ],
+      "triggers": [
+        { "term": "on_death_foe", "new": false, "detail": "any creature in range dies" },
+        { "term": "on_death_ally", "new": false, "detail": "any creature in range dies" } ],
+      "reads": [ "Wilderness Survival rank", "conditions on the dying creature" ],
+      "unusual": null },
+
+    { "id": 871, "name": "Shadowsong",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...10 spirit, dies after 30 second[s]; uses the Shadowsong attack skill" },
+        { "term": "deal_damage", "new": false, "detail": "the spirit's attacks deal 5...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "spirit's attacks cause Blindness for 1...6 second[s]" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "the spirit's attacks" } ],
+      "reads": [ "Communing rank" ],
+      "unusual": null },
+
+    { "id": 872, "name": "Shadowsong attack",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Ranged Attack used by the Spirit of Shadowsong" },
+        { "term": "deal_damage", "new": false, "detail": "5...20 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Blindness for 1...6 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Communing rank (of the summoner)" ],
+      "unusual": null },
+
+    { "id": 873, "name": "Resurrect monster skill",
+      "actions": [ { "term": "resurrect", "new": false, "detail": "target party member returned to life with 25% Health and zero Energy" } ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "target dead party member" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "8s activation" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 874, "name": "Consuming Flames",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Melee Attack, touch range; Notes: cannot be blocked" },
+        { "term": "unblockable", "new": false, "detail": "Notes" },
+        { "term": "remove_enchantment", "new": false, "detail": "one enchantment from target foe" },
+        { "term": "split_damage", "new": false, "detail": "400 fire damage split evenly among target foe and adjacent foes" },
+        { "term": "health_gain", "new": false, "detail": "gain life equal to the damage done to one target" } ],
+      "conditions": [ { "term": "per_foe", "new": false, "detail": "damage per foe = 400 / number of target and adjacent foes" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of foes adjacent to target" ],
+      "unusual": "A fixed damage pool 'split evenly among target foe and adjacent foes', with self-healing equal to one share; Notes advise body blocking to spread it." },
+
+    { "id": 875, "name": "Chains of Enslavement",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "not a hex or enchantment; cannot be removed by e.g. Contemplation of Purity; stays until leaving Sorrow's Furnace, even through death" },
+        { "term": "change_allegiance", "new": true, "detail": "Notes: makes all Stone Summit in Sorrow's Furnace friendly to the party, and the party cannot attack them" } ],
+      "conditions": [ { "term": "in_area", "new": true, "detail": "effect lasts only while the party remains in Sorrow's Furnace" } ],
+      "triggers": [ { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'The skill itself has no effect, it is there to justify the friendly relations you have with the Stone Summit during the quest'; persists through death and ends on leaving the area." },
+
+    { "id": 876, "name": "Signet of Shadows",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "5...35 damage" },
+        { "term": "deal_damage", "new": false, "detail": "additional 15...60 damage if target was Blinded" } ],
+      "conditions": [ { "term": "target_has_condition", "new": false, "detail": "target Blinded" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Deadly Arts rank", "whether target is Blinded" ],
+      "unusual": null },
+
+    { "id": 877, "name": "Lyssas Balance",
+      "actions": [
+        { "term": "remove_enchantment", "new": false, "detail": "target foe loses one Enchantment" } ],
+      "conditions": [ { "term": "compared_to_caster", "new": false, "detail": "no effect if you have more Enchantments than target foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of enchantments on you", "number of enchantments on target" ],
+      "unusual": null },
+
+    { "id": 878, "name": "Visions of Regret",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite Hex on target foe and adjacent foes for 10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "15...45 damage whenever they use a skill; category armor-ignoring damage" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "Category: Armor-ignoring damage" },
+        { "term": "deal_damage", "new": false, "detail": "5...50 additional damage if not under another Mesmer hex (total 20...95)" } ],
+      "conditions": [
+        { "term": "target_lacks_effect", "new": false, "detail": "not under the effects of another Mesmer hex" },
+        { "term": "position_relative", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [ { "term": "on_skill_use", "new": false, "detail": "whenever the hexed foe uses a skill" } ],
+      "reads": [ "Domination Magic rank", "other Mesmer hexes on the foe" ],
+      "unusual": "Notes: 'NPCs will cancel skills if casting it would cause them to die from this hex's effect, and afterwards they will not use skills until the hex expires or is removed.'" },
+
+    { "id": 879, "name": "Illusion of Pain",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "8 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "3...10 Health degeneration (capped at 10 pips; max from rank 14)" },
+        { "term": "deal_damage", "new": false, "detail": "3...10 damage each second" },
+        { "term": "heal", "new": false, "detail": "when the hex ends, foe is healed for 36...120; also triggers if removed early; does not trigger Scourge Healing" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "periodic", "new": false, "detail": "damage each second" },
+        { "term": "on_effect_end", "new": false, "detail": "heal when it ends" },
+        { "term": "on_effect_removed", "new": false, "detail": "Notes: early removal (e.g. Cure Hex) triggers the healing" } ],
+      "reads": [ "Illusion Magic rank", "health degeneration cap" ],
+      "unusual": "A hex that heals its target when it ends, including on early removal; Notes: 'The healing caused by Illusion of Pain does not trigger Scourge Healing.'" },
+
+    { "id": 880, "name": "Stolen Speed",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite Hex on target foe and adjacent foes, 1...10 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "spells cast by hexed foes take 100% longer to cast" },
+        { "term": "change_activation_time", "new": false, "detail": "spells targeting these foes cast by you or your allies take 50% less time" } ],
+      "conditions": [ { "term": "position_relative", "new": false, "detail": "adjacent foes" } ],
+      "triggers": [
+        { "term": "on_spell_cast", "new": false, "detail": "when a hexed foe casts, or a spell is cast on a hexed foe" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Fast Casting rank" ],
+      "unusual": "The hex also changes the casting time of the caster's side when they target the hexed foe ('Spells targeting these foes ... take 50% less time to cast')." },
+
+    { "id": 881, "name": "Ether Signet",
+      "actions": [ { "term": "energy_gain", "new": false, "detail": "gain 10...20 Energy" } ],
+      "conditions": [ { "term": "energy_below", "new": false, "detail": "only if you have less than 5...10 Energy; Notes: energy gain from Scribe's Insight is applied before the check" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Inspiration Magic rank", "your current Energy" ],
+      "unusual": null },
+
+    { "id": 882, "name": "Signet of Disenchantment",
+      "actions": [
+        { "term": "energy_loss", "new": false, "detail": "lose all Energy" },
+        { "term": "remove_enchantment", "new": false, "detail": "target foe loses one enchantment; Notes: can remove enchantments that prevent spell targeting" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "your current Energy (all lost)" ],
+      "unusual": null }
+  ] }

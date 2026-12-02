@@ -1,0 +1,544 @@
+{ "block": 48,
+  "skills": [
+    { "id": 2537, "name": "Courageous Was Saidra",
+      "actions": [
+        { "term": "hold_bundle", "new": false, "detail": "hold Saidra's Ashes for up to 300 seconds (Item Spell, special: Bundle)" },
+        { "term": "change_max_energy", "new": false, "detail": "+30 maximum Energy while you hold her ashes" },
+        { "term": "heal", "new": false, "detail": "when you drop her ashes, all party members are healed for 200 Health" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "+30 maximum Energy only while holding the ashes" },
+        { "term": "location_restricted", "new": true, "detail": "can only be used in Sparkfly Swamp, the only place Saidra's Ashes are found" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "max Energy bonus lasts while holding" },
+        { "term": "on_bundle_drop", "new": true, "detail": "party heal happens when the ashes are dropped" }
+      ],
+      "reads": [ "whether the ashes are held", "party membership" ],
+      "unusual": "Tied to a map-specific item: 'This skill can only be used in Sparkfly Swamp, which is the only place one can find Saidra's Ashes'; any profession can use it." },
+
+    { "id": 2541, "name": "Golem Boosters",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 8 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 100% faster" },
+        { "term": "knock_down", "new": false, "detail": "your next attack knocks down target foe" },
+        { "term": "end_effect", "new": false, "detail": "this skill ends after that attack" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "next 1 attack" },
+        { "term": "on_attack_made", "new": false, "detail": "the next attack causes knock-down" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2543, "name": "Wurm Siege Eye of the North",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "fires a projectile, can reach across compass range" },
+        { "term": "deal_damage", "new": false, "detail": "50 cold damage if it hits its target" },
+        { "term": "deal_damage", "new": false, "detail": "60 cold damage to foes within the area of impact, decreasing with distance to a minimum of 1 at the edge of earshot" }
+      ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "50 damage only if the projectile hits its target" },
+        { "term": "foes_in_range", "new": false, "detail": "foes within earshot of the impact take the area damage" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "distance of each foe from the point of impact" ],
+      "unusual": "Area damage falls off with distance: '60 cold damage to foes within the area of its impact; the AoE damage decreases with distance, to a minimum of 1 damage at the edge of earshot range'. Reaches across compass range." },
+
+    { "id": 2544, "name": "Tongue Whip",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Hex Spell for 5 seconds on target touched foe" },
+        { "term": "health_degeneration", "new": false, "detail": "-12 Health degeneration" },
+        { "term": "miss_chance", "new": false, "detail": "50% chance to miss with attacks" },
+        { "term": "knock_down", "new": false, "detail": "concise text only: causes knock-down (3 seconds)" },
+        { "term": "apply_condition", "new": false, "detail": "concise text only: inflicts a Deep Wound (10 seconds)" },
+        { "term": "apply_other_effect", "new": false, "detail": "induces a screen effect similar to being drunk" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "target must be a touched foe; wiki range Half" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "degeneration and miss chance for the hex's 5 seconds" }
+      ],
+      "reads": [],
+      "unusual": "The concise text ('Causes knock-down (3 seconds); inflicts a Deep Wound (10 seconds)') contradicts the full description (degeneration and 50% miss). Notes say it induces a drunk-like screen effect." },
+
+    { "id": 2545, "name": "Lit Torch",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "the torch's flame expires after 30 seconds" },
+        { "term": "change_bundle_state", "new": true, "detail": "while active, an Unlit Torch is turned into a Lit Torch; reversed when the skill ends" },
+        { "term": "extend_effect", "new": false, "detail": "bring the torch to a burning brazier to rekindle it" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "you still need to carry the torch to kindle braziers" },
+        { "term": "position_relative", "new": false, "detail": "rekindling requires being at a burning brazier" }
+      ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "torch is lit while the effect lasts" },
+        { "term": "on_effect_end", "new": false, "detail": "Lit Torch reverts to Unlit Torch" }
+      ],
+      "reads": [ "proximity to a burning brazier", "whether the torch is held" ],
+      "unusual": "The effect sits on the character, not the item: 'The effect persists on your character when the torch is dropped. You still need to carry the torch to kindle braziers.'" },
+
+    { "id": 2546, "name": "Dishonorable",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Hex Spell placed upon an account" },
+        { "term": "restrict_account_access", "new": true, "detail": "you may not participate in PvP until this effect expires; does not prevent entering Isle of the Nameless nor Training Arena" }
+      ],
+      "conditions": [
+        { "term": "account_dishonor_points", "new": true, "detail": "account accumulated ten or more dishonor points; lasts one minute per dishonor point" },
+        { "term": "target_is_moving", "new": false, "detail": "or: a character stood in the same spot and did not move for a length of time during a match, even if using skills" }
+      ],
+      "triggers": [
+        { "term": "on_player_report_or_leave", "new": true, "detail": "teammates repeatedly reported you for leeching, or you abandoned your team in PvP matches" },
+        { "term": "while_active", "new": false, "detail": "PvP barred while effect lasts" }
+      ],
+      "reads": [ "account's dishonor point count" ],
+      "unusual": "Account-level hex that 'cannot be removed by logging out or changing characters' and 'is the only hex which is displayed in outposts'; unlike most hexes it lacks the dark cloudy ring." },
+
+    { "id": 2547, "name": "Hard Mode Dungeon Boss",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is '(monster only)'; special Passive; client amounts scale 5, bonus scale 50 are not explained" }
+      ],
+      "conditions": [],
+      "triggers": [],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2650, "name": "Charm Animal Charr Demolisher",
+      "actions": [
+        { "term": "pet_action", "new": false, "detail": "charm target animal; once charmed it travels with you whenever you have Charm Animal equipped" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "target must be an animal (used on Devourers)" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'Used by Charr Demolishers to instantly charm Devourers' (activation 0s)." },
+
+    { "id": 2655, "name": "Dragon Empire Rage",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "Enchantment Spell on self for 15 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "300 damage to all nearby enemies; not armor-ignoring" },
+        { "term": "change_max_health", "new": false, "detail": "gain 200 maximum Health for 15 seconds" }
+      ],
+      "conditions": [
+        { "term": "resource_bar_filled", "new": true, "detail": "cannot be used until the Rage Bar is filled once; afterwards usable whenever it recharges" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_kill", "new": false, "detail": "the Rage Bar fills when Togo makes, or contributes to, kills" }
+      ],
+      "reads": [ "Rage Bar fill state" ],
+      "unusual": "Gated by a separate meter: 'This skill cannot be used until the Rage Bar is filled. ... The Rage Bar fills when Togo makes, or contributes to kills.'" },
+
+    { "id": 2656, "name": "Call to the Spirit Realm",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "create three level 7 Spirits (Spirit of Anger, Spirit of Hate, Spirit of Suffering) that die after 60 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "the spirits deal 30 damage with attacks (they use the Pain attack skill)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Channeling Magic rank (affects the spirits' attack damage, not the skill itself)" ],
+      "unusual": "Notes: 'this skill does not depend on the attribute rank. However, this rank ... affects the damage from the spirits' attacks.'" },
+
+    { "id": 2657, "name": "Call of Haste PvP",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout for 30 seconds on your animal companion" },
+        { "term": "change_attack_speed", "new": false, "detail": "pet has 25% faster attack speed" },
+        { "term": "change_movement_speed", "new": false, "detail": "pet moves 25% faster" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "affects only your animal companion" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "pet's base movement speed" ],
+      "unusual": "Notes: pets' 25% faster base speed 'is not counted against them when being given a movement speed bonus, effectively increasing them to be moving 56.2% faster than players'." },
+
+    { "id": 2658, "name": "Hide",
+      "actions": [
+        { "term": "apply_form", "new": false, "detail": "Form for up to 60 seconds" },
+        { "term": "become_untargetable", "new": true, "detail": "enemies cannot see or target you while hidden" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "skill is inactive unless you stand in the shadows next to a wall" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "hidden for the form's duration until cover is blown" }
+      ],
+      "reads": [ "whether you stand in shadows next to a wall" ],
+      "unusual": "Only available at a map position: 'You need to stand in the shadows next to a wall for it to become available.' No recharge, so it can be reapplied to extend its duration." },
+
+    { "id": 2659, "name": "Feign Death",
+      "actions": [
+        { "term": "apply_form", "new": false, "detail": "Form: play dead (client duration 196608)" },
+        { "term": "taunt_or_aggro", "new": false, "detail": "all enemies cease attacking you" },
+        { "term": "end_effect", "new": false, "detail": "skill ends when you move" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_movement", "new": false, "detail": "ends when you move" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2660, "name": "Flee",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 10 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 33% faster" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2661, "name": "Throw Rock",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "throw a rock at your target" },
+        { "term": "knock_down", "new": false, "detail": "foe struck is knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 10 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "deals 1 damage, usually reduced to zero by armor" },
+        { "term": "drop_bundle", "new": false, "detail": "the Rock bundle is destroyed by using the skill" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "can only be used while holding a Rock bundle" },
+        { "term": "attack_hits", "new": false, "detail": "effects only if it strikes a foe" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "target's armor rating" ],
+      "unusual": null },
+
+    { "id": 2662, "name": "Nightmarish Aura",
+      "actions": [
+        { "term": "no_effect_stated", "new": false, "detail": "description is 'Skill. (null)'; special Passive; client duration 196608" }
+      ],
+      "conditions": [],
+      "triggers": [],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2663, "name": "Siege Strike",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "200 damage of some elemental type, not armor-ignoring" },
+        { "term": "knock_down", "new": false, "detail": "target foe knocked down" },
+        { "term": "create_bundle", "new": true, "detail": "leaves a Rock bundle where it strikes" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "5 second activation" } ],
+      "reads": [],
+      "unusual": "Notes: 'Leaves a Rock bundle where it strikes' - a skill that creates a pickable item bundle in the world." },
+
+    { "id": 2664, "name": "Spike Trap spell",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe struck for 25 damage" },
+        { "term": "apply_condition", "new": false, "detail": "Crippled for 10 seconds" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Client record recharge is 2147483647s (the maximum 32-bit value)." },
+
+    { "id": 2665, "name": "Barbed Bomb",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "100 damage to nearby foes" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5 seconds on nearby foes" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "Barbed Bomb bundle found during The Rise of the White Mantle" }
+      ],
+      "triggers": [
+        { "term": "on_bundle_drop", "new": true, "detail": "activated by dropping the Barbed Bomb" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2666, "name": "Fire and Brimstone",
+      "actions": [
+        { "term": "split_damage", "new": false, "detail": "400 fire damage split evenly among target foe and adjacent foes" },
+        { "term": "health_gain", "new": false, "detail": "gain Health equal to the damage you did to one target" }
+      ],
+      "conditions": [
+        { "term": "per_foe", "new": false, "detail": "damage divided by the number of foes (target plus adjacent)" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "number of foes adjacent to target", "damage dealt to one target" ],
+      "unusual": null },
+
+    { "id": 2667, "name": "Balm Bomb",
+      "actions": [
+        { "term": "remove_condition", "new": false, "detail": "removes 3 conditions from adjacent allies" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "Balm Bomb bundle found during The Rise of the White Mantle" }
+      ],
+      "triggers": [
+        { "term": "on_bundle_drop", "new": true, "detail": "activated by dropping the Balm Bomb" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2668, "name": "Explosives",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "100 damage to nearby enemies" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "Explosives bundle found during The Rise of the White Mantle" }
+      ],
+      "triggers": [
+        { "term": "on_bundle_drop", "new": true, "detail": "activated by dropping the Explosives" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2669, "name": "Rations",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heal adjacent allies for 100 Health" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "Rations bundle found during The Rise of the White Mantle" }
+      ],
+      "triggers": [
+        { "term": "on_bundle_drop", "new": true, "detail": "activated by dropping the Rations bundle" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2670, "name": "Form Up and Advance",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout, 10 seconds" },
+        { "term": "recall_followers", "new": true, "detail": "all Saul's trusted White Mantle followers fall back to your location" },
+        { "term": "change_movement_speed", "new": false, "detail": "those followers run 33% faster" },
+        { "term": "heal", "new": false, "detail": "all moving allies healed for 15 Health each second for 10 seconds (notes: equivalent to 7.5 pips of regeneration)" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "fall-back and speed only for Saul's trusted White Mantle followers" },
+        { "term": "target_is_moving", "new": false, "detail": "heal only for moving allies" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "heal each second" }
+      ],
+      "reads": [ "whether each ally is moving" ],
+      "unusual": null },
+
+    { "id": 2672, "name": "Spectral Agony Saul DAlessio",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Hex Spell for 5 seconds" },
+        { "term": "change_movement_speed", "new": false, "detail": "target moves 80% slower" },
+        { "term": "change_attack_speed", "new": false, "detail": "attacks 80% slower" },
+        { "term": "change_activation_time", "new": false, "detail": "uses skills 80% slower" },
+        { "term": "health_degeneration", "new": false, "detail": "4 Health degeneration" },
+        { "term": "health_loss", "new": false, "detail": "loses 80 Health each second" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "80 Health lost each second" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2673, "name": "Stun Bomb",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "knocks down nearby enemies (client duration 3)" }
+      ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "Stun Bomb bundle found during The Rise of the White Mantle" }
+      ],
+      "triggers": [
+        { "term": "on_bundle_drop", "new": true, "detail": "activated by dropping the Stun Bomb" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2674, "name": "Banner of the Unseen",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "Ward Spell: create a Banner of the Unseen at your location for 5 seconds" },
+        { "term": "heal", "new": false, "detail": "allies in its area healed for 25 Health each second" },
+        { "term": "heal", "new": false, "detail": "when this spell ends, allies in its area are healed for 100" }
+      ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within the banner's area" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "periodic", "new": false, "detail": "25 heal each second" },
+        { "term": "on_effect_end", "new": false, "detail": "100 heal when the ward ends" }
+      ],
+      "reads": [ "allies within the area" ],
+      "unusual": null },
+
+    { "id": 2675, "name": "Signet of the Unseen",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "80 holy damage to target foe and all nearby foes" },
+        { "term": "knock_down", "new": false, "detail": "target and nearby foes knocked down" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 6 seconds on summoned creatures" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "Burning only if the foe is a summoned creature" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether each foe is a summoned creature" ],
+      "unusual": null },
+
+    { "id": 2676, "name": "For Elona",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "Shout for 10 seconds on allies within earshot; costs 4 adrenaline" },
+        { "term": "change_armor", "new": false, "detail": "+25 armor" },
+        { "term": "change_attack_speed", "new": false, "detail": "attack 33% faster" }
+      ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within earshot" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2677, "name": "Giant Stomp Turai Ossa",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "knocks down foes in earshot" },
+        { "term": "deal_damage", "new": false, "detail": "100 damage to foes in earshot" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes within earshot" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2678, "name": "Whirlwind Attack Turai Ossa",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "attack target and adjacent foes; costs 6 adrenaline" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "each attack that hits deals +20 damage" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "Melee Attack (weapon mask 0xb9)" },
+        { "term": "attack_hits", "new": false, "detail": "+20 only on attacks that hit" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2680, "name": "Distortion Gwen",
+      "actions": [
+        { "term": "apply_stance", "new": false, "detail": "Stance for 4 seconds (client duration 1 at rank 0, 5 at rank 15; used with 12 Illusion Magic)" },
+        { "term": "block_chance", "new": false, "detail": "75% chance to block attacks" },
+        { "term": "energy_loss", "new": false, "detail": "lose 2 Energy whenever you block an attack this way" },
+        { "term": "end_effect", "new": false, "detail": "or Distortion ends" }
+      ],
+      "conditions": [
+        { "term": "energy_below", "new": false, "detail": "Distortion ends if 2 Energy cannot be lost" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_block", "new": false, "detail": "whenever you block an attack this way" }
+      ],
+      "reads": [ "Illusion Magic rank (duration)", "your current Energy" ],
+      "unusual": null },
+
+    { "id": 2681, "name": "Shared Burden Gwen",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Elite Hex Spell for 21 seconds on target foe and all nearby foes (client duration 5 at rank 0, 25 at rank 15)" },
+        { "term": "change_movement_speed", "new": false, "detail": "move 50% slower" }
+      ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes nearby the target" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Illusion Magic rank (duration)" ],
+      "unusual": "Notes: 'Although Gwen's disguise has a 12 in Illusion Magic, this skill uses the equivalent of a 16 in Illusion Magic because Shared Burden functions differently.'" },
+
+    { "id": 2682, "name": "Sum of All Fears Gwen",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "Hex Spell for 17 seconds (client duration 5 at rank 0, 20 at rank 15)" },
+        { "term": "change_movement_speed", "new": false, "detail": "target moves 20% slower" },
+        { "term": "change_attack_speed", "new": false, "detail": "attacks 20% slower" },
+        { "term": "change_activation_time", "new": false, "detail": "casts Spells 20% slower" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Illusion Magic rank (duration)" ],
+      "unusual": null },
+
+    { "id": 2683, "name": "Castigation Signet Saul DAlessio",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "holy damage, 26 at rank 0, 56 at rank 15" },
+        { "term": "energy_gain", "new": false, "detail": "gain Energy, 1 at rank 0, 10 at rank 15" }
+      ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "Energy only if that foe was attacking" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Smiting Prayers rank (normally 16; affected by Weakness and Staff Wrapping)" ],
+      "unusual": null },
+
+    { "id": 2684, "name": "Unnatural Signet Saul DAlessio",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe takes 43...47 damage (15 at rank 0, 75 at rank 15)" },
+        { "term": "deal_damage", "new": false, "detail": "foes adjacent to target take 26...29 damage (5 at rank 0, 50 at rank 15)" }
+      ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "adjacent damage if target is under a hex" },
+        { "term": "target_has_enchantment", "new": false, "detail": "or under an enchantment" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Domination Magic rank (normally 8)", "whether target is hexed or enchanted" ],
+      "unusual": null },
+
+    { "id": 2685, "name": "Dragon Slash Turai Ossa",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "Elite Sword Attack; costs 10 adrenaline" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10 at rank 0, +40 at rank 15 damage" },
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 1 at rank 0, 5 at rank 15 strikes of adrenaline" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "sword (weapon mask 0x80)" },
+        { "term": "attack_hits", "new": false, "detail": "only if Dragon Slash hits" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Swordsmanship rank (normally 14)" ],
+      "unusual": null },
+
+    { "id": 2686, "name": "Essence Strike Togo",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "lightning damage, 15 at rank 0, 60 at rank 15" },
+        { "term": "energy_gain", "new": false, "detail": "gain Energy, 1 at rank 0, 9 at rank 15" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "Energy only if any spirits are within earshot" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Channeling Magic rank (normally 14)", "spirits within earshot" ],
+      "unusual": null },
+
+    { "id": 2687, "name": "Spirit Burn Togo",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "lightning damage, 5 at rank 0, 50 at rank 15" },
+        { "term": "apply_condition", "new": false, "detail": "Burning, 1 at rank 0, 3 at rank 15 seconds" }
+      ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "Burning only if any spirits are within earshot" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Channeling Magic rank (normally 14)", "spirits within earshot" ],
+      "unusual": null },
+
+    { "id": 2688, "name": "Spirit Rift Togo",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "open a Spirit Rift at target foe's initial location" },
+        { "term": "deal_damage", "new": false, "detail": "after 3 seconds, adjacent foes struck for lightning damage, 25 at rank 0, 135 at rank 15" }
+      ],
+      "conditions": [
+        { "term": "time_elapsed", "new": false, "detail": "damage lands after 3 seconds" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the rift's location" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Channeling Magic rank (normally 14)" ],
+      "unusual": null }
+  ] }

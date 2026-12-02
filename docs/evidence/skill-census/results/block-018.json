@@ -1,0 +1,540 @@
+{ "block": 18,
+  "skills": [
+    { "id": 883, "name": "Vocal Minority",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex target foe and all nearby foes for 5...20 seconds" },
+        { "term": "prevent_action", "new": false, "detail": "hexed foes cannot use shouts or chants" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "also hexes foes near the target (aoe: nearby)" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "the shout and chant ban holds for the hex's duration" } ],
+      "reads": [ "Curses rank (duration 5...20)" ],
+      "unusual": null },
+
+    { "id": 884, "name": "Searing Flames",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "10...100 fire damage to target foe and nearby foes that are already Burning when the skill is cast" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...7 seconds on target foe and nearby foes that are not already Burning" } ],
+      "conditions": [
+        { "term": "target_has_condition", "new": false, "detail": "each struck foe: already Burning -> takes the damage; not Burning -> begins Burning instead" },
+        { "term": "foes_in_range", "new": false, "detail": "hits target foe and all nearby foes" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Fire Magic rank (damage 10...100, Burning 1...7 seconds)", "whether each struck foe is Burning at the time of the cast" ],
+      "unusual": "Each foe gets one of two exclusive outcomes depending on whether it is Burning. Notes: 'Under Glyph of Immolation, burning is applied to the target before the condition is checked for, so damage will be applied to target', and 'If your target dies while you are casting Searing Flames, the spell will not fail.'" },
+
+    { "id": 885, "name": "Shield Guardian",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "for 2...6 seconds on all party members in earshot" },
+        { "term": "block_chance", "new": false, "detail": "enchanted party members have a 75% chance to block incoming attacks" },
+        { "term": "heal", "new": false, "detail": "when an attack is blocked, all allies in earshot of the ally that blocked are healed for 10...40" },
+        { "term": "end_effect", "new": false, "detail": "Shield Guardian ends when an attack is blocked; Notes: it ends only on the party member that blocked" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "party members in earshot receive the enchantment; allies in earshot of the blocker receive the heal" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "block chance holds while the enchantment lasts" },
+        { "term": "on_block", "new": false, "detail": "a blocked attack triggers the heal and ends the enchantment on that member" } ],
+      "reads": [ "Protection Prayers rank (duration 2...6, healing 10...40)", "which party members are in earshot" ],
+      "unusual": "Notes: 'If one party member blocks an attack, the enchantment ends only on that party member (the healing can potentially trigger for each affected party member if they block an attack)' and 'Healing is within earshot of the ally that blocked.'" },
+
+    { "id": 886, "name": "Restful Breeze",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "on target ally for 8...18 seconds" },
+        { "term": "health_regeneration", "new": false, "detail": "+10 Health regeneration" },
+        { "term": "end_effect", "new": false, "detail": "the enchantment ends if that ally attacks or uses a skill" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "regeneration holds while the enchantment lasts" },
+        { "term": "on_attack_made", "new": false, "detail": "enchanted ally attacking ends the enchantment" },
+        { "term": "on_skill_use", "new": false, "detail": "enchanted ally using a skill ends the enchantment" } ],
+      "reads": [ "Healing Prayers rank (duration 8...18)" ],
+      "unusual": null },
+
+    { "id": 887, "name": "Signet of Rejuvenation",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heal target ally for 15...75" },
+        { "term": "heal", "new": false, "detail": "an additional 15...75 if target ally is casting a spell or attacking (total 30...150)" } ],
+      "conditions": [
+        { "term": "target_is_casting", "new": false, "detail": "target ally casting a spell gives the additional heal" },
+        { "term": "target_is_attacking", "new": false, "detail": "target ally attacking gives the additional heal" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Healing Prayers rank (15...75 and 15...75)", "whether the target ally is casting a spell or attacking" ],
+      "unusual": null },
+
+    { "id": 888, "name": "Whirling Axe",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, costs 4 strikes of adrenaline" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "end_effect", "new": false, "detail": "any stance being used by the target ends, if the attack hits" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage and stance removal only if the attack hits" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank (+5...20)", "whether the target is in a stance" ],
+      "unusual": "Notes: 'This skill exactly requires 80 units of adrenaline to be fully charged, so 3 strikes and 5 units', while the client record gives adrenaline 100 units and the wiki field gives 4." },
+
+    { "id": 889, "name": "Forceful Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, wiki field adrenaline 5" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...30 damage if it hits" },
+        { "term": "end_effect", "new": false, "detail": "any stance being used by target foe ends, if the attack hits" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness for 5...20 seconds" },
+        { "term": "unblockable", "new": false, "detail": "this attack cannot be blocked" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage and stance removal only if the attack hits" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank (+10...30, Weakness 5...20 seconds)", "whether the target is in a stance" ],
+      "unusual": "Notes: 'This skill exactly requires 120 units of adrenaline to be fully charged, so 4 strikes and 20 units', while the wiki adrenaline field says 5." },
+
+    { "id": 890, "name": "Headshot",
+      "actions": [
+        { "term": "apply_shout_effect", "new": false, "detail": "on each nearby ally for 5...20 seconds" },
+        { "term": "guaranteed_critical", "new": false, "detail": "the next attack by each nearby ally is a critical hit" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "each nearby ally" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_next_n", "new": false, "detail": "the next 1 attack by each affected ally, within 5...20 seconds" } ],
+      "reads": [ "Tactics rank (duration 5...20)" ],
+      "unusual": null },
+
+    { "id": 891, "name": "None Shall Pass",
+      "actions": [
+        { "term": "knock_down", "new": false, "detail": "all nearby foes that are moving are knocked down" },
+        { "term": "change_recharge", "new": false, "detail": "this skill recharges 1...8 second[s] faster for each foe knocked down (maximum 25 seconds); base recharge 45" } ],
+      "conditions": [
+        { "term": "target_is_moving", "new": false, "detail": "only moving foes are knocked down" },
+        { "term": "foes_in_range", "new": false, "detail": "nearby foes" },
+        { "term": "per_foe", "new": false, "detail": "recharge reduction per foe knocked down, capped at 25 seconds" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Tactics rank (1...8 seconds per foe)", "number of nearby moving foes knocked down" ],
+      "unusual": null },
+
+    { "id": 892, "name": "Quivering Blade",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "sword attack, wiki field adrenaline 4" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage if it hits" },
+        { "term": "apply_condition", "new": false, "detail": "Dazed for 10 seconds if the attack hits a moving foe" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_is_moving", "new": false, "detail": "Dazed only if the foe hit was moving" },
+        { "term": "weapon_equipped", "new": false, "detail": "sword" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Swordsmanship rank (+10...40)", "whether the target is moving" ],
+      "unusual": null },
+
+    { "id": 893, "name": "Seeking Arrows",
+      "actions": [
+        { "term": "apply_preparation", "new": false, "detail": "for 3...14 seconds, activation 2" },
+        { "term": "unblockable", "new": false, "detail": "your arrows cannot be blocked" },
+        { "term": "end_effect", "new": false, "detail": "Seeking Arrows ends if you fail to hit" } ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "arrows are unblockable while the preparation lasts" },
+        { "term": "on_attack_fail", "new": true, "detail": "fires when the holder's own attack fails to hit; here it ends the preparation ('ends if you fail to hit')" } ],
+      "reads": [ "Marksmanship rank (duration 3...14)" ],
+      "unusual": "Notes: its duration is 'unlike most preparations, shorter than its recharge time', and the effect ends early on the first attack that fails to hit." },
+
+    { "id": 894, "name": "Rampagers Insight",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Party Bonus on the whole party, gained only when a party member uses a Scroll of Rampager's Insight" },
+        { "term": "change_experience_gain", "new": true, "detail": "changes the experience the party gains from combat: here double XP (client scale 200)" },
+        { "term": "end_effect", "new": false, "detail": "ends if your party fails to kill a foe for 30 seconds" } ],
+      "conditions": [
+        { "term": "time_elapsed", "new": false, "detail": "30 seconds without the party killing a foe ends the bonus" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "use of the consumable scroll" },
+        { "term": "while_active", "new": false, "detail": "XP bonus holds while the bonus lasts" },
+        { "term": "on_kill", "new": false, "detail": "a kill by the party is the event the 30 second limit is measured from" } ],
+      "reads": [ "time since the party last killed a foe" ],
+      "unusual": "A Party Bonus rather than a profession skill: 'Your party gains double XP from combat' and 'This bonus can only be gained when a party member uses a Scroll of Rampager's Insight.'" },
+
+    { "id": 895, "name": "Hunters Insight",
+      "actions": [
+        { "term": "apply_other_effect", "new": false, "detail": "Party Bonus on the whole party, gained only when a party member uses a Scroll of Hunter's Insight" },
+        { "term": "change_experience_gain", "new": true, "detail": "changes the experience the party gains from combat: here 175% XP (client scale 175)" },
+        { "term": "end_effect", "new": false, "detail": "ends if your party fails to kill a boss for 5 minutes" } ],
+      "conditions": [
+        { "term": "time_elapsed", "new": false, "detail": "5 minutes (client duration 300) without the party killing a boss ends the bonus" },
+        { "term": "target_creature_kind", "new": false, "detail": "only killing a boss keeps the bonus" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "use of the consumable scroll" },
+        { "term": "while_active", "new": false, "detail": "XP bonus holds while the bonus lasts" },
+        { "term": "on_kill", "new": false, "detail": "a boss kill by the party is the event the 5 minute limit is measured from" } ],
+      "reads": [ "time since the party last killed a boss" ],
+      "unusual": "A Party Bonus rather than a profession skill: 'Your party gains 175% XP from combat', kept alive only by boss kills, and 'can only be gained when a party member uses a Scroll of Hunter's Insight.'" },
+
+    { "id": 896, "name": "Amulet of Protection",
+      "actions": [
+        { "term": "cap_damage_per_second", "new": true, "detail": "limits the amount of damage the holder can take per second; Notes: 'The limits range from 25 damage per second at the start of the match to 300 damage per second after 12 minutes'" },
+        { "term": "heal", "new": false, "detail": "Notes: if the Guild Lord loses health to damage-over-time effects or other direct loss of health, once every second it heals him for the amount of health he lost that exceeds the limit" } ],
+      "conditions": [
+        { "term": "time_elapsed", "new": false, "detail": "the limit grows with match time: 25 per second at the start to 300 per second after 12 minutes" },
+        { "term": "target_creature_kind", "new": false, "detail": "innate bonus on the Guild Lord" } ],
+      "triggers": [
+        { "term": "while_active", "new": false, "detail": "passive (special: Passive)" },
+        { "term": "on_damage_taken", "new": false, "detail": "damage beyond the per-second limit is not taken" },
+        { "term": "periodic", "new": false, "detail": "once every second, heals back health lost beyond the limit" } ],
+      "reads": [ "match time elapsed", "damage and health loss taken in the current second" ],
+      "unusual": "The description is only '(monster only)'; the mechanic is in the Notes: a passive on the Guild Lord that 'Limits the amount of damage he can take per second', with a limit that rises from 25 to 300 over 12 minutes and a once-per-second heal for health lost beyond it." },
+
+    { "id": 897, "name": "Oath of Healing",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "heal your Guild Lord for 200 Health" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "the heal goes to the Guild Lord" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Monster only: 'used by the Bodyguard in GvG Battles to heal the Guild Lord'; the amount is a fixed 200 and the recipient is a named creature." },
+
+    { "id": 898, "name": "Overload",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "on target foe for 5 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "1...3 Health degeneration" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "15...75 damage to target foe if it is using a skill (page is in Category:Armor-ignoring damage)" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "75% of that damage (11...56) to all adjacent foes" } ],
+      "conditions": [
+        { "term": "target_is_using_skill", "new": true, "detail": "true when the target is activating any skill (not only a spell) at the moment this skill is cast" },
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the target take 75% of the damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "degeneration holds while the hex lasts" } ],
+      "reads": [ "Domination Magic rank (degeneration 1...3, damage 15...75)", "whether the target is activating a skill when the hex is cast" ],
+      "unusual": "Notes: 'Unlike Mistrust, this hex does not apply the direct damage the next time the target activates a skill. The direct damage is applied only if this hex is cast while the target is activating a skill.'" },
+
+    { "id": 899, "name": "Images of Remorse",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "on target foe for 5...10 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "1...3 Health degeneration" },
+        { "term": "deal_damage", "new": false, "detail": "10...52 damage as an initial effect if that foe was attacking" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "damage only if target foe is attacking" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "degeneration holds while the hex lasts" } ],
+      "reads": [ "Illusion Magic rank (duration 5...10, degeneration 1...3, damage 10...52)", "whether the target is attacking" ],
+      "unusual": null },
+
+    { "id": 900, "name": "Shared Burden",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "on target foe and all foes in the area for 5...20 seconds" },
+        { "term": "change_attack_speed", "new": false, "detail": "hexed foes attack 50% slower" },
+        { "term": "change_activation_time", "new": false, "detail": "hexed foes cast spells 50% slower" },
+        { "term": "change_movement_speed", "new": false, "detail": "hexed foes move 50% slower" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes in the area of the target are also hexed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "the three slowdowns hold while the hex lasts" } ],
+      "reads": [ "Illusion Magic rank (duration 5...20)" ],
+      "unusual": null },
+
+    { "id": 901, "name": "Soul Bind",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "on target foe for 30 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "every time target foe is healed, the healer takes 20...80 damage; Notes: applied before the healing takes effect" },
+        { "term": "end_effect", "new": false, "detail": "this hex ends if target is suffering from a Smiting Prayers hex" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "a Smiting Prayers hex on the target ends this hex" },
+        { "term": "compared_to_caster", "new": false, "detail": "Notes: only damages healers that are foes of the caster" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" },
+        { "term": "on_heal", "new": false, "detail": "each time the hexed foe is healed by a skill that directly heals; the damage lands on whoever did the healing" } ],
+      "reads": [ "Curses rank (damage 20...80)", "who healed the hexed foe", "whether the target has a Smiting Prayers hex" ],
+      "unusual": "The damage goes to a third party, the healer, and 'is applied before the healing takes effect'. Notes: it 'affects only skills that directly heal' (not Divine Favor healing, life stealing, regeneration) and 'will only damage foes of the caster'." },
+
+    { "id": 902, "name": "Blood of the Aggressor",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "steal up to 5...45 Health from target foe" },
+        { "term": "apply_condition", "new": false, "detail": "Weakness for 3...12 seconds if that foe was attacking" } ],
+      "conditions": [
+        { "term": "target_is_attacking", "new": false, "detail": "Weakness only if target foe was attacking" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Blood Magic rank (steal 5...45, Weakness 3...12 seconds)", "whether the target is attacking" ],
+      "unusual": null },
+
+    { "id": 903, "name": "Icy Prism",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "15...75 cold damage to target foe" },
+        { "term": "deal_damage", "new": false, "detail": "+15...75 cold damage to all other nearby foes if target has a Water Magic hex" },
+        { "term": "cause_overcast", "new": false, "detail": "wiki field overcast: 5" } ],
+      "conditions": [
+        { "term": "target_has_hex", "new": false, "detail": "target must have a Water Magic hex for the area damage" },
+        { "term": "foes_in_range", "new": false, "detail": "other nearby foes take the extra damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Water Magic rank (15...75 and +15...75)", "whether the target has a hex of the Water Magic attribute" ],
+      "unusual": null },
+
+    { "id": 904, "name": "Furious Axe",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "axe attack, energy 5, recharge 6" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...35 damage if it hits" },
+        { "term": "adrenaline_gain", "new": false, "detail": "3 strikes worth of adrenaline if it is blocked" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "damage only on a hit" },
+        { "term": "attack_is_blocked", "new": false, "detail": "adrenaline only if blocked" },
+        { "term": "weapon_equipped", "new": false, "detail": "axe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Axe Mastery rank (+5...35)", "whether the attack was blocked" ],
+      "unusual": null },
+
+    { "id": 905, "name": "Auspicious Blow",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "hammer attack, wiki field adrenaline 5" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "energy_gain", "new": false, "detail": "gain 3...8 Energy if it hits" },
+        { "term": "unblockable", "new": false, "detail": "unblockable if target foe is suffering from Weakness" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "target_has_condition", "new": false, "detail": "Weakness on the target makes the attack unblockable" },
+        { "term": "weapon_equipped", "new": false, "detail": "hammer" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Hammer Mastery rank (+5...20, Energy 3...8)", "whether the target has Weakness" ],
+      "unusual": null },
+
+    { "id": 906, "name": "On Your Knees",
+      "actions": [
+        { "term": "adrenaline_loss", "new": false, "detail": "lose all adrenaline" },
+        { "term": "recharge_skill", "new": false, "detail": "all of your stances are recharged if any adjacent foes are knocked down" } ],
+      "conditions": [
+        { "term": "target_is_knocked_down", "new": false, "detail": "any adjacent foe knocked down" },
+        { "term": "foes_in_range", "new": false, "detail": "the knocked-down foe must be adjacent to you" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether any adjacent foe is knocked down", "which of your skills are stances" ],
+      "unusual": "Recharges a whole class of the caster's own skills (stances) at once; Notes say it 'will also recharge any stance removed by Grapple'. No attribute is given, so nothing scales." },
+
+    { "id": 907, "name": "Dragon Slash",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "sword attack, wiki field adrenaline 7" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage if it hits" },
+        { "term": "adrenaline_gain", "new": false, "detail": "gain 1...5 strike[s] of adrenaline if it hits" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "sword" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Swordsmanship rank (+10...40, adrenaline 1...5 strikes)" ],
+      "unusual": "Notes: 'This skill can fully refill its own adrenaline cost' - at rank 6 or higher with an effect that doubles adrenaline gain, at rank 14 or higher with an effect granting one extra strike, 'at rank 17 or higher, by its own effect alone.'" },
+
+    { "id": 908, "name": "Marauders Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "bow attack, energy 5, recharge 6" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+25...55 damage if it hits" },
+        { "term": "disable_skill", "new": false, "detail": "all your non-attack skills are disabled for 5 seconds if this attack hits" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" },
+        { "term": "weapon_equipped", "new": false, "detail": "bow" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank (+25...55)", "which of your skills are not attack skills" ],
+      "unusual": null },
+
+    { "id": 909, "name": "Focused Shot",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "bow attack, energy 5, recharge 8" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+10...40 damage" },
+        { "term": "unblockable", "new": false, "detail": "cannot be blocked" },
+        { "term": "change_projectile_speed", "new": true, "detail": "changes how fast the attack's projectile flies: 'This shot moves three times faster'" },
+        { "term": "disable_skill", "new": false, "detail": "all of your other attack skills are disabled for 8...4 seconds; Note: the disable takes effect on hit" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "Note: 'The disable effect takes effect on hit.'" },
+        { "term": "weapon_equipped", "new": false, "detail": "bow" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Marksmanship rank (+10...40, disable 8...4 seconds)", "which of your other skills are attack skills" ],
+      "unusual": "Its projectile 'moves three times faster', and its drawback shrinks with rank: the disable runs 8 seconds at rank 0 down to 4 at rank 15." },
+
+    { "id": 910, "name": "Spirit Rift",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "open a Spirit Rift at target foe's location (the target's initial location)" },
+        { "term": "deal_damage", "new": false, "detail": "after 3 seconds, all foes adjacent to that location are struck for 25...125 lightning damage" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 1...20 second[s]; Notes: applied after the damage" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes adjacent to the rift's location when it goes off" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "the rift is placed on cast" },
+        { "term": "on_delay_elapsed", "new": true, "detail": "fires once, a fixed time after the skill is used: here 3 seconds after the rift opens" } ],
+      "reads": [ "Channeling Magic rank (damage 25...125, Cracked Armor 1...20 seconds)", "the target foe's position at cast time" ],
+      "unusual": "A delayed strike fixed to a place: it 'affects foes adjacent to target's initial location' after 3 seconds, and Notes say 'This spell will not fail if your target dies mid-cast.'" },
+
+    { "id": 911, "name": "Union",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...12 spirit (Spirit of Union) that dies after 30...60 seconds" },
+        { "term": "prevent_damage", "new": false, "detail": "whenever a non-spirit ally in its range takes damage or life steal, it is reduced by 15" },
+        { "term": "redirect_damage", "new": false, "detail": "the spirit takes 15 damage each time it reduces; Notes: if the packet is less than 15, the spirit only takes the amount it prevents" } ],
+      "conditions": [
+        { "term": "allies_in_range", "new": false, "detail": "allies within the spirit's range" },
+        { "term": "target_creature_kind", "new": false, "detail": "non-spirit allies only; Notes: also affects allied minions" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "for the spirit's lifespan" },
+        { "term": "on_damage_taken", "new": false, "detail": "each time a non-spirit ally in range takes damage or life steal" } ],
+      "reads": [ "Communing rank (spirit level 1...12, lifespan 30...60)", "size of each damage packet against 15", "the order Shelter and Union were created" ],
+      "unusual": "Reduces life steal as well as damage. Notes: 'Shelter and Union's effects are applied in the order they're created', and 'If a damage packet deals less than 15 damage, the spirit only takes damage equal to the amount of damage it prevents.'" },
+
+    { "id": 913, "name": "Tranquil Was Tanasen",
+      "actions": [
+        { "term": "hold_bundle", "new": false, "detail": "hold Tanasen's ashes for up to 5...20 seconds" },
+        { "term": "change_armor", "new": false, "detail": "while holding the ashes you have 10...25 armor (number table: + Armor rating)" },
+        { "term": "immunity", "new": false, "detail": "while holding the ashes you cannot be interrupted" } ],
+      "conditions": [
+        { "term": "holding_bundle", "new": false, "detail": "both effects hold only while the ashes are held" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "" } ],
+      "reads": [ "Restoration Magic rank (duration 5...20, armor 10...25)" ],
+      "unusual": null },
+
+    { "id": 914, "name": "Consume Soul",
+      "actions": [
+        { "term": "life_steal", "new": false, "detail": "steal 5...70 Health from target foe" },
+        { "term": "deal_damage", "new": false, "detail": "all hostile summoned creatures in earshot of that foe take 25...125 damage" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "the area damage hits only hostile summoned creatures" },
+        { "term": "foes_in_range", "new": false, "detail": "within earshot of the target foe" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spawning Power rank (steal 5...70, damage 25...125)", "which hostile creatures in earshot of the target are summoned" ],
+      "unusual": null },
+
+    { "id": 915, "name": "Spirit Light",
+      "actions": [
+        { "term": "heal", "new": false, "detail": "target ally is healed for 60...180" },
+        { "term": "sacrifice_health", "new": false, "detail": "17% sacrifice as a cost; Notes: the sacrifice occurs before the healing" } ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "no sacrifice if any spirits are within earshot of you" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Restoration Magic rank (healing 60...180)", "whether a spirit is within earshot" ],
+      "unusual": "Notes: 'Sacrifice occurs before healing, so this can kill the caster if used as a self heal without spirits around.'" },
+
+    { "id": 916, "name": "Lamentation",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "on target foe and all nearby foes for 5...20 seconds" },
+        { "term": "health_degeneration", "new": false, "detail": "0...3 Health degeneration" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "these foes take 10...50 damage if you are within earshot of a spirit or corpse (number table: Armor-ignoring damage)" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes near the target are also affected" },
+        { "term": "spirit_in_range", "new": false, "detail": "you within earshot of a spirit enables the damage" },
+        { "term": "corpse_available", "new": false, "detail": "you within earshot of a corpse also enables the damage" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "while_active", "new": false, "detail": "degeneration holds while the hex lasts" },
+        { "term": "on_effect_applied", "new": false, "detail": "description: the damage is dealt 'When this hex is applied'; Notes say the damage lands even if the hex is not applied" } ],
+      "reads": [ "Channeling Magic rank (duration 5...20, degeneration 0...3, damage 10...50)", "whether a spirit or a corpse is within earshot of the caster" ],
+      "unusual": "Notes: 'The target will still take damage even if the hex is not applied, e.g., when under the effects of Hex Breaker', and 'Spirits cannot be the target of this skill, yet will receive its damage if nearby a creature that has been targeted.'" },
+
+    { "id": 917, "name": "Rupture Soul",
+      "actions": [
+        { "term": "kill", "new": false, "detail": "target allied spirit is destroyed" },
+        { "term": "deal_damage", "new": false, "detail": "all nearby enemies are struck for 50...140 lightning damage" },
+        { "term": "apply_condition", "new": false, "detail": "Blindness for 3...12 seconds on nearby foes" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "the target must be an allied spirit" },
+        { "term": "foes_in_range", "new": false, "detail": "Notes: nearby is centered on the targeted spirit, not the caster" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spawning Power rank (damage 50...140, Blind 3...12 seconds)", "the targeted spirit's position" ],
+      "unusual": "The skill's target is one of the caster's own allied spirits, which it destroys; 'Nearby is centered on the targeted spirit (rather than the caster).'" },
+
+    { "id": 918, "name": "Spirit to Flesh",
+      "actions": [
+        { "term": "kill", "new": false, "detail": "target touched allied spirit is destroyed" },
+        { "term": "heal", "new": false, "detail": "all nearby allies are healed for 30...240" } ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "the target must be an allied spirit, at touch range" },
+        { "term": "allies_in_range", "new": false, "detail": "nearby allies are healed" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spawning Power rank (healing 30...240)" ],
+      "unusual": "Notes fix an order: 'Healing takes place before any effects gained by destroying a spirit. (e.g. used on a Restoration spirit, living allies are healed, then dead party members are resurrected)'." },
+
+    { "id": 919, "name": "Spirit Burn",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "target foe is struck for 5...50 lightning damage" },
+        { "term": "apply_condition", "new": false, "detail": "Burning for 1...5 second[s] if any spirits are within earshot" } ],
+      "conditions": [
+        { "term": "spirit_in_range", "new": false, "detail": "Burning only if you are within earshot of a spirit" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Channeling Magic rank (damage 5...50, Burning 1...5 seconds)", "whether a spirit is within earshot" ],
+      "unusual": null },
+
+    { "id": 920, "name": "Destruction",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...14 Spirit (Spirit of Destruction) that dies after 30 seconds" },
+        { "term": "deal_armor_ignoring_damage", "new": false, "detail": "when the Spirit dies, all foes in the area take 5...25 damage for each second the Spirit was alive (maximum 150 damage); Notes: armor-ignoring lightning damage" } ],
+      "conditions": [
+        { "term": "foes_in_range", "new": false, "detail": "foes in the area of the spirit" },
+        { "term": "time_elapsed", "new": false, "detail": "damage multiplied by the seconds the spirit was alive, capped at 150" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_death_self", "new": false, "detail": "the death of the created spirit (by lifespan or by being destroyed) releases the damage" } ],
+      "reads": [ "Channeling Magic rank (level 1...14, damage per second 5...25)", "seconds the spirit was alive" ],
+      "unusual": "Damage is paid on the spirit's death and scales with how long it lived: '5...25 damage for each second the Spirit was alive (maximum 150 damage)'; the number table's 'Total lifespan = 30 at rank 0, 6 at rank 15' is the lifespan needed to reach that maximum." },
+
+    { "id": 921, "name": "Dissonance",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...12 spirit (Spirit of Dissonance) that dies after 10...25 seconds; it uses the Dissonance attack skill" },
+        { "term": "deal_damage", "new": false, "detail": "the spirit's attacks deal 5...20 damage" },
+        { "term": "interrupt", "new": false, "detail": "anyone struck by the spirit's attack is interrupted" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "the spirit's attack must strike" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "each attack of the spirit that strikes" } ],
+      "reads": [ "Communing rank (level 1...12, damage 5...20, lifespan 10...25)" ],
+      "unusual": null },
+
+    { "id": 922, "name": "Dissonance attack",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "ranged attack, activation 2, used by the Spirit of Dissonance" },
+        { "term": "deal_damage", "new": false, "detail": "this attack deals 5...20 damage" },
+        { "term": "interrupt", "new": false, "detail": "anyone struck is interrupted" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "" } ],
+      "reads": [ "Communing rank (damage 5...20)" ],
+      "unusual": "Notes: 'This is the skill used by the Spirit of Dissonance that is summoned by the ritualist skill Dissonance, and not the ritualist skill itself.' The client record's duration is 196608/196608, a value no other skill in the block has." },
+
+    { "id": 923, "name": "Disenchantment",
+      "actions": [
+        { "term": "create_spirit", "new": false, "detail": "level 1...12 spirit (Spirit of Disenchantment) that dies after 10...35 seconds; it uses the Disenchantment attack skill" },
+        { "term": "deal_damage", "new": false, "detail": "the spirit's attacks deal 5...20 damage" },
+        { "term": "remove_enchantment", "new": false, "detail": "anyone struck by the spirit's attack loses one enchantment" } ],
+      "conditions": [
+        { "term": "attack_hits", "new": false, "detail": "the spirit's attack must strike" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "each attack of the spirit that strikes" } ],
+      "reads": [ "Communing rank (level 1...12, damage 5...20, lifespan 10...35)" ],
+      "unusual": null }
+  ] }

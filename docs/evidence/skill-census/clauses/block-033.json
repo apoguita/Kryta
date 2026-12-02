@@ -1,0 +1,2887 @@
+{
+ "block": "block-033.md",
+ "skills": [
+  {
+   "id": 1603,
+   "name": "Merciless Spear",
+   "kind": "Spear Attack",
+   "costs": [
+    "6 Adrenaline"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [
+      "target foe has less than 50% Health"
+     ],
+     "do": "apply condition: Deep Wound",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "50%",
+       "from": "scale"
+      }
+     ]
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1604,
+   "name": "Disrupting Throw",
+   "kind": "Spear Attack",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [
+      "target foe is suffering from a condition"
+     ],
+     "do": "interrupt",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: it also interrupts if you are under the effect of a skill that will cause a condition on the next attack, such as Anthem of Flame, but not Apply Poison.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1605,
+   "name": "Wild Throw",
+   "kind": "Spear Attack",
+   "costs": [
+    "7 Adrenaline"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [],
+     "do": "deal damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "5...20",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the attack hits",
+     "if": [],
+     "do": "remove stance: all",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "any stance being used by your target ends",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [],
+     "do": "make unblockable",
+     "to": "this attack",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 4,
+     "when": "on use",
+     "if": [],
+     "do": "disable skills: non-spear attack skills",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "The page does not say whether the disable happens on use or only if the attack hits; read as on use because it is stated without a condition."
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes will use this as a generic damage skill and won't save it for removing stances."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1607,
+   "name": "Aura of the Staff of the Mists",
+   "kind": "Skill (bundle effect)",
+   "costs": [],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [
+    "during The Cold Touch of the Past quest"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "every 4 seconds",
+     "if": [],
+     "do": "heal",
+     "to": "you and your allies",
+     "amount": [
+      {
+       "part": "base",
+       "value": "30",
+       "from": "scale",
+       "of": "health"
+      },
+      {
+       "part": "base",
+       "value": "4",
+       "from": "bonus",
+       "of": "seconds between heals"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Aura of the Staff of the Mists",
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "every 4 seconds",
+     "if": [],
+     "do": "drain health",
+     "to": "all nearby foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "30",
+       "from": "scale",
+       "of": "health"
+      },
+      {
+       "part": "base",
+       "value": "4",
+       "from": "bonus",
+       "of": "seconds between drains"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Aura of the Staff of the Mists",
+     "note": "Notes: the damage dealt to enemies is affected by the Lightbringer title of whoever dropped the staff.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Aura of the Staff of the Mists",
+     "kind": "aura",
+     "on": [
+      "you and your allies",
+      "nearby foes"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "dropping the Staff of the Mists during The Cold Touch of the Past quest",
+     "changed_by": [
+      "the Lightbringer title of whoever dropped the staff affects the damage dealt to enemies"
+     ]
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [
+    "The description says the aura drains 30 Health from foes; the Notes call it damage dealt to enemies, affected by the Lightbringer title."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1608,
+   "name": "Power of the Staff of the Mists",
+   "kind": "Skill (bundle effect)",
+   "costs": [],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [
+    "during The Cold Touch of the Past quest"
+   ],
+   "clauses": [],
+   "lasting": [
+    {
+     "name": "Power of the Staff of the Mists",
+     "kind": "buff",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "health regeneration",
+       "by": [
+        {
+         "part": "base",
+         "value": "+4",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "holding the Staff of the Mists during The Cold Touch of the Past quest"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1609,
+   "name": "Scepter of Ether",
+   "kind": "Skill (monster)",
+   "costs": [],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [
+    "while holding the Scepter of Ether"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "steal health",
+     "to": "each foe in the area",
+     "amount": [
+      {
+       "part": "base",
+       "value": "200",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1610,
+   "name": "Summoning of the Scepter",
+   "kind": "Spell (monster)",
+   "costs": [],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "The page gives only flavour text (the Margonite utters words and the ground beneath him shivers and cracks) and no effect; the Notes say it was probably intended for Battlelord Turgar in The Cold Touch of the Past quest."
+  },
+  {
+   "id": 1611,
+   "name": "Rise From Your Grave",
+   "kind": "Spell (monster)",
+   "costs": [],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "summon creature: Undead Soldier",
+     "to": "the page does not say",
+     "amount": [
+      {
+       "part": "base",
+       "value": "2",
+       "from": "fixed",
+       "of": "creatures"
+      },
+      {
+       "part": "base",
+       "value": "18 (20)",
+       "from": "fixed",
+       "of": "level"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: used by Infantryman Hareh during the quest Raising an Army; each use creates two level 18 (20) Undead Soldiers.",
+     "uncertain": "The page does not say what the parenthesised level 20 refers to; recorded as written."
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1616,
+   "name": "Queen Heal",
+   "kind": "Skill (monster)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "adjacent corpse",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "exploit corpse",
+     "to": "one adjacent corpse",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "concise: must exploit an adjacent fresh corpse",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "replace skill: Queen Heal with Choking Breath, Blinding Breath, or Burning Breath",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [
+    "The description says Queen Heal is replaced; the concise description says Junundu Feast is replaced."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "scale 200/200"
+   ],
+   "unusual": "Using it replaces the skill itself with one of three other skills for 30 seconds."
+  },
+  {
+   "id": 1617,
+   "name": "Queen Wail",
+   "kind": "Shout (monster)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "apply condition: Dazed",
+     "to": "the junundu's foes within earshot",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "that foe was activating a skill"
+     ],
+     "do": "interrupt",
+     "to": "each of those foes",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [
+      "that foe was activating a skill"
+     ],
+     "do": "disable skill: the interrupted skill",
+     "to": "each of those foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "scale"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1618,
+   "name": "Queen Armor",
+   "kind": "Stance (monster)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Queen Armor",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "The page states no duration; the client duration 30/30 is not on the page."
+    },
+    {
+     "n": 2,
+     "when": "whenever you take damage",
+     "if": [],
+     "do": "apply condition: Blinded",
+     "to": "nearby foes",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Queen Armor",
+     "note": "",
+     "uncertain": "The page states no Blinded duration."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Queen Armor",
+     "kind": "stance",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+20",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "bonus scale 10/10",
+    "duration 30/30"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 1619,
+   "name": "Queen Bite",
+   "kind": "Touch Skill (monster)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "touched foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal piercing damage",
+     "to": "target touched foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "80",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1620,
+   "name": "Queen Thump",
+   "kind": "Skill (monster)",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "no target",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "deal damage",
+     "to": "all adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "80",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "knock down",
+     "to": "all adjacent foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "4 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1621,
+   "name": "Queen Siege",
+   "kind": "Skill (monster)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "launch projectile",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the projectile hits",
+     "if": [],
+     "do": "deal earth damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "100",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "the projectile hits",
+     "if": [],
+     "do": "knock down",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "The page states no knock-down duration."
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "cannot be used on nearby foes",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [
+    "The infobox aoe says 'in the area'; the description strikes only target foe."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1623,
+   "name": "Skin of Stone",
+   "kind": "Passive (monster)",
+   "costs": [],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [],
+   "lasting": [
+    {
+     "name": "Skin of Stone",
+     "kind": "passive effect",
+     "on": [
+      "the caster"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "can take direct damage from anything but wurm siege",
+       "by": [
+        {
+         "part": "base",
+         "value": "no",
+         "from": "fixed"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": "Notes: it prevents only direct damage; it has no effect on health degeneration, life stealing or any other form of health loss. The only wurm siege in the area is Junundu Siege."
+      }
+     ],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [
+    "The description says the caster can only be harmed by wurm siege; the Notes say it prevents only direct damage and not degeneration, life stealing or other health loss."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "A standing immunity to all direct damage except one named skill (wurm siege); the Notes say it is likely a constant invisible effect on Hordes of Darkness and the Solitary Colossus."
+  },
+  {
+   "id": 1633,
+   "name": "Malicious Strike",
+   "kind": "Melee Attack",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [
+      "target foe is suffering from a condition"
+     ],
+     "do": "deal damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...30",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the attack hits",
+     "if": [
+      "target foe is suffering from a condition"
+     ],
+     "do": "make critical hit",
+     "to": "this attack",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: Apply Poison and Sharpen Daggers still give a critical hit because the condition is applied before the attack.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1634,
+   "name": "Shattering Assault",
+   "kind": "Elite Dual Attack",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [],
+     "do": "deal damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "5...50",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the attack hits",
+     "if": [],
+     "do": "remove enchantment: one",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: each of the two attacks removes an enchantment after dealing damage.",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [],
+     "do": "make unblockable",
+     "to": "this attack",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    },
+    {
+     "rule": "must follow an off-hand attack",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [
+    "The description says target foe loses one enchantment; the Notes say each of the two attacks removes an enchantment."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1635,
+   "name": "Golden Skull Strike",
+   "kind": "Elite Off-Hand Attack",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [
+      "you are under the effects of an enchantment"
+     ],
+     "do": "apply condition: Dazed",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...12 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1636,
+   "name": "Black Spider Strike",
+   "kind": "Off-Hand Attack",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [],
+     "do": "deal damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "5...20",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the attack hits",
+     "if": [],
+     "do": "apply condition: Poisoned",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "must strike a hexed foe",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1637,
+   "name": "Golden Fox Strike",
+   "kind": "Lead Attack",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "the attack hits",
+     "if": [],
+     "do": "deal damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...30",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "you are under the effects of an enchantment"
+     ],
+     "do": "make unblockable",
+     "to": "this attack",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1638,
+   "name": "Deadly Haste",
+   "kind": "Enchantment Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Deadly Haste",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10...35 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Deadly Haste",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10...35 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "activation time",
+       "by": [
+        {
+         "part": "percent",
+         "value": "5...50 faster",
+         "from": "scale"
+        }
+       ],
+       "applies_to": "half-ranged spells",
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "recharge time",
+       "by": [
+        {
+         "part": "percent",
+         "value": "5...60 faster",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": "half-ranged spells",
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 10...35 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1639,
+   "name": "Assassins Remedy",
+   "kind": "Enchantment Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Assassin's Remedy",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "when you use an attack skill",
+     "if": [],
+     "do": "remove condition: one",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Assassin's Remedy",
+     "note": "Notes: it does not require a hit; conditions are removed before the attack skill connects.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Assassin's Remedy",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [
+      {
+       "part": "base",
+       "value": "1...10 attack skills",
+       "from": "scale"
+      }
+     ],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 30 seconds",
+      "after the 1...10 attack skills are used (Notes: it is removed before the last attack skill hits)"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [
+    "The page marks a PvP version (has-pvp: y) but does not describe it."
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1640,
+   "name": "Foxs Promise",
+   "kind": "Elite Enchantment Spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Fox's Promise",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Fox's Promise",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "your attacks can be blocked",
+       "by": [
+        {
+         "part": "base",
+         "value": "no",
+         "from": "fixed"
+        }
+       ],
+       "applies_to": "dagger attacks",
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 5...20 seconds",
+      "the next time you fail to hit",
+      "Notes: if an attack misses or a dagger attack fails because it was used out of order"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1641,
+   "name": "Feigned Neutrality",
+   "kind": "Enchantment Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Feigned Neutrality",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "4...10 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Feigned Neutrality",
+     "kind": "enchantment",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "4...10 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "health regeneration",
+       "by": [
+        {
+         "part": "base",
+         "value": "+7",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+80",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 4...10 seconds",
+      "if you successfully hit with an attack (Notes: attacking under Illusionary Weaponry does not end it)",
+      "if you use a skill"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1642,
+   "name": "Hidden Caltrops",
+   "kind": "Elite Hex Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "disable skills: non-Assassin skills",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "3 seconds",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Hidden Caltrops",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...10 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "when this hex ends",
+     "if": [],
+     "do": "apply condition: Crippled",
+     "to": "that foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...15 seconds",
+       "from": "scale"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Hidden Caltrops",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Hidden Caltrops",
+     "kind": "hex",
+     "on": [
+      "target foe"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...10 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "50% slower",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 1...10 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1643,
+   "name": "Assault Enchantments",
+   "kind": "Elite Skill",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "remove enchantment: all",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    },
+    {
+     "rule": "must follow a dual attack",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 10/35"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 1644,
+   "name": "Wastrels Collapse",
+   "kind": "Elite Skill",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: target foe",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "target foe is not using a skill"
+     ],
+     "do": "knock down",
+     "to": "target foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "The page states no knock-down duration."
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [],
+     "do": "disable skills: non-dagger attack skills",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "scale"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes will use this skill indiscriminately on the foes which cannot be knocked down because of Stun Immunity."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1645,
+   "name": "Lift Enchantment",
+   "kind": "Touch Skill",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "touched foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [
+      "target foe is knocked down"
+     ],
+     "do": "remove enchantment: one",
+     "to": "target touched foe",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 5/20"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 1646,
+   "name": "Augury of Death",
+   "kind": "Hex Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Augury of Death",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...35 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the next time damage would drop target foe's Health below 50%",
+     "if": [],
+     "do": "apply condition: Deep Wound",
+     "to": "that foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Augury of Death",
+     "note": "Notes: the Deep Wound is applied before the damage; if it brings the foe's Health below zero, that foe dies.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "50%",
+       "from": "scale"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "when": "the next time damage would drop target foe's Health below 50%",
+     "if": [],
+     "do": "shadow step to: that foe",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Augury of Death",
+     "note": "",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "50%",
+       "from": "scale"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Augury of Death",
+     "kind": "hex",
+     "on": [
+      "target foe"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...35 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [
+      {
+       "part": "base",
+       "value": "1",
+       "from": "fixed"
+      }
+     ],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5...35 seconds",
+      "after it triggers once"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "half the normal range",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1647,
+   "name": "Signet of Toxic Shock",
+   "kind": "Signet",
+   "costs": [],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [
+      "target foe is suffering from Poison"
+     ],
+     "do": "deal damage",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "10...100",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1648,
+   "name": "Signet of Twilight",
+   "kind": "Signet",
+   "costs": [],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "remove enchantment: one",
+     "to": "target foe",
+     "amount": [
+      {
+       "part": "per each",
+       "value": "1",
+       "from": "fixed",
+       "of": "hex on target foe"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [
+    "The page's Notes say heroes use it on any hexed foe whether enchanted or not; HeroAI's record requires HasEnchantment=true as well as HasHex=true."
+   ],
+   "ai_usage": [
+    "Heroes will use this skill on any hexed foe regardless if they are enchanted or not."
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1649,
+   "name": "Way of the Assassin",
+   "kind": "Elite Stance",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Way of the Assassin",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Way of the Assassin",
+     "kind": "stance",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "attack speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "5...20 faster",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [
+        "while wielding daggers"
+       ],
+       "note": ""
+      },
+      {
+       "change": "critical hit chance",
+       "by": [
+        {
+         "part": "percent",
+         "value": "5...35",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [
+        "while wielding daggers"
+       ],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1650,
+   "name": "Shadow Walk",
+   "kind": "Stance",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: target foe",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Shadow Walk",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "For 15 seconds nothing happens.",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [],
+     "do": "disable skills: attack skills",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1 second",
+       "from": "scale"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 4,
+     "when": "on use",
+     "if": [],
+     "do": "disable skills: stances and enchantments",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "bonus"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "when this stance ends",
+     "if": [],
+     "do": "shadow step to: your original location",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Shadow Walk",
+     "note": "Notes: the return is a shadow step; if the skill is reused before it ends, you step to the second target but return to the location of the first use.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Shadow Walk",
+     "kind": "stance",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 15 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "A stance with no standing effect whose only purpose is to return you to where you used it when it ends; reuse keeps the first origin."
+  },
+  {
+   "id": 1651,
+   "name": "Deaths Retreat",
+   "kind": "Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target other ally",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: target ally",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "you have less Health than that ally"
+     ],
+     "do": "gain health",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "value": "40...130",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [
+    {
+     "rule": "cannot self-target",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1652,
+   "name": "Shadow Prison",
+   "kind": "Elite Hex Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: target foe",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: the shadow step and the hex are separate effects; if the hex fails (Hex Breaker) you still shadow step.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Shadow Prison",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...7 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: if the shadow step fails (inaccessible location), the target is still hexed.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Shadow Prison",
+     "kind": "hex",
+     "on": [
+      "target foe"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "1...7 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "66% slower",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 1...7 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1653,
+   "name": "Swap",
+   "kind": "Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target summoned creature",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: target summoned creature's location",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: your location",
+     "to": "target summoned creature",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "It moves the target as well as the caster: the two exchange places. The Notes say it can move spirits, clones and phantom copies (which the page's category lists as targeting allies or foes)."
+  },
+  {
+   "id": 1654,
+   "name": "Shadow Meld",
+   "kind": "Elite Enchantment Spell",
+   "costs": [
+    "5 Energy",
+    "upkeep: -1 Energy regeneration"
+   ],
+   "targets": "target other ally",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "shadow step to: target other ally",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Shadow Meld",
+     "to": "the page does not say",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "maintained",
+       "from": "code"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "when you stop maintaining this enchantment",
+     "if": [],
+     "do": "shadow step to: your original location",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Shadow Meld",
+     "note": "Notes: you shadow step when you return to your initial location.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Shadow Meld",
+     "kind": "enchantment",
+     "on": [
+      "the page does not say"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "maintained",
+       "from": "code"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "when you stop maintaining it"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "you cannot maintain multiple copies of Shadow Meld"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    },
+    {
+     "rule": "cannot self-target",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1655,
+   "name": "Price of Pride",
+   "kind": "Hex Spell",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Price of Pride",
+     "to": "target foe",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "the next time target foe uses an elite skill",
+     "if": [],
+     "do": "lose energy",
+     "to": "that foe",
+     "amount": [
+      {
+       "part": "base",
+       "value": "3...15",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Price of Pride",
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Price of Pride",
+     "kind": "hex",
+     "on": [
+      "target foe"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [
+      {
+       "part": "base",
+       "value": "1",
+       "from": "fixed"
+      }
+     ],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5 seconds",
+      "after it triggers once"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1656,
+   "name": "Air of Disenchantment",
+   "kind": "Elite Hex Spell",
+   "costs": [
+    "10 Energy"
+   ],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "remove enchantment: one",
+     "to": "target foe and all nearby foes",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: the enchantment is removed before the hex is applied.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Air of Disenchantment",
+     "to": "target foe and all nearby foes",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Air of Disenchantment",
+     "kind": "hex",
+     "on": [
+      "target foe",
+      "nearby foes"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...20 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "enchantment expiration speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "150...300 faster",
+         "from": "scale"
+        }
+       ],
+       "applies_to": "enchantments",
+       "if": [],
+       "note": "Notes: it affects only enchantments put on after the hex; earlier ones are not affected, and removing the hex does not restore lengths already shortened."
+      }
+     ],
+     "ends": [
+      "after 5...20 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "elite",
+     "if": [],
+     "amount": []
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 1657,
+   "name": "Signet of Clumsiness",
+   "kind": "Signet",
+   "costs": [],
+   "targets": "target foe",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [
+      "target foe is attacking"
+     ],
+     "do": "interrupt",
+     "to": "target foe and all adjacent foes",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: adjacent foes that are attacking are interrupted even if target foe is not attacking.",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "on use",
+     "if": [
+      "target foe is attacking"
+     ],
+     "do": "deal damage",
+     "to": "target foe and all adjacent foes",
+     "amount": [
+      {
+       "part": "base",
+       "value": "15...60",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: foes take damage only if interrupted; a target under a skill that prevents interruption still takes the damage. Category: armor-ignoring damage.",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "on use",
+     "if": [
+      "target foe is attacking"
+     ],
+     "do": "knock down",
+     "to": "foes using attack skills",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "Notes: a target under a skill that prevents interruption is not knocked down.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [
+    "The description says the foes are interrupted only if target foe is attacking; the Notes say the description is incorrect and adjacent attacking foes are interrupted even if target foe is not attacking and take damage only if interrupted.",
+    "The Notes say a foe that is not interrupted takes no damage; they also say a target under a skill that prevents interruption still receives the damage."
+   ],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "Heroes only use this skill on attacking foes. They will use it against single targets and against foes not using an attack skill."
+   ],
+   "versions": [
+    "The page marks a PvP version (has-pvp: y) but does not describe it."
+   ],
+   "unused_client_amounts": [],
+   "unusual": null
+  }
+ ]
+}

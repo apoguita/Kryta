@@ -1,0 +1,7123 @@
+{
+ "block": "extra-010.md",
+ "skills": [
+  {
+   "id": 2444,
+   "name": "Time Attack",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "scale 10 = '10 kills', bonus 200 = '+200 Points' and duration 150 = '150 seconds' all match Normal Mode; rows 2444 and 2456 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "your party gets 10 kills before this blessing ends",
+     "if": [],
+     "do": "gain reputation points",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+200...300",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Time Attack",
+     "note": "Progression: Normal Mode 150 seconds, +200 Points; Hard Mode 200 seconds, +300 Points.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "10 kills",
+       "from": "scale"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Time Attack",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "150...200 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [
+      "kills by your party"
+     ],
+     "while_active": [],
+     "ends": [
+      "after 150...200 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'There is a chance that this Blessing will be granted every 25 kills after taking one of the above blessings.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2445,
+   "name": "Dwarven Raider",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Dwarven Raider (rank 1)",
+    "matched_by": "scale 1 = the 1 of 'Earn [1...2] Dwarf reputation point[s]'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end."
+    },
+    {
+     "n": 2,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Great Dwarf's Blessing | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20,25,30 | 1; 50 | 30, 35, 40 | 50,60 | 2; 75 | 30, 35, 40 | 50,55 | 3; 100 | 50, 55, 60 | 80 | 4 | | | | | +5; 125 | 50 | 85,90 | 4 | | | | +4 | +5; 150 | ? | 110 | 4 | | | | | +10; 175 | 70 | 110 | 4 | | | | | +10; 200 | ? | 150 | 4; 225 | ? | ? | 4; 250 | 120 | 170 | 4 | | | | +10 | +15.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "In addition to the random bonus. 'When your rank is Legendary Delver (10) (or Courageous Delver (8) in normal mode), you will still receive a Morale Boost bonus every 25 kills, even though the popup message does not list it.' 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "after every 25 kills",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "5%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "In addition to the random bonus. 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain morale boost",
+     "to": "heroes and henchmen",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "'regardless of difficulty mode'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 7,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 8,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 9,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "50, 60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "80, 90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "?",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "110, 150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Dwarven Raider",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Beacon of Droknar"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2446,
+   "name": "Dwarven Raider1",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Dwarven Raider Rank 2",
+    "matched_by": "scale 2 = 'You earn an additional +2 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 2 is read as the rank's additional +2, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "Rank 2: 'You earn an additional +2 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Great Dwarf's Blessing | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20,25,30 | 1; 50 | 30, 35, 40 | 50,60 | 2; 75 | 30, 35, 40 | 50,55 | 3; 100 | 50, 55, 60 | 80 | 4 | | | | | +5; 125 | 50 | 85,90 | 4 | | | | +4 | +5; 150 | ? | 110 | 4 | | | | | +10; 175 | 70 | 110 | 4 | | | | | +10; 200 | ? | 150 | 4; 225 | ? | ? | 4; 250 | 120 | 170 | 4 | | | | +10 | +15.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "after every 25 kills",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "In addition to the random bonus. 'When your rank is Legendary Delver (10) (or Courageous Delver (8) in normal mode), you will still receive a Morale Boost bonus every 25 kills, even though the popup message does not list it.' 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "when": "after every 25 kills",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "5%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "In addition to the random bonus. 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain morale boost",
+     "to": "heroes and henchmen",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "'regardless of difficulty mode'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 8,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 9,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 10,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "50, 60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "80, 90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "?",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "110, 150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 2",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Dwarven Raider Rank 2",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Beacon of Droknar"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2447,
+   "name": "Dwarven Raider2",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Dwarven Raider Rank 3",
+    "matched_by": "scale 3 = 'You earn an additional +3 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 3 is read as the rank's additional +3, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+3",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "Rank 3: 'You earn an additional +3 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Great Dwarf's Blessing | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20,25,30 | 1; 50 | 30, 35, 40 | 50,60 | 2; 75 | 30, 35, 40 | 50,55 | 3; 100 | 50, 55, 60 | 80 | 4 | | | | | +5; 125 | 50 | 85,90 | 4 | | | | +4 | +5; 150 | ? | 110 | 4 | | | | | +10; 175 | 70 | 110 | 4 | | | | | +10; 200 | ? | 150 | 4; 225 | ? | ? | 4; 250 | 120 | 170 | 4 | | | | +10 | +15.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "after every 25 kills",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "In addition to the random bonus. 'When your rank is Legendary Delver (10) (or Courageous Delver (8) in normal mode), you will still receive a Morale Boost bonus every 25 kills, even though the popup message does not list it.' 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "when": "after every 25 kills",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "5%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "In addition to the random bonus. 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain morale boost",
+     "to": "heroes and henchmen",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "'regardless of difficulty mode'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 8,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 9,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 10,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "50, 60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "80, 90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "?",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "110, 150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 3",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Dwarven Raider Rank 3",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Beacon of Droknar"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2448,
+   "name": "Dwarven Raider3",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Dwarven Raider Rank 4",
+    "matched_by": "scale 4 = 'You earn an additional +4 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 4 is read as the rank's additional +4, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+4",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "Rank 4: 'You earn an additional +4 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Great Dwarf's Blessing | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20,25,30 | 1; 50 | 30, 35, 40 | 50,60 | 2; 75 | 30, 35, 40 | 50,55 | 3; 100 | 50, 55, 60 | 80 | 4 | | | | | +5; 125 | 50 | 85,90 | 4 | | | | +4 | +5; 150 | ? | 110 | 4 | | | | | +10; 175 | 70 | 110 | 4 | | | | | +10; 200 | ? | 150 | 4; 225 | ? | ? | 4; 250 | 120 | 170 | 4 | | | | +10 | +15.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "after every 25 kills",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "In addition to the random bonus. 'When your rank is Legendary Delver (10) (or Courageous Delver (8) in normal mode), you will still receive a Morale Boost bonus every 25 kills, even though the popup message does not list it.' 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "when": "after every 25 kills",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain morale boost",
+     "to": "you",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "5%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "In addition to the random bonus. 'The morale boost does not recharge your skills.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain morale boost",
+     "to": "heroes and henchmen",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "morale",
+       "value": "7%",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "'regardless of difficulty mode'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 8,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 9,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 10,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Dwarf",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "50, 60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "80, 90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "?",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "110, 150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Dwarven Raider Rank 4",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Dwarven Raider Rank 4",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Beacon of Droknar"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2449,
+   "name": "Great Dwarfs Blessing",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [],
+   "lasting": [
+    {
+     "name": "Great Dwarf's Blessing",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+20",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "'Gained as a bonus from Dwarven Raider or Veteran Dwarven Raider.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2450,
+   "name": "Hunt Rampage1",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "duration 45 = Normal Mode '45 seconds'; rows 2450, 2462 and 2474 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "your party fails to kill an enemy for 45...60 seconds",
+     "if": [],
+     "do": "end lasting effect: Hunt Rampage",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Hunt Rampage",
+     "note": "Progression: Normal Mode 45 seconds; Hard Mode 60 seconds.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "45...60 seconds",
+       "from": "duration"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Hunt Rampage",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "seconds since your party last killed an enemy"
+     ],
+     "while_active": [
+      {
+       "change": "reputation points earned for each kill",
+       "by": [
+        {
+         "part": "percent",
+         "value": "double",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": "Anomaly: 'This doubles reputation points from all sources, not just kills: points received from NPCs at resurrection shrines; points from Vanquish completion if you can maintain the buff to the last group.' Read 'double' as scale 200 (200%)."
+      }
+     ],
+     "ends": [
+      "if your party fails to kill an enemy for 45...60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "'Hunt Rampage and the bonus from Northern Support weeks are multiplied consecutively, resulting in quadruple points.'",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Hunt Rampage is a Blessing that has a chance to be granted after every 25 kills.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "The page marks as an anomaly that it doubles reputation from all sources, not just kills (resurrection shrine NPCs, Vanquish completion). It ends on a gap between kills rather than after a set time."
+  },
+  {
+   "id": 2452,
+   "name": "Boss Bounty1",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "scale 200 = Normal Mode '+200 Points' and duration 300 = Normal Mode '5 minutes'; rows 2452 and 2464 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "you kill a boss",
+     "if": [],
+     "do": "gain reputation points",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+200...300",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Boss Bounty",
+     "note": "Progression: Normal Mode 5 minutes, +200 Points; Hard Mode 10 minutes, +300 Points.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Boss Bounty",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...10 minutes",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5...10 minutes"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Boss Bounty is a Blessing that has a chance to be granted after every 25 kills. Like other Eye of the North reputation blessings, it is granted randomly; there is a chance to get it even when there are no bosses left in an area.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2453,
+   "name": "Hunt Point Bonus3",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "Normal Bonus +4",
+    "matched_by": "scale 4 = '+4' in the Normal Bonus column (100 and 125 kills); duration 60 = the 60 of '60...90 seconds'"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a kill",
+     "if": [],
+     "do": "gain reputation points",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+4",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Hunt Point Bonus",
+     "note": "Description: '+2...10/+5...15 reputation points per kill'. Table (Kills | Normal Bonus | Hard Bonus): 25; 50 | +2; 75 | +2; 100 | +4 | +5; 125 | +4 | +5; 150 | +6 | +10; 175 | +6; 200 | +10; 225 | +10 | +15; 250 | +10 | +15; 275 | | +15; 300 | +10; 325 | +10; 350 | +10; 375 | +10; 400 | +10 | +15.",
+     "uncertain": "The description does not say whose kill; read as a kill by your party, as for the other hunt bonuses."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Hunt Point Bonus",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60...90 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 60...90 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Hunt Point is a Blessing that has a chance to be granted after every 25 kills.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2454,
+   "name": "Hunt Point Bonus4",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "Normal Bonus +6",
+    "matched_by": "scale 6 = '+6' in the Normal Bonus column (150 and 175 kills); duration 60 = the 60 of '60...90 seconds'"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a kill",
+     "if": [],
+     "do": "gain reputation points",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+6",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Hunt Point Bonus",
+     "note": "Description: '+2...10/+5...15 reputation points per kill'. Table (Kills | Normal Bonus | Hard Bonus): 25; 50 | +2; 75 | +2; 100 | +4 | +5; 125 | +4 | +5; 150 | +6 | +10; 175 | +6; 200 | +10; 225 | +10 | +15; 250 | +10 | +15; 275 | | +15; 300 | +10; 325 | +10; 350 | +10; 375 | +10; 400 | +10 | +15.",
+     "uncertain": "The description does not say whose kill; read as a kill by your party, as for the other hunt bonuses."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Hunt Point Bonus",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60...90 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 60...90 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Hunt Point is a Blessing that has a chance to be granted after every 25 kills.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2456,
+   "name": "Time Attack1",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "scale 10 = '10 kills', bonus 200 = '+200 Points' and duration 150 = '150 seconds' all match Normal Mode; rows 2444 and 2456 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "your party gets 10 kills before this blessing ends",
+     "if": [],
+     "do": "gain reputation points",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+200...300",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Time Attack",
+     "note": "Progression: Normal Mode 150 seconds, +200 Points; Hard Mode 200 seconds, +300 Points.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "10 kills",
+       "from": "scale"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Time Attack",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "150...200 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [
+      "kills by your party"
+     ],
+     "while_active": [],
+     "ends": [
+      "after 150...200 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'There is a chance that this Blessing will be granted every 25 kills after taking one of the above blessings.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2457,
+   "name": "Vanguard Patrol",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Vanguard Patrol (rank 1)",
+    "matched_by": "scale 1 = the 1 of 'Earn [1...2] Vanguard reputation point[s]'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end."
+    },
+    {
+     "n": 2,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol",
+     "note": "Kill bonuses table, marked incomplete on the page (Kills | Reputation | Rank increase cap | Boss Bounty | Hunt Rampage | Hunt Point Bonus | Time Attack | Vanguard Commendation): 25 | 10, 15, 20 | 1; 50 | 30, 35, 40 | 2; 75 | 30, 35, 40 | 3; 100 | 50, 55, 60 | 4 | | | +4; 125 | 60 | 4 | | | +4; 150 | 70, 80, 150 | 4 | | | +6; 175 | 70 | 4 | | | +6; 200 | 90, 100 | 4 | | | +10; 225 | 100 | 4 | | | +10; 250 | 120 | 4 | | | +10; 275 | 120 | 4; 300 | 120 | 4; 325 | 120 | 4; 350 | 110 | 4; 375 | 110 | 4. Random bonuses: Boss Bounty ('For 5 minutes, you earn +200 reputation points for the each boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +4, +6, +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 60 seconds, you earn +200 reputation points.'); Vanguard Commendation ('For 60 seconds, you have +4 Health regeneration.' 'You gain 10-100 Vanguard reputation points.'); Hunt Rank Up ('Your hunt rank increases.'). 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'Boss Bounty is lost on death.' 'Hunt Rampage and Hunt Point Bonus stack. You get +20 points instead of only +10.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "a shrine bonus is given",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Vanguard Patrol",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Vanguard Patrol rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2458,
+   "name": "Vanguard Patrol1",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Vanguard Patrol Rank 2",
+    "matched_by": "scale 2 = 'You earn an additional +2 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 2",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 2 is read as the rank's additional +2, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 2",
+     "note": "Rank 2: 'You earn an additional +2 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 2",
+     "note": "Kill bonuses table, marked incomplete on the page (Kills | Reputation | Rank increase cap | Boss Bounty | Hunt Rampage | Hunt Point Bonus | Time Attack | Vanguard Commendation): 25 | 10, 15, 20 | 1; 50 | 30, 35, 40 | 2; 75 | 30, 35, 40 | 3; 100 | 50, 55, 60 | 4 | | | +4; 125 | 60 | 4 | | | +4; 150 | 70, 80, 150 | 4 | | | +6; 175 | 70 | 4 | | | +6; 200 | 90, 100 | 4 | | | +10; 225 | 100 | 4 | | | +10; 250 | 120 | 4 | | | +10; 275 | 120 | 4; 300 | 120 | 4; 325 | 120 | 4; 350 | 110 | 4; 375 | 110 | 4. Random bonuses: Boss Bounty ('For 5 minutes, you earn +200 reputation points for the each boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +4, +6, +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 60 seconds, you earn +200 reputation points.'); Vanguard Commendation ('For 60 seconds, you have +4 Health regeneration.' 'You gain 10-100 Vanguard reputation points.'); Hunt Rank Up ('Your hunt rank increases.'). 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'Boss Bounty is lost on death.' 'Hunt Rampage and Hunt Point Bonus stack. You get +20 points instead of only +10.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 2",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 2",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 2",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Vanguard Patrol Rank 2",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Vanguard Patrol rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2459,
+   "name": "Vanguard Patrol2",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Vanguard Patrol Rank 3",
+    "matched_by": "scale 3 = 'You earn an additional +3 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 3",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 3 is read as the rank's additional +3, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+3",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 3",
+     "note": "Rank 3: 'You earn an additional +3 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 3",
+     "note": "Kill bonuses table, marked incomplete on the page (Kills | Reputation | Rank increase cap | Boss Bounty | Hunt Rampage | Hunt Point Bonus | Time Attack | Vanguard Commendation): 25 | 10, 15, 20 | 1; 50 | 30, 35, 40 | 2; 75 | 30, 35, 40 | 3; 100 | 50, 55, 60 | 4 | | | +4; 125 | 60 | 4 | | | +4; 150 | 70, 80, 150 | 4 | | | +6; 175 | 70 | 4 | | | +6; 200 | 90, 100 | 4 | | | +10; 225 | 100 | 4 | | | +10; 250 | 120 | 4 | | | +10; 275 | 120 | 4; 300 | 120 | 4; 325 | 120 | 4; 350 | 110 | 4; 375 | 110 | 4. Random bonuses: Boss Bounty ('For 5 minutes, you earn +200 reputation points for the each boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +4, +6, +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 60 seconds, you earn +200 reputation points.'); Vanguard Commendation ('For 60 seconds, you have +4 Health regeneration.' 'You gain 10-100 Vanguard reputation points.'); Hunt Rank Up ('Your hunt rank increases.'). 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'Boss Bounty is lost on death.' 'Hunt Rampage and Hunt Point Bonus stack. You get +20 points instead of only +10.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 3",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 3",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 3",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Vanguard Patrol Rank 3",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Vanguard Patrol rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2460,
+   "name": "Vanguard Patrol3",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Vanguard Patrol Rank 4",
+    "matched_by": "scale 4 = 'You earn an additional +4 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 4",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 4 is read as the rank's additional +4, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+4",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 4",
+     "note": "Rank 4: 'You earn an additional +4 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 4",
+     "note": "Kill bonuses table, marked incomplete on the page (Kills | Reputation | Rank increase cap | Boss Bounty | Hunt Rampage | Hunt Point Bonus | Time Attack | Vanguard Commendation): 25 | 10, 15, 20 | 1; 50 | 30, 35, 40 | 2; 75 | 30, 35, 40 | 3; 100 | 50, 55, 60 | 4 | | | +4; 125 | 60 | 4 | | | +4; 150 | 70, 80, 150 | 4 | | | +6; 175 | 70 | 4 | | | +6; 200 | 90, 100 | 4 | | | +10; 225 | 100 | 4 | | | +10; 250 | 120 | 4 | | | +10; 275 | 120 | 4; 300 | 120 | 4; 325 | 120 | 4; 350 | 110 | 4; 375 | 110 | 4. Random bonuses: Boss Bounty ('For 5 minutes, you earn +200 reputation points for the each boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +4, +6, +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 60 seconds, you earn +200 reputation points.'); Vanguard Commendation ('For 60 seconds, you have +4 Health regeneration.' 'You gain 10-100 Vanguard reputation points.'); Hunt Rank Up ('Your hunt rank increases.'). 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'Boss Bounty is lost on death.' 'Hunt Rampage and Hunt Point Bonus stack. You get +20 points instead of only +10.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 4",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 4",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [],
+     "do": "gain reputation points: Vanguard",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "rank increase cap at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Vanguard Patrol Rank 4",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Vanguard Patrol Rank 4",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Vanguard Patrol rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2461,
+   "name": "Vanguard Commendation",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [],
+   "lasting": [
+    {
+     "name": "Vanguard Commendation",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "health regeneration",
+       "by": [
+        {
+         "part": "base",
+         "value": "+4",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2462,
+   "name": "Hunt Rampage2",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "duration 45 = Normal Mode '45 seconds'; rows 2450, 2462 and 2474 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "your party fails to kill an enemy for 45...60 seconds",
+     "if": [],
+     "do": "end lasting effect: Hunt Rampage",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Hunt Rampage",
+     "note": "Progression: Normal Mode 45 seconds; Hard Mode 60 seconds.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "45...60 seconds",
+       "from": "duration"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Hunt Rampage",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "seconds since your party last killed an enemy"
+     ],
+     "while_active": [
+      {
+       "change": "reputation points earned for each kill",
+       "by": [
+        {
+         "part": "percent",
+         "value": "double",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": "Anomaly: 'This doubles reputation points from all sources, not just kills: points received from NPCs at resurrection shrines; points from Vanquish completion if you can maintain the buff to the last group.' Read 'double' as scale 200 (200%)."
+      }
+     ],
+     "ends": [
+      "if your party fails to kill an enemy for 45...60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "'Hunt Rampage and the bonus from Northern Support weeks are multiplied consecutively, resulting in quadruple points.'",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Hunt Rampage is a Blessing that has a chance to be granted after every 25 kills.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "The page marks as an anomaly that it doubles reputation from all sources, not just kills (resurrection shrine NPCs, Vanquish completion). It ends on a gap between kills rather than after a set time."
+  },
+  {
+   "id": 2464,
+   "name": "Boss Bounty2",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "scale 200 = Normal Mode '+200 Points' and duration 300 = Normal Mode '5 minutes'; rows 2452 and 2464 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "you kill a boss",
+     "if": [],
+     "do": "gain reputation points",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+200...300",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Boss Bounty",
+     "note": "Progression: Normal Mode 5 minutes, +200 Points; Hard Mode 10 minutes, +300 Points.",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Boss Bounty",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "5...10 minutes",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [],
+     "ends": [
+      "after 5...10 minutes"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Boss Bounty is a Blessing that has a chance to be granted after every 25 kills. Like other Eye of the North reputation blessings, it is granted randomly; there is a chance to get it even when there are no bosses left in an area.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2469,
+   "name": "Norn Hunting Party",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Norn Hunting Party (rank 1)",
+    "matched_by": "scale 1 = the 1 of 'Earn [1...2] Norn reputation point[s]'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end."
+    },
+    {
+     "n": 2,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Strength of the Norn | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 35, 40 | 50, 55, 60 | 2; 75 | 35, 40 | 50 | 3; 100 | 55, 60 | 80, 90 | 4; 125 | 50, 55 | 80 | 4 | | | | | +5; 150 | 70, 80 | 150 | 4 | | | | +6 | +10; 175 | 70, 80 | 110, 120 | 4 | | | | | +10; 200 | 100 | 150 | 4 | | | | | +15; 225 | 90, 100 | 150 | 4 | | | | +10 | +15; 250 | 110 | 170 | 4 | | | | +10; 275 | 110, 120 | 170 | 4; 300 | 110, 120 | 180 | 4; 325 | 110 ,120 | 170 | 4 | | | | +10; 350 | 110, 120 | 170, 180 | 4 | | | | +10; 375 | 110, 120 | 180 | 4 | | | | +10; 400 | 110, 120 | 170,180 | 4 | | | | +10 | +15. Random bonuses (hard mode values in parentheses): Boss Bounty ('For 5 (10) minutes, you earn +200 (300) reputation points for the next boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 (60) seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +5, +10, +15, +20 reputation points per kill.'); Strength of the Norn ('For 60 seconds, you have +100 maximum Health. When Strength of the Norn ends, you gain 100 Health.'); Time Attack ('If your party gets 10 kills in the next 150 (200) seconds, you earn +200 (300) reputation points.'); Hunt Rank Up ('Your hunt rank increases.'); 'You gain 10-120 Norn reputation points (20-180 in Hard Mode).' 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'All bonuses except for increased hunt rank are lost upon death.' 'Hunt Rampage doubles all bonuses, including those from bosses, shrines, Hunt Point Bonuses, and 25 kill rewards.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "80",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Norn Hunting Party",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Norn ('You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.')"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Hunting Party rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2470,
+   "name": "Norn Hunting Party1",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Norn Hunting Party Rank 2",
+    "matched_by": "scale 2 = 'You earn an additional +2 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 2 is read as the rank's additional +2, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "Rank 2: 'You earn an additional +2 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Strength of the Norn | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 35, 40 | 50, 55, 60 | 2; 75 | 35, 40 | 50 | 3; 100 | 55, 60 | 80, 90 | 4; 125 | 50, 55 | 80 | 4 | | | | | +5; 150 | 70, 80 | 150 | 4 | | | | +6 | +10; 175 | 70, 80 | 110, 120 | 4 | | | | | +10; 200 | 100 | 150 | 4 | | | | | +15; 225 | 90, 100 | 150 | 4 | | | | +10 | +15; 250 | 110 | 170 | 4 | | | | +10; 275 | 110, 120 | 170 | 4; 300 | 110, 120 | 180 | 4; 325 | 110 ,120 | 170 | 4 | | | | +10; 350 | 110, 120 | 170, 180 | 4 | | | | +10; 375 | 110, 120 | 180 | 4 | | | | +10; 400 | 110, 120 | 170,180 | 4 | | | | +10 | +15. Random bonuses (hard mode values in parentheses): Boss Bounty ('For 5 (10) minutes, you earn +200 (300) reputation points for the next boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 (60) seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +5, +10, +15, +20 reputation points per kill.'); Strength of the Norn ('For 60 seconds, you have +100 maximum Health. When Strength of the Norn ends, you gain 100 Health.'); Time Attack ('If your party gets 10 kills in the next 150 (200) seconds, you earn +200 (300) reputation points.'); Hunt Rank Up ('Your hunt rank increases.'); 'You gain 10-120 Norn reputation points (20-180 in Hard Mode).' 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'All bonuses except for increased hunt rank are lost upon death.' 'Hunt Rampage doubles all bonuses, including those from bosses, shrines, Hunt Point Bonuses, and 25 kill rewards.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "80",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 7,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 2",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Norn Hunting Party Rank 2",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Norn ('You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.')"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Hunting Party rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2471,
+   "name": "Norn Hunting Party2",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Norn Hunting Party Rank 3",
+    "matched_by": "scale 3 = 'You earn an additional +3 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 3 is read as the rank's additional +3, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+3",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "Rank 3: 'You earn an additional +3 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Strength of the Norn | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 35, 40 | 50, 55, 60 | 2; 75 | 35, 40 | 50 | 3; 100 | 55, 60 | 80, 90 | 4; 125 | 50, 55 | 80 | 4 | | | | | +5; 150 | 70, 80 | 150 | 4 | | | | +6 | +10; 175 | 70, 80 | 110, 120 | 4 | | | | | +10; 200 | 100 | 150 | 4 | | | | | +15; 225 | 90, 100 | 150 | 4 | | | | +10 | +15; 250 | 110 | 170 | 4 | | | | +10; 275 | 110, 120 | 170 | 4; 300 | 110, 120 | 180 | 4; 325 | 110 ,120 | 170 | 4 | | | | +10; 350 | 110, 120 | 170, 180 | 4 | | | | +10; 375 | 110, 120 | 180 | 4 | | | | +10; 400 | 110, 120 | 170,180 | 4 | | | | +10 | +15. Random bonuses (hard mode values in parentheses): Boss Bounty ('For 5 (10) minutes, you earn +200 (300) reputation points for the next boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 (60) seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +5, +10, +15, +20 reputation points per kill.'); Strength of the Norn ('For 60 seconds, you have +100 maximum Health. When Strength of the Norn ends, you gain 100 Health.'); Time Attack ('If your party gets 10 kills in the next 150 (200) seconds, you earn +200 (300) reputation points.'); Hunt Rank Up ('Your hunt rank increases.'); 'You gain 10-120 Norn reputation points (20-180 in Hard Mode).' 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'All bonuses except for increased hunt rank are lost upon death.' 'Hunt Rampage doubles all bonuses, including those from bosses, shrines, Hunt Point Bonuses, and 25 kill rewards.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "80",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 7,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 3",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Norn Hunting Party Rank 3",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Norn ('You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.')"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Hunting Party rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2472,
+   "name": "Norn Hunting Party3",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Norn Hunting Party Rank 4",
+    "matched_by": "scale 4 = 'You earn an additional +4 reputation points per kill.'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 4 is read as the rank's additional +4, not as the 2 of the range."
+    },
+    {
+     "n": 2,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "+4",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "Rank 4: 'You earn an additional +4 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null
+    },
+    {
+     "n": 3,
+     "when": "after every 25 kills",
+     "if": [
+      "you are alive"
+     ],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Strength of the Norn | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 35, 40 | 50, 55, 60 | 2; 75 | 35, 40 | 50 | 3; 100 | 55, 60 | 80, 90 | 4; 125 | 50, 55 | 80 | 4 | | | | | +5; 150 | 70, 80 | 150 | 4 | | | | +6 | +10; 175 | 70, 80 | 110, 120 | 4 | | | | | +10; 200 | 100 | 150 | 4 | | | | | +15; 225 | 90, 100 | 150 | 4 | | | | +10 | +15; 250 | 110 | 170 | 4 | | | | +10; 275 | 110, 120 | 170 | 4; 300 | 110, 120 | 180 | 4; 325 | 110 ,120 | 170 | 4 | | | | +10; 350 | 110, 120 | 170, 180 | 4 | | | | +10; 375 | 110, 120 | 180 | 4 | | | | +10; 400 | 110, 120 | 170,180 | 4 | | | | +10 | +15. Random bonuses (hard mode values in parentheses): Boss Bounty ('For 5 (10) minutes, you earn +200 (300) reputation points for the next boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 (60) seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +5, +10, +15, +20 reputation points per kill.'); Strength of the Norn ('For 60 seconds, you have +100 maximum Health. When Strength of the Norn ends, you gain 100 Health.'); Time Attack ('If your party gets 10 kills in the next 150 (200) seconds, you earn +200 (300) reputation points.'); Hunt Rank Up ('Your hunt rank increases.'); 'You gain 10-120 Norn reputation points (20-180 in Hard Mode).' 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'All bonuses except for increased hunt rank are lost upon death.' 'Hunt Rampage doubles all bonuses, including those from bosses, shrines, Hunt Point Bonuses, and 25 kill rewards.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "80",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 7,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Norn",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Norn Hunting Party Rank 4",
+     "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Norn Hunting Party Rank 4",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Norn ('You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.')"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'If your party is granted a Hunting Party rank increase while you are dead, your own rank is reduced back to 1.'"
+  },
+  {
+   "id": 2473,
+   "name": "Strength of the Norn",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "when Strength of the Norn ends",
+     "if": [],
+     "do": "gain health",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "health",
+       "value": "100",
+       "from": "bonus"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Strength of the Norn",
+     "note": "'Though the description mentions health gain it is affected by Deep Wound.'",
+     "uncertain": "Scale and bonus both hold 100; by the page's order, +100 maximum Health is read as scale and the 100 Health gained as bonus."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Strength of the Norn",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "60 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "maximum health",
+       "by": [
+        {
+         "part": "base",
+         "value": "+100",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "'a possible bonus from accumulating kills while under the blessing of Norn Hunting Party, and automatically acquired every 25 kills while under Veteran Norn Hunting Party'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "The page notes that its end-of-effect health gain is affected by Deep Wound, though it is described as a gain."
+  },
+  {
+   "id": 2474,
+   "name": "Hunt Rampage3",
+   "kind": "Reputation blessing",
+   "costs": [],
+   "targets": "granted by a blessing",
+   "variant": {
+    "is": "ambiguous",
+    "matched_by": "duration 45 = Normal Mode '45 seconds'; rows 2450, 2462 and 2474 hold the same numbers"
+   },
+   "applies_when": [
+    "in normal mode"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "your party fails to kill an enemy for 45...60 seconds",
+     "if": [],
+     "do": "end lasting effect: Hunt Rampage",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Hunt Rampage",
+     "note": "Progression: Normal Mode 45 seconds; Hard Mode 60 seconds.",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "45...60 seconds",
+       "from": "duration"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Hunt Rampage",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "seconds since your party last killed an enemy"
+     ],
+     "while_active": [
+      {
+       "change": "reputation points earned for each kill",
+       "by": [
+        {
+         "part": "percent",
+         "value": "double",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": "Anomaly: 'This doubles reputation points from all sources, not just kills: points received from NPCs at resurrection shrines; points from Vanquish completion if you can maintain the buff to the last group.' Read 'double' as scale 200 (200%)."
+      }
+     ],
+     "ends": [
+      "if your party fails to kill an enemy for 45...60 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "'Hunt Rampage and the bonus from Northern Support weeks are multiplied consecutively, resulting in quadruple points.'",
+     "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Hunt Rampage is a Blessing that has a chance to be granted after every 25 kills.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "The page marks as an anomaly that it doubles reputation from all sources, not just kills (resurrection shrine NPCs, Vanquish completion). It ends on a gap between kills rather than after a set time."
+  },
+  {
+   "id": 2481,
+   "name": "Asuran Bodyguard3",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": {
+    "is": "Asuran Bodyguard (rank 1)",
+    "matched_by": "scale 1 = the 1 of 'Earn [1...2] Asura reputation point[s]'; the row's name ends in 3, which the page does not explain"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "a creature is slain by your party in this area",
+     "if": [],
+     "do": "gain reputation points: Asura",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation points",
+       "value": "1...2",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Asuran Bodyguard",
+     "note": "",
+     "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end."
+    },
+    {
+     "n": 2,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "gain random bonus",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Asuran Bodyguard",
+     "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Energy Channel | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 30, 35, 40 | ? | 2 | | | | +2; 75 | 30, 35, 40 | 55 | 3 | | | | +2; 100 | 50, 55, 60 | ? | 4 | | | | +4; 125 | 50, 55, 60 | ? | 4 | | | | +4 | +5; 150 | 70, 80 | 110 | 4 | | | | +6; 175 | 70, 80 | 120 | 4 | | | | +6; 200 | 90 | ? | 4 | | | | +10; 225 | 100 | ? | 4 | | | | +10 | +15; 250 | 120 | 180 | 4 | | | | +10 | +15; 275 | 120 | ? | 4; 300 | 110, 120 | 180 | 4 | | | | +10; 325 | ? | ? | 4 | | | | +10; 350 | 110 | 180 | 4; 375 | 110, 120 | 180 | 4; 400 | ? | ? | 4; 425 | ? | 170,180 | 4. Random bonuses, normal mode (hard mode): 'You gain 10-80 Asura reputation points'; Boss Bounty ('For 5 minutes, you earn +200 reputation points for the next boss you kill.' (For 10 minutes, +300)); Energy Channel ('For 60 seconds, you gain 5 Energy every time you kill a foe.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds. (60 seconds)'); Hunt Point Bonus ('For 60 seconds, you earn +4 / +6 / +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 150 seconds, you earn +200 reputation points.' (200 seconds, +300)); Hunt Rank Up (rank increases, Asuran Bodyguard Rank 2, Rank 3 and Rank 4). 'This is a Bounty-like blessing.' Tips: 'The Rampager Hunt allows for double points towards this title by killing one enemy under 45 seconds. The bonus itself is not stackable, but combinations with other bonuses are possible.' Examples: Rank 2 (1+2) + 1x Rampager Hunt bonus: 6 points/kill; Rank 2 (1+2) + 2x Rampager Hunt bonus: 6 points/kill; Rank 2 (1+2) + 1x Rampager Hunt bonus + 10 points/kill in 60 seconds bonus: 26 points/kill. 'Do not rush to get bonuses from shrines. Collect them after killing each and every mob in the area. That way you will collect from 200 up to 500 points.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "when": "your party kills a boss",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Asura",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "50 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "100 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "200 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "250 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "300 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Asuran Bodyguard",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 4,
+     "when": "your party kills a boss",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Asura",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation per boss at 0-49 total kills",
+       "value": "75 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 50-99 total kills",
+       "value": "150 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 100-149 total kills",
+       "value": "225 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 150-199 total kills",
+       "value": "300 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 200-249 total kills",
+       "value": "375 points",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation per boss at 250+ total kills",
+       "value": "450 points",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Asuran Bodyguard",
+     "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+     "uncertain": null
+    },
+    {
+     "n": 5,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in normal mode"
+     ],
+     "do": "gain reputation points: Asura",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "20",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "40",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "60",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "100",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 175+ kills",
+       "value": "?",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 175+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Asuran Bodyguard",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    },
+    {
+     "n": 6,
+     "when": "a shrine bonus is given",
+     "if": [
+      "in hard mode"
+     ],
+     "do": "gain reputation points: Asura",
+     "to": "you",
+     "amount": [
+      {
+       "part": "base",
+       "of": "reputation at 25-49 kills",
+       "value": "30",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 50-74 kills",
+       "value": "55",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 75-99 kills",
+       "value": "60, 90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 100-124 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 125-149 kills",
+       "value": "90",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 150+ kills",
+       "value": "?",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "reputation at 175+ kills",
+       "value": "150",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 25-49 kills",
+       "value": "1",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 50-74 kills",
+       "value": "2",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 75-99 kills",
+       "value": "3",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 100-124 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 125-149 kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 150+ kills",
+       "value": "4",
+       "from": "fixed"
+      },
+      {
+       "part": "base",
+       "of": "maximum rank increase at 175+ kills",
+       "value": "4",
+       "from": "fixed"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Asuran Bodyguard",
+     "note": "From the 'Shrine bonuses' table.",
+     "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Asuran Bodyguard",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills by your party in this area"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Big Machine Krewe Member, Experiment Krewe Member, Machine Krewe Member, Purifier Krewe Member, Sky Krewe Member or Weapon Krewe Member"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [
+    "Veteran Asuran Bodyguard: a sibling blessing described on this page, not an older version: 'After every 25 kills, you receive the Energy Channel bonus.' Received in Normal Mode by characters with an Asura rank of 8 or higher, in Hard Mode by characters with an Asura rank of 10."
+   ],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "Bug: 'When you get the Hunt Rank Up bonus while you are dead, you will not get the next rank and the actual rank is removed.'"
+  },
+  {
+   "id": 2510,
+   "name": "HYAHHHHH1",
+   "kind": "Stance (Devourer skill)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": {
+    "is": "the 11% version",
+    "matched_by": "scale 11 = 'you move 11% faster'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: HYAHHHHH!",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "HYAHHHHH!",
+     "kind": "stance",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "11%",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 10 seconds",
+      "when you use another skill",
+      "when you stop moving"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "can be used up to 3 times, each use adding 11% faster movement",
+     "if": [],
+     "amount": [
+      {
+       "part": "per each",
+       "of": "use",
+       "value": "11%",
+       "from": "scale"
+      }
+     ]
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "Using it again raises the movement bonus in 11% steps up to 3 times, and when a higher version expires it is replaced by the next lower version."
+  },
+  {
+   "id": 2511,
+   "name": "HYAHHHHH2",
+   "kind": "Stance (Devourer skill)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": {
+    "is": "the 22% version",
+    "matched_by": "scale 22 = the Notes' '22% version'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: HYAHHHHH!",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "when this stance's duration expires",
+     "if": [],
+     "do": "put lasting effect: HYAHHHHH! (11% version)",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "HYAHHHHH!",
+     "note": "'If the duration of the 33% version expires, it is replaced with the 22% version, and if the duration of the 22% version expires, it is replaced with the 11% version.'",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "HYAHHHHH!",
+     "kind": "stance",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "22%",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 10 seconds, replaced with the 11% version",
+      "when you use another skill",
+      "when you stop moving"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "can be used up to 3 times, each use adding 11% faster movement",
+     "if": [],
+     "amount": [
+      {
+       "part": "per each",
+       "of": "use",
+       "value": "11%",
+       "from": "fixed"
+      }
+     ]
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "Using it again raises the movement bonus in 11% steps up to 3 times, and when a higher version expires it is replaced by the next lower version."
+  },
+  {
+   "id": 2512,
+   "name": "HYAHHHHH3",
+   "kind": "Stance (Devourer skill)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "self",
+   "variant": {
+    "is": "the 33% version",
+    "matched_by": "scale 33 = the Notes' '33% version'"
+   },
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: HYAHHHHH!",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "when this stance's duration expires",
+     "if": [],
+     "do": "put lasting effect: HYAHHHHH! (22% version)",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "HYAHHHHH!",
+     "note": "'If the duration of the 33% version expires, it is replaced with the 22% version, and if the duration of the 22% version expires, it is replaced with the 11% version.'",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "HYAHHHHH!",
+     "kind": "stance",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "10 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "33%",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 10 seconds, replaced with the 22% version",
+      "when you use another skill",
+      "when you stop moving"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [
+    {
+     "rule": "can be used up to 3 times, each use adding 11% faster movement",
+     "if": [],
+     "amount": [
+      {
+       "part": "per each",
+       "of": "use",
+       "value": "11%",
+       "from": "fixed"
+      }
+     ]
+    }
+   ],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": "Using it again raises the movement bonus in 11% steps up to 3 times, and when a higher version expires it is replaced by the next lower version."
+  },
+  {
+   "id": 2520,
+   "name": "Armor of Salvation item effect",
+   "kind": "Consumable",
+   "costs": [
+    "an Armor of Salvation item"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Armor of Salvation",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 minutes",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Armor of Salvation",
+     "kind": "item effect",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 minutes",
+       "from": "fixed"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "immunity",
+       "by": [
+        {
+         "part": "percent",
+         "value": "50%",
+         "from": "fixed"
+        }
+       ],
+       "applies_to": "critical hits",
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "armor",
+       "by": [
+        {
+         "part": "base",
+         "value": "+10",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "health regeneration",
+       "by": [
+        {
+         "part": "base",
+         "value": "+1",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "damage taken",
+       "by": [
+        {
+         "part": "base",
+         "value": "-5",
+         "from": "duration"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": "'The -5 damage reduction is applied before any skill effects take place, but after armor calculation (including armor boosts from skills). This makes Armors of Salvation useless to 55 Monks and similar builds with damage already reduced as low as possible.' The 5 matches the client's duration amount, read so because no other amount holds 5."
+      }
+     ],
+     "ends": [
+      "after 30 minutes",
+      "does not end when the party member dies ('This effect, Essence of Celerity, and Grail of Might do not end on a party member when that member dies unlike most other effects gained from using a consumable.')"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "'Armor of Salvation is included in the +25 armor cap.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2521,
+   "name": "Grail of Might item effect",
+   "kind": "Consumable",
+   "costs": [
+    "a Grail of Might item"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Grail of Might",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 minutes",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Grail of Might",
+     "kind": "item effect",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 minutes",
+       "from": "fixed"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "maximum health",
+       "by": [
+        {
+         "part": "base",
+         "value": "+100",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "maximum energy",
+       "by": [
+        {
+         "part": "base",
+         "value": "+10",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "attribute ranks",
+       "by": [
+        {
+         "part": "base",
+         "value": "+1",
+         "from": "duration"
+        }
+       ],
+       "applies_to": "all of your attributes",
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 30 minutes",
+      "does not end when the party member dies ('This effect, Armor of Salvation, and Essence of Celerity do not end on a party member when that member dies unlike most other effects gained from using a consumable.')"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2522,
+   "name": "Essence of Celerity item effect",
+   "kind": "Consumable",
+   "costs": [
+    "an Essence of Celerity item"
+   ],
+   "targets": "self",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Essence of Celerity",
+     "to": "you",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 minutes",
+       "from": "fixed"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": "Scale and bonus both hold 20; by the page's order, movement and attack speed are read as scale and activation and recharge reduction as bonus."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Essence of Celerity",
+     "kind": "item effect",
+     "on": [
+      "you"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "30 minutes",
+       "from": "fixed"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "movement speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "20%",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "attack speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "20%",
+         "from": "scale"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "activation time of skills",
+       "by": [
+        {
+         "part": "percent",
+         "value": "-20%",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      },
+      {
+       "change": "recharge time of skills",
+       "by": [
+        {
+         "part": "percent",
+         "value": "-20%",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 30 minutes",
+      "does not end when the party member dies ('This effect, Armor of Salvation, and Grail of Might do not end on a party member when that member dies unlike most other effects gained from using a consumable.')"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2523,
+   "name": "Stone Dwarf Transformation",
+   "kind": "Disguise",
+   "costs": [],
+   "targets": "the page does not say",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [],
+   "lasting": [
+    {
+     "name": "Stone Dwarf Transformation",
+     "kind": "disguise",
+     "on": [
+      "the page does not say"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "appearance",
+       "by": [],
+       "applies_to": null,
+       "if": [],
+       "note": "'Affects appearance and probably stats.' The page does not say what the change is, and says stats are only 'probably' affected."
+      }
+     ],
+     "ends": [],
+     "renews": null,
+     "removable": "'It cannot be prevented or disabled.'",
+     "stacking": "the page does not say",
+     "granted_by": "the page does not say; 'Used by ally Deldrimor dwarves.' Listed under 'Cannot be obtained by characters'."
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": "The page says it is 'an always active, unseen buff' that cannot be prevented or disabled; it states no effect beyond appearance and 'probably stats'."
+  },
+  {
+   "id": 2538,
+   "name": "Animate Undead Palawa Joko",
+   "kind": "Spell (monster skill)",
+   "costs": [
+    "5 Energy",
+    "5% Health sacrifice"
+   ],
+   "targets": "the page does not say",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "resurrect",
+     "to": "all of Palawa Joko's minions",
+     "amount": [
+      {
+       "part": "percent",
+       "of": "health",
+       "value": "100%",
+       "from": "bonus"
+      },
+      {
+       "part": "percent",
+       "of": "energy",
+       "value": "50%",
+       "from": "duration"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "'Used by Palawa Joko in The Norn Fighting Tournament.'"
+   ],
+   "versions": [],
+   "unused_client_amounts": [
+    "scale 5/5"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2539,
+   "name": "Order of Unholy Vigor Palawa Joko",
+   "kind": "Spell (monster skill)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "the page does not say",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Order of Unholy Vigor",
+     "to": "all of Palawa Joko's minions",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Order of Unholy Vigor",
+     "kind": "the page does not say",
+     "on": [
+      "all of Palawa Joko's minions"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "attack speed",
+       "by": [
+        {
+         "part": "percent",
+         "value": "33%",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 15 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "'Used by Palawa Joko in the Norn Fighting Tournament.'"
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2540,
+   "name": "Order of the Lich Palawa Joko",
+   "kind": "Spell (monster skill)",
+   "costs": [
+    "5 Energy"
+   ],
+   "targets": "the page does not say",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "put lasting effect: Order of the Lich",
+     "to": "all of Palawa Joko's minions",
+     "amount": [],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "",
+     "uncertain": null
+    },
+    {
+     "n": 2,
+     "when": "each time a minion successfully hits with an attack",
+     "if": [],
+     "do": "steal health",
+     "to": "the attack's target",
+     "amount": [
+      {
+       "part": "base",
+       "of": "health",
+       "value": "15",
+       "from": "scale"
+      }
+     ],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Order of the Lich",
+     "note": "",
+     "uncertain": "Scale and duration both hold 15; the 15 seconds is read as duration and the 15 Health as scale. The page does not name whom the Health is stolen from; read as the target hit."
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Order of the Lich",
+     "kind": "the page does not say",
+     "on": [
+      "all of Palawa Joko's minions"
+     ],
+     "for": [
+      {
+       "part": "base",
+       "value": "15 seconds",
+       "from": "duration"
+      }
+     ],
+     "charges": [],
+     "counts": [],
+     "while_active": [
+      {
+       "change": "health regeneration",
+       "by": [
+        {
+         "part": "base",
+         "value": "+3",
+         "from": "bonus"
+        }
+       ],
+       "applies_to": null,
+       "if": [],
+       "note": ""
+      }
+     ],
+     "ends": [
+      "after 15 seconds"
+     ],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "'Used by Palawa Joko in the Norn Fighting Tournament.'"
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2542,
+   "name": "Charm Animal monster1",
+   "kind": "Skill (monster skill)",
+   "costs": [],
+   "targets": "target animal",
+   "variant": null,
+   "applies_when": [],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "on use",
+     "if": [],
+     "do": "charm animal",
+     "to": "target animal",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": null,
+     "note": "'Once charmed, your animal companion will travel with you whenever you have Charm Animal equipped.'",
+     "uncertain": null
+    }
+   ],
+   "lasting": [],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [
+    "'This skill appears to be used by Aurora and the Beast Sworn Heket.'"
+   ],
+   "versions": [],
+   "unused_client_amounts": [],
+   "unusual": null
+  },
+  {
+   "id": 2548,
+   "name": "Veteran Asuran Bodyguard",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": null,
+   "applies_when": [
+    "the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode (Asura rank)"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "put lasting effect: Energy Channel",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Veteran Asuran Bodyguard",
+     "note": "",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Veteran Asuran Bodyguard",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Big Machine Krewe Member, Experiment Krewe Member, Machine Krewe Member, Purifier Krewe Member, Sky Krewe Member or Weapon Krewe Member; 'This blessing is granted instead of Asuran Bodyguard if the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2549,
+   "name": "Veteran Dwarven Raider",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": null,
+   "applies_when": [
+    "the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode (Deldrimor rank)"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "put lasting effect: Great Dwarf's Blessing",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Veteran Dwarven Raider",
+     "note": "",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Veteran Dwarven Raider",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Beacon of Droknar; 'This blessing is granted instead of Dwarven Raider if the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2550,
+   "name": "Veteran Vanguard Patrol",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": null,
+   "applies_when": [
+    "the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode (Ebon Vanguard rank)"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "put lasting effect: Vanguard Commendation",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Veteran Vanguard Patrol",
+     "note": "",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Veteran Vanguard Patrol",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout; 'This blessing is granted instead of Vanguard Patrol if the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  },
+  {
+   "id": 2551,
+   "name": "Veteran Norn Hunting Party",
+   "kind": "Blessing",
+   "costs": [],
+   "targets": "granted by an NPC",
+   "variant": null,
+   "applies_when": [
+    "the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode (Norn rank)"
+   ],
+   "clauses": [
+    {
+     "n": 1,
+     "when": "after every 25 kills",
+     "if": [],
+     "do": "put lasting effect: Strength of the Norn",
+     "to": "you",
+     "amount": [],
+     "for": [],
+     "applies_to": null,
+     "modifies_clause": null,
+     "inside": "Veteran Norn Hunting Party",
+     "note": "",
+     "uncertain": null,
+     "thresholds": [
+      {
+       "part": "base",
+       "value": "25 kills",
+       "from": "bonus"
+      }
+     ]
+    }
+   ],
+   "lasting": [
+    {
+     "name": "Veteran Norn Hunting Party",
+     "kind": "blessing",
+     "on": [
+      "you"
+     ],
+     "for": [],
+     "charges": [],
+     "counts": [
+      "kills"
+     ],
+     "while_active": [],
+     "ends": [],
+     "renews": null,
+     "removable": "the page does not say",
+     "stacking": "the page does not say",
+     "granted_by": "Norn; 'This blessing is granted instead of Norn Hunting Party if the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode.'"
+    }
+   ],
+   "self_rules": [],
+   "page_disagrees": [],
+   "heroai_disagrees": [],
+   "ai_usage": [],
+   "versions": [],
+   "unused_client_amounts": [
+    "duration 196608/196608 (a code)"
+   ],
+   "unusual": null
+  }
+ ]
+}

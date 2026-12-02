@@ -1,10 +1,19 @@
 # The skill system: what a skill needs, and where each part comes from
 
-**Status (2026-12-01):** research. Nothing is built: `game/src/Skills/mod.rs`, `Combat/mod.rs` and
-`Behaviour/mod.rs` are stubs. What is to be built is settled ("What is settled", "The work"); the
-record's fields are not yet designed. This page replaces the research of 2026-11-30,
-which the owner rejected on 2026-12-01 as done "under the wrong paradigm and under the wrong
-objective"; "What the earlier research got wrong" lists what changed.
+**Status (2026-12-01):** the skill factory is built and nothing uses a skill yet. A skill is a
+JSON file, read and checked at start-up, with the client's record, HeroAI's record as typed values
+and the whole of its wiki page (`game/src/Skills/`, `config/flavors/Vanilla/World/skills/`,
+`tools/skill-seed/`; "Where the work stands"). `Combat/mod.rs` and `Behaviour/mod.rs` are stubs.
+This page replaces the research of 2026-11-30, which the owner rejected on 2026-12-01 as done
+"under the wrong paradigm and under the wrong objective"; "What the earlier research got wrong"
+lists what changed.
+
+**What a skill does is not defined here, and is not to be defined on its own.** It is defined
+against the mechanics model - what a body holds and how mechanics change it and each other - which
+is the part of the world simulation that is designed first and is not designed yet (owner,
+2026-12-01; `docs/port/25-world-simulation.md`, "What this page covers, and the part it does not").
+The sections below on the messages of a cast and on each source's way of saying what a skill does
+are research for that design. They are not a plan to build casting.
 
 The enemy AI's plan is `docs/port/25-world-simulation.md`. The rules the component is built by are
 `docs/port/26-simulation-contract.md`. Every packet still comes from a source or a recording
@@ -714,9 +723,9 @@ against it.
 | 1. the record's fields | built: `game/src/Skills/Record.rs`. The file is `skill.json`, one folder for each skill (`docs/decisions/0019-a-skill-is-a-folder.md`). `effect` holds what the wiki states - what each amount means and what is caused, removed, needed and prevented; it grows as what a skill does is designed |
 | 2. the game's skills, generated | done: 3,499 skills under `config/flavors/Vanilla/World/skills/`, from the owner's `Gw.exe`, by `kryta-skill-seed` (`tools/skill-seed/`) |
 | 3. HeroAI's records, carried over | done: 1,360 skills carry HeroAI's record. Its files hold 1,362 records: one names a skill no name list holds (`Ebon_Battle_Standard_of_Power`) and was not placed, and one skill is recorded twice, where the later record is the one kept, as it is in HeroAI |
-| 4. what each skill does, filled in | begun: the wiki names the scale of 942 skills, the bonus scale of 422 and the duration of 466, and gives the lists for 2,031 |
-| 5. what the record lacks | not begun |
-| 6. the skill factory | built as far as it was asked for: a skill is defined in JSON, read and checked at start-up, its amounts at a rank and its kind of cast are worked out from the record, and HeroAI's record is typed: its 29 types, 44 targets and 28 natures as values, its 58 conditions as fields with HeroAI's defaults (`game/src/Skills/`). What a skill does is to be defined with the world simulation (owner, 2026-12-01); the wiki data it will be filled from is whole in each file. Nothing in the game uses a skill yet. Health and energy, the skill bar, casting, combat and interrupts are not designed and not built; an attempt at them on 2026-12-01 was taken back out at the owner's word |
+| 4. what each skill does, filled in | not begun, and waiting for the mechanics model. What is in the files is the wiki's own data, unfiltered: every row of its number table, its causes and removes lists, its notes. The wiki's table names the scale of 1,037 skills, the bonus scale of 460 and the duration of 524 |
+| 5. what the record lacks | not begun; it is the mechanics model's to say what a skill needs beyond its record |
+| 6. the skill factory | built as far as it was asked for: a skill is defined in JSON, read and checked at start-up, its amounts at a rank and its kind of cast are worked out from the record, and HeroAI's record is typed: its 29 types, 44 targets and 28 natures as values, its 58 conditions as fields with HeroAI's defaults (`game/src/Skills/`). What a skill does is defined against the mechanics model, which is designed first (owner, 2026-12-01; issue 64); the wiki data it will be filled from is whole in each file. Nothing in the game uses a skill yet. Health and energy, the skill bar, casting, combat and interrupts are not designed and not built; an attempt at them on 2026-12-01 was taken back out at the owner's word |
 | 7. the client's side | not begun |
 
 

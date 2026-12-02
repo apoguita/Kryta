@@ -1,0 +1,442 @@
+{ "block": 43,
+  "skills": [
+    { "id": 2232, "name": "Ebon Battle Standard of Wisdom",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "plant a ward at your location for 14...20 seconds (area radius 312)" },
+        { "term": "change_recharge", "new": false, "detail": "non-spirit allies in the ward have a 44...60% chance to halve recharge of spells they cast" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "ally must be in the ward area" },
+        { "term": "target_creature_kind", "new": false, "detail": "spirits are unaffected" },
+        { "term": "random_chance", "new": false, "detail": "44...60% chance per spell" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "each spell an ally in the ward casts rolls the chance" },
+        { "term": "while_active", "new": false, "detail": "for 14...20 seconds" }
+      ],
+      "reads": [ "Ebon Vanguard rank", "whether the ally stands in the ward", "whether the ally is a spirit" ],
+      "unusual": "Notes: the chance 'stacks with other sources (e.g. from weapon mod), but the skill recharge is still capped at half'; 'At max rank, with a 40/40 weapon set, this amounts to a 74% chance'." },
+
+    { "id": 2233, "name": "Ebon Battle Standard of Honor",
+      "actions": [
+        { "term": "create_area_effect", "new": false, "detail": "plant a ward at your location for 14...20 seconds (area radius 312)" },
+        { "term": "change_damage_dealt", "new": false, "detail": "non-spirit allies in the ward strike for +8...15 damage and an additional +7...10 vs. Charr; the bonus is armor-ignoring and applies to all armor-respecting damage, not only attacks" }
+      ],
+      "conditions": [
+        { "term": "position_relative", "new": false, "detail": "damage dealer must remain standing in the ward" },
+        { "term": "target_creature_kind", "new": false, "detail": "extra 7...10 vs. Charr; spirits are unaffected" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_dealt", "new": false, "detail": "each armor-respecting damage packet dealt by an ally in the ward" },
+        { "term": "while_active", "new": false, "detail": "for 14...20 seconds" }
+      ],
+      "reads": [ "Ebon Vanguard rank", "whether the damage is armor-respecting", "whether the target is a Charr", "whether the dealer stands in the ward" ],
+      "unusual": "Notes: the bonus applies to any armor-respecting damage (e.g. Stoning, Fire Storm, Spike Trap) but not armor-ignoring damage, and 'The bonus damage is part of the original damage packet (e. g. Barbs and Mark of Pain will not trigger again on physical attacks)'; it follows the dealer's position, not the projectile's." },
+
+    { "id": 2234, "name": "Ebon Vanguard Sniper Support",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "54...90 piercing damage to target foe" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding for 5...25 seconds" },
+        { "term": "deal_damage", "new": false, "detail": "chance of an additional 540...900 piercing damage" }
+      ],
+      "conditions": [
+        { "term": "random_chance", "new": false, "detail": "10% chance of the additional 540...900 damage" },
+        { "term": "target_creature_kind", "new": false, "detail": "chance rises to 25% if the target is a Charr" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Ebon Vanguard rank", "whether the target is a Charr" ],
+      "unusual": "Trivia: when the additional damage is inflicted 'one of a number of quotes appears in the chat window' (e.g. \"Snap! Headshot!\")." },
+
+    { "id": 2235, "name": "Ebon Vanguard Assassin Support",
+      "actions": [
+        { "term": "create_ally", "new": false, "detail": "summon a level 14...20 Ebon Vanguard Assassin with Iron Palm, Fox Fangs and Nine Tail Strike; not infused, leaves no exploitable corpse; multiple can exist" },
+        { "term": "shadow_step", "new": false, "detail": "the summoned Assassin Shadow Steps to target foe" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "lives 24...30 seconds if target foe is a Charr, 12...15 seconds otherwise" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_effect_end", "new": false, "detail": "when its summoning period ends it appears to Shadow Step into nothingness" }
+      ],
+      "reads": [ "Ebon Vanguard rank", "whether the target is a Charr", "Illusion Magic rank under Signet of Illusions (level can exceed 20)" ],
+      "unusual": "The summon's lifetime depends on the creature kind of the target; Notes say it 'will be higher than level 20 if cast under the effects of Signet of Illusions with an Illusion Magic rank 17 or more'." },
+
+    { "id": 2236, "name": "Well of Ruin",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploit nearest corpse" },
+        { "term": "sacrifice_health", "new": false, "detail": "or sacrifice 66% health if no corpse" },
+        { "term": "create_area_effect", "new": false, "detail": "Well of Ruin at the corpse's location for 5...30 seconds" },
+        { "term": "apply_condition", "new": false, "detail": "Cracked Armor for 5...20 seconds to a foe in the well that takes physical damage" }
+      ],
+      "conditions": [
+        { "term": "corpse_available", "new": false, "detail": "exploit a corpse, otherwise sacrifice 66% health" },
+        { "term": "position_relative", "new": false, "detail": "foe must be in the well" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "whenever a foe in the well takes physical damage" },
+        { "term": "while_active", "new": false, "detail": "for 5...30 seconds" }
+      ],
+      "reads": [ "Curses rank", "damage type taken (physical)" ],
+      "unusual": null },
+
+    { "id": 2237, "name": "Atrophy",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 3...7 seconds" },
+        { "term": "change_attribute", "new": false, "detail": "target foe's primary attribute is reduced to 0" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "3...7 seconds" } ],
+      "reads": [ "Curses rank", "target's primary attribute" ],
+      "unusual": null },
+
+    { "id": 2238, "name": "Spear of Redemption",
+      "actions": [
+        { "term": "make_attack", "new": false, "detail": "spear attack, 3 adrenaline (75 units)" },
+        { "term": "extra_weapon_damage", "new": false, "detail": "+5...20 damage if it hits" },
+        { "term": "remove_condition", "new": false, "detail": "you lose one condition if the attack fails to hit" }
+      ],
+      "conditions": [
+        { "term": "weapon_equipped", "new": false, "detail": "spear" },
+        { "term": "attack_hits", "new": false, "detail": "damage on hit; condition removal on miss" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "Spear Mastery rank", "whether the attack hit" ],
+      "unusual": "It rewards a missed attack: 'If it fails to hit, you lose one condition'; Notes suggest using it 'while behind an object to remove a condition'." },
+
+    { "id": 2240, "name": "Gelatinous Material Explosion",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "nearby foes take 200 damage (area radius 240)" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "drop_bundle_trigger", "new": true, "detail": "happens as the result of dropping the Unstable Gelatinous Material bundle" }
+      ],
+      "reads": [],
+      "unusual": "Notes: 'This skill is the result of dropping a Unstable Gelatinous Material bundle' - a bundle skill fired by dropping the item." },
+
+    { "id": 2241, "name": "Gelatinous Corpse Consumption",
+      "actions": [
+        { "term": "exploit_corpse", "new": false, "detail": "exploit target touched corpse" },
+        { "term": "create_minion", "new": false, "detail": "create 3 unstable oozes" }
+      ],
+      "conditions": [ { "term": "corpse_available", "new": false, "detail": "target touched corpse (range touch)" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2242, "name": "Gelatinous Mutation",
+      "actions": [
+        { "term": "create_minion", "new": false, "detail": "mutating ooze creates an unstable ooze" },
+        { "term": "change_recharge", "new": false, "detail": "this skill always recharges in 4 seconds" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Description states 'This skill always recharges in 4 seconds', a fixed recharge immune to modification." },
+
+    { "id": 2243, "name": "Gelatinous Absorption",
+      "actions": [
+        { "term": "convert_damage_to_healing", "new": true, "detail": "for 15 seconds, all damage dealt to the caster heals the caster instead" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "each damage dealt to the caster" },
+        { "term": "while_active", "new": false, "detail": "15 seconds" }
+      ],
+      "reads": [ "damage dealt to the caster" ],
+      "unusual": "Concise says '(0 seconds.)' while the description says 15 seconds; converts all damage taken into healing." },
+
+    { "id": 2244, "name": "Unstable Ooze Explosion",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "nearby foes take 133 damage when the unstable ooze explodes (area radius 240)" }
+      ],
+      "conditions": [ { "term": "position_relative", "new": false, "detail": "touch skill: must touch the target" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: oozes 'can be made to waste it against summoned creatures', and \"Can't Touch This!\" can prevent its use; the explosion appears to consume the ooze." },
+
+    { "id": 2245, "name": "Golem Shrapnel",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "the explosion damages the golem itself (no number given)" },
+        { "term": "apply_condition", "new": false, "detail": "Bleeding to adjacent foes for 0 seconds (client duration 10/10)" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Description gives Bleeding 'for 0 seconds' while the client record holds duration 10/10, and the skill damages its own user." },
+
+    { "id": 2246, "name": "Unstable Aura",
+      "actions": [
+        { "term": "convert_damage_type", "new": false, "detail": "for 30 seconds, if the golem is struck by elemental damage, all its attacks are converted to that damage type" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "when struck by elemental damage" },
+        { "term": "while_active", "new": false, "detail": "30 seconds" }
+      ],
+      "reads": [ "damage type of incoming damage" ],
+      "unusual": "The golem's attack damage type is copied from the elemental type of the last damage it took." },
+
+    { "id": 2247, "name": "Unstable Pulse",
+      "actions": [
+        { "term": "convert_damage_type", "new": false, "detail": "for 10 seconds, if struck by elemental damage, all its attacks are converted to that damage type" },
+        { "term": "end_effect", "new": false, "detail": "Unstable Pulse ends when struck by elemental damage" },
+        { "term": "deal_damage", "new": false, "detail": "when it ends, the golem hits all adjacent foes for 175 damage" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_damage_taken", "new": false, "detail": "struck by elemental damage" },
+        { "term": "on_effect_end", "new": false, "detail": "deals 175 to adjacent foes" }
+      ],
+      "reads": [ "damage type of incoming damage", "whether the user is a boss" ],
+      "unusual": "Notes: 'TPS Regulator Golem, being a boss in Eye of the North, causes the damage to be doubled to 350. The damage ignores armor'." },
+
+    { "id": 2248, "name": "Polymock Power Drain",
+      "actions": [
+        { "term": "interrupt", "new": false, "detail": "interrupt target foe's spell or glyph" },
+        { "term": "energy_gain", "new": false, "detail": "you gain 3 Energy on interruption" }
+      ],
+      "conditions": [ { "term": "target_is_casting", "new": false, "detail": "target is casting a spell or glyph" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_interrupt", "new": false, "detail": "energy gain is the interruption effect" } ],
+      "reads": [ "what the target is casting" ],
+      "unusual": null },
+
+    { "id": 2249, "name": "Polymock Block",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "enchantment for 2 seconds" },
+        { "term": "spell_fails", "new": true, "detail": "the next enemy spell that targets you fails" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_next_n", "new": false, "detail": "next 1 enemy spell that targets you" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2250, "name": "Polymock Glyph of Concentration",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "for 15 seconds" },
+        { "term": "uninterruptible", "new": true, "detail": "your next spell cannot be interrupted" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_next_n", "new": false, "detail": "next 1 spell" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2251, "name": "Polymock Ether Signet",
+      "actions": [ { "term": "energy_gain", "new": false, "detail": "gain 10 Energy" } ],
+      "conditions": [ { "term": "energy_below", "new": false, "detail": "only if you have 0 Energy" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "your current Energy" ],
+      "unusual": null },
+
+    { "id": 2252, "name": "Polymock Glyph of Power",
+      "actions": [
+        { "term": "apply_glyph", "new": false, "detail": "" },
+        { "term": "change_damage_dealt", "new": false, "detail": "next spell that targets a foe deals 200 additional damage; next 2 spells if below 25% health" }
+      ],
+      "conditions": [
+        { "term": "health_below", "new": false, "detail": "below 50% health for 1 spell; below 25% for 2 spells; checked when the glyph activates" }
+      ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_next_n", "new": false, "detail": "next 1 or 2 spells that target a foe" } ],
+      "reads": [ "your Health percentage at activation" ],
+      "unusual": "Notes: 'The check for Health takes place when the glyph successfully activates. Dropping below 25% while the Glyph is active will not make it affect a second spell.'" },
+
+    { "id": 2253, "name": "Polymock Overload",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "100 damage, +50 if the foe was casting a spell" } ],
+      "conditions": [ { "term": "target_is_casting", "new": false, "detail": "+50 damage if casting a spell" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "whether target is casting" ],
+      "unusual": null },
+
+    { "id": 2254, "name": "Polymock Glyph Destabilization",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 12 seconds" },
+        { "term": "energy_loss", "new": false, "detail": "target foe loses 10 Energy whenever it uses a glyph" }
+      ],
+      "conditions": [],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_skill_use", "new": false, "detail": "whenever target foe uses a glyph" },
+        { "term": "while_active", "new": false, "detail": "12 seconds" }
+      ],
+      "reads": [ "skill type used by the target (glyph)" ],
+      "unusual": null },
+
+    { "id": 2255, "name": "Polymock Mind Wreck",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 15 seconds" },
+        { "term": "health_loss", "new": false, "detail": "target foe loses 75 Health" }
+      ],
+      "conditions": [ { "term": "spell_cost_below", "new": true, "detail": "only spells that cost less than 2 Energy trigger it" } ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_spell_cast", "new": false, "detail": "whenever target foe casts a spell costing less than 2 Energy" },
+        { "term": "while_active", "new": false, "detail": "15 seconds" }
+      ],
+      "reads": [ "energy cost of the spell cast by the target" ],
+      "unusual": "Notes: 'Mind Wrack is misspelled as \"Mind Wreck.\"'" },
+
+    { "id": 2256, "name": "Order of Unholy Vigor",
+      "actions": [ { "term": "change_attack_speed", "new": false, "detail": "all of Zoldark's minions attack 33% faster for 15 seconds (area radius 5000)" } ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "only Minions of Zoldark" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "15 seconds" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2257, "name": "Order of the Lich",
+      "actions": [
+        { "term": "health_regeneration", "new": false, "detail": "+3 Health regeneration on all of Zoldark's minions for 15 seconds" },
+        { "term": "life_steal", "new": false, "detail": "steal 15 Health each time they hit with an attack" }
+      ],
+      "conditions": [
+        { "term": "target_creature_kind", "new": false, "detail": "only Minions of Zoldark" },
+        { "term": "attack_hits", "new": false, "detail": "life steal on successful hit" }
+      ],
+      "triggers": [
+        { "term": "on_use", "new": false, "detail": "" },
+        { "term": "on_attack_hit", "new": false, "detail": "each successful hit" },
+        { "term": "while_active", "new": false, "detail": "15 seconds" }
+      ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2258, "name": "Master of Necromancy",
+      "actions": [
+        { "term": "change_armor", "new": false, "detail": "+10 armor per living Minion of Zoldark, for 12 seconds" },
+        { "term": "change_max_health", "new": false, "detail": "+5% maximum Health per living Minion of Zoldark" }
+      ],
+      "conditions": [ { "term": "per_ally", "new": false, "detail": "for each Minion of Zoldark currently alive" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "12 seconds" } ],
+      "reads": [ "number of living Minions of Zoldark" ],
+      "unusual": null },
+
+    { "id": 2259, "name": "Animate Undead",
+      "actions": [
+        { "term": "sacrifice_health", "new": false, "detail": "5% sacrifice, as a cost" },
+        { "term": "resurrect", "new": false, "detail": "all of Zoldark's minions resurrected with 100% Health and 50% Energy (actually new ones are spawned)" },
+        { "term": "create_minion", "new": false, "detail": "Notes: new minions are spawned rather than resurrected" }
+      ],
+      "conditions": [ { "term": "target_creature_kind", "new": false, "detail": "Minions of Zoldark" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'The minions are not actually resurrected, new ones are spawned, so Frozen Soil will not prevent this skill.'" },
+
+    { "id": 2260, "name": "Polymock Deathly Chill",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "100 damage, +50 if foe above 50% Health" } ],
+      "conditions": [ { "term": "health_above", "new": false, "detail": "target foe above 50% Health" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "target's Health percentage" ],
+      "unusual": null },
+
+    { "id": 2261, "name": "Polymock Rising Bile",
+      "actions": [
+        { "term": "apply_hex", "new": false, "detail": "hex for 10 seconds that does nothing while active" },
+        { "term": "deal_damage", "new": false, "detail": "when it ends, 80 damage for each second it was in effect" }
+      ],
+      "conditions": [ { "term": "time_elapsed", "new": false, "detail": "damage scales with seconds the hex was in effect" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_effect_end", "new": false, "detail": "damage on end" } ],
+      "reads": [ "seconds the hex was in effect" ],
+      "unusual": null },
+
+    { "id": 2262, "name": "Polymock Rotting Flesh",
+      "actions": [ { "term": "apply_condition", "new": false, "detail": "Diseased for 20 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'Disease causes -10 health degeneration in Polymock' versus -4 in the concise description." },
+
+    { "id": 2263, "name": "Polymock Lightning Strike",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "120 damage" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2264, "name": "Polymock Lightning Orb",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Lightning Orb" },
+        { "term": "deal_damage", "new": false, "detail": "800 damage if it hits" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "projectile must hit" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2265, "name": "Polymock Lightning Djinns Haste",
+      "actions": [
+        { "term": "apply_enchantment", "new": false, "detail": "for 15 seconds" },
+        { "term": "change_activation_time", "new": false, "detail": "cast spells 50% faster" }
+      ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "while_active", "new": false, "detail": "15 seconds" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2266, "name": "Polymock Flare",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Flare" },
+        { "term": "deal_damage", "new": false, "detail": "120 damage if it hits" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "projectile must hit" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2267, "name": "Polymock Immolate",
+      "actions": [ { "term": "apply_condition", "new": false, "detail": "Burning for 20 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'Burning causes 10 health degeneration in Polymock' versus -7 in the concise; field recharge 10 differs from the client record recharge 20s." },
+
+    { "id": 2268, "name": "Polymock Meteor",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "600 damage" },
+        { "term": "interrupt", "new": false, "detail": "interrupts a spell being cast" }
+      ],
+      "conditions": [ { "term": "target_is_casting", "new": false, "detail": "interrupt only if casting a spell" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2269, "name": "Polymock Ice Spear",
+      "actions": [
+        { "term": "launch_projectile", "new": false, "detail": "Ice Spear" },
+        { "term": "deal_damage", "new": false, "detail": "120 damage if it hits" }
+      ],
+      "conditions": [ { "term": "attack_hits", "new": false, "detail": "projectile must hit" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2270, "name": "Polymock Icy Prison",
+      "actions": [
+        { "term": "deal_damage", "new": false, "detail": "200 damage" },
+        { "term": "interrupt", "new": false, "detail": "interrupts a spell being cast" },
+        { "term": "disable_skill", "new": false, "detail": "interrupted spell disabled for 5 seconds" }
+      ],
+      "conditions": [ { "term": "target_is_casting", "new": false, "detail": "target casting a spell" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" }, { "term": "on_interrupt", "new": false, "detail": "disable is the interruption effect" } ],
+      "reads": [],
+      "unusual": null },
+
+    { "id": 2271, "name": "Polymock Mind Freeze",
+      "actions": [ { "term": "deal_damage", "new": false, "detail": "400 damage, +400 if you have more Energy than target" } ],
+      "conditions": [ { "term": "compared_to_caster", "new": false, "detail": "you have more Energy than target foe" } ],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [ "your Energy", "target's Energy" ],
+      "unusual": null },
+
+    { "id": 2272, "name": "Polymock Ice Shard Storm",
+      "actions": [ { "term": "apply_condition", "new": false, "detail": "Bleeding for 20 seconds" } ],
+      "conditions": [],
+      "triggers": [ { "term": "on_use", "new": false, "detail": "" } ],
+      "reads": [],
+      "unusual": "Notes: 'Bleeding causes -10 health degeneration in Polymock' versus -3 in the concise description." }
+  ] }
