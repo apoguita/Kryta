@@ -35,6 +35,150 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "title_points",
+          "says": "gain title points: Wisdom",
+          "with": "Wisdom"
+        },
+        "if": [
+          {
+            "is": "identification",
+            "says": "the item may be in storage"
+          },
+          {
+            "is": "identification",
+            "says": "not a superior rune salvaged from an identified item (identifying it again adds no title point)"
+          }
+        ],
+        "inside": "Wisdom",
+        "n": 1,
+        "note": "the page: the title indicates how many rare items a player has identified",
+        "to": {
+          "is": "account",
+          "says": "your account"
+        },
+        "uncertain": "The page does not state points per item; it counts rare items identified, so no amount is written.",
+        "when": {
+          "is": "item_used",
+          "says": "you identify a rare item (gold lettering)"
+        }
+      }
+    ],
+    "kind": {
+      "is": "title",
+      "says": "account title"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "of": "tier 1, Seeker of Wisdom (100 rare items identified)",
+                "part": "base",
+                "value": "+3%"
+              },
+              {
+                "from": "fixed",
+                "of": "tier 2, Collector of Wisdom (250 rare items identified)",
+                "part": "base",
+                "value": "+6%"
+              },
+              {
+                "from": "fixed",
+                "of": "tier 3, Devotee of Wisdom (550 rare items identified)",
+                "part": "base",
+                "value": "+9%"
+              },
+              {
+                "from": "fixed",
+                "of": "tier 4, Devourer of Wisdom (1,200 rare items identified)",
+                "part": "base",
+                "value": "+12%"
+              },
+              {
+                "from": "fixed",
+                "of": "tier 5, Font of Wisdom (2,500 rare items identified)",
+                "part": "base",
+                "value": "+15%"
+              },
+              {
+                "from": "fixed",
+                "of": "tier 6, Oracle of Wisdom (5,000 rare items identified)",
+                "part": "base",
+                "value": "+18%"
+              },
+              {
+                "from": "fixed",
+                "of": "tier 7, Source of Wisdom (10,000 rare items identified)",
+                "part": "base",
+                "value": "+21%"
+              }
+            ],
+            "change": {
+              "is": "item_rewards",
+              "says": "chance of retaining the base item when salvaging upgrades from it"
+            },
+            "note": "added to the base chance (50%); stacks with the similar bonus from the Treasure Hunter title track"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "scripted_flag",
+              "says": "can be displayed at the Honor monument in the Hall of Monuments"
+            },
+            "if": [
+              {
+                "is": "level_or_rank",
+                "says": "after reaching Tier 7 (Source of Wisdom)"
+              }
+            ]
+          }
+        ],
+        "counts": [
+          "rare items identified"
+        ],
+        "granted_by": "earned by identifying rare items",
+        "kind": {
+          "is": "title_effect",
+          "says": "title"
+        },
+        "name": "Wisdom",
+        "on": [
+          {
+            "is": "account",
+            "says": "your account"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 2/2",
+        "duration 196608/196608 (a code)"
+      ],
+      "unusual": "A title track recorded as a skill row; it has no use, only a standing salvage bonus by tier.",
+      "versions": [
+        "Trivia: between the updates of 13th November 2008 (when it became an account-based title) and 11th June 2009 it did not count towards Favor of the Gods (an older state, not a different skill)"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

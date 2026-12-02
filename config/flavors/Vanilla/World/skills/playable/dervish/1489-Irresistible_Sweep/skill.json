@@ -48,6 +48,141 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on use. scale and bonus both hold 3/15; scale chosen because the page states this amount first.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "lose enchantment: one Dervish",
+          "with": "one Dervish"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "cannot be blocked"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "you lose an enchantment in this way"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_stance",
+          "says": "remove stance: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "you lose an enchantment in this way"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "you lose an enchantment in this way"
+          }
+        ],
+        "n": 5,
+        "note": "additional damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "scale and bonus both hold 3/15; bonus chosen because the page states this amount second.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this as a generic damage skill and won't save it for removing stances."
+      ],
+      "versions": [
+        "The page has a PvP version (has-pvp)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Unblockable"

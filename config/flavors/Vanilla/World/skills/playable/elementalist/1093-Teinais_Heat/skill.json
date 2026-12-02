@@ -57,6 +57,139 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "self (your location)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Teinai's Heat",
+          "with": "Teinai's Heat"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "2...5"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foe is within the ward"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "33% slower"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foe is within the ward"
+              },
+              {
+                "is": "has_condition",
+                "says": "foe is Weakened"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Teinai's Heat",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "seconds",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "this skill is disabled for 20 seconds"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Weakened foes in the ward attack 33% slower.",
     "causes": [

@@ -35,6 +35,69 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during The Flight North"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 25 damage and inflicts Crippled condition (10 seconds).",
     "scale_sentence": "Deals 25 damage and inflicts Crippled condition (10 seconds)."

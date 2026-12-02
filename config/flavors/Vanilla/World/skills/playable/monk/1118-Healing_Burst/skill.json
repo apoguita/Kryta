@@ -48,6 +48,110 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "Notes: the target benefits from Divine Favor.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "equal to the Divine Favor bonus from this spell (number table: Party healing 0...48)"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "note": "Notes: the earshot healing goes to the caster's party members, not the target's; the target does not benefit from it; skills that increase the healing of spells increase it beyond your Divine Favor bonus.",
+        "to": {
+          "is": "allies_around_ally",
+          "says": "party members in earshot of your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "skills",
+          "says": "Smiting Prayers skills"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: Smiting Prayers",
+          "with": "Smiting Prayers"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill without regard for its additional AoE healing to party members."
+      ],
+      "versions": [
+        "Its functionality has changed since its introduction (skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

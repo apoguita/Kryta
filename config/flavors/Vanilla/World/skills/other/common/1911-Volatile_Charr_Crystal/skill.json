@@ -32,6 +32,92 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "Notes: the result of dropping a Charr Explosive bundle.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "when this crystal explodes"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "when this crystal explodes"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "when this crystal explodes"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet (bundle)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 0/0"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 100 damage and inflicts Bleeding and Burning conditions (10 seconds) when this crystal explodes.",
     "scale_sentence": "Deals 100 damage and inflicts Bleeding and Burning conditions (10 seconds) when this crystal explodes."

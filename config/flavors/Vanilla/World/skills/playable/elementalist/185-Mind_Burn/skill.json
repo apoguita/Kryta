@@ -43,6 +43,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...60 additional"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "if": [
+          {
+            "is": "energy_comparison",
+            "says": "you have more Energy than target foe"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "energy_comparison",
+            "says": "you have more Energy than target foe"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "5 Overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

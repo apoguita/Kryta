@@ -42,6 +42,104 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Empathy",
+          "with": "Empathy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...45"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Empathy",
+        "n": 2,
+        "note": "the Notes say attacks only have to be made, not hit",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "target foe attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Empathy",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_means": "Duration",
     "scale_means": "Damage"

@@ -55,6 +55,159 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Dark Apostasy",
+          "with": "Dark Apostasy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...17 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "inside": "Dark Apostasy",
+        "n": 2,
+        "note": "The Notes say the removal happens before you successfully hit with the attack, which can negate enchantments that react with attacks such as Reversal of Damage or Judge's Intervention.",
+        "to": {
+          "is": "target_foe",
+          "says": "your target"
+        },
+        "when": {
+          "is": "critical_hit",
+          "says": "every time you successfully land a critical hit"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...3"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Dark Apostasy",
+        "n": 3,
+        "note": "The Notes say at rank 14 in Critical Strikes with Critical Eye (or rank 13 with a zealous weapon) the energy loss can be negated.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "an enchantment is removed this way"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Dark Apostasy",
+          "with": "Dark Apostasy"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you do not lose the energy"
+          }
+        ],
+        "inside": "Dark Apostasy",
+        "modifies": 3,
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'you lose 10...3 Energy or Dark Apostasy ends'; read as the enchantment ending when the energy cannot be lost.",
+        "when": {
+          "is": "effect_removed",
+          "says": "an enchantment is removed this way"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...17 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when an enchantment is removed this way and you do not lose 10...3 Energy"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...17 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Dark Apostasy",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Although Frostmaw the Kinslayer uses this skill, Dark Apostasy cannot be captured from it because it is not a boss."
+      ],
+      "unusual": "The energy loss falls as the attribute rises (10 at rank 0, 3 at rank 15), and the enchantment removal happens before the hit lands."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Loss"

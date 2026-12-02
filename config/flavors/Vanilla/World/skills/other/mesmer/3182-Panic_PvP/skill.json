@@ -42,6 +42,137 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Panic",
+          "with": "Panic"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...8...10 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Panic",
+        "n": 2,
+        "note": "the Trivia: interrupted foes say '!!'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all other nearby foes"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "when a foe hexed with Panic successfully uses a skill"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Panic",
+        "n": 3,
+        "note": "stated as an Anomaly in the Notes",
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "passive charmable animals near the hexed foe"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "when a foe hexed with Panic successfully uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...8...10 second[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...8...10 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Panic",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "nearby foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this on single foes."
+      ],
+      "unused_client_amounts": [
+        "scale 2/2",
+        "bonus 10/82"
+      ],
+      "unusual": "A hexed foe's successful skill use interrupts the foes near it; the page states an anomaly that passive charmable animals nearby are interrupted too.",
+      "versions": [
+        "an earlier version: the Trivia says the functionality of this skill has changed since its introduction (skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ],
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "duration 1/10 = 1...8...10 seconds as on the page, but the client's 15 Energy is not the page's 10; the page does not describe a PvP version"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

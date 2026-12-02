@@ -56,6 +56,135 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield Stance",
+          "with": "Shield Stance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...6 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "incoming attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "75%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "you are wielding a shield"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "of": "rank of Strength",
+                "part": "per_each",
+                "value": "-2"
+              },
+              {
+                "from": "bonus_scale",
+                "part": "cap",
+                "value": "15 damage reduction"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "you are wielding a shield"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...6 second[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...6 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Shield Stance",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The damage reduction scales with your rank of Strength, an attribute other than the skill's own (Tactics)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "no effect unless you have a shield equipped"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Damage is reduced by 2 for each rank of Strength (maximum 15 damage reduction).",
     "causes": [

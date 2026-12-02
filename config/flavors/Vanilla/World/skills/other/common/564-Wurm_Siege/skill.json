@@ -34,6 +34,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the spell hits its target"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "maximum",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "part": "minimum",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 2,
+        "note": "The AoE damage decreases with distance, to a minimum of 1 damage at the edge of earshot range. Used by Chaos Wurms, Infernal Wurms, Raging Infernal Wurm, and Infernal Siege Wurms.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes within the area of its impact"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "on impact"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "can reach across compass range"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

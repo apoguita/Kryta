@@ -47,6 +47,114 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Recovery",
+          "with": "Spirit of Recovery"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "conditions",
+              "says": "conditions"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "20...50 faster"
+              }
+            ],
+            "change": {
+              "is": "duration_of_effects_on_bearer",
+              "says": "condition duration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "allies within its range"
+              }
+            ],
+            "note": "the description writes '20...50 faster'; the number table calls it 'Faster condition expiration %'"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Recovery",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "spirit"

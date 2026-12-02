@@ -46,6 +46,98 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Infuse Condition",
+          "with": "Infuse Condition"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: that condition",
+          "with": "that condition"
+        },
+        "inside": "Infuse Condition",
+        "n": 2,
+        "note": "from you, instead of you receiving it. The concise says 'closest undead servant'. Notes: you do not gain conditions, but you do lose them, so you trigger Fragility only once and do not trigger abilities like Contagion; it prevents Dazed and the interrupt from its application.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "your closest minion"
+        },
+        "when": {
+          "is": "condition_gained",
+          "says": "whenever you receive a condition"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Infuse Condition",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 75/75"
+      ],
+      "unusual": "The Notes say this is the only way to prevent Dazed and the interrupt from its application, and the only way for a player to become immune to Poison, Deep Wound, Weakness, Bleeding and Cracked Armor."
+    }
+  },
   "effect": {
     "causes": [
       "Condition"

@@ -38,6 +38,143 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Target Acquisition",
+          "with": "Target Acquisition"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "inside": "Target Acquisition",
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "the target"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this hex ends"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "inside": "Target Acquisition",
+        "n": 3,
+        "to": {
+          "is": "target_unspecified",
+          "says": "the target"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this hex ends"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "inside": "Target Acquisition",
+        "n": 4,
+        "to": {
+          "is": "target_unspecified",
+          "says": "the target"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this hex ends"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Target Acquisition",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(5 seconds) P.O.X.",
     "scale_sentence": "End effect: inflicts Dazed, Weakness, and Burning (15 seconds)."

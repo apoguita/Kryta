@@ -31,6 +31,65 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the page does not say how much",
+        "to": {
+          "is": "named_creature",
+          "says": "the golem"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "the explosion"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "0 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "small shards splinter off",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "uncertain": "The page's 0 equals both scale 0/0 and bonus 0/0; scale chosen by order. The client duration is 10/10.",
+        "when": {
+          "is": "step_within_skill",
+          "says": "the explosion"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ],
+      "unusual": "The page states Bleeding for 0 seconds, while the client record's duration is 10."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

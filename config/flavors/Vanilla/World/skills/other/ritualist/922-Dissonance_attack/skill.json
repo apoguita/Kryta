@@ -37,6 +37,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says 'deals'; read as when the attack strikes.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "anyone struck by its attacks"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "ranged attack (spirit monster skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 1/8",
+        "duration 196608/196608 (code)"
+      ],
+      "versions": [
+        "The Ritualist skill Dissonance is a sibling that summons the spirit using this attack, not an older version."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "user_restriction",
+          "says": "used only by the Spirit of Dissonance summoned by Dissonance"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Damage"
   },

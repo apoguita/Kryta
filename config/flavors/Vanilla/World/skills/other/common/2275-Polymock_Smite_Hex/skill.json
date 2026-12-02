@@ -39,6 +39,72 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_minigame",
+        "says": "in Polymock"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: the last one placed on you",
+          "with": "the last one placed on you"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "400"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a hex is removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "your enemy"
+        },
+        "uncertain": "the page says \"your enemy\" and does not say which foe; the targets field is read as self from \"Remove the last hex placed upon you\".",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "2 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "scale_sentence": "Removal effect: deals 400 damage to your foe."
   },

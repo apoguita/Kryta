@@ -44,6 +44,122 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...14"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Life",
+          "with": "Spirit of Life"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "second this spirit was alive",
+            "part": "per_each",
+            "value": "1...7"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Spirit of Life",
+        "n": 2,
+        "note": "Notes: it heals 120-180 Health over its lifespan with 12 or more Restoration Magic, or 60-90 if refreshed every 10 seconds (with Ritual Lord); it also heals allied NPCs, members of allied parties and allied minions.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all non-spirit allies within its range"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "when this spirit dies"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "seconds this spirit has been alive"
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "after 20 seconds (the spirit dies)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Life",
+        "on": [
+          {
+            "is": "spirits",
+            "says": "a new spirit"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill off cooldown, even when out of combat."
+      ],
+      "heroai_disagrees": [
+        "Hero Usage says heroes use it off cooldown even when out of combat; HeroAI's record has CloseToAggro=true."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) but does not describe it.",
+        "Trivia: the functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "spirit"

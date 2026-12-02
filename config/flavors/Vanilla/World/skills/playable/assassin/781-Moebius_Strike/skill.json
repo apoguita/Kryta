@@ -52,6 +52,94 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skills: all your other attack skills",
+          "with": "all your other attack skills"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "struck foe's Health is below 50%"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the health is checked after the damage is dealt.",
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "off_hand_attack",
+      "says": "off-hand attack"
+    },
+    "notes": {
+      "unusual": "The Notes say it is the only off-hand attack that must follow a dual attack."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow a dual attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Recharge"

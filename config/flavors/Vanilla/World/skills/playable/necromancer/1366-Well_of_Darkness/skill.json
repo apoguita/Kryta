@@ -59,6 +59,156 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse: nearest",
+          "with": "nearest"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "a corpse is near"
+          }
+        ],
+        "n": 1,
+        "note": "Concise: exploits a fresh corpse.",
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "66%"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "no corpse is exploited"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'exploit nearest corpse or sacrifice 66% health'; read as the sacrifice when no corpse is exploited.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Well of Darkness",
+          "with": "Well of Darkness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...50 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "location",
+          "says": "the area of the well"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "well_spell",
+      "says": "well spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "miss_chance",
+              "says": "miss chance"
+            },
+            "if": [
+              {
+                "is": "is_hexed",
+                "says": "foe is hexed"
+              },
+              {
+                "is": "within_skill_area",
+                "says": "foe is within the well"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...50 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...50 seconds"
+          }
+        ],
+        "kind": {
+          "is": "well",
+          "says": "well"
+        },
+        "name": "Well of Darkness",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say where"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 30/30"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Exploits Corpse",

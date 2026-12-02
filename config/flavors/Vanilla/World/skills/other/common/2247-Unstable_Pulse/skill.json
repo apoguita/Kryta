@@ -45,6 +45,136 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Unstable Pulse",
+          "with": "Unstable Pulse"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "named_creature",
+          "says": "the golem"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "convert_damage_type",
+          "says": "convert damage type: that elemental type",
+          "with": "that elemental type"
+        },
+        "inside": "Unstable Pulse",
+        "n": 2,
+        "to": {
+          "is": "your_skills",
+          "says": "all of the golem's attacks"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the golem is struck by elemental damage"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Unstable Pulse",
+          "with": "Unstable Pulse"
+        },
+        "inside": "Unstable Pulse",
+        "n": 3,
+        "to": {
+          "is": "named_creature",
+          "says": "the golem"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the golem is struck by elemental damage"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "175"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Unstable Pulse",
+        "n": 4,
+        "note": "Notes: TPS Regulator Golem, being a boss in Eye of the North, doubles the damage to 350; the damage ignores armor.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Unstable Pulse ends"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when the golem is struck by elemental damage"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Unstable Pulse",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "the golem"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The golem's attacks take on the elemental damage type it is struck by, which also ends the effect early and triggers its end damage."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

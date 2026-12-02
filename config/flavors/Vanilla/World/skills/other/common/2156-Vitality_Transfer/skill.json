@@ -29,6 +29,71 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "Notes: there does not appear to be a maximum range on the nearest foe.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "the nearest foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by G.O.L.E.M. 1.0 and G.O.L.E.M. 2.0 when in defense mode."
+      ],
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Heals target ally for 100; the nearest foe takes 100 damage."
   },

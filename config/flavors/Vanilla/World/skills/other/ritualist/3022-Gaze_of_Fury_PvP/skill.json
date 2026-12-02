@@ -45,6 +45,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target allied spirit"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: target allied spirit",
+          "with": "target allied spirit"
+        },
+        "n": 1,
+        "to": {
+          "is": "spirits",
+          "says": "target allied spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Fury",
+          "with": "Spirit of Fury"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Fury",
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck target"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Fury",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Use on spirits that will expire soon."
+      ],
+      "versions": [
+        "older versions: the Trivia says its functionality has changed since its introduction"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

@@ -50,6 +50,91 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove preparation: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "adjacent foes",
+            "part": "maximum",
+            "value": "up to 5"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot arrows"
+        },
+        "n": 2,
+        "note": "Notes: each arrow counts as a separate attack; effects that trigger on attack or hit can trigger multiple times, though some have no effect or affect only the first arrow; shout and chant conditions or damage boosts go randomly to one foe hit.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the arrows hit"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "elite bow attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

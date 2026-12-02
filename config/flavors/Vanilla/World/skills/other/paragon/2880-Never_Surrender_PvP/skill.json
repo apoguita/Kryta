@@ -47,6 +47,108 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Never Surrender",
+          "with": "Never Surrender"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the party member is below 75% Health"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75%"
+          }
+        ],
+        "to": {
+          "is": "allies_around_you",
+          "says": "party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "1...5"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Never Surrender",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members in earshot below 75% Health"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(10 seconds.) Party members in earshot gain 1...5 Health regeneration.",
     "causes": [

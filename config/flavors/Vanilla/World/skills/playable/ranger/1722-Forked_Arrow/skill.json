@@ -36,6 +36,81 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "2 arrows"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot arrows: two",
+          "with": "two"
+        },
+        "n": 1,
+        "note": "simultaneously, at target foe",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 arrow"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot arrows: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are under the effects of an enchantment or hex"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "replaces": true,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "versions": [
+        "The Trivia says the skill changed since its introduction (an older version in its skill history)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

@@ -58,6 +58,150 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Distortion",
+          "with": "Distortion"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Distortion",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "you block an attack this way"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Distortion",
+          "with": "Distortion"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you cannot lose 2 Energy"
+          }
+        ],
+        "inside": "Distortion",
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: if the user cannot afford the energy cost, Distortion still blocks once, then ends.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "you block an attack this way"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "75%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...5 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when you block an attack this way and cannot lose 2 Energy"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Distortion",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Prior to the release of Guild Wars Prophecies this skill was called 'Mantra of Diversion'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Block cost: you lose 2 Energy or Distortion ends.",
     "causes": [

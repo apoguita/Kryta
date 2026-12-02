@@ -46,6 +46,111 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Faithful Intervention",
+          "with": "Faithful Intervention"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "196608"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: has no duration; lasts indefinitely without an upkeep.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...150"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Faithful Intervention",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Faithful Intervention ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "health_threshold",
+            "says": "when damage drops your Health below 50%"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "196608"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Faithful Intervention",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ]
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description heals you whenever Faithful Intervention ends; the concise description says you gain Health only the next time damage drops your Health below 50%."
+      ],
+      "unusual": "An enchantment with no duration that lasts indefinitely without upkeep (duration is a code, 196608)."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "You gain 30...150 Health the next time damage drops your Health below 50%.",
     "causes": [

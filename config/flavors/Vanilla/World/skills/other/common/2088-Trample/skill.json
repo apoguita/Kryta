@@ -33,6 +33,59 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target touched foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "Notes: deals some form of armor-ignoring physical damage",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target touched foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (monster skill)"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -51,6 +51,103 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Blessed Aura",
+          "with": "Blessed Aura"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "Monk enchantments"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "10...35 longer"
+              }
+            ],
+            "change": {
+              "is": "duration_of_effects_applied",
+              "says": "duration of enchantments you cast"
+            },
+            "note": "The number table names it '% longer duration'. Notes: stacks with an 'of Enchanting' weapon modifier, in the order the effects became active; the duration is rounded after each effect."
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Blessed Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will attempt to maintain this skill, even out of combat."
+      ],
+      "page_disagrees": [
+        "The description says Monk enchantments last '10...35 longer' with no unit; the number table names it '% longer duration'."
+      ]
+    }
+  },
   "effect": {
     "scale_means": "% longer duration"
   },

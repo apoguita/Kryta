@@ -54,6 +54,152 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shivers of Dread",
+          "with": "Shivers of Dread"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Shivers of Dread",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "target foe is struck for cold damage while using a skill"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "8...3"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Shivers of Dread",
+        "n": 3,
+        "note": "The energy lost falls as rank rises (8 at rank 0, 3 at rank 15).",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "target foe is struck for cold damage while using a skill"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Shivers of Dread",
+          "with": "Shivers of Dread"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you do not lose the Energy"
+          }
+        ],
+        "inside": "Shivers of Dread",
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says 'you lose 8...3 Energy or Shivers of Dread ends'; read as the hex ending when the Energy is not lost, since the page does not say when that is.",
+        "when": {
+          "is": "takes_damage",
+          "says": "target foe is struck for cold damage while using a skill"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...40 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when you do not lose the Energy on an interruption"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies (Notes)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Shivers of Dread",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

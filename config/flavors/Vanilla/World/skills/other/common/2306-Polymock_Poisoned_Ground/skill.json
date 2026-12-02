@@ -32,6 +32,55 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_minigame",
+        "says": "in Polymock"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "2 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "the concise description says Poison causes -4 Health degeneration; the Notes say it causes -10 health degeneration in Polymock."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Inflicts Poisoned condition (20 seconds)."
   },

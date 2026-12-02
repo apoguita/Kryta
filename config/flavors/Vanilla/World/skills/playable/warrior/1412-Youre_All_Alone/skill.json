@@ -42,6 +42,98 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "target foe isn't near an ally"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say that in PvE a miniature out prevents this skill from having an effect on you.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale, bonus and duration are all 8/8; the two durations are matched by the order the page states them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "target foe isn't near an ally"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale, bonus and duration are all 8/8; the two durations are matched by the order the page states them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 8/8"
+      ],
+      "versions": [
+        "an older version: the Trivia say this skill has changed since its introduction (skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Inflicts Cripple and Weakness conditions (8 seconds).",
     "causes": [

@@ -14,6 +14,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "self"
     ],
@@ -61,6 +64,197 @@
       "elite",
       "obtaining",
       "timing"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove effect: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "You lose all effects, including upkept enchantments. Notes: with exceptions - bundles, including carried item spell bundles, are still held; summoned creatures are not dismissed when their related skills are removed.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ursan Blessing",
+          "with": "Ursan Blessing"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "You take on the aspect of the bear.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "elite form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "100"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "note": "set to 100 (field fixed-armor 100)"
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "750...800"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "set to 750...800"
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "all attributes"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "All your attributes are set to 0."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "bear attacks"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "Bear attacks replace your skills; Totem of Man cannot be used for the first 30 seconds as it is recharging. Temporary mission skills obtained in this form are lost on leaving it."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "requires a weapon for its skills"
+            },
+            "note": "The blessing and its skills can be used while carrying bundles."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Ursan Blessing",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 20/20"
+      ],
+      "unusual": "It removes all effects and replaces the skill bar with bear attacks for its duration, restoring the bar when it ends.",
+      "versions": [
+        "The Trivia says the skill was nerfed after it became too dominant; the older version's numbers are not given."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "starts recharging when the form ends"
+        }
+      }
     ]
   },
   "effect": {

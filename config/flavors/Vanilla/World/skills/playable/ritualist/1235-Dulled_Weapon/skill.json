@@ -47,6 +47,106 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Dulled Weapon",
+          "with": "Dulled Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "critical_hits",
+              "says": "can land critical hits"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-3...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Dulled Weapon",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "foes adjacent to target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

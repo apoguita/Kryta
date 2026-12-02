@@ -35,6 +35,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the number table names it + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack"
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "attack_hit",
+            "says": "you hit more than one foe"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instantly"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Recharge"

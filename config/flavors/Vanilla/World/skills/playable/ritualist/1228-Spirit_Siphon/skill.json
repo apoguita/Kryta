@@ -47,6 +47,100 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "all"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "the spirit nearest you is within casting range"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: it always takes the spirit closest to the caster; if two or more are at equal distance, one is chosen at random. Spirits have four pips of Energy regeneration and 30 maximum Energy; in Hard mode enemy spirits have 41 Energy. Spirits do not use Energy to attack.",
+        "to": {
+          "is": "spirits",
+          "says": "the spirit nearest you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "the Energy the spirit lost",
+            "part": "percent",
+            "value": "30...60"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "the spirit nearest you is within casting range"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description says '30...60 of that Energy' without a unit; the number table labels it '% Energy', so it is read as a percent.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this spell when they are below 80% energy and they can gain at least 6 energy from the closest spirit."
+      ],
+      "heroai_disagrees": [
+        "Hero Usage says heroes use it below 80% Energy; HeroAI's record has LessEnergy=0.5."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "the skill activates and spends its Energy even when no spirit is within casting range or there is no spirit at all, with no effect"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Loss",

@@ -45,6 +45,96 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in Rragar's Menagerie"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: The Master's Mark",
+          "with": "The Master's Mark"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 24 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when that foe is hit with The Sniper's Spear"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "The Master's Mark",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "yes; the Notes say Inspired Hex and Revealed Hex are particularly effective at removing it",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(24 seconds.) Causes -1 Health degeneration.",
     "scale_sentence": "(24 seconds.) Causes -1 Health degeneration."

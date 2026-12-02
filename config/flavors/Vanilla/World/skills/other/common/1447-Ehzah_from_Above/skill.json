@@ -33,6 +33,71 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "1 Adrenaline"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Heket."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Inflicts Deep Wound condition (10 seconds).",
     "scale_sentence": "Causes knock-down (3 seconds)."

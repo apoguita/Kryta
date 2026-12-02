@@ -7,6 +7,9 @@
   },
   "usage": null,
   "categories": {
+    "action_scope": [
+      "progression"
+    ],
     "aim": [
       "given_not_aimed"
     ],
@@ -27,6 +30,71 @@
     ],
     "use_rules": [
       "obtaining"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an item: Scroll of Hunter's Insight",
+      "with": "Scroll of Hunter's Insight"
+    },
+    "kind": {
+      "is": "party_bonus",
+      "says": "party bonus"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "combat_xp",
+              "says": "XP from combat"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "175%"
+              }
+            ],
+            "change": {
+              "is": "experience",
+              "says": "experience from combat"
+            }
+          }
+        ],
+        "counts": [
+          "time since your party last killed a boss"
+        ],
+        "ends": [
+          {
+            "is": "party_fails_to_kill",
+            "says": "when your party fails to kill a boss for 5 minutes"
+          }
+        ],
+        "granted_by": "a party member using a Scroll of Hunter's Insight",
+        "kind": {
+          "is": "party_bonus",
+          "says": "party bonus"
+        },
+        "name": "Hunter's Insight",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "can only be gained when a party member uses a Scroll of Hunter's Insight"
+        }
+      }
     ]
   },
   "effect": {

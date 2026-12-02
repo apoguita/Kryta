@@ -64,6 +64,156 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally (the page's target field says allies or foes)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Gust",
+          "with": "Gust"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: if a foe is targeted when Gust is cast, the enchantment automatically targets the ally nearest to the foe.",
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 2,
+        "note": "Notes: foes suffer two damage packets if the caster is targeted.",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "foes adjacent to you and your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe is attacking or moving"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "foes struck by clause 2"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "struck by Gust"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...11 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Gust",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "As with any doublecast skill, NPCs will use this skill as soon as there is an enemy within the spell's area of effect range of an ally."
+      ],
+      "unusual": "Damage strikes foes adjacent to both you and your target, so a foe can take two damage packets when the caster is the target; a foe target redirects the enchantment to the ally nearest that foe.",
+      "versions": [
+        "This skill has changed since its introduction; see its skill history (no version described)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

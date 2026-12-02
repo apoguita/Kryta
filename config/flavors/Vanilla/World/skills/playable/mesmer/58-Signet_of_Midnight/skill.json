@@ -39,6 +39,78 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite touch signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "The AI will only use this skill on a foe wielding a martial weapon, regardless of it being Normal or Hard mode. This is similar to Eruption, but unlike Blinding Flash and Throw Dirt.",
+        "The AI uses this skill on spirits which are immune to all conditions except burning."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Blind"

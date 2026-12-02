@@ -12,6 +12,9 @@
     "TargetAllegiance": "Enemy"
   },
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "a_foe"
     ],
@@ -54,6 +57,202 @@
       "elite",
       "obtaining",
       "classification"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target",
+          "with": "target"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shadow Theft (foe)",
+          "with": "Shadow Theft (foe)"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shadow Theft (you)",
+          "with": "Shadow Theft (you)"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-1...5"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "scale and bonus scale both hold 1...5; the reduction is stated first, so it is read as scale"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shadow Theft (foe)",
+        "note": "the attribute reduction persists if the caster dies",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      },
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "the primary profession's primary attribute and both professions' secondary attributes; not attributes obtained through blessings or Seven Weapons Stance"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+1...5"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "scale and bonus scale both hold 1...5; the increase is stated second, so it is read as bonus scale. The Notes say it can raise its own Critical Strikes: cast as it recharges at rank 16 gives 25 seconds and +6"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shadow Theft (you)",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Shadow Theft can raise the attribute that powers it, so a recast just as it recharges is stronger (the Notes give 25 seconds and +6 at rank 16)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE skill: usable only in PvE",
+          "with": "usable only in PvE"
+        }
+      },
+      {
+        "rule": {
+          "is": "type_classification",
+          "says": "counts as a Lead Attack"
+        }
+      }
     ]
   },
   "effect": {

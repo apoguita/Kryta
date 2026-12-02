@@ -30,6 +30,448 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "reputation points",
+            "part": "base",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Asura",
+          "with": "Asura"
+        },
+        "inside": "Asuran Bodyguard",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end.",
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_random_bonus",
+          "says": "gain random bonus"
+        },
+        "inside": "Asuran Bodyguard",
+        "n": 2,
+        "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Energy Channel | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 30, 35, 40 | ? | 2 | | | | +2; 75 | 30, 35, 40 | 55 | 3 | | | | +2; 100 | 50, 55, 60 | ? | 4 | | | | +4; 125 | 50, 55, 60 | ? | 4 | | | | +4 | +5; 150 | 70, 80 | 110 | 4 | | | | +6; 175 | 70, 80 | 120 | 4 | | | | +6; 200 | 90 | ? | 4 | | | | +10; 225 | 100 | ? | 4 | | | | +10 | +15; 250 | 120 | 180 | 4 | | | | +10 | +15; 275 | 120 | ? | 4; 300 | 110, 120 | 180 | 4 | | | | +10; 325 | ? | ? | 4 | | | | +10; 350 | 110 | 180 | 4; 375 | 110, 120 | 180 | 4; 400 | ? | ? | 4; 425 | ? | 170,180 | 4. Random bonuses, normal mode (hard mode): 'You gain 10-80 Asura reputation points'; Boss Bounty ('For 5 minutes, you earn +200 reputation points for the next boss you kill.' (For 10 minutes, +300)); Energy Channel ('For 60 seconds, you gain 5 Energy every time you kill a foe.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds. (60 seconds)'); Hunt Point Bonus ('For 60 seconds, you earn +4 / +6 / +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 150 seconds, you earn +200 reputation points.' (200 seconds, +300)); Hunt Rank Up (rank increases, Asuran Bodyguard Rank 2, Rank 3 and Rank 4). 'This is a Bounty-like blessing.' Tips: 'The Rampager Hunt allows for double points towards this title by killing one enemy under 45 seconds. The bonus itself is not stackable, but combinations with other bonuses are possible.' Examples: Rank 2 (1+2) + 1x Rampager Hunt bonus: 6 points/kill; Rank 2 (1+2) + 2x Rampager Hunt bonus: 6 points/kill; Rank 2 (1+2) + 1x Rampager Hunt bonus + 10 points/kill in 60 seconds bonus: 26 points/kill. 'Do not rush to get bonuses from shrines. Collect them after killing each and every mob in the area. That way you will collect from 200 up to 500 points.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "50 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "100 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "200 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "250 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "300 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Asura",
+          "with": "Asura"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Asuran Bodyguard",
+        "n": 3,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "75 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "225 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "300 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "375 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "450 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Asura",
+          "with": "Asura"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Asuran Bodyguard",
+        "n": 4,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "20"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "100"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 175+ kills",
+            "part": "base",
+            "value": "?"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 75-99 kills",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 150+ kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 175+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Asura",
+          "with": "Asura"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Asuran Bodyguard",
+        "n": 5,
+        "note": "From the 'Shrine bonuses' table.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "55"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "60, 90"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "90"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "90"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "?"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 175+ kills",
+            "part": "base",
+            "value": "150"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 75-99 kills",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 150+ kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 175+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Asura",
+          "with": "Asura"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Asuran Bodyguard",
+        "n": 6,
+        "note": "From the 'Shrine bonuses' table.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "Blessing"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "kills by your party in this area"
+        ],
+        "granted_by": "Big Machine Krewe Member, Experiment Krewe Member, Machine Krewe Member, Purifier Krewe Member, Sky Krewe Member or Weapon Krewe Member",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Asuran Bodyguard",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ],
+      "unusual": "Bug: 'When you get the Hunt Rank Up bonus while you are dead, you will not get the next rank and the actual rank is removed.'",
+      "versions": [
+        "Veteran Asuran Bodyguard: a sibling blessing described on this page, not an older version: 'After every 25 kills, you receive the Energy Channel bonus.' Received in Normal Mode by characters with an Asura rank of 8 or higher, in Hard Mode by characters with an Asura rank of 10."
+      ]
+    },
+    "variant": {
+      "is": "Asuran Bodyguard (rank 1)",
+      "matched_by": "scale 1 = the 1 of 'Earn [1...2] Asura reputation point[s]'; the row's name ends in 3, which the page does not explain"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

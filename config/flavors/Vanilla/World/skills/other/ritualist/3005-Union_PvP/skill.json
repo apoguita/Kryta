@@ -50,6 +50,141 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...8"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Union",
+          "with": "Spirit of Union"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "damage and life steal"
+        },
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "reduce damage taken"
+        },
+        "inside": "Spirit of Union",
+        "n": 2,
+        "note": "the Notes say it also affects allied minions",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "uncertain": "The page gives 15 twice; both were matched to bonus scale 15/15.",
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever a non-spirit ally in its range takes damage or life steal"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "inside": "Spirit of Union",
+        "n": 3,
+        "note": "the Notes say the spirit dies almost instantly if allied minions are taking damage",
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever a non-spirit ally in its range takes damage or life steal"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Union",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "spirit"

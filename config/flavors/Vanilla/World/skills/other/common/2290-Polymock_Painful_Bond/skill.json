@@ -42,6 +42,107 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_minigame",
+        "says": "in Polymock"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Polymock Painful Bond",
+          "with": "Polymock Painful Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "second this hex was in effect",
+            "part": "per_each",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Polymock Painful Bond",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this hex ends"
+        }
+      }
+    ],
+    "costs": [
+      "6 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "seconds this hex was in effect"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Polymock Painful Bond",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(10 seconds.) End effect: deals 80 damage for each second this hex was in effect.",
     "scale_sentence": "(10 seconds.) End effect: deals 80 damage for each second this hex was in effect."

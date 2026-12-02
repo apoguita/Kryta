@@ -53,6 +53,122 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Parasitic Bond",
+          "with": "Parasitic Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "30...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Parasitic Bond",
+        "n": 2,
+        "note": "The Notes say removing it heals the caster, and that casting it on a target that already has an ally's Parasitic Bond gives two packets of healing, one when theirs would have ended and one when yours ends.",
+        "to": {
+          "is": "you",
+          "says": "the caster"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Parasitic Bond ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "Written '-1 Health degeneration' on the page."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies"
+          },
+          {
+            "is": "removed",
+            "says": "when removed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Parasitic Bond",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the Notes speak of removing it, which heals the caster",
+        "stacking": "the Notes say an ally's Parasitic Bond and yours on the same target each give their own healing"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Healing",
     "causes": [

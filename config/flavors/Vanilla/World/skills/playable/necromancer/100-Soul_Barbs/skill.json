@@ -44,6 +44,103 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Soul Barbs",
+          "with": "Soul Barbs"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Soul Barbs",
+        "n": 2,
+        "note": "The Notes say damage occurs when the foe gains the effect of an enchantment or hex, including when one is renewed by recast or by reapplying itself (Critical Defenses, Lyssa's Aura, Kinetic Armor, Recurring Insecurity); using an enchantment spell on an enemy does not trigger it, nor do spells that count as hexes only under conditions unless the condition is met.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "when an enchantment or hex is cast on target foe"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Soul Barbs",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says damage is dealt 'when an enchantment or hex is cast on that target'; the Notes say it happens when the foe gains the effect, so an enchantment spell used on an enemy does not trigger it."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Deals 15...30 damage when an enchantment or hex is cast on target foe.",
     "scale_means": "Damage"

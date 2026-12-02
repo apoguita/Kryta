@@ -43,6 +43,71 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a condition"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "critical_hit",
+          "says": "make critical hit"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a condition"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: Apply Poison and Sharpen Daggers still give a critical hit because the condition is applied before the attack.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Melee Attack"
+    }
+  },
   "effect": {
     "causes": [
       "Critical Hit"

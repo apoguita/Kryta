@@ -53,6 +53,142 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Auspicious Incantation",
+          "with": "Auspicious Incantation"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: that spell",
+          "with": "that spell"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "additional 10...5 seconds"
+          }
+        ],
+        "inside": "Auspicious Incantation",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast your next spell"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "that spell's Energy cost",
+            "part": "percent",
+            "value": "110...200"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Auspicious Incantation",
+        "n": 3,
+        "note": "Notes: Energy gain is rounded up from 0.5; the page gives a table of gains for 5, 10, 15 and 25 Energy costs at Inspiration Magic 0 to 16.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast your next spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "Enchantment Spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "when you cast your next spell"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Auspicious Incantation",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "% of energy cost",
     "causes": [

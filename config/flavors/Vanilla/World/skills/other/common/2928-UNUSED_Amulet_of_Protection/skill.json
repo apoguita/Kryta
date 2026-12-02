@@ -41,6 +41,87 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "the health lost beyond the limit"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "damage_property",
+            "says": "the Guild Lord lost health to damage-over-time effects or other direct loss of health beyond the limit"
+          }
+        ],
+        "inside": "Amulet of Protection",
+        "n": 1,
+        "to": {
+          "is": "named_creature",
+          "says": "the Guild Lord"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "skill (monster, passive)"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "time into the match: the limit runs from 25 at the start to 300 after 12 minutes"
+        ],
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "maximum",
+                "value": "25...300"
+              }
+            ],
+            "change": {
+              "is": "damage_taken_cap",
+              "says": "damage taken per second"
+            },
+            "note": "25 damage per second at the start of the match to 300 after 12 minutes"
+          }
+        ],
+        "granted_by": "innate bonus on the Guild Lord (Notes)",
+        "kind": {
+          "is": "passive_effect",
+          "says": "passive effect"
+        },
+        "name": "Amulet of Protection",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "the Guild Lord"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Its damage limit grows with time into the match, and it heals back health lost beyond the limit once every second."
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

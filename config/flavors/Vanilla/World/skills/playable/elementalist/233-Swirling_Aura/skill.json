@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "movement"
+    ],
     "aim": [
       "self"
     ],
@@ -51,6 +54,144 @@
     "use_form": [
       "spell"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Swirling Aura",
+          "with": "Swirling Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...7 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Swirling Aura",
+          "with": "Swirling Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...7 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast when you cast this spell"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+1...6"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "projectiles",
+              "says": "projectiles"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...7 second[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...7 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Swirling Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "party members in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an earlier name: Trivia says a GameSpy preview showed a skill named Watery Aura, which may have been an earlier name for this skill"
+      ]
+    }
   },
   "effect": {
     "area": [

@@ -51,6 +51,117 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ether Phantom",
+          "with": "Ether Phantom"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...5"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Ether Phantom",
+        "n": 2,
+        "note": "Notes: the Energy loss can be applied earlier using Shatter Delusions or Drain Delusions.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "own_effect_ends_early",
+          "says": "when this hex is removed prematurely"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "ends_early",
+            "says": "when it is removed prematurely"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Ether Phantom",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Degeneration",

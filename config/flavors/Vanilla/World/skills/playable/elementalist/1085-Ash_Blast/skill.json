@@ -60,6 +60,144 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "35...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ash Blast",
+          "with": "Ash Blast"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the struck foe is Burning"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say that with Glyph of Immolation the burning triggers first, meeting the requirement.",
+        "to": {
+          "is": "foes_hit",
+          "says": "burning foes struck"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "20...75"
+              }
+            ],
+            "change": {
+              "is": "miss_chance",
+              "says": "miss chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Ash Blast",
+        "on": [
+          {
+            "is": "foes_hit",
+            "says": "burning foes struck"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it does not count as a hex spell unless it hits a burning foe, so skills that check for hexed foes or trigger on casting a hex spell do not trigger otherwise.",
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "it does not hit a burning foe"
+          }
+        ],
+        "rule": {
+          "is": "type_classification",
+          "says": "does not count as a hex spell unless it hits a burning foe (Notes)"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

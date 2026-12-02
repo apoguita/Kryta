@@ -50,6 +50,111 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (allies within earshot)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Go for the Eyes",
+          "with": "Go for the Eyes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "Shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "the next attack that ally makes"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+30...100%"
+              }
+            ],
+            "change": {
+              "is": "critical_hits",
+              "says": "critical hit chance"
+            },
+            "note": "Notes: affects attacks already in flight when used."
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "the next time the ally makes an attack (Notes: it seems to end before the attack hits)",
+            "with": "it seems to end before the attack hits)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Go for the Eyes",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "a PvP version (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Critical Hit"

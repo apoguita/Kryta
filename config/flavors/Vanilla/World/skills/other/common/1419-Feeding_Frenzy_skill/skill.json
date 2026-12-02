@@ -36,6 +36,81 @@
       "scenario"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "in the quests Feeding Frenzy and Insatiable Appetite (used by Toma)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the enemy is at 20% Health"
+          }
+        ],
+        "n": 1,
+        "note": "Anomaly: Toma sometimes uses it also when enemies' Health drops below 50%",
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20%"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "change_meter",
+          "says": "lower hunger meter: Toma",
+          "with": "Toma"
+        },
+        "n": 2,
+        "to": {
+          "is": "named_creature",
+          "says": "Toma"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Toma doesn't always use this skill - even if the enemy is losing health very slowly Toma sometimes kills it instead of using this skill.",
+        "Toma sometimes uses this skill also when enemies' health drops below 50%"
+      ],
+      "page_disagrees": [
+        "The description says Toma kills enemies at 20% Health; the Anomaly says Toma sometimes uses it when enemies' Health drops below 50%."
+      ],
+      "unused_client_amounts": [
+        "scale 50/50 (matches the 50% in the Anomaly line)"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

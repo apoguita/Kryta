@@ -627,15 +627,13 @@ fn run() -> Result<usize, String> {
                 None => not_found.push(format!("{id} {name} (icon {})", record.icon_file_id)),
             }
         }
-        // A skill's categories are written by `kryta-skill-categorise`, not from these sources, so
-        // a skill written again keeps the ones its file already has.
+        // A skill's categories and what it does are written by `kryta-skill-categorise` and
+        // `kryta-skill-does`, not from these sources, so a skill written again keeps the ones its
+        // file already has.
         let file = folder.join(SKILL_FILE);
-        let categories = std::fs::read_to_string(&file)
-            .ok()
-            .and_then(|text| Skill::from_json(&text).ok())
-            .map(|old| old.categories)
-            .unwrap_or_default();
-        let skill = Skill { id, name, client: *record, effect, usage, categories, text, wiki };
+        let old = std::fs::read_to_string(&file).ok().and_then(|text| Skill::from_json(&text).ok());
+        let (categories, does) = old.map(|old| (old.categories, old.does)).unwrap_or_default();
+        let skill = Skill { id, name, client: *record, effect, usage, categories, does, text, wiki };
         let body = skill.to_json().map_err(|e| format!("skill {id}: {e}"))?;
         std::fs::create_dir_all(&folder).map_err(|e| format!("{}: {e}", folder.display()))?;
         std::fs::write(&file, body).map_err(|e| format!("{}: {e}", file.display()))?;

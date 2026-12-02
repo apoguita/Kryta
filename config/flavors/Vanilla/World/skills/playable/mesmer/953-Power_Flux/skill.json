@@ -57,6 +57,126 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell or chant"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Power Flux",
+          "with": "Power Flux"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell or chant"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the hex applies even if the interruption effect is prevented.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "Elite Hex Spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-2"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            },
+            "note": "Notes: a net energy loss of 2.67...6...6.67 if it lasts its full duration."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Power Flux",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Interrupt",

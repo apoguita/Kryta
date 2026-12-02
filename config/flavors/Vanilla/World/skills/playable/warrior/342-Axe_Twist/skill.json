@@ -43,6 +43,84 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a Deep Wound"
+          }
+        ],
+        "n": 1,
+        "note": "'5...25 more damage'; the number table calls it + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a Deep Wound"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will never use this skill if the condition is not met when activating."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Weakness"

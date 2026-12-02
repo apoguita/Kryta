@@ -56,6 +56,133 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Magnetic Surge",
+          "with": "Magnetic Surge"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "block_attack",
+          "says": "block"
+        },
+        "inside": "Magnetic Surge",
+        "n": 3,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next attack against that ally"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...5 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it blocks the next attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Magnetic Surge",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "allies in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "heroai_disagrees": [
+        "HeroAI records it as Self / Buff with IsOutOfCombat=true; the page says it targets a foe and deals damage, and enchants allies only if you are Overcast."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 5/15"
+      ],
+      "versions": [
+        "An older version: the Trivia says the functionality changed since its introduction (skill history)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

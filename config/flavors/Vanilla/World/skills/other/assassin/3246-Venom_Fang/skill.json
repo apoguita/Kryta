@@ -36,6 +36,80 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe has a Deep Wound"
+          }
+        ],
+        "n": 2,
+        "note": "additional damage on this attack",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "dual_attack",
+      "says": "Dual Attack (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Miku."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Target is Poisoned (20 seconds).",
     "scale_sentence": "Deals +80 damage if target foe has a Deep Wound."

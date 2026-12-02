@@ -45,6 +45,72 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...85"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a hex is removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_ally",
+          "says": "foes in the area around target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "The AI will use this as a general hex removal skill, it does not prioritize targets with foes in range.",
+        "Heroes will run into range of enemies to trigger the damage before self-casting this skill."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

@@ -35,6 +35,61 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "condition on that foe",
+            "part": "per_each",
+            "value": "5...35"
+          },
+          {
+            "from": "bonus_scale",
+            "part": "cap",
+            "value": "130"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The number table names this 'Armor-ignoring damage per condition'; the description does not say armor-ignoring.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow a dual attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 5...35 damage (maximum 130) for each condition on target foe.",
     "requires": [

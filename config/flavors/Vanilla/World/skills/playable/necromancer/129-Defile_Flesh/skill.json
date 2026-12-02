@@ -51,6 +51,101 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Defile Flesh",
+          "with": "Defile Flesh"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "10% Health sacrifice"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills with the word \"heal\" in the description"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "two-thirds"
+              }
+            ],
+            "change": {
+              "is": "healing_received",
+              "says": "health gained from healing"
+            },
+            "note": "The concise says 'Reduces healing target foe receives by 33%'; client bonus scale is 66/66.",
+            "replaces": true
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...35 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Defile Flesh",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 10/10 (equals the 10% sacrifice)"
+      ]
+    }
+  },
   "effect": {
     "duration_means": "Duration"
   },

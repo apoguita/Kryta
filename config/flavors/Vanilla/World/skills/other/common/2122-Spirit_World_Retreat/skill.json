@@ -52,6 +52,163 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "become_untargetable",
+          "says": "hide in: the Spirit World",
+          "with": "the Spirit World"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "this creature"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spirit World Retreat",
+          "with": "Spirit World Retreat"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes"
+        },
+        "uncertain": "The page says 'all foes' with no range; the client's area radius is 1000.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "foe hexed",
+            "part": "per_each",
+            "value": "75"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "this creature"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-2"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            },
+            "note": "Notes: actually causes -4 energy degeneration"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Spirit World Retreat",
+        "on": [
+          {
+            "is": "foes_around_you",
+            "says": "all foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says -2 Energy degeneration; the Notes say it actually causes -4."
+      ],
+      "unusual": "The caster hides in the Spirit World for 3 seconds."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "cannot be interrupted, disabled or delayed by hex spells such as Migraine"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "during_event",
+            "says": "during Tracking the Nornbear"
+          }
+        ],
+        "rule": {
+          "is": "interruptibility",
+          "says": "can be interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "For each foe hexed, gain 75 Health.",
     "duration_sentence": "(3 seconds.) Hide in the Spirit World and hex all foes with -2 Energy degeneration.",

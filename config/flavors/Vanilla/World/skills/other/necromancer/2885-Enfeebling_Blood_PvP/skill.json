@@ -32,6 +32,56 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...16 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes near it"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "1 Energy",
+      "17% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 17/17 (the same number as the 17% sacrifice)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

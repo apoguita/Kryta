@@ -39,6 +39,79 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "Touch skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "In Normal mode, the AI will only use this skill on a foe wielding a martial weapon (similar to Eruption and Signet of Midnight). In Hard mode, the AI will only use this skill on a martial primary profession foe wielding a martial weapon. This is similar to Blinding Flash.",
+        "The AI uses this skill on spirits which are immune to all conditions except burning."
+      ],
+      "unused_client_amounts": [
+        "duration 3/10"
+      ],
+      "versions": [
+        "The Trivia says this skill was elite early in development."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

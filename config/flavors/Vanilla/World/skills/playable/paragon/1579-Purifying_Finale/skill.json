@@ -46,6 +46,107 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target non-spirit ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Purifying Finale",
+          "with": "Purifying Finale"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target non-spirit ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "inside": "Purifying Finale",
+        "n": 2,
+        "note": "Notes: with shouts or chants that end when an attack skill is used, the condition is removed after the next attack if \"Find Their Weakness!\", Anthem of Envy or Anthem of Flame ends, and before the next attack if \"Go for the Eyes!\", Anthem of Weariness or Anthem of Disruption ends.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "other_effect_ends",
+          "says": "whenever a chant or shout ends on that ally"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "echo",
+      "says": "echo"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...35 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "echo",
+          "says": "echo"
+        },
+        "name": "Purifying Finale",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target non-spirit ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot target spirits"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_means": "Duration",
     "removes": [

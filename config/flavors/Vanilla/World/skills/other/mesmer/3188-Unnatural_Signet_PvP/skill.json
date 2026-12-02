@@ -44,6 +44,103 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "scale and bonus both hold 10...60; scale chosen for the first damage the page states",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is under the effects of a hex or enchantment"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to your target"
+        },
+        "uncertain": "scale and bonus both hold 10...60; bonus chosen for the second damage the page states",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "skills",
+          "says": "non-Mesmer skills except signets"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: your non-Mesmer skills except signets",
+          "with": "your non-Mesmer skills except signets"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

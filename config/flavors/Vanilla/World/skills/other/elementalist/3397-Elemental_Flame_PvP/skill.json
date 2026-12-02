@@ -41,6 +41,109 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Elemental Flame",
+          "with": "Elemental Flame"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...2 seconds"
+          }
+        ],
+        "inside": "Elemental Flame",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "whenever you apply an Elemental hex to a foe"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Elemental Flame",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Burning"

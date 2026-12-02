@@ -51,6 +51,188 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Meditation of the Reaper",
+          "with": "Meditation of the Reaper"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: it appears in each party member's effects monitor",
+        "to": {
+          "is": "named_creature",
+          "says": "Shiro and party members within compass range"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "second this skill was active",
+            "part": "per_each",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Meditation of the Reaper",
+        "n": 2,
+        "note": "Notes: from all within spirit range regardless of whether they have the effect (e.g. summoning stone allies or spirits created later)",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes within spirit range"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this skill ends"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "damage"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "absorbed (reduced to 0)"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "Notes: health degeneration, health loss and life stealing are not damage and still harm Shiro"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_attack",
+              "says": "can attack"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_move",
+              "says": "can move"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use skills"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "the next 500 damage"
+          }
+        ],
+        "counts": [
+          "seconds this skill was active",
+          "damage that would have been dealt to Shiro"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "when 500 damage (what would have been dealt) has been dealt to Shiro"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Meditation of the Reaper",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "Shiro"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "party members within compass range (effects monitor)"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This is a monster skill used by Shiro Tagachi when he is at approximately 75% health or below."
+      ],
+      "unusual": "Absorbs a pool of damage, and on ending steals Health scaled by how many seconds it lasted, from foes whether or not they show the effect.",
+      "versions": [
+        "Meditation of the Reaper1 (row 1316) shares this page."
+      ]
+    },
+    "variant": {
+      "is": "the row with the page's amounts",
+      "matched_by": "scale 500 = damage absorbed, bonus 20 = Health stolen per second, duration 30 = seconds; row 1316 shares the page but holds only the duration"
+    }
+  },
   "effect": {
     "area": [
       "party"

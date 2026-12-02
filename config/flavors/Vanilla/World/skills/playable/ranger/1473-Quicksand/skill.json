@@ -52,6 +52,121 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Quicksand",
+          "with": "Spirit of Quicksand"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit appears; written as your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the creature is not a spirit"
+          }
+        ],
+        "inside": "Spirit of Quicksand",
+        "n": 2,
+        "note": "the Notes say attack skills trigger it twice",
+        "to": {
+          "is": "referenced_set",
+          "says": "that creature"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "each time a creature within its range attacks or uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...180 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Quicksand",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "non-spirit creatures within its range"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "large spirit"

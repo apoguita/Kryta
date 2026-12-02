@@ -41,6 +41,97 @@
       "items"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "the area (players in the area)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "bundle",
+          "says": "destroy bundle item"
+        },
+        "if": [
+          {
+            "is": "holding_item",
+            "says": "the player is carrying a bundle item"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "monster attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "This monster attack is used only by the Thunder of Ahdashim in the Dasha Vestibule mission."
+      ],
+      "unusual": "It destroys a bundle item a player is carrying."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_be_disabled",
+          "says": "cannot be disabled"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 100 damage and knocks-down players in the area (4 seconds).",
     "scale_sentence": "Deals 100 damage and knocks-down players in the area (4 seconds)."

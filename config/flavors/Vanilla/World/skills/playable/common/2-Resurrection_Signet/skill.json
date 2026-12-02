@@ -39,6 +39,71 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "percent",
+            "value": "100%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "That party member is returned to life with 100% Health and 25% Energy.",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "unusual": "It does not recharge with time; it recharges only when you gain a morale boost."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "recharges only when you gain a morale boost"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "you are under a form with a form-specific skill bar"
+          }
+        ],
+        "rule": {
+          "is": "recharge_source",
+          "says": "a morale boost does not recharge it while it is hidden under a form with a form-specific skill bar"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Resurrects target party member (100% Health, 25% Energy).",
     "scale_sentence": "Resurrects target party member (100% Health, 25% Energy)."

@@ -62,6 +62,176 @@
       "limits"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "14...20"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Naga Shaman",
+          "with": "Naga Shaman"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "40...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say where the Naga Shaman appears; 'you' names the summoner.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Stoning"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skills"
+            },
+            "note": "Notes: at level 20 it normally does three attacks between Stoning casts, one cast every 6 seconds; its staff halves spell recharge 20% of the time; it has energy to use Stoning 10 times and uses it 9-10 times; it will not always cast it on weakened foes"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "normal attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "earth"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "attacks' damage type"
+            },
+            "note": "Notes: 16 to 46 earth damage against 60 armor; can benefit from weapon spells"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "15 Earth Magic"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "if": [
+              {
+                "is": "level_or_rank",
+                "says": "at level 20 (rank 5 or above)"
+              }
+            ],
+            "note": "Notes"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "scripted_flag",
+              "says": "infused against Spectral Agony"
+            },
+            "note": "Notes"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 40...60 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when it dies (it leaves a non-exploitable corpse)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "40...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "summoned_creature",
+          "says": "summoned creature"
+        },
+        "name": "Naga Shaman",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "the summoned Naga Shaman"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "only 1 Asura Summon can be active at a time"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say the summoned Naga Shaman is considered a non-spirit ally.",
+      "versions": [
+        "an earlier version: the page says the functionality has changed (see its skill revision history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "summon_limit",
+          "says": "only 1 Asura Summon can be active at a time"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Summoned Creature"

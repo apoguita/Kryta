@@ -44,6 +44,81 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...9"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "you are under the effects of a preparation"
+          }
+        ],
+        "n": 2,
+        "note": "the Notes give a table of net Energy gained by Expertise and Marksmanship rank",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description does not tie the Energy gain to the hit; the Notes say 'when hitting a target when you have a preparation active', so it is written on hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

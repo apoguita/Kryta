@@ -44,6 +44,130 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Song of the Mists",
+          "with": "Song of the Mists"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each nearby ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Song of the Mists",
+        "n": 2,
+        "note": "Song of the Mists ends.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "the nearest foe"
+        },
+        "uncertain": "The page does not say who receives the stolen Health; read as the ally who used the skill.",
+        "when": {
+          "is": "uses_skill",
+          "says": "an ally successfully uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "monster shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+6"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when an ally successfully uses a skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Song of the Mists",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each nearby ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used by Shiro'ken."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

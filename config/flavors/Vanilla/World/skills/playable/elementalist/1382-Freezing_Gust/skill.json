@@ -55,6 +55,145 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is under the effect of a Water Magic hex"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Freezing Gust",
+          "with": "Freezing Gust"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is not under the effect of a Water Magic hex"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says only that the foe moves 66% slower; it is read as the hex itself because the skill is a Hex Spell and the Notes say it counts as a hex spell only when the target has no Water Magic hex.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "66% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Freezing Gust",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it does not count as a hex spell when it hits a target hexed with a Water Magic hex, so skills that check for hexes or trigger on casting a hex spell do not trigger.",
+      "versions": [
+        "an older version: the Trivia say the skill has changed since its introduction (skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is hexed with a Water Magic hex"
+          }
+        ],
+        "rule": {
+          "is": "type_classification",
+          "says": "does not count as a hex spell"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Otherwise, this foe moves 66% slower (1...5 second[s]).",
     "causes": [

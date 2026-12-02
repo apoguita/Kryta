@@ -45,6 +45,110 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "2...6 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "that foe was not enchanted"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 adrenaline"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Touch Spell"
+    },
+    "notes": {
+      "versions": [
+        "an older name: called 'Trembler's Touch' before the official release of Nightfall"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "range: touch",
+          "with": "touch"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Dazed duration",
     "causes": [

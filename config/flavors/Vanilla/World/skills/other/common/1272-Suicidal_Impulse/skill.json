@@ -41,6 +41,104 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "all foes in the area"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Suicidal Impulse",
+          "with": "Suicidal Impulse"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "percent",
+            "value": "half their Health"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe has not attacked Shiro"
+          }
+        ],
+        "inside": "Suicidal Impulse",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "each hexed foe"
+        },
+        "uncertain": "The page says 'half'; read as matching scale 50 (50%).",
+        "when": {
+          "is": "delay_after_use",
+          "says": "10 seconds pass"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Suicidal Impulse",
+        "on": [
+          {
+            "is": "foes_around_you",
+            "says": "all foes in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

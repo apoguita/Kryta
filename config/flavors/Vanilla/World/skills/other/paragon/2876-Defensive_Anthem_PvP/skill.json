@@ -51,6 +51,111 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Defensive Anthem",
+          "with": "Defensive Anthem"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "elite chant"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when that party member hits with an attack skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Defensive Anthem",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Block"

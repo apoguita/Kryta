@@ -49,6 +49,150 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Arcane Echo",
+          "with": "Arcane Echo"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Scale and duration both hold 20/20; the enchantment's 20 seconds is stated first and assigned to duration.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: that spell",
+          "with": "that spell"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "inside": "Arcane Echo",
+        "n": 2,
+        "note": "The Notes say the copying triggers first, before the effects of the spell that triggers it (a copied Gift of Health is disabled by its own effect); if the copied spell can copy another skill, that spell's copy duration is used and bypasses Arcane Echo's 20 seconds.",
+        "to": {
+          "is": "this_skill",
+          "says": "this skill"
+        },
+        "uncertain": "Scale and duration both hold 20/20; the copy's 20 seconds is stated second and assigned to scale.",
+        "when": {
+          "is": "casts_spell",
+          "says": "when you cast a spell"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you use a non-spell skill (prematurely, with no effect)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Arcane Echo",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "February 05, 2019 update; please verify changes to AI behavior."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "no spell was copied"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges normally"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "a spell was copied"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled after the copy ends"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Skill Copying"

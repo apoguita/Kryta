@@ -44,6 +44,87 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal no damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: interrupted skill",
+          "with": "interrupted skill"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe has Cracked Armor"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: disabled for 30 seconds only if its recharge is less than that; if its normal recharge is longer than 30 seconds there is no additional disabling",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says it deals no damage; the Notes say Order of Pain and Soul Taker increase the damage dealt and Barbs triggers."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

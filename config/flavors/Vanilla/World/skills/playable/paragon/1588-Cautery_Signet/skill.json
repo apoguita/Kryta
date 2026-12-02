@@ -42,6 +42,67 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "Notes: unlike Martyr, this skill has infinite range.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "of": "condition removed by clause 1",
+            "part": "per_each",
+            "value": "1 second"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

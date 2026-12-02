@@ -48,6 +48,147 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "teleport",
+          "says": "move to: your location",
+          "with": "your location"
+        },
+        "n": 1,
+        "note": "the page: 'fall back to your location'",
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Saul's trusted White Mantle followers"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "percent",
+            "value": "33%"
+          }
+        ],
+        "do": {
+          "is": "move_faster",
+          "says": "move faster"
+        },
+        "n": 2,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Saul's trusted White Mantle followers"
+        },
+        "uncertain": "the page does not say how long they run faster; the 10 seconds is stated only for the healing.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Form Up and Advance",
+          "with": "Form Up and Advance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the ally is moving"
+          }
+        ],
+        "inside": "Form Up and Advance",
+        "n": 4,
+        "note": "the Notes: equivalent to 7.5 pips of health regeneration",
+        "to": {
+          "is": "allies_around_you",
+          "says": "each moving ally"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Form Up and Advance",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all allies"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "It orders a named group of followers to fall back to the user's location."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "All moving allies are healed for 15 each second (10 seconds).",
     "duration_sentence": "All moving allies are healed for 15 each second (10 seconds).",

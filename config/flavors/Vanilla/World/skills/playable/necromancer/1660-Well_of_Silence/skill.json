@@ -58,6 +58,185 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "target corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "to": {
+          "is": "corpse",
+          "says": "target corpse"
+        },
+        "uncertain": "The page gives 'exploit target corpse or sacrifice 66% health' as alternatives; read as: the corpse is exploited when there is one.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "66%"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "no corpse is exploited"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say when the sacrifice is chosen over the corpse; read as: when no corpse is exploited.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Well of Silence",
+          "with": "Well of Silence"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "uncertain": "The page does not say where the well is placed.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "exploit target corpse or sacrifice 66% Health"
+    ],
+    "kind": {
+      "is": "well_spell",
+      "says": "well spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use shouts"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foe is within the well"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use chants"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foe is within the well"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "1...4"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foe is within the well"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "well",
+          "says": "well"
+        },
+        "name": "Well of Silence",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 20/20"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Exploits Corpse",

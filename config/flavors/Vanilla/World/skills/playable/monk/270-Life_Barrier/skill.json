@@ -60,6 +60,144 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Life Barrier",
+          "with": "Life Barrier"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Life Barrier",
+          "with": "Life Barrier"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "your Health is below 50%"
+          }
+        ],
+        "inside": "Life Barrier",
+        "n": 2,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "target other ally takes damage"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-20...50"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "Notes: cast it before Life Bond when both are used (order of damage modifiers)."
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when that ally takes damage while your Health is below 50%"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Life Barrier",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says damage is 'reduced by 20...50'; the number table names it '% Damage reduction'."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "% Damage reduction",
     "causes": [

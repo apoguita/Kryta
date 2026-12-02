@@ -45,6 +45,80 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+3...10"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The activation field says 1 second; the Notes say the actual activation is 1/2 second."
+      ],
+      "versions": [
+        "The Trivia says the skill was called 'Seeking Shot' during early development."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted"
+        }
+      },
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "actual activation is half the listed amount (1/2 second)"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Unblockable"

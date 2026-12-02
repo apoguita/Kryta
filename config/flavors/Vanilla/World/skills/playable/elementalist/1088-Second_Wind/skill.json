@@ -41,6 +41,102 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "point of Energy restricted by Overcast",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 1,
+        "note": "The Notes say you gain from this skill's own overcast cost, and that fractional points of overcast are taken into account (overcast regenerated during activation lowers the gain).",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "point of Energy restricted by Overcast",
+            "part": "per_each",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "5 Overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 0/0"
+      ],
+      "unusual": "Its gain counts its own overcast cost, including fractional points regenerated during its activation (Notes).",
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "You gain 1 Energy and 5 Health for each point of Overcast.",
     "causes": [

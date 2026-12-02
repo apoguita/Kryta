@@ -35,6 +35,81 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "5...17"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "used by the Spirit of Anguish summoned by Anguish",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "5...17 matches no client amount (bonus scale is 5/20); the page does not say 'if it hits'.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "double"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal double damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is hexed"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "ranged attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 1/7",
+        "bonus scale 5/20 (the page gives 5...17)",
+        "duration 196608/196608"
+      ],
+      "versions": [
+        "The Trivia says the functionality changed since its introduction (an older version in its skill revision history)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 2,

@@ -42,6 +42,123 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Balthazar's Rage",
+          "with": "Balthazar's Rage"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "set on fire"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...3...3 seconds"
+          }
+        ],
+        "inside": "Balthazar's Rage",
+        "n": 2,
+        "note": "the page says 'set on fire' and names no condition",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "fire"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Balthazar's Rage",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The page says this skill was never included in the game; it was retired and renamed REMOVE.",
+      "versions": [
+        "The post-release version of Balthazar's Rage (a separate page)."
+      ]
+    },
+    "variant": {
+      "is": "the beta version of Balthazar's Rage",
+      "matched_by": "the page heading says it is the beta version; scale 1/3 = 1...3...3 seconds and duration 30 = 30 seconds"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

@@ -41,6 +41,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "number table: '+ Damage'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: one at random of Deep Wound, Weakness, Bleeding, Crippled",
+          "with": "one at random of Deep Wound, Weakness, Bleeding, Crippled"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "of": "Deep Wound",
+            "part": "base",
+            "value": "20 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "Weakness",
+            "part": "base",
+            "value": "20 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "Bleeding",
+            "part": "base",
+            "value": "25 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "Crippled",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: if the attack hits several targets with a scythe, the conditions are applied separately.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "note": "Notes: it only knocks you down if it hits; with a scythe you are knocked down separately for each hit; Stonefist Insignia does not prolong the knockdown.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description says 'After making a Drunken Blow, you are knocked down'; 'the attack hits' is taken from the Notes.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you are knocked down after making a Drunken Blow; the Notes say it only knocks you down if it hits."
+      ],
+      "unused_client_amounts": [
+        "duration 2/2"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Deep Wound",

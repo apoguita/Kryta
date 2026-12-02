@@ -45,6 +45,108 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Price of Pride",
+          "with": "Price of Pride"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Price of Pride",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next time target foe uses an elite skill"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "Hex Spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Price of Pride",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Loss"

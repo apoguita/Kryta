@@ -41,6 +41,132 @@
       "skill_reaction"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Berserk",
+          "with": "Berserk"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: used by all Minotaurs in the Far Shiverpeaks.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say the skill targets the user; the reading is that it affects your skills.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "conditions to choose from",
+            "part": "base",
+            "value": "Cripple, Bleeding, Deep Wound, Weakness, Dazed"
+          }
+        ],
+        "applies_to": {
+          "is": "skills",
+          "says": "skills"
+        },
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: one at random",
+          "with": "one at random"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "inside": "Berserk",
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "the target"
+        },
+        "uncertain": "The page says all skills 'randomly give the target' a condition without saying when; the reading is each time a skill reaches its target. Both 10-second figures match the duration amount.",
+        "when": {
+          "is": "uses_skill",
+          "says": "a skill of yours affects a target"
+        }
+      }
+    ],
+    "costs": [
+      "3 adrenaline"
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "double"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Berserk",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(10 seconds.) All skills do double damage and inflict one of the following random conditions (10 seconds): Cripple, Bleeding, Deep Wound, Weakness, or Dazed."
   },

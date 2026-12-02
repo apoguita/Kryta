@@ -52,6 +52,145 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Burning Speed",
+          "with": "Burning Speed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "7 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "7 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the description says 'you are set on fire'; the concise says Burning (7 seconds). Notes: the visual effect occurs even if the burning is prevented or removed; Frigid Armor beforehand gives the speed boost without the burning.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "the page gives no separate number for the Burning; 7 seconds is the concise description's, which equals the duration amount.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...9 seconds"
+          }
+        ],
+        "inside": "Burning Speed",
+        "n": 3,
+        "note": "Notes: if the enchantment is renewed, foes start burning at the time the original enchantment would have ended.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Burning Speed ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+30...45"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "the page writes '30...45 faster'; number table: Speed boost %"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 7 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "7 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Burning Speed",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Trivia: the skill has changed since its introduction (skill history); the block does not describe the older version."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

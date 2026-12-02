@@ -48,6 +48,118 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (allies within earshot)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Crippling Anthem",
+          "with": "Crippling Anthem"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "inside": "Crippling Anthem",
+        "n": 2,
+        "note": "Notes: triggers and ends the next time an attack skill successfully hits.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the foe that ally's attack skill hits"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next attack skill used by that ally"
+        }
+      }
+    ],
+    "costs": [
+      "3 adrenaline"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "Elite Chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "the next time an attack skill successfully hits"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Crippling Anthem",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Cripple duration",
     "causes": [

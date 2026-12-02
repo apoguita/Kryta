@@ -42,6 +42,179 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spectral Agony",
+          "with": "Spectral Agony"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Mechanics: jade constructs do not activate it directly; it is applied automatically whenever they deal damage to a target",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health per second",
+            "part": "base",
+            "value": "3...81"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spectral Agony",
+        "n": 2,
+        "note": "the page marks a bug: it does not actually cause health loss but armor-ignoring damage, and is therefore affected by damage modifiers and damage reduction; the health loss persists through resurrection",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale is 3 at rank 0 and 18 at rank 15; the page's 81 is above rank 15 and matches the infusion table's 0-piece value. Scale is named because 3 matches its rank-0 value.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "each piece of infused armor reduces it; for 0/1/2/3/4/5 pieces: health degeneration 30/13/9/7/5/3, health loss per second 81/42/29/22/16/9, total health loss 505/310/235/180/130/75, slow effect 80%/33%/23%/18%/12%/7%"
+        ],
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "up to -80%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "up to -80%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "up to -80%"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "skill use speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "-1...30"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "the game caps health degeneration at -10; degeneration beyond -10 hinders regeneration but adds no further health loss"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Spectral Agony",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Mursaat use this skill as often as its recharge time allows."
+      ],
+      "page_disagrees": [
+        "The description says the target loses 3...81 Health each second; the Bug note says it deals armor-ignoring damage instead of health loss.",
+        "The description says 'up to 80% slower'; the concise description says '80% slower'."
+      ],
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "Its strength is reduced by how many infused armor pieces the target wears, per the page's table, and the page states a bug that its health loss is armor-ignoring damage.",
+      "versions": [
+        "Spectral Agony (Saul D'Alessio): a temporarily available Bonus Mission Pack skill; players can use a form of it playing Saul D'Alessio in The Rise of the White Mantle."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

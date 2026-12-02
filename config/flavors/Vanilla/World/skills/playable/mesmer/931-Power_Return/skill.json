@@ -42,6 +42,76 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell or chant"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...5"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell or chant"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: gives energy to the target even if the interruption effect is prevented.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 50/50"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

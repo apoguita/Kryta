@@ -38,6 +38,104 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Star Shards",
+          "with": "Star Shards"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "a Celestial creature dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "equal to that skill damage"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Star Shards",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time that foe takes skill damage"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "monster hex spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Star Shards",
+        "on": [
+          {
+            "is": "foes_around_you",
+            "says": "all nearby foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Trivia: likely intended for Celestials in the Nahpui Quarter mission, but possibly replaced by Celestial bosses spawning Celestial Essences on death."
+    }
+  },
   "effect": {
     "duration_sentence": "Whenever a Celestial creature dies, all nearby foes are hexed with Star Shards (30 seconds)."
   },

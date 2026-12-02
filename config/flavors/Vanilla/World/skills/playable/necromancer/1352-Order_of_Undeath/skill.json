@@ -53,6 +53,123 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Order of Undeath",
+          "with": "Order of Undeath"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "your maximum Health",
+            "part": "percent",
+            "value": "2%"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Order of Undeath",
+        "n": 2,
+        "note": "Notes: the health loss is not damage or sacrifice, and is not affected by skills like Dark Aura or Masochism.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "whenever one of your minions hits with an attack"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+3...16"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt by your minions"
+            },
+            "note": "concise: your undead servants"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Order of Undeath",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "You lose 2% of your maximum Health whenever your servants hit.",
     "causes": [

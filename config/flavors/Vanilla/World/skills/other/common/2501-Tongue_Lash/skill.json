@@ -48,6 +48,120 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Tongue Lash",
+          "with": "Tongue Lash"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-12"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "25%"
+              }
+            ],
+            "change": {
+              "is": "miss_chance",
+              "says": "miss chance"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "similar to being drunk"
+              }
+            ],
+            "change": {
+              "is": "visual_effects",
+              "says": "screen effect"
+            },
+            "note": "From the Notes."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Tongue Lash",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target touched foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(4 seconds.) Causes -12 Health degeneration; 25% chance to miss.",
     "duration_sentence": "(4 seconds.) Causes -12 Health degeneration; 25% chance to miss.",

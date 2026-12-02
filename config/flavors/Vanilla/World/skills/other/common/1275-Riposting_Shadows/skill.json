@@ -45,6 +45,146 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Riposting Shadows",
+          "with": "Riposting Shadows"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "the client's duration is 5",
+        "to": {
+          "is": "named_creature",
+          "says": "Shiro"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: that foe",
+          "with": "that foe"
+        },
+        "inside": "Riposting Shadows",
+        "n": 2,
+        "to": {
+          "is": "named_creature",
+          "says": "Shiro"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next foe attacks you"
+        }
+      },
+      {
+        "do": {
+          "is": "perform_attack",
+          "says": "attack: that foe",
+          "with": "that foe"
+        },
+        "inside": "Riposting Shadows",
+        "n": 3,
+        "note": "'attempts a return attack'",
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacking foe"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "after the shadow step"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "renew lasting effect: Riposting Shadows",
+          "with": "Riposting Shadows"
+        },
+        "inside": "Riposting Shadows",
+        "n": 4,
+        "to": {
+          "is": "named_creature",
+          "says": "Shiro"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the return attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when Shiro uses another stance (Notes: he stance cancels it with Battle Scars)",
+            "with": "he stance cancels it with Battle Scars)"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Riposting Shadows",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "Shiro"
+          }
+        ],
+        "removable": "yes: skills such as Wild Blow and Wild Strike can remove it",
+        "renews": "the return attack hits",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This is a monster skill used by Shiro Tagachi.",
+        "Shiro prefers Battle Scars and will sometimes stance cancel Riposting Shadows."
+      ],
+      "page_disagrees": [
+        "The description says 'the next foe who attacks you'; the concise description says 'the next foe who attacks target'."
+      ],
+      "unused_client_amounts": [
+        "duration 5/5"
+      ],
+      "unusual": "The page gives 20 seconds where the client's duration is 5."
+    }
+  },
   "effect": {
     "causes": [
       "Shadow Step"

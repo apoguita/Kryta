@@ -37,6 +37,68 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "that foe had more Health than you"
+          }
+        ],
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "recharges instantly (the Notes say this ignores the effect of Diversion)"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Cold Damage",

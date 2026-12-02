@@ -31,6 +31,110 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "during_flux",
+        "says": "while this Flux is in effect (every October, UTC-7)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Minion Apocalypse",
+        "n": 1,
+        "note": "Displays the Death Nova explosion animation on the player who dies.",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "all nearby creatures"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "a player dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "level",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: masterless bone horror",
+          "with": "masterless bone horror"
+        },
+        "inside": "Minion Apocalypse",
+        "n": 2,
+        "note": "Build synergy notes: does not exploit corpses; synergises with Verata's Aura and Verata's Gaze.",
+        "to": {
+          "is": "location",
+          "says": "near the player who died"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "a player dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "flux_effect",
+      "says": "flux effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "the Flux, every October (UTC-7); during the Evil Residents quests it is applied to quest-related creatures around the Ascalon Settlement",
+        "kind": {
+          "is": "flux_effect",
+          "says": "flux effect"
+        },
+        "name": "Minion Apocalypse",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "players"
+          },
+          {
+            "is": "creatures_of_a_kind",
+            "says": "all quest-related creatures (except minions and spirits) around the Ascalon Settlement, during Evil Residents and Evil Residents Code: Harmonica",
+            "with": "Harmonica"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says it triggers 'any time a player dies'; the Notes say that during Evil Residents and Evil Residents Code: Harmonica it is applied to quest-related creatures (except minions and spirits) around the Ascalon Settlement, which are not players."
+      ],
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "Each death spawns a masterless bone horror; Trivia says it is the only Flux to affect a PvE area, and a past bug let it trigger in PvP outposts.",
+      "versions": [
+        "Before the October 4, 2011 update, getting banned by Dhuum in a PvP outpost triggered Minion Apocalypse and could swarm the outpost with bone horrors (Trivia, described as a bug)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

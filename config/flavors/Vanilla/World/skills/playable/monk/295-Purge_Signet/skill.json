@@ -43,6 +43,73 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: all",
+          "with": "all"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hex and condition removed",
+            "part": "per_each",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    }
+  },
   "effect": {
     "causes": [
       "Energy Loss"

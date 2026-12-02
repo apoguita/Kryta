@@ -31,6 +31,322 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "reputation points",
+            "part": "base",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end.",
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_random_bonus",
+          "says": "gain random bonus"
+        },
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "you are alive"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 2,
+        "note": "Kill bonuses table, marked incomplete on the page (Kills | Reputation | Rank increase cap | Boss Bounty | Hunt Rampage | Hunt Point Bonus | Time Attack | Vanguard Commendation): 25 | 10, 15, 20 | 1; 50 | 30, 35, 40 | 2; 75 | 30, 35, 40 | 3; 100 | 50, 55, 60 | 4 | | | +4; 125 | 60 | 4 | | | +4; 150 | 70, 80, 150 | 4 | | | +6; 175 | 70 | 4 | | | +6; 200 | 90, 100 | 4 | | | +10; 225 | 100 | 4 | | | +10; 250 | 120 | 4 | | | +10; 275 | 120 | 4; 300 | 120 | 4; 325 | 120 | 4; 350 | 110 | 4; 375 | 110 | 4. Random bonuses: Boss Bounty ('For 5 minutes, you earn +200 reputation points for the each boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +4, +6, +10 reputation points per kill.'); Time Attack ('If your party gets 10 kills in the next 60 seconds, you earn +200 reputation points.'); Vanguard Commendation ('For 60 seconds, you have +4 Health regeneration.' 'You gain 10-100 Vanguard reputation points.'); Hunt Rank Up ('Your hunt rank increases.'). 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'Boss Bounty is lost on death.' 'Hunt Rampage and Hunt Point Bonus stack. You get +20 points instead of only +10.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "50 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "100 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "200 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "250 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "300 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 3,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "75 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "225 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "300 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "375 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "450 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 4,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "20"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "100"
+          },
+          {
+            "from": "fixed",
+            "of": "rank increase cap at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "rank increase cap at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "rank increase cap at 75-99 kills",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "fixed",
+            "of": "rank increase cap at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "rank increase cap at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "rank increase cap at 150+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 5,
+        "note": "From the 'Shrine bonuses' table.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "Blessing"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "kills by your party in this area"
+        ],
+        "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Vanguard Patrol",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ],
+      "unusual": "Bug: 'If your party is granted a Vanguard Patrol rank increase while you are dead, your own rank is reduced back to 1.'"
+    },
+    "variant": {
+      "is": "Vanguard Patrol (rank 1)",
+      "matched_by": "scale 1 = the 1 of 'Earn [1...2] Vanguard reputation point[s]'"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

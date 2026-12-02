@@ -52,6 +52,142 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish enchantment",
+          "with": "one Dervish enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Pious Fury",
+          "with": "Pious Fury"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...7 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "twice as long"
+          }
+        ],
+        "do": {
+          "is": "change_duration",
+          "says": "lengthen duration"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment was removed"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "Pious Fury"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_variant",
+            "says": "after 1...7 seconds (twice as long if an enchantment was removed)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...7 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Pious Fury",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hero AI will use this without regard for long-term beneficial enchantments like Intimidating Aura."
+      ],
+      "versions": [
+        "A PvP version exists (has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

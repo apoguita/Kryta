@@ -45,6 +45,118 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Hexbreaker Aria",
+          "with": "Hexbreaker Aria"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "inside": "Hexbreaker Aria",
+        "n": 2,
+        "note": "Notes: hexes that trigger on spell use trigger before being removed.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "the next time that ally casts a spell"
+        }
+      }
+    ],
+    "costs": [
+      "8 Adrenaline"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "the next time that ally casts a spell"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Hexbreaker Aria",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hero Usage: \"Heroes will use this in combat when available, even if no hexes have been cast on party members.\""
+      ],
+      "unused_client_amounts": [
+        "scale 50/100"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(10 seconds.) Allies in earshot lose one hex with their next spell.",
     "removes": [

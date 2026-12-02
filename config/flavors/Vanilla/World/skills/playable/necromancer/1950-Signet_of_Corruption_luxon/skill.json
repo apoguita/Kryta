@@ -44,6 +44,94 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "affected foe suffering from a condition or hex",
+            "part": "per_each",
+            "value": "2"
+          },
+          {
+            "from": "duration",
+            "of": "energy",
+            "part": "cap",
+            "value": "12...20"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "note": "The cap matches the client's duration amount 12/20.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "versions": [
+        "Signet of Corruption (Kurzick): a sibling on the same page with its own icon, not an older version.",
+        "The Trivia says the skill has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "attribute is Allegiance rank"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Luxon",
+      "matched_by": "the row's name says luxon; the page gives the same numbers for the Kurzick and Luxon versions"
+    }
+  },
   "effect": {
     "area": [
       "nearby"

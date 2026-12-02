@@ -32,6 +32,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "180"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on hit because it is the attack's damage.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on hit as for clause 1.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by G.O.L.E.M. 2.0 when in melee mode, and R.O.X. and P.O.X.."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 180 damage and inflicts Dazed condition (3 seconds).",
     "scale_sentence": "Deals 180 damage and inflicts Dazed condition (3 seconds)."

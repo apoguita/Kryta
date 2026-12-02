@@ -43,6 +43,65 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skills: all attack skills",
+          "with": "all attack skills"
+        },
+        "n": 2,
+        "note": "the Notes suggest using it while line of sight is blocked or while blind to get this effect",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the attack fails to hit"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Bow Attack"
+    }
+  },
   "effect": {
     "causes": [
       "Recharge"

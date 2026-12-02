@@ -56,6 +56,112 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ghostly Weapon",
+          "with": "Ghostly Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "3 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "the next attack"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "attack_blockability",
+              "says": "attacks can be blocked"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "as soon as the targeted ally has attacked (Notes)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Ghostly Weapon",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Unblockable"

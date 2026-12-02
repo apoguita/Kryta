@@ -66,6 +66,203 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Avatar of Balthazar",
+          "with": "Avatar of Balthazar"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...3 second[s]"
+          }
+        ],
+        "inside": "Avatar of Balthazar",
+        "n": 2,
+        "note": "page: 'set on fire'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "whenever you lose a Dervish enchantment"
+        }
+      },
+      {
+        "do": {
+          "is": "cancel_actions",
+          "says": "cancel actions: all",
+          "with": "all"
+        },
+        "inside": "Avatar of Balthazar",
+        "n": 3,
+        "note": "Notes: all actions, including skill activations, attacks and movement, are canceled.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this form ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "elite form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "physical damage"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+20"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "note": "Notes: reduces incoming physical damage by roughly 29%."
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "adrenaline_gain",
+              "says": "adrenaline gain"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "holy"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "male warrior animations"
+              }
+            ],
+            "change": {
+              "is": "appearance",
+              "says": "appearance"
+            },
+            "note": "Notes: regardless of gender or profession; M.O.X. has a unique model."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Avatar of Balthazar",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Notes say the Zaishen Tonic can turn you into this form (Avatar of Balthazar Form); the Trivia says the functionality changed, see its skill revision history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "45 seconds"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled for 45 seconds"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

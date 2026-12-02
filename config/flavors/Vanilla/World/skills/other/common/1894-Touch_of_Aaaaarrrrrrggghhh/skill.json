@@ -7,6 +7,9 @@
   },
   "usage": null,
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "a_foe"
     ],
@@ -40,6 +43,118 @@
     "use_form": [
       "plain_act"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Touch of Aaaaarrrrrrggghhh",
+          "with": "Touch of Aaaaarrrrrrggghhh"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not name the lasting effect; it is named after the skill.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "teleport",
+          "says": "swap positions with: another random foe",
+          "with": "another random foe"
+        },
+        "n": 2,
+        "note": "Notes: switches its target with a miniature if that miniature is within aggro range of the target.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "all attributes"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "set to 0"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Touch of Aaaaarrrrrrggghhh",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Notes: 'This skill is used by The Black Beast of Arrgh in The Foundry of Failed Creations.'"
+      ],
+      "unusual": "Notes: despite its name it is not a touch skill and is not countered by \"Can't Touch This!\"; it can swap the target with a miniature."
+    }
   },
   "effect": {
     "duration_sentence": "(20 seconds.) Target foe's attributes are set to 0."

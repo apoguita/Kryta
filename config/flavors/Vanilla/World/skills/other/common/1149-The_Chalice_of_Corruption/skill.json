@@ -30,6 +30,88 @@
       "always_on"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "kind": {
+      "is": "passive",
+      "says": "passive monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "-2"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "if": [
+              {
+                "is": "in_location",
+                "says": "not inside an outpost"
+              }
+            ],
+            "note": "Notes: the effect is present inside outposts, but you suffer no health degeneration there."
+          }
+        ],
+        "ends": [
+          {
+            "is": "removed",
+            "says": "when removed by Brother Tosai"
+          },
+          {
+            "is": "scripted_event",
+            "says": "at the end of Masters of Corruption"
+          },
+          {
+            "is": "scripted_event",
+            "says": "when the quest is abandoned"
+          },
+          {
+            "is": "removed",
+            "says": "when under the effects of Loose Magic"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "until it is removed by Brother Tosai"
+          }
+        ],
+        "granted_by": "accepting the quest Drink from the Chalice of Corruption",
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "The Chalice of Corruption",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "Notes: it is not removed by exiting the zone or entering an outpost; it can be removed by abandoning the quest and by Loose Magic",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the effect lasts until Brother Tosai removes it; the Notes say it also ends by abandoning the quest or under Loose Magic.",
+        "The description says target foe suffers -2 Health degeneration; the Notes say there is no degeneration inside outposts although the effect is present."
+      ],
+      "unusual": "A quest effect that persists across zones and outposts until the quest ends or is abandoned."
+    }
+  },
   "effect": {
     "causes": [
       "Health Degeneration"

@@ -59,6 +59,147 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Grenths Aura",
+          "with": "Grenths Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Grenths Aura",
+        "n": 2,
+        "note": "The Notes say the amount stolen is not affected by the damage you would have dealt.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "uncertain": "Scale and bonus both hold 5/25; the page states the damage reduction first, so that is scale and the life stealing is bonus.",
+        "when": {
+          "is": "attack_hits",
+          "says": "whenever you hit with a scythe attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "uncertain": "Scale and bonus both hold 5/25; given as bonus like the other life stealing.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "scythe attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-5...25"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "note": "The description says 'you deal 5...25 less damage' without naming which damage; the concise ties it to hitting with a scythe."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Grenths Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality has changed since its introduction (skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

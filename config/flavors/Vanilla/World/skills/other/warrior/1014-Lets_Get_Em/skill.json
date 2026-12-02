@@ -49,6 +49,120 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during Wintersday events"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lets Get Em",
+          "with": "Lets Get Em"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "ally affected",
+            "part": "per_each",
+            "value": "1 strike"
+          }
+        ],
+        "do": {
+          "is": "gain_adrenaline",
+          "says": "gain adrenaline"
+        },
+        "n": 2,
+        "note": "The Notes say miniatures that are in range give one extra strike of adrenaline.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "10% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "The Notes say this increases average speed by 1.67% if used every time it recharges."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Lets Get Em",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all allies within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say miniatures in range count as affected allies for the adrenaline gain."
+    }
+  },
   "effect": {
     "area": [
       "earshot"

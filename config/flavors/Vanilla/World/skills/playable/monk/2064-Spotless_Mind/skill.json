@@ -49,6 +49,113 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spotless Mind",
+          "with": "Spotless Mind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "seconds between removals",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "inside": "Spotless Mind",
+        "n": 2,
+        "note": "Notes: the first hex is removed after 5 seconds.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 5 seconds"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Spotless Mind",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "before the March 31, 2008 update a hex was removed when the skill ended"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_means": "Duration",
     "removes": [

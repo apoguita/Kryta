@@ -55,6 +55,152 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Wary Stance",
+          "with": "Wary Stance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...6 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "successful block",
+            "part": "per_each",
+            "value": "the page does not say"
+          }
+        ],
+        "do": {
+          "is": "gain_adrenaline",
+          "says": "gain adrenaline"
+        },
+        "inside": "Wary Stance",
+        "n": 2,
+        "note": "Notes: auto attacks do not trigger the effect; an attack skill that misses instead does not trigger it.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "you successfully block an attack skill"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "successful block",
+            "part": "per_each",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Wary Stance",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "you successfully block an attack skill"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attack_skills",
+              "says": "attack skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block attack skills used against you"
+            },
+            "note": "Notes: does not block pet attacks; attack skills can still miss instead."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...6 second[s]"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you use a skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...6 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Wary Stance",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 35/35"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Block",

@@ -56,6 +56,160 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Earthbind",
+          "with": "Spirit of Earthbind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...45 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "change_duration",
+          "says": "lengthen knock-down: at least",
+          "with": "at least"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "minimum",
+            "value": "3 seconds"
+          }
+        ],
+        "inside": "Spirit of Earthbind",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "knocked_down",
+          "says": "whenever a non-spirit foe within its range is knocked down"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50...25"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Earthbind",
+        "n": 3,
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "knocked_down",
+          "says": "whenever a non-spirit foe within its range is knocked down"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "can be knocked down"
+            },
+            "if": [
+              {
+                "is": "creature_type",
+                "says": "Juggernauts, Siege Turtles, Carrier Juggernauts and Hauler Turtles"
+              }
+            ],
+            "note": "from the Notes: 'This skill allows you to knock down' them; the page does not say whether only within its range"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 15...45 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...45 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Earthbind",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it allows Juggernauts, Siege Turtles, Carrier Juggernauts and Hauler Turtles to be knocked down."
+    }
+  },
   "effect": {
     "area": [
       "spirit"

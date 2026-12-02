@@ -51,6 +51,107 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: Phoenix",
+          "with": "Phoenix"
+        },
+        "n": 1,
+        "note": "Notes: the projectile's arc is much higher than similar spells like Fireball.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and nearby foes"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile explodes on impact"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...80"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          },
+          {
+            "is": "creature_type",
+            "says": "the ally is not a spirit"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: the healing does not affect allied spirits.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in the blast radius"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile explodes on impact"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "an older version: the page says the functionality of this skill has changed since its introduction (the skill history is not in the block)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_death_during_cast",
+          "says": "does not fail if the target dies during casting"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

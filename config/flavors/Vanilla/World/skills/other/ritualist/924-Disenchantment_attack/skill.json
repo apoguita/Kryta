@@ -32,6 +32,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description does not say 'if it hits'; read as on hit because the Notes say the enchantment is not removed if the attack is blocked.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 2,
+        "note": "Notes: does not remove an enchantment if it is blocked.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Ranged Attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 1/8",
+        "duration 30/60"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Damage"
   },

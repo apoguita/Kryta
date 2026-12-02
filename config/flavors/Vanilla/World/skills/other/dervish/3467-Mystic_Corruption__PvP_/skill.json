@@ -49,6 +49,143 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "2...6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mystic Corruption",
+          "with": "Mystic Corruption"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "change_duration",
+          "says": "double duration"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are enchanted when you activate this skill"
+          }
+        ],
+        "modifies": 1,
+        "n": 3,
+        "to": {
+          "is": "clause_reference",
+          "says": "clause 1"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: Disease",
+          "with": "Disease"
+        },
+        "inside": "Mystic Corruption",
+        "n": 4,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members in earshot"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Mystic Corruption",
+        "note": "the page says 'for 20 seconds, nothing happens'",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

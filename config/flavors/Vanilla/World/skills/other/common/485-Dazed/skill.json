@@ -32,6 +32,114 @@
       "on_use"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "the affected character is casting a spell"
+          }
+        ],
+        "inside": "Dazed",
+        "n": 1,
+        "note": "the page marks this a bug: Dazed interrupts spells upon application, regardless of the source of the condition",
+        "to": {
+          "is": "another_action",
+          "says": "the affected character's spell"
+        },
+        "uncertain": "The page does not say the character must be casting; it is read so because only a spell in progress can be interrupted.",
+        "when": {
+          "is": "effect_applied",
+          "says": "Dazed is applied"
+        }
+      }
+    ],
+    "kind": {
+      "is": "condition",
+      "says": "condition"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "Silencing weapon upgrade components increase its duration by 33%",
+          "a Rune of Recovery and the inscription \"Soundness of Mind\" reduce its duration by 20%"
+        ],
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "twice as long"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "casting time"
+            },
+            "note": "scale 200 read as 200% of the casting time"
+          },
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "interruptibility",
+              "says": "spells are easily interrupted"
+            }
+          }
+        ],
+        "granted_by": "other skills (the page lists skills that cause Dazed)",
+        "kind": {
+          "is": "condition",
+          "says": "condition"
+        },
+        "name": "Dazed",
+        "on": [
+          {
+            "is": "bearer",
+            "says": "the affected character"
+          }
+        ],
+        "removable": "the page does not say (it links a list of condition removal skills)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 20/20"
+      ],
+      "unusual": "The page states a bug: applying Dazed interrupts spells regardless of the condition's source.",
+      "versions": [
+        "Trivia: the condition was named Silenced during beta testing."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

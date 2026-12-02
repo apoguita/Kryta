@@ -49,6 +49,140 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target creature (fired by turrets)"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Jokanur Diggings mission"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "25 damage on creatures with armor rating 60; the damage type is unknown. Can deal the 25 damage to a spirit (bug).",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Madness Dart",
+          "with": "Madness Dart"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target is not a spirit"
+          }
+        ],
+        "n": 2,
+        "note": "On a spirit the visual animation is applied for 10 seconds but the hex is not (bug).",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (environment effect)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "Bug: unlike other hexes causing health degeneration, the health bar does not turn purple."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "level 5 drunkenness"
+              }
+            ],
+            "change": {
+              "is": "visual_effects",
+              "says": "screen visual"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Madness Dart",
+        "on": [
+          {
+            "is": "target_unspecified",
+            "says": "target"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Bug stated on the page: unlike other hex spells it can target a spirit, dealing the damage without applying the hex. When triggered by it, skills such as Vengeful Weapon have no target and gain and steal health from the affected creature for the same amount."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

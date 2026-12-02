@@ -62,6 +62,158 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield Guardian",
+          "with": "Shield Guardian"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2...6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Shield Guardian",
+        "n": 2,
+        "note": "Notes: the healing can trigger for each affected party member that blocks an attack.",
+        "to": {
+          "is": "allies_around_ally",
+          "says": "all allies in earshot of the ally that blocked"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "an attack is blocked"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Shield Guardian",
+          "with": "Shield Guardian"
+        },
+        "inside": "Shield Guardian",
+        "n": 3,
+        "note": "Notes: the enchantment ends only on that party member.",
+        "to": {
+          "is": "referenced_set",
+          "says": "the party member who blocked"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "an attack is blocked"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "75%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 block"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 2...6 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "when an attack is blocked (only on that party member)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2...6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Shield Guardian",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all party members in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only use Shield Guardian if three or more party members in earshot are under attack."
+      ],
+      "page_disagrees": [
+        "The description says that when an attack is blocked 'Shield Guardian ends'; the Notes say the enchantment ends only on the party member who blocked."
+      ],
+      "versions": [
+        "The page marks that a PvP version exists (has-pvp).",
+        "Trivia: the functionality of this skill has changed since its introduction (older version)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

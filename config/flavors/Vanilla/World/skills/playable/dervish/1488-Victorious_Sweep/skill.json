@@ -41,6 +41,81 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "foe hit that has less Health than you",
+            "part": "per_each",
+            "value": "30...80"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "the foe hit has less Health than you"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: if this hits more than one foe with less Health than you, you gain Health for each.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 'if target foe has less Health than you'; the concise description and the Notes say you gain Health for each foe hit that has less Health than you."
+      ],
+      "versions": [
+        "The Trivia says this skill used to be known as 'Penitent Strike'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "You gain 30...80 Health for each foe you hit that has less Health than you.",
     "causes": [

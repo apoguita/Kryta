@@ -40,6 +40,85 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say Deep Wound covers Weakness.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, but only when the target is knocked down."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Weakness",

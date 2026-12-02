@@ -42,6 +42,75 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "8...17"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "3 Energy",
+      "17% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes have a hard time using this skill. They will almost always wait until they are nearly entirely drained of energy, sometimes ignoring it completely."
+      ],
+      "unused_client_amounts": [
+        "scale 17/17 (equals the 17% sacrifice cost; the page states no amount from it)"
+      ],
+      "versions": [
+        "The Trivia says the functionality changed since its introduction; an older version is in its skill revision history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "any spirits are within earshot"
+          }
+        ],
+        "rule": {
+          "is": "health_sacrifice_rule",
+          "says": "no Health sacrifice"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

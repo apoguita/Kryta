@@ -43,6 +43,97 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish enchantment",
+          "with": "one Dervish enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "a Dervish enchantment was removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Melee Attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 5/20"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "a Dervish enchantment was removed"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges 75% faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

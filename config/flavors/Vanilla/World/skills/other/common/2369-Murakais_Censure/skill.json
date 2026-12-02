@@ -32,6 +32,94 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poison",
+          "with": "Poison"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "monster spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Murakai, Lady of the Night in the Cathedral of Flames."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Deals 80 damage to all foes and inflicts Poison and Disease (10 seconds).",
     "scale_sentence": "Deals 80 damage to all foes and inflicts Poison and Disease (10 seconds)."

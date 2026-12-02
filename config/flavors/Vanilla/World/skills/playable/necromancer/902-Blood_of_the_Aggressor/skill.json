@@ -42,6 +42,77 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "5...45"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "that foe was attacking"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (older version)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Weakness duration",
     "causes": [

@@ -39,6 +39,102 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Polymock Rising Bile",
+          "with": "Polymock Rising Bile"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "second Rising Bile was in effect",
+            "part": "per_each",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Polymock Rising Bile",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Rising Bile ends"
+        }
+      }
+    ],
+    "costs": [
+      "6 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (Polymock)"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "seconds Rising Bile was in effect"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Polymock Rising Bile",
+        "note": "the page says the hex does nothing while it lasts",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(10 seconds.) End effect: deals 80 damage for each second this hex was in effect.",
     "scale_sentence": "(10 seconds.) End effect: deals 80 damage for each second this hex was in effect."

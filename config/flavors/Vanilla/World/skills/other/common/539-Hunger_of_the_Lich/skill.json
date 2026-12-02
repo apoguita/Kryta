@@ -40,6 +40,105 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Gate of Madness mission"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment is removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment is removed"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack; monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "Used only by the Lich Lord in the Gate of Madness mission.",
+        "The Lich stops using this skill after his health is below 75%."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Removal effect: you gain 100 Health and 5 Energy.",
     "scale_sentence": "Removal effect: you gain 100 Health and 5 Energy."

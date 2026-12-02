@@ -44,6 +44,102 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one Mesmer hex",
+          "with": "one Mesmer hex"
+        },
+        "n": 1,
+        "note": "Notes: the foe is targeted before the hex is removed, so Mind Wrack's energy loss and damage still trigger.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a hex was removed"
+          }
+        ],
+        "n": 2,
+        "note": "Category: armor-ignoring damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage of clause 2",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a hex was removed"
+          }
+        ],
+        "n": 3,
+        "note": "The number table gives Area Damage 11 at rank 0 and 56 at rank 15.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) and does not describe it."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

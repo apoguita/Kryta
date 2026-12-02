@@ -5,6 +5,7 @@
   "usage": null,
   "categories": {
     "action_scope": [
+      "skills",
       "damage"
     ],
     "aim": [
@@ -60,6 +61,356 @@
       "on_use",
       "world_or_player_event"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove effects: certain",
+          "with": "certain"
+        },
+        "inside": "Desert Wurm",
+        "n": 1,
+        "note": "not removed: certain consumable effects (Armor of Salvation, Essence of Celerity, Grail of Might) and certain skill effects (shouts, signets, untyped skills, weapon spells); bundle items carried are kept",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_applied",
+          "says": "you enter this disguise"
+        }
+      },
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "if": [
+          {
+            "is": "in_location",
+            "says": "not in the Gate of Desolation mission"
+          }
+        ],
+        "inside": "Desert Wurm",
+        "n": 2,
+        "note": "no Death Penalty; it keeps gaining experience and reappears alive beside its owner when the owner leaves the Junundu",
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "effect_applied",
+          "says": "you enter this disguise"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Junundu",
+          "with": "Junundu"
+        },
+        "if": [
+          {
+            "is": "in_location",
+            "says": "in the Gate of Desolation mission"
+          }
+        ],
+        "inside": "Desert Wurm",
+        "n": 3,
+        "note": "the companion has 3,000 health, deals 73 armor-ignoring damage with attacks regardless of type, level, evolution and Beast Mastery, can cross sulfur, uses no skills and is not resurrected by Junundu Wail; if it dies it reappears when its owner leaves",
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "effect_applied",
+          "says": "you enter this disguise"
+        }
+      },
+      {
+        "do": {
+          "is": "leave_disguise",
+          "says": "leave disguise"
+        },
+        "inside": "Desert Wurm",
+        "n": 4,
+        "note": "Junundu cannot tunnel through Rocky Ground",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "player_action_in_disguise",
+          "says": "you try to tunnel through Rocky Ground"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: the newly captured skill",
+          "with": "the newly captured skill"
+        },
+        "inside": "Desert Wurm",
+        "n": 5,
+        "note": "replaced by the corresponding Junundu skill",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "player_action_in_disguise",
+          "says": "you capture a skill while riding a Junundu"
+        }
+      }
+    ],
+    "kind": {
+      "is": "disguise",
+      "says": "disguise"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "3,000"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "only consumables and bonus modifiers (inscriptions, weapon upgrade components, insignias, runes, blessings) affect it, applied by equipping or re-equipping; base bonuses of staves, focus items and armor do not",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "60"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            },
+            "note": "same rule as maximum health",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Junundu Strike, Junundu Smash, Junundu Bite, elite (Unknown Junundu Ability before completing Horde of Darkness, Junundu Siege after), Junundu Tunnel, Junundu Feast, Junundu Wail, Leave Junundu"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "Signets of Capture are not replaced and stay usable (the corresponding Junundu skill is then not); Junundu Feast, when activated, is replaced for 30 seconds by a random one of Choking Breath, Blinding Breath, Burning Breath",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Sulfurous Haze"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "knock downs"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "primary attribute"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "replaces": true
+          },
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "elemental damage"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "-22"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "note": "they may also have decreased armor against physical damage"
+          },
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "the same as the party member inside"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            },
+            "note": "equipped items with -1 energy regeneration (Seize the Day, Live for Today) affect it"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "axes, hammers, swords 55; daggers 40 with a chance to double strike; scythes 35 and can hit two adjacent secondary targets; bows 40, ranged, range varies with bow type; spears 55, ranged; wands and staves 40, ranged"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "your attacks' damage"
+            },
+            "note": "fixed armor-ignoring damage per hit, by weapon type",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "the same as your weapon's"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            },
+            "note": "a holy-damage weapon makes the Junundu deal double damage against undead"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "Vampiric and Zealous weapon modifiers work"
+            },
+            "note": "both the benefit (Life Draining or 1 energy per hit) and the drawback (-1 health or energy regeneration)"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "Morale Boost and Death Penalty affect the disguise"
+            },
+            "note": "they remain on the party member after leaving the Junundu"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "/dance wiggles, /sit or /afk burrows, /stand reverses it, /roar shows the Junundu Wail animation; no /kneel animation (it may still summon the Gods' avatars at resurrection shrines)"
+              }
+            ],
+            "change": {
+              "is": "emotes_and_animations",
+              "says": "emotes"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "mount_or_transform",
+            "says": "when you leave the Junundu"
+          },
+          {
+            "is": "mount_or_transform",
+            "says": "when you try to tunnel through Rocky Ground"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "196608"
+          }
+        ],
+        "granted_by": "explorable areas (the page lists it under disguises obtained in explorable areas)",
+        "kind": {
+          "is": "disguise",
+          "says": "disguise"
+        },
+        "name": "Desert Wurm",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Bug.Sometimes heroes and henchmen will leave their Junundu in the Sulfurous Haze, killing themselves and preventing their resurrection through Junundu Wail.",
+        "Bug.Heroes using a form might not take on the Junundu appearance (the Junundu skill bar will still take place)."
+      ],
+      "page_disagrees": [
+        "The description does not mention that a character's primary attribute is set to 0; the Game mechanics section says it is."
+      ],
+      "unusual": "A ridden disguise that replaces the whole skill bar, sets fixed armor-ignoring attack damage by weapon type, and kills or converts the animal companion. Bug: using Junundu Feast without an available corpse gives the message 'Invalid spell target.' although none of the Junundu's skills are spells."
+    }
   },
   "effect": {},
   "wiki": {

@@ -10,10 +10,12 @@ skills/
 ```
 
 `categories.json`, beside the two folders, states the questions skills are categorised by and the
-answers each question allows.
+answers each question allows. `terms.json` states the terms a skill's `does` section is written in,
+by field, each with its definition and its place in the reference's model.
 
-The world reads `categories.json` and every `skill.json` under this folder at start-up, and stops
-if one does not read or a skill names a question or answer `categories.json` does not have. A
+The world reads `categories.json`, `terms.json` and every `skill.json` under this folder at
+start-up, and stops if one does not read, a skill names a question or answer `categories.json` does
+not have, or a skill names a term `terms.json` does not have. A
 folder's name starts with its skill's id; the folders above it are for people and are not read, so a
 skill of your own is one more folder, anywhere here, with an id no other skill states.
 
@@ -25,7 +27,8 @@ skill of your own is one more folder, anywhere here, with an id no other skill s
 | `text` | the full and the concise description | the Guild Wars Wiki |
 | `usage` | when a body uses the skill: HeroAI's record, with HeroAI's own field names - `SkillType`, `TargetAllegiance`, `Nature`, `Conditions`, and its four coordination flags. `null` where HeroAI has no record | HeroAI (Py4GW Reforged) |
 | `categories` | for each question of `categories.json` the skill has an answer to, its answers: what puts it into play, what it is aimed at, whom it reaches, what it does to Health, Energy and effects, what starts it, what it leaves behind and how that ends, whether that helps or hurts its carrier, and so on - 23 questions. A question with no answer is left out | the skill census (`docs/port/30-skill-census.md`), written by `kryta-skill-categorise` |
-| `effect` | what the skill does: `scale_means`, `bonus_scale_means` and `duration_means` name each of the client record's amounts, from the row of the wiki's number table with the same two ends; where no row names an amount, `scale_sentence`, `bonus_scale_sentence` and `duration_sentence` hold the one sentence of the description that states it, which is weaker; `causes`, `removes`, `requires`, `prevents` and `area` are lists of words | the wiki's number table, its description, and its `causes`, `removes`, `requires`, `prevents` and `aoe` fields |
+| `does` | what the skill does, in the terms of the mechanics model (`docs/port/31-mechanics-model.md`): its `kind`, `aim`, `costs` and `rules`, its `clauses` (each thing that happens: when, if, what, to whom, how much, how long) and its `lasting` effects (kind, on whom, how long, the standing `changes` they make, how they end). Every word is a term of `terms.json`, written `{ "is", "with", "says" }`; every number names the client amount it comes from. `null` where the census did not read the skill | the skill census, written by `kryta-skill-does` |
+| `effect` | what the wiki's fields say: `scale_means`, `bonus_scale_means` and `duration_means` name each of the client record's amounts, from the row of the wiki's number table with the same two ends; where no row names an amount, `scale_sentence`, `bonus_scale_sentence` and `duration_sentence` hold the one sentence of the description that states it, which is weaker; `causes`, `removes`, `requires`, `prevents` and `area` are lists of words | the wiki's number table, its description, and its `causes`, `removes`, `requires`, `prevents` and `aoe` fields |
 | `wiki` | what the Guild Wars Wiki states about the skill, as the wiki writes it: type, target, range, costs, flags, and every row of its number table. Empty where the wiki has no page | the wiki |
 | `client` | the client's own record, all 48 fields: type, target, costs, timings, amounts, visuals, icons, text ids | the skill table inside `Gw.exe` |
 
@@ -61,5 +64,8 @@ from the skill census in `docs/evidence/skill-census/`. 441 skills answer `origi
 categories are those the census did not read: rows whose page this tree has not matched, and the
 blank rows of the client's table.
 
-Running the import again overwrites these files with what the sources say, except `categories`,
-which it keeps; a change made here by hand is lost unless the import is not run over it.
+On 2026-12-02 `kryta-skill-does` wrote `terms.json` and the `does` section of 3,051 skills, from
+the same census and its mapping onto the reference's model (`docs/evidence/mechanics-model/`).
+
+Running the import again overwrites these files with what the sources say, except `categories` and
+`does`, which it keeps; a change made here by hand is lost unless the import is not run over it.

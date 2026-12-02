@@ -60,6 +60,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the mission (special: Mission; Nightfall PvE-only)",
+        "with": "Mission; Nightfall PvE-only)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vial of Purified Water",
+          "with": "Vial of Purified Water"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The page lists it among projectile spells.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "The Notes say the damage is applied after the vulnerability effect and is affected by a character's Lightbringer rank.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Only the Notes speak of damage from this spell; the page gives no amount.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "can_be_harmed",
+              "says": "can be damaged by all sources"
+            },
+            "if": [
+              {
+                "is": "creature_type",
+                "says": "the target is a Harbinger"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Vial of Purified Water",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description gives no damage; the Notes speak of 'the damage from this spell'.",
+        "The causes list names Interrupt; the description does not say it interrupts."
+      ],
+      "unused_client_amounts": [
+        "scale 50/50"
+      ],
+      "unusual": "It makes Harbingers vulnerable to damage from all sources, and its damage is affected by the Lightbringer rank."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "type_classification",
+          "says": "can be copied by Echo and Arcane Echo, and Fast Casting decreases its activation time, as it is a spell"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Interrupt"

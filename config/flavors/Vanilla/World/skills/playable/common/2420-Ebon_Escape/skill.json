@@ -47,6 +47,74 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target",
+          "with": "target"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "70...110"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "note": "Notes: both are healed even if the shadow step fails; target spirits are not healed.",
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      },
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "no aftercast delay"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Shadow Step",

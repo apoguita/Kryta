@@ -29,6 +29,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during The Cold Touch of the Past quest"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds between hits",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Curse of the Staff of the Mists",
+        "n": 1,
+        "note": "The damage bonus from Lightbringer does apply to the 30 damage against appropriate foes.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes within range of the Staff of the Mists"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 4 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "dropping the Staff of the Mists during The Cold Touch of the Past quest",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Curse of the Staff of the Mists",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area around the dropped Staff of the Mists"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

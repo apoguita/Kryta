@@ -37,6 +37,50 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "hex on target foe",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "Signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill on any hexed foe regardless if they are enchanted or not."
+      ],
+      "heroai_disagrees": [
+        "The page's Notes say heroes use it on any hexed foe whether enchanted or not; HeroAI's record requires HasEnchantment=true as well as HasHex=true."
+      ]
+    }
+  },
   "effect": {
     "removes": [
       "Enchantment"

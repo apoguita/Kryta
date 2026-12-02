@@ -53,6 +53,138 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Auspicious Parry",
+          "with": "Auspicious Parry"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "block_attack",
+          "says": "block attack"
+        },
+        "inside": "Auspicious Parry",
+        "n": 2,
+        "to": {
+          "is": "another_action",
+          "says": "the attack"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next attack against you"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...4 strikes"
+          }
+        ],
+        "do": {
+          "is": "gain_adrenaline",
+          "says": "gain adrenaline"
+        },
+        "inside": "Auspicious Parry",
+        "n": 3,
+        "note": "Notes: the adrenaline is also gained on renew; it can fuel itself if at least 2 seconds lie between activation and the block, and can maintain adrenaline outside combat.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this stance ends"
+        }
+      }
+    ],
+    "costs": [
+      "1 Adrenaline"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "elite stance"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it blocks one attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Auspicious Parry",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 50/50"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Block",

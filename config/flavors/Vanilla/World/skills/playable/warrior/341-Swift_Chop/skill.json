@@ -39,6 +39,97 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the number table calls it + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 1/20; the first number the page states is taken as scale.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "'target foe takes 1...20 damage'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 1/20; the second number the page states is taken as bonus.",
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the attack is blocked"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the attack is blocked"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill on recharge on the target, even if another nearby target could block the attack to apply Deep Wound. Heroes will not use this skill if the target is already suffering from Deep Wound and is currently using a skill that induces blocking."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Damage if blocked",
     "causes": [

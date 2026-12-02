@@ -48,6 +48,122 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lyric of Purification",
+          "with": "Lyric of Purification"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "applies_to": {
+          "is": "other_skill_types",
+          "says": "signets"
+        },
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "inside": "Lyric of Purification",
+        "n": 2,
+        "note": "Notes: the condition is removed before the signet's effect takes place, so it does not prevent the burning from Cautery Signet.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next time that ally uses a Signet"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 signet use"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after that ally uses a Signet"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Lyric of Purification",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this in combat, and only when an ally in range is already affected by a condition."
+      ],
+      "heroai_disagrees": [
+        "HeroAI records the target as Self / Buff; the page affects each ally within earshot, and its Hero Usage says heroes use it only in combat when an ally in range has a condition."
+      ]
+    }
+  },
   "effect": {
     "duration_means": "Duration",
     "removes": [

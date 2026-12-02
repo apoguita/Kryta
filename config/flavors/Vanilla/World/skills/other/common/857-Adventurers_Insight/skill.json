@@ -7,6 +7,9 @@
   },
   "usage": null,
   "categories": {
+    "action_scope": [
+      "progression"
+    ],
     "aim": [
       "given_not_aimed"
     ],
@@ -27,6 +30,84 @@
     ],
     "use_rules": [
       "obtaining"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an item: Scroll of Adventurer's Insight",
+      "with": "Scroll of Adventurer's Insight"
+    },
+    "costs": [
+      "a Scroll of Adventurer's Insight (consumable)"
+    ],
+    "kind": {
+      "is": "party_bonus",
+      "says": "party bonus"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "combat_xp",
+              "says": "combat"
+            },
+            "by": [
+              {
+                "from": "other",
+                "part": "percent",
+                "value": "+50%"
+              }
+            ],
+            "change": {
+              "is": "experience",
+              "says": "XP from combat"
+            },
+            "note": "The client's scale is 150/150; the page's +50% is not that number."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 minutes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 minutes"
+          }
+        ],
+        "granted_by": "a party member using a Scroll of Adventurer's Insight",
+        "kind": {
+          "is": "party_bonus",
+          "says": "party bonus"
+        },
+        "name": "Adventurer's Insight",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 150/150"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "can only be gained when a party member uses a Scroll of Adventurer's Insight"
+        }
+      }
     ]
   },
   "effect": {},

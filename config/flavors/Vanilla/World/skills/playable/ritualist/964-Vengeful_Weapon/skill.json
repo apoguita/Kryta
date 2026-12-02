@@ -53,6 +53,171 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vengeful Weapon",
+          "with": "Vengeful Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Vengeful Weapon",
+        "n": 2,
+        "note": "The Notes say the life stealing occurs before the target ally takes the damage or life stealing.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time target ally takes damage or life steal from a foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "if": [
+          {
+            "is": "damage_property",
+            "says": "the damage has no source, such as the Madness Dart in Jokanur Diggings"
+          }
+        ],
+        "inside": "Vengeful Weapon",
+        "modifies": 2,
+        "n": 3,
+        "note": "From the Notes: the life stealing is dealt to the target ally.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time target ally takes damage with no source"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "has_master",
+            "says": "the minion has a summoner"
+          }
+        ],
+        "inside": "Vengeful Weapon",
+        "modifies": 2,
+        "n": 4,
+        "note": "From the Notes: when being attacked by minions, the summoner receives this skill's life steal; if the minion is masterless, the life stealing is dealt to the minion.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the minion's summoner"
+        },
+        "uncertain": "The Notes say the summoner 'receives this skill's life steal'; written as the summoner being the one life is stolen from, with do 'gain health' kept from the page's word 'receives'.",
+        "when": {
+          "is": "attacked",
+          "says": "the next time target ally is attacked by a minion"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Vengeful Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say that damage with no source turns the life stealing onto the protected ally itself, and that minion attacks route the life steal to the summoner.",
+      "versions": [
+        "The Trivia says the functionality of this skill has changed since its introduction (an older version, see its skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Life Stealing"

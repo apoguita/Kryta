@@ -36,6 +36,103 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vigorous Spirit",
+          "with": "Vigorous Spirit"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...17...20"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Vigorous Spirit",
+        "n": 2,
+        "note": "triggers on attacks, not hits: multiple attacks trigger it multiple times, multiple hits only once; works with Illusionary Weaponry; does not trigger on failed attack skills (anomaly)",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "each time target ally attacks or casts a spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Vigorous Spirit",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

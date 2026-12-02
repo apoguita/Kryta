@@ -54,6 +54,136 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vorizun's ashes",
+          "with": "Vorizun's ashes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "15...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Vorizun's ashes",
+        "n": 2,
+        "note": "Notes: current and maximum energy both drop by 30; current energy can fall below zero; useful for energy hiding.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "when you drop his ashes"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "item_spell",
+      "says": "item spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+15"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+30"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after up to 15...60 seconds"
+          },
+          {
+            "is": "bundle_dropped",
+            "says": "when you drop the ashes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "15...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "item_spell",
+          "says": "held item"
+        },
+        "name": "Vorizun's ashes",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Dropping the ashes can leave current Energy below zero, per the Notes.",
+      "versions": [
+        "an earlier version: the page says the functionality has changed since its introduction; it does not describe it"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(15...60 seconds.) You have +15 armor and +30 maximum Energy.",
     "causes": [

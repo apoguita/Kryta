@@ -40,6 +40,73 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "enchantments",
+            "part": "base",
+            "value": "5...9"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "Monk enchantment removed",
+            "part": "per_each",
+            "value": "55...25"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "n": 2,
+        "note": "The concise calls this the removal cost.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "The Trivia says that during early development this skill was called 'Rend Blessings'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Enchantments removed",
     "causes": [

@@ -35,6 +35,84 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "all of your Health"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the next time you land a physical attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "all Health"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the next time you land a physical attack"
+        }
+      },
+      {
+        "do": {
+          "is": "no_drops_or_experience",
+          "says": "give no drops or experience"
+        },
+        "n": 3,
+        "note": "Notes: creatures dying due to the effects of this skill will not drop items or give experience",
+        "to": {
+          "is": "you",
+          "says": "the creature that died"
+        },
+        "when": {
+          "is": "self_kills",
+          "says": "a creature dies due to this skill"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is only used by Hopping Vampires in Urgoz's Warren."
+      ],
+      "unusual": "The user sacrifices all of its own Health and the target loses all Health; a creature killed this way drops nothing and gives no experience."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 2,

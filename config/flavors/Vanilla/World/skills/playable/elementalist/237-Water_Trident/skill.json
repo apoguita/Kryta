@@ -49,6 +49,104 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "additional projectiles at adjacent foes",
+            "part": "maximum",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: Water Trident",
+          "with": "Water Trident"
+        },
+        "n": 1,
+        "note": "fast-moving; the concise says it shoots 2 additional projectiles at adjacent foes",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and up to 2 adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe hit is moving"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

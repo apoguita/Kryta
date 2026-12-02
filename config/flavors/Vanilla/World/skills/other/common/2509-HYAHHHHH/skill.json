@@ -49,6 +49,174 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: HYAHHHHH",
+          "with": "HYAHHHHH"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "use",
+            "part": "per_each",
+            "value": "11%"
+          }
+        ],
+        "do": {
+          "is": "move_faster",
+          "says": "increase movement speed: additional 11%",
+          "with": "additional 11%"
+        },
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "HYAHHHHH is already active, up to 3 uses"
+          }
+        ],
+        "inside": "HYAHHHHH",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: HYAHHHHH (22% version)",
+          "with": "HYAHHHHH (22% version)"
+        },
+        "inside": "HYAHHHHH",
+        "n": 3,
+        "note": "From the Notes.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_expires",
+          "says": "when the 33% version expires"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: HYAHHHHH (11% version)",
+          "with": "HYAHHHHH (11% version)"
+        },
+        "inside": "HYAHHHHH",
+        "n": 4,
+        "note": "From the Notes.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_expires",
+          "says": "when the 22% version expires"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance (devourer skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "11% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "plus 11% for each further use, up to 3 uses"
+          }
+        ],
+        "counts": [
+          "times used, up to 3"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you use another skill"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you stop moving"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "HYAHHHHH",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "use up to 3 times to gain an additional 11% faster movement each time"
+      }
+    ],
+    "notes": {
+      "unusual": "Repeated use stacks the stance up to three times, and on expiry each stacked version steps down to the lesser one.",
+      "versions": [
+        "Notes: 11%, 22% and 33% versions of the effect, which step down as each expires (siblings, not older versions)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Increased Movement Speed"

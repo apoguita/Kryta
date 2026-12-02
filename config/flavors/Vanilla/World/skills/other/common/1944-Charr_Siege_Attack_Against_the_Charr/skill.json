@@ -40,6 +40,142 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "two foes"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "in Against the Charr"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "foes targeted",
+            "part": "base",
+            "value": "two"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "fire projectile"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "two foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and nearby foes"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "each projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and nearby foes"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "each projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and nearby foes"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "each projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "one Charr Explosive"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "monster skill (skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by the two Charr Siege Devourers in Against the Charr."
+      ],
+      "versions": [
+        "Other skills named alike, on separate pages: Charr Siege Attack (Assault on the Stronghold), Charr Siege Attack (What Must Be Done), Siege Turtle Attack, Wurm Siege."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "Charr Explosive",
+            "part": "base",
+            "value": "one"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "needs one Charr Explosive to initiate"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

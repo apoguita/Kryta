@@ -32,6 +32,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "standing_on_terrain",
+            "says": "foe is standing in lava"
+          }
+        ],
+        "n": 1,
+        "note": "Lava surges upward.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes standing in lava"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "standing_on_terrain",
+            "says": "foe is standing in lava"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes standing in lava"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "Used only by The Great Destroyer."
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Lava surges upward, knocking down all foes standing in lava and dealing 75 damage."
   },

@@ -44,6 +44,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "note": "Notes: replaces your base attack damage with armor-ignoring holy damage; other bonus damage (such as Strength of Honor) is still added.",
+        "replaces": true,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "damage",
+          "says": "the holy damage of clause 1"
+        },
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal double damage"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target is a summoned creature"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "Notes: only the stated holy damage is doubled, not other bonus damage; minions take quadruple the listed damage since holy damage is already doubled against undead.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "versions": [
+        "The page has a PvP version (has-pvp)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Holy damage",
     "causes": [

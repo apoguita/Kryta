@@ -53,6 +53,149 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Pious Renewal",
+          "with": "Pious Renewal"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: this skill",
+          "with": "this skill"
+        },
+        "inside": "Pious Renewal",
+        "n": 2,
+        "note": "Notes: the self-recharging occurs even if disabled by skills such as Diversion or Blackout.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "0...5"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Pious Renewal",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "0...30"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Pious Renewal",
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "elite flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Pious Renewal",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Recharges itself when its enchantment ends, even while the skill is disabled by Diversion or Blackout."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Health gain",
     "causes": [

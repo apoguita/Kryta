@@ -12,6 +12,9 @@
     "TargetAllegiance": "Enemy"
   },
   "categories": {
+    "action_scope": [
+      "healing"
+    ],
     "aim": [
       "a_foe"
     ],
@@ -44,6 +47,93 @@
     ],
     "use_form": [
       "spell"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mark of Death",
+          "with": "Mark of Death"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "healing",
+              "says": "healing"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-50%"
+              }
+            ],
+            "change": {
+              "is": "healing_received",
+              "says": "benefit from healing"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mark of Death",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
     ]
   },
   "effect": {

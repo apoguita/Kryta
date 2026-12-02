@@ -33,6 +33,62 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "as a Blood Washes Blood skill"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "70"
+          },
+          {
+            "from": "fixed",
+            "of": "times",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "deals 70 damage twice",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (Blood Washes Blood skill)"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "usable while under the effects of Ursan Aura"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

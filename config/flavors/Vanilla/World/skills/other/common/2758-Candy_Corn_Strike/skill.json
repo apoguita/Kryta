@@ -40,6 +40,106 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during Scarred Psyche"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "strikes of adrenaline",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "gain_adrenaline",
+          "says": "gain adrenaline"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "ignore_armor",
+          "says": "ignore armor"
+        },
+        "modifies": 2,
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this skill's damage"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The page calls it a Signet but says 'This spell ignores armor'."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

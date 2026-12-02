@@ -48,6 +48,111 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Go for the Eyes!",
+          "with": "Go for the Eyes!"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "the Notes say minions are affected",
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "4 Adrenaline"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "the next attack"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+30...75"
+              }
+            ],
+            "change": {
+              "is": "critical_hits",
+              "says": "critical hit chance"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after the ally's next attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Go for the Eyes!",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Critical Hit"

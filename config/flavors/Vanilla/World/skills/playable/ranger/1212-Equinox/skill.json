@@ -52,6 +52,118 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Equinox",
+          "with": "Spirit of Equinox"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "gain_overcast",
+          "says": "gain overcast"
+        },
+        "inside": "Spirit of Equinox",
+        "n": 2,
+        "note": "Notes: the additional Overcast triggers only after the spell is cast successfully, whereas ordinary Overcast occurs when activation begins.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the caster of that spell"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "a spell that causes Overcast is cast within its range"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "elite nature ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...240 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Equinox",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the additional Overcast stacks with Arcane Languor, for a total of 20 additional Overcast"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "spirit"

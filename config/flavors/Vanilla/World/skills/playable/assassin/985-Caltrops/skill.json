@@ -37,6 +37,75 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "half the normal range"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

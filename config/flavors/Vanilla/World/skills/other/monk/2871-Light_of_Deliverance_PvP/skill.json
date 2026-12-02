@@ -43,6 +43,90 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...70"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "Smiting Prayers"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: Smiting Prayers",
+          "with": "Smiting Prayers"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "all your Smiting Prayers",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 101/101"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

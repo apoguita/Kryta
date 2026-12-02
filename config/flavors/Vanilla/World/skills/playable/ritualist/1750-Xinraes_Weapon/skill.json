@@ -52,6 +52,145 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Xinrae's Weapon",
+          "with": "Xinrae's Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "5% of that ally's max Health"
+          }
+        ],
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "limit damage"
+        },
+        "inside": "Xinrae's Weapon",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time target ally takes damage from a foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "maximum",
+            "value": "up to 20...80"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Xinrae's Weapon",
+        "n": 3,
+        "note": "the Notes: lifesteal occurs before damage",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time target ally takes damage from a foe"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 time (the next time)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Xinrae's Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality changed since its introduction (an older version in its skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "The next time target ally takes damage from a foe, that damage is limited to 5% of target ally's max Health and that ally steals 20...80 Health from that foe.",
     "causes": [

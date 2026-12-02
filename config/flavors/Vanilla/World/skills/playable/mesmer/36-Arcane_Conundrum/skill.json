@@ -55,6 +55,127 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Arcane Conundrum",
+          "with": "Arcane Conundrum"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...7"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Arcane Conundrum",
+        "n": 2,
+        "note": "Notes: the caster gains energy from each foe affected by the hex; no energy gain happens when the hex is renewed.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this hex ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "twice as long"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "casting time"
+            },
+            "note": "client scale is 200/200"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Arcane Conundrum",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "adjacent foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the Notes say no energy gain happens when the hex is renewed"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only cast this spell on primary casters, prioritizing healers and targets with adjacent 'bonus' targets."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

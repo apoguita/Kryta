@@ -41,6 +41,116 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "point of Energy lost",
+            "part": "per_each",
+            "value": "7"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "Category: armor-ignoring damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage of clause 2",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "uncertain": "The page does not say nearby to whom; read as nearby the target.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description gives 7 damage for each point of Energy lost (7...70 for 1...10 Energy); the number table gives 'Total Damage (Target)' as 1 at rank 0 and 10 at rank 15."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "profession",
+            "says": "PvP-only character with Mesmer primary"
+          }
+        ],
+        "rule": {
+          "is": "usable_without_unlock",
+          "says": "primary PvP-only Mesmers can use this skill even if it is not unlocked on the account"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

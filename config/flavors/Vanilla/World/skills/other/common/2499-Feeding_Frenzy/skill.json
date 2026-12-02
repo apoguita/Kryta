@@ -40,6 +40,78 @@
       "scenario"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "in Feeding Frenzy and Insatiable Appetite"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill instantly"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the enemy is at 20% Health"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "20%"
+          }
+        ],
+        "to": {
+          "is": "foes_around_you",
+          "says": "any enemy"
+        },
+        "uncertain": "The 5 Energy cost is from the client record; the page states no cost.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "change_meter",
+          "says": "lower meter: Toma's hunger level",
+          "with": "Toma's hunger level"
+        },
+        "n": 2,
+        "to": {
+          "is": "named_creature",
+          "says": "Toma"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Toma doesn't always use this skill - even if the enemy is losing health very slowly Toma sometimes kills it instead of using this skill."
+      ],
+      "unusual": "It kills an enemy outright at a health threshold and lowers a quest-specific hunger meter."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 0.25,

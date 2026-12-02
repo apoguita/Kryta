@@ -37,6 +37,61 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target own animated undead minion"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy minion: target",
+          "with": "target"
+        },
+        "n": 1,
+        "note": "Notes: only the caster's own minions can be targeted.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target animated undead ally of yours"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...100"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "note": "Notes: only the caster's own minions are healed.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "all of your other animated undead allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "area": [
       "none"

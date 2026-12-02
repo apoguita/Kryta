@@ -51,6 +51,128 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse: nearest",
+          "with": "nearest"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "a corpse is near"
+          }
+        ],
+        "n": 1,
+        "note": "otherwise sacrifices 66% Health",
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Well of Ruin",
+          "with": "Well of Ruin"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "location",
+          "says": "the corpse's location"
+        },
+        "uncertain": "The page says 'at its location'; it does not say where the well is created when Health is sacrificed instead of a corpse.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Well of Ruin",
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "a foe in the well takes physical damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "exploits nearest corpse, or sacrifices 66% Health"
+    ],
+    "kind": {
+      "is": "well_spell",
+      "says": "well spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "well",
+          "says": "well"
+        },
+        "name": "Well of Ruin",
+        "on": [
+          {
+            "is": "location",
+            "says": "the corpse's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 20/20"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

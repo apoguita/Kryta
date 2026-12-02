@@ -32,6 +32,56 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "adjacent foe",
+            "part": "per_each",
+            "value": "+5...10"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "bonus damage",
+            "part": "cap",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals +5...10 damage (maximum +30) for each adjacent foe.",
     "scale_means": "+ Damage"

@@ -36,6 +36,94 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "touched target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "touched target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: with Base Defense, the longest knock down duration in the regular game.",
+        "to": {
+          "is": "target_foe",
+          "says": "touched target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "flip over"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target is a Siege Turtle"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: the only known skill that can flip over Siege Turtles, causing them to suffer an armor rating penalty and negating the effects of Turtle Shell for its duration.",
+        "to": {
+          "is": "target_foe",
+          "says": "touched target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "2 Adrenaline"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "monster touch skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Kurzick Juggernauts and Juggernauts."
+      ],
+      "unusual": "The Notes say it is the only known skill that can flip over Siege Turtles."
+    }
+  },
   "effect": {
     "area": [
       "none"

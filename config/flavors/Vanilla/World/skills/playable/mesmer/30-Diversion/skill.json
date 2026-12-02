@@ -48,6 +48,118 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Diversion",
+          "with": "Diversion"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...56 seconds"
+          }
+        ],
+        "do": {
+          "is": "change_recharge",
+          "says": "add recharge: that skill",
+          "with": "that skill"
+        },
+        "inside": "Diversion",
+        "n": 2,
+        "note": "Notes: a skill with 'recharges instantly' (or a hidden instant recharge, such as Assassin chain attacks made without the prerequisite) ends Diversion without increasing its recharge. Inspired Hex/Revealed Hex also end it without increase; any other hex removal is diverted.",
+        "to": {
+          "is": "another_action",
+          "says": "that skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next time target foe uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when target foe uses a skill that recharges instantly"
+          },
+          {
+            "is": "removed",
+            "says": "when removed by Inspired Hex or Revealed Hex"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Diversion",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the Notes say hex removal removes it; other hex removal than Inspired Hex/Revealed Hex is itself diverted",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Increased Recharge Time"

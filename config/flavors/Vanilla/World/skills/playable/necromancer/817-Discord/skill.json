@@ -45,6 +45,68 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "30...110"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a condition"
+          },
+          {
+            "is": "is_hexed",
+            "says": "target foe is hexed or enchanted"
+          }
+        ],
+        "n": 1,
+        "note": "number table and category: armor-ignoring damage. Notes: a condition applied by Glyph of Immolation counts because it is applied before Discord checks the target.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "The page's field 'has-pvp: y' marks a PvP version of this skill; the block does not describe it."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_means": "Armor-ignoring damage"
   },

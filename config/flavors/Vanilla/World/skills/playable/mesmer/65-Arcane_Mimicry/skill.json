@@ -41,6 +41,99 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: non-form elite skill of target other ally",
+          "with": "non-form elite skill of target other ally"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "target ally has a non-form elite skill"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say: with more than one elite, the first elite from the left on their bar is copied; heroes (and presumably other NPCs) cannot copy PvE-only skills; maintained enchantments, skills lasting indefinitely without upkeep, and self-renewing skills copied with it stay maintained, active or renewable after the copy ends; a copied skill of a core or owned campaign can be used even if not unlocked, one from a campaign the account lacks is copied but locked for the player, and heroes can use copies from any campaign.",
+        "to": {
+          "is": "this_skill",
+          "says": "this skill"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes prioritize which elite they copy as follows: Elites from the hero's primary profession. High rank in the relevant attribute. No Attribute Skills.",
+        "The AI will never choose to copy an elite unless they have at least rank six in the required attribute (including any modifications). No Attribute Skills can always be copied.",
+        "Heroes will use the copied skill as they normally would do.",
+        "Maintained enchantments that heroes would dismiss can be disabled to be maintained for the duration of the copy effect. When the copy effect ends the enchantment will be dropped as soon as the AI dictates it to (i.e. the hero is not in a situation where it would normally maintain the enchantment). Out of combat, Unyielding Aura is the only elite maintained enchantment that the AI won't immediately dismiss.",
+        "Players can manually chose which skill will be copied. This can be done in the following manner: Disable Arcane Mimicry on the heroes bar, as otherwise they will use it on cooldown. Select which party member you want the hero to copy. Order the hero to cast Arcane Mimicry."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "the ally has no non-form elite skill"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instead"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "a skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled after the copy effect ends"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Skill Copying"

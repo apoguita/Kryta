@@ -41,6 +41,43 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a condition"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: it also interrupts if you are under the effect of a skill that will cause a condition on the next attack, such as Anthem of Flame, but not Apply Poison.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Spear Attack"
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt"

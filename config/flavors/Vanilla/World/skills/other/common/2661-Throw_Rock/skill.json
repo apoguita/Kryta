@@ -42,6 +42,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "fire projectile"
+        },
+        "n": 1,
+        "note": "a rock",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the rock strikes a foe"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the rock strikes a foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 4,
+        "note": "the Notes: most enemies have enough armor rating to turn it into zero",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "uncertain": "the Notes say only 'This skill deals 1 damage'; placed on the strike.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the rock strikes a foe"
+        }
+      }
+    ],
+    "costs": [
+      "a held Rock bundle, destroyed by using the skill"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 33/33"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "can only be used while holding a Rock bundle; the bundle is destroyed by using the skill"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "Throw a rock at your target, causing knockdown and inflicting Crippled condition (10 seconds.)"
   },

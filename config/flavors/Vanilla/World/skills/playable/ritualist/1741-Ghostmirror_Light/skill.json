@@ -45,6 +45,85 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...90"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...90"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "you are within earshot of a spirit"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description says 'healed'; the concise says 'gain Health'; written as heal after the description.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you are also healed for 15...90 Health; the concise description says you gain 15...90 Health."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Healing"

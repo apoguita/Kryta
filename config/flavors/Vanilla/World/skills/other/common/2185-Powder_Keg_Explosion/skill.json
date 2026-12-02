@@ -32,6 +32,65 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "during the Heart of the Shiverpeaks"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "note": "Notes: occurs if Cyndr the Mountain Heart uses Pyroclastic Shot on a player carrying a Powder Keg.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "Pyroclastic Shot is used on a target carrying a Powder Keg"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "Pyroclastic Shot is used on a target carrying a Powder Keg"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

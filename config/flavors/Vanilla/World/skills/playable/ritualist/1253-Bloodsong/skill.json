@@ -41,6 +41,117 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Blood Song",
+          "with": "Spirit of Blood Song"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...150 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "maximum",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Spirit of Blood Song",
+        "n": 2,
+        "note": "Notes: the spirit uses the Bloodsong attack skill; the stolen Health goes to the spirit, not the player who spawned it; it does not receive the bonus damage from Signet of Ghostly Might.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the spirit's target"
+        },
+        "uncertain": "The page does not say 'if it hits'; the trigger is written as the spirit's attack.",
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "after 30...150 seconds (the spirit dies)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...150 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Blood Song",
+        "on": [
+          {
+            "is": "spirits",
+            "says": "a new spirit"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill upon entering combat, however, they will not recast it unless they have moved out of spirit range or if the spirit has died."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) but does not describe it.",
+        "Trivia: originally a Communing skill, moved to Channeling Magic in the February 1st, 2007 update.",
+        "Trivia: the functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

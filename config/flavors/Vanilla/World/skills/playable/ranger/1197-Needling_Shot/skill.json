@@ -55,6 +55,120 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "change_projectile_speed",
+          "says": "change projectile speed: faster",
+          "with": "faster"
+        },
+        "n": 1,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "The description says 'strikes for only 10...30 damage'; the number table calls it 'Armor-ignoring damage'.",
+        "replaces": true,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Read 'only' as replacing the attack's normal damage.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: this skill",
+          "with": "this skill"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the foe is below 50% Health"
+          }
+        ],
+        "n": 3,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack strikes a foe"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: your other attack skills",
+          "with": "your other attack skills"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "n": 4,
+        "note": "Notes: Deft Strike is not disabled by Needling Shot.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say whether the disable happens on use or on a hit; read as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Armor-ignoring damage",
     "causes": [

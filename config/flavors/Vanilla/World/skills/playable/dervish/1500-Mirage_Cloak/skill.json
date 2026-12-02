@@ -52,6 +52,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mirage Cloak",
+          "with": "Mirage Cloak"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "inside": "Mirage Cloak",
+        "n": 2,
+        "note": "Notes: this skill triggers itself when it ends.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "each time a Dervish enchantment is removed from you"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "40%"
+              },
+              {
+                "from": "scale",
+                "of": "additional enchantment on you",
+                "part": "per_each",
+                "value": "4...10"
+              },
+              {
+                "from": "fixed",
+                "part": "cap",
+                "value": "80%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Mirage Cloak",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only activate this skill for its blocking effect. They seem to use it as soon as they are the target of any attacks, but take no consideration to other factors. For example:",
+        "They will not use it to damage adjacent foes (even if they have plenty of energy) and they will not use it to trigger Forms or other skills that trigger when a dervish enchantment ends.",
+        "If attacked, they will use it even if no foes are in range (e.g if they are the target of ranged attacks)."
+      ],
+      "versions": [
+        "The page has a PvP version (has-pvp); the Trivia says the functionality changed, see its skill history."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

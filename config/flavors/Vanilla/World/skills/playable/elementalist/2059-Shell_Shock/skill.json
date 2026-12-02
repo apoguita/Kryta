@@ -47,6 +47,120 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: Cracked Armor is applied after calculating damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "have armor penetration"
+        },
+        "modifies": 1,
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "also strike: adjacent foes",
+          "with": "adjacent foes"
+        },
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "modifies": 1,
+        "n": 4,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "uncertain": "The page says 'this spell strikes adjacent foes'; whether Cracked Armor is also applied to them it does not say. The reading is that the strike (clause 1) is extended.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "the page says the functionality has changed since its introduction; it does not describe the older version"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

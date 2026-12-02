@@ -34,6 +34,77 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "enchantment removed",
+            "part": "per_each",
+            "value": "1 skill"
+          }
+        ],
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: one",
+          "with": "one"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes"
+        },
+        "uncertain": "The page says 6 seconds; the client duration is 16.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Notes: 'This is a monster skill used by Mallyx the Unyielding.'"
+      ],
+      "unused_client_amounts": [
+        "duration 16/16"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 0.75,

@@ -46,6 +46,100 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Withering Aura",
+          "with": "Withering Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Withering Aura",
+        "n": 2,
+        "note": "The Notes say the weakness applies before the attack hits.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe attacked"
+        },
+        "uncertain": "Scale and duration both hold 5/20; the page states the enchantment's duration first, so that is duration and this is scale. The page says 'melee attacks cause Weakness' without naming who receives it; read as the foe attacked.",
+        "when": {
+          "is": "attacks",
+          "says": "target ally makes a melee attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Withering Aura",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Weakness"

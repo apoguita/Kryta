@@ -29,6 +29,81 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...13...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...22...25 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the Notes say Bleeding covers Crippled",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "elite sword attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The infobox gives an adrenaline cost of 6; the Notes say the skill requires exactly 130 units of adrenaline, 5 strikes and 5 units."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

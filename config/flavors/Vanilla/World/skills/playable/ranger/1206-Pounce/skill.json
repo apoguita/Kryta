@@ -42,6 +42,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "Concise and number table: '+5...20' / '+ Damage'.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says the next attack 'is a Pounce that deals' the damage; read as on a hit.",
+        "when": {
+          "is": "attack_hits",
+          "says": "your animal companion's next attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe is moving"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "your animal companion's next attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "pet attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the Pounce 'deals 5...20 damage'; the concise description says 'Deals +5...20 damage'."
+      ],
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Knockdown"

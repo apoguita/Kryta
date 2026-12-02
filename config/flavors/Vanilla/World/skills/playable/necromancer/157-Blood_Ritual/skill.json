@@ -55,6 +55,111 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_ally",
+      "says": "target touched other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Blood Ritual",
+          "with": "Blood Ritual"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...14 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target touched ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "17% Health sacrifice"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "touch enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+3"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8...14 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...14 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Blood Ritual",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target touched ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will cast Blood Ritual on spellcaster professions regardless of weapon type; they only cast it on martial profession targets that are carrying a bundle or wielding a caster weapon (i.e. a wand or staff).",
+        "They will not use the skill unless the ally drops to less than half their maximum energy."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes use it only when the ally is below half their maximum energy; HeroAI's record uses LessEnergy=0.4.",
+        "The page says heroes cast it on martial professions only when they carry a bundle or a caster weapon; HeroAI's record (OtherAlly) states no profession or weapon condition."
+      ],
+      "unused_client_amounts": [
+        "scale 17/17 (equals the 17% sacrifice)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot be used on the caster"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(8...14 seconds.) +3 Energy regeneration.",
     "causes": [

@@ -50,6 +50,138 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish enchantment",
+          "with": "one Dervish enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Pious Haste",
+          "with": "Pious Haste"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...7 second[s]"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "Stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+25%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "if": [
+              {
+                "is": "enchantment_was_removed",
+                "says": "no enchantment was removed by clause 1"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+50%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "if": [
+              {
+                "is": "enchantment_was_removed",
+                "says": "an enchantment was removed by clause 1"
+              }
+            ],
+            "note": "instead of 25%. Notes: enough to pass through and trigger a trap without being affected."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...7 second[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...7 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Pious Haste",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

@@ -52,6 +52,132 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: N.O.X. Field Dash",
+          "with": "N.O.X. Field Dash"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock aside"
+        },
+        "inside": "N.O.X. Field Dash",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes"
+        },
+        "uncertain": "the page does not say what moment makes it happen to a foe",
+        "when": {
+          "is": "while_effect_active",
+          "says": "while this stance lasts"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "N.O.X. Field Dash",
+        "n": 3,
+        "to": {
+          "is": "referenced_set",
+          "says": "those foes"
+        },
+        "uncertain": "scale and bonus scale both hold 50; scale is chosen by order. The page does not say what moment makes it happen",
+        "when": {
+          "is": "while_effect_active",
+          "says": "while this stance lasts"
+        }
+      }
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "faster (the page does not say how much)"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "N.O.X. Field Dash",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 50/50"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(10 seconds.) Move faster, knock aside foes, and deal 50 damage to them.",
     "duration_sentence": "(10 seconds.) Move faster, knock aside foes, and deal 50 damage to them.",

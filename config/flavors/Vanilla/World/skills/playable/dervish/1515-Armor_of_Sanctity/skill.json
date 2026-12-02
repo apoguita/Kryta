@@ -55,6 +55,138 @@
       "obtaining"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Armor of Sanctity",
+          "with": "Armor of Sanctity"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-5...20"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "if": [
+              {
+                "is": "has_condition",
+                "says": "from foes suffering from a condition"
+              }
+            ],
+            "note": "Notes: incoming damage is reduced by this before Protective Spirit reduces it."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Armor of Sanctity",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality changed since its introduction; see its skill revision history."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "in_location",
+            "says": "in Codex Arena"
+          }
+        ],
+        "rule": {
+          "is": "codex_restricted",
+          "says": "restricted in Codex Arena"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

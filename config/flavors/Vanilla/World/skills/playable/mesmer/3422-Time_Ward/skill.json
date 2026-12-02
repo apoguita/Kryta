@@ -59,6 +59,144 @@
       "obtaining"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "your location"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Time Ward",
+          "with": "Time Ward"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "15...20 faster"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "activation of spells"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              }
+            ],
+            "note": "scale and bonus hold the same numbers; scale is given to the first the page states, bonus to the second"
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "15...20 faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge of skills"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Time Ward",
+        "note": "Notes: at rank 14 Fast Casting it can be maintained constantly; at rank 12 it is self sustaining with an additional recharge reduction on the initial cast.",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The AI cannot detect a ward's presence. Although remaining inside the ward would be favourable, even flagged NPC allies will leave the ward's area of effect whilst taking damage or targeting an enemy beyond their spell and attack range."
+      ],
+      "versions": [
+        "Originally, this reduced recharge times to 15...20 of their initial values but this was corrected in a hot fix."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "requires Guild Wars Eye of the North to obtain"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Faster Recharge %",
     "causes": [

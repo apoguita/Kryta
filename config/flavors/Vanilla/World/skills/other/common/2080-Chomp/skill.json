@@ -34,6 +34,69 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched smaller creature"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature"
+        },
+        "n": 1,
+        "note": "Notes: the creature disappears entirely, with no death emote and no corpse.",
+        "to": {
+          "is": "target_foe",
+          "says": "target touched smaller creature"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "500"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "note": "Notes: used by Ceratadons, Ferothraxes and Tyranni.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "after destroying the target"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "Though it can be used offensively on player-controlled and masterless minions and spirits, creatures that possess this skill will also attempt to use it on their allies for the health gain, including on Raptors."
+      ],
+      "page_disagrees": [
+        "The infobox gives the target as 'foes'; the Notes say creatures with this skill also use it on their allies for the health gain, including on Raptors."
+      ],
+      "unusual": "The target leaves no corpse and shows no death emote; it disappears entirely."
+    }
+  },
   "effect": {
     "scale_sentence": "Gain 500 Health."
   },

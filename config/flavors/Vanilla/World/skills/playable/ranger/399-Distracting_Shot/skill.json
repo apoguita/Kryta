@@ -48,6 +48,110 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "only 1...16"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "the number table calls it armor-ignoring damage",
+        "replaces": true,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: that skill",
+          "with": "that skill"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "an additional 20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a skill"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: not disabled if the skill is easily interrupted (including Dazed), interrupted first by an effect such as Choking Gas or Spinal Shivers, or prevented from being interrupted.",
+        "to": {
+          "is": "another_action",
+          "says": "the interrupted skill"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "unusual": "The Notes state a 3/4 second aftercast delay, while the client record gives 1.5s.",
+      "versions": [
+        "The Trivia says that before the May 29, 2008 game update the skill received no bonus damage from some preparations."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "the arrow leaves the bow 1/4 second into the activation"
+        }
+      },
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "3/4 second aftercast delay"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Interruption effect: interrupted skill is disabled for +20 seconds.",
     "causes": [

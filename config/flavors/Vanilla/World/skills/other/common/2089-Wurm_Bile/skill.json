@@ -41,6 +41,122 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Wurm Bile",
+          "with": "Wurm Bile"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Wurm Bile",
+        "n": 2,
+        "note": "Notes: 800 damage in total before conditions",
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed foe"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: one random",
+          "with": "one random"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "inside": "Wurm Bile",
+        "n": 3,
+        "to": {
+          "is": "bearer",
+          "says": "the affected creature"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Wurm Bile ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Wurm Bile",
+        "on": [
+          {
+            "is": "foes_around_you",
+            "says": "nearby foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(20 seconds.) Deals 40 damage each second to nearby foes.",
     "scale_sentence": "(20 seconds.) Deals 40 damage each second to nearby foes."

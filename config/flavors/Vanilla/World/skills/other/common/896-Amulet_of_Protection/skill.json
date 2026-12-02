@@ -44,6 +44,108 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "health",
+            "part": "base",
+            "value": "the amount of health lost that exceeds the limit"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "damage_property",
+            "says": "the Guild Lord lost health beyond the limit, including from damage-over-time effects or other direct loss of health"
+          }
+        ],
+        "inside": "Amulet of Protection",
+        "n": 1,
+        "to": {
+          "is": "named_creature",
+          "says": "the Guild Lord"
+        },
+        "uncertain": "The Notes say 'heals him'; written as heal.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "time since the start of the match: 25 damage per second at the start to 300 damage per second after 12 minutes"
+        ],
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "damage"
+            },
+            "by": [
+              {
+                "from": "other",
+                "part": "minimum",
+                "value": "25 damage per second at the start of the match"
+              },
+              {
+                "from": "other",
+                "part": "maximum",
+                "value": "300 damage per second after 12 minutes"
+              }
+            ],
+            "change": {
+              "is": "damage_taken_cap",
+              "says": "maximum damage taken per second"
+            }
+          }
+        ],
+        "counts": [
+          "health lost in the current second"
+        ],
+        "granted_by": "innate bonus on the Guild Lord",
+        "kind": {
+          "is": "passive_effect",
+          "says": "innate bonus"
+        },
+        "name": "Amulet of Protection",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "the Guild Lord"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "A passive damage-per-second cap on the Guild Lord that grows with match time and heals back any excess loss once per second."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "user_restriction",
+          "says": "monster only"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "campaign": [

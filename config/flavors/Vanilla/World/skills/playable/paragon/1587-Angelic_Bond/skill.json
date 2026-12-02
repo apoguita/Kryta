@@ -57,6 +57,164 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Angelic Bond",
+          "with": "Angelic Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "negate damage"
+        },
+        "inside": "Angelic Bond",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "would_take_fatal_damage",
+          "says": "the next time that ally would take fatal damage"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...200"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Angelic Bond",
+        "n": 3,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "would_take_fatal_damage",
+          "says": "the next time that ally would take fatal damage"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Angelic Bond",
+          "with": "Angelic Bond"
+        },
+        "inside": "Angelic Bond",
+        "n": 4,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all other allies"
+        },
+        "uncertain": "The description says 'Angelic Bond ends on all other allies' without naming the moment; read as when it triggers on one ally.",
+        "when": {
+          "is": "would_take_fatal_damage",
+          "says": "the next time that ally would take fatal damage"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 fatal damage"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "when it triggers on that ally"
+          },
+          {
+            "is": "after_triggers",
+            "says": "when it triggers on any other ally"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "skill effect"
+        },
+        "name": "Angelic Bond",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hero Usage: \"Heroes will only use this skill in combat, and only when an ally is at low health.\"",
+        "Hero Usage: \"Behavior around minions is inconsistent; sometimes the hero will use this skill when an allied minion is low on health, other times the hero will ignore it unless party members are also low on health.\""
+      ],
+      "unusual": "One cast is shared by all allies in earshot: the first ally to take fatal damage uses it and it ends on all the others.",
+      "versions": [
+        "Trivia: the functionality changed since its introduction (older version in its skill history); the block does not give it."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

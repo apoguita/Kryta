@@ -48,6 +48,104 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "2...4 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a skill"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say the knockdown will not occur if the interruption is prevented.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and nearby foes"
+        },
+        "when": {
+          "is": "interrupted",
+          "says": "the action is interrupted"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes seem to use this skill more often on locked targets."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "versions": [
+        "The page marks that a PvP version exists (field has-pvp: y)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Fast Casting 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

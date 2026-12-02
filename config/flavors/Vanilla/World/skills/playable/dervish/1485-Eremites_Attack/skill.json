@@ -47,6 +47,119 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "scale and bonus both hold 1/10; scale chosen because the page states this amount first.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish",
+          "with": "one Dervish"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'removes a Dervish enchantment' without saying from whom; read as yours, as the concise calls it a Removal Effect.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment is removed"
+          }
+        ],
+        "n": 3,
+        "note": "additional damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "scale and bonus both hold 1/10; bonus chosen because the page states this amount second.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike: all adjacent foes",
+          "with": "all adjacent foes"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment is removed"
+          }
+        ],
+        "n": 4,
+        "note": "Notes: a single attack that can hit multiple foes, each only once; the foes hit are those adjacent to the user, not the target; it fails to hit kiting foes, including the target, that moved away.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack"
+    },
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality changed since its introduction; see its skill history."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

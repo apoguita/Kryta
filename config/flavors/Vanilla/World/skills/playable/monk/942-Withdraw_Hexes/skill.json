@@ -44,6 +44,83 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "allies_around_ally",
+          "says": "target ally and all adjacent allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Elite Spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use Withdraw Hexes on an ally as soon as that ally has been hexed with at least one hex spell."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hex removed this way",
+            "part": "per_each",
+            "value": "2 seconds"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "takes additional time to recharge"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Divine Favor 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

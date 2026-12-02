@@ -49,6 +49,125 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "uncertain": "The bonus amount and the sacrifice both hold 50; the damage is matched to the bonus amount because the sacrifice is its own client field.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Holiday Blues",
+          "with": "Holiday Blues"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "location",
+          "says": "this location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "50% maximum Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-15"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foes within the area"
+              }
+            ],
+            "note": "The Notes say Health degeneration is capped at -10, so the additional degeneration can negate Ice Breaker."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Holiday Blues",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area at your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say this skill has the highest sacrifice cost of any player skill.",
+      "versions": [
+        "The Trivia says that before Wintersday 2009 the sacrifice cost was 100% (which prevented NPCs from using it at all)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

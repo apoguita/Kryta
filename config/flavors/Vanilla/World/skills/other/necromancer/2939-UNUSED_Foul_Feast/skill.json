@@ -35,6 +35,134 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "from target other ally",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "condition acquired this way",
+            "part": "per_each",
+            "value": "0...36...45"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "note": "a Bug note says this causes healing, not health gain",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "condition acquired this way",
+            "part": "per_each",
+            "value": "0...2...2"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "bonus scale is 0/3 but the page gives 2 at rank 15; read as bonus because rank 0 matches.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you gain Health; a Bug note says the skill causes healing, not health gain."
+      ],
+      "unusual": "Bug: activating it while hexed with Soul Bind damages the user even if no conditions are transferred. Anomaly: it uses the Blood Magic casting symbol because it was originally a Blood Magic skill.",
+      "versions": [
+        "This skill's functionality has changed since its introduction (skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "condition_was_removed",
+            "says": "you remove Disease from your target"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges twice as fast"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "condition_was_removed",
+            "says": "this skill transfers Disease"
+          }
+        ],
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "recharges in 2 seconds regardless of recharge modifiers such as Diversion (bug)"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

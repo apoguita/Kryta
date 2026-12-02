@@ -32,6 +32,98 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poison",
+          "with": "Poison"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Notes: 'Used by Charr Hunter Beasts.'"
+      ],
+      "unused_client_amounts": [
+        "duration 0/0"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 100 fire damage; inflicts Poisoned and Diseased conditions (10 seconds); affects adjacent foes.",
     "scale_sentence": "Deals 100 fire damage; inflicts Poisoned and Diseased conditions (10 seconds); affects adjacent foes."

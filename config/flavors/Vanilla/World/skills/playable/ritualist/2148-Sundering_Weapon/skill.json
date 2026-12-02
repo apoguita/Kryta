@@ -54,6 +54,131 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Sundering Weapon",
+          "with": "Sundering Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Sundering Weapon",
+        "n": 2,
+        "note": "Notes: Cracked Armor applies before the attack hits, so the attack benefits from the armor reduction and from attack skills requiring Cracked Armor.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe attacked"
+        },
+        "uncertain": "The page says 'attacks', not 'hits'; read as each attack.",
+        "when": {
+          "is": "attacks",
+          "says": "on each of target ally's next 3 attacks"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "the ally's next 3 attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "10%"
+              }
+            ],
+            "change": {
+              "is": "armor_penetration",
+              "says": "armor penetration"
+            },
+            "note": "Notes: sets base armor penetration directly to 10%, so it does not stack with other sources that modify it (Strength, Penetrating Blow)."
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "3 attacks"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 3 attacks"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Sundering Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(4...10 seconds.) Target ally's next 3 attacks inflict Cracked Armor condition (5...20 seconds) and have 10% armor penetration.",
     "causes": [

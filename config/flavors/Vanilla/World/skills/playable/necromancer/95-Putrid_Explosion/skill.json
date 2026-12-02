@@ -44,6 +44,77 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target ally or foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "note": "The description says the corpse explodes, sending out a shockwave.",
+        "to": {
+          "is": "corpse",
+          "says": "the corpse nearest your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "24...120"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "The page lists it in Category:Armor-ignoring damage.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes near the exploded corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "AI activates this skill as soon as at least one target is within range of the nearest corpse.",
+        "Heroes will only target allies with this spell, not foes."
+      ],
+      "versions": [
+        "An older version: the Trivia says during early alpha it dealt 20 damage to all nearby creatures when exploiting a targeted corpse, was a \"Necromancer Corpse Exploitation Skill\" and cost 10 energy."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "corpse_requirement",
+          "says": "requires a corpse"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

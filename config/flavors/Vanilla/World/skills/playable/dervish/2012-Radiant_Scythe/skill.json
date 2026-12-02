@@ -38,6 +38,73 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "point of Energy you currently have",
+            "part": "per_each",
+            "value": "+1"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "cap",
+            "value": "5...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...7"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description says 'if this attack hits'; the concise description gives the gain without a condition. Read as on hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Maximum +damage",
     "causes": [

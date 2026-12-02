@@ -41,6 +41,137 @@
       "on_use"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Armor of Salvation",
+          "with": "Armor of Salvation"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 minutes"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "an Armor of Salvation item"
+    ],
+    "kind": {
+      "is": "consumable",
+      "says": "Consumable"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "critical hits"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+1"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "duration",
+                "part": "base",
+                "value": "-5"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "'The -5 damage reduction is applied before any skill effects take place, but after armor calculation (including armor boosts from skills). This makes Armors of Salvation useless to 55 Monks and similar builds with damage already reduced as low as possible.' The 5 matches the client's duration amount, read so because no other amount holds 5."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 minutes"
+          },
+          {
+            "is": "does_not_end",
+            "says": "does not end when the party member dies ('This effect, Essence of Celerity, and Grail of Might do not end on a party member when that member dies unlike most other effects gained from using a consumable.')"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 minutes"
+          }
+        ],
+        "kind": {
+          "is": "consumable_effect",
+          "says": "item effect"
+        },
+        "name": "Armor of Salvation",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "'Armor of Salvation is included in the +25 armor cap.'"
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

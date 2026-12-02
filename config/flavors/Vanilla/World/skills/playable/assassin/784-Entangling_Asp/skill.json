@@ -40,6 +40,71 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: even if target foe cannot be knocked down, it still becomes Poisoned.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "A spell that must follow a lead attack."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow a lead attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Knockdown",

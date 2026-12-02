@@ -59,6 +59,144 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Charging Strike",
+          "with": "Charging Strike"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+10...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Charging Strike",
+        "n": 2,
+        "note": "The Notes say melee attack skills cancel the stance before it would apply the bonus damage; when attacking several foes with a scythe, only one foe (not the target) takes the bonus damage.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "your next successful melee hit"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "33% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 (next successful melee hit)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after your next successful melee hit"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you use a skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Charging Strike",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this skill while moving. They will cancel it with other skills."
+      ],
+      "versions": [
+        "a PvP version (field has-pvp: y)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "+ Damage",
     "causes": [

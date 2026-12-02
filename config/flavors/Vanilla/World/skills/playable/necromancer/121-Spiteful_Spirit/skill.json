@@ -49,6 +49,117 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spiteful Spirit",
+          "with": "Spiteful Spirit"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...25 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...45"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "inside": "Spiteful Spirit",
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "that foe and all adjacent allies of that foe"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "whenever target foe attacks or uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...25 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...25 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Spiteful Spirit",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use this skill on attacking foes."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes only use this skill on attacking foes; HeroAI's record targets any enemy (Enemy), not only attacking ones."
+      ],
+      "versions": [
+        "The Trivia says the functionality of this skill has changed since its introduction; see its skill history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -35,6 +35,109 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "foes"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 1,
+        "note": "Notes: this skill deals earth damage.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes in the blast area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "250"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Siege Turtles in Fort Aspenwood and Zos Shivros Channel use this skill.",
+        "Siege Turtles do not use this skill on spirits."
+      ],
+      "unusual": "The user ignores the first two interrupts it receives, with a counter shared across all activations of Siege Turtle Attack that resets on a successful interrupt."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "can be activated from approximately spirit range"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "in_location",
+            "says": "in Fort Aspenwood"
+          }
+        ],
+        "rule": {
+          "is": "range",
+          "says": "ignores line of sight and can hit foes behind a physical barrier"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "interrupts ignored",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "rule": {
+          "is": "interruptibility",
+          "says": "the Siege Turtle ignores the effects of the first two interrupts it receives while using this skill; the counter is shared across all activations of Siege Turtle Attack and resets when the Siege Turtle is successfully interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

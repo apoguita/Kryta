@@ -34,6 +34,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "foes",
+            "part": "maximum",
+            "value": "two"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "hit additional foes"
+        },
+        "n": 1,
+        "note": "the page says it ricochets",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near your target"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "+1...11"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page's 1 matches scale at rank 0, but its 11 does not match scale's 14 at rank 15; the page does not say whether the ricochet targets take this damage too.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Bow Attack (monster skill)"
+    },
+    "notes": {
+      "versions": [
+        "Splinter Shot: the Trivia says this monster version is the older version of Splinter Shot, originally intended as a normal skill in Prophecies."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

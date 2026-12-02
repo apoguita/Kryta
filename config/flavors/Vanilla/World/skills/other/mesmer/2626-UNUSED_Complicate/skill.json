@@ -32,6 +32,82 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is using a skill"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted skill",
+          "with": "the interrupted skill"
+        },
+        "for": [
+          {
+            "from": "other",
+            "of": "additional seconds",
+            "part": "base",
+            "value": "5...11...12 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is using a skill"
+          }
+        ],
+        "n": 2,
+        "note": "the page says 'for an additional' 5...11...12 seconds; the Notes say it disables skills even if the interruption is prevented, and that a visual effect similar to Blackout activates on the target and foes carrying the same skill",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes in the area"
+        },
+        "uncertain": "when is written 'on use' rather than 'the skill is interrupted' because the Notes say the disable happens even if the interruption is prevented",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The concise description calls the disable an 'Interruption effect'; the Notes say it disables skills even if the interruption is prevented."
+      ],
+      "unused_client_amounts": [
+        "scale 1/16"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

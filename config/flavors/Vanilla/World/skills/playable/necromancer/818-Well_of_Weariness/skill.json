@@ -58,6 +58,146 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "target corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "to": {
+          "is": "corpse",
+          "says": "target corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "percent",
+            "value": "66%"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "no corpse is exploited"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "the page says 'exploit target corpse or sacrifice 66% health'; read as the sacrifice happening when no corpse is exploited.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Well of Weariness",
+          "with": "Well of Weariness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...55 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "location",
+          "says": "the corpse's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "66% Health sacrifice (if no corpse is exploited)"
+    ],
+    "kind": {
+      "is": "well_spell",
+      "says": "well spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "enemies within the well"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...55 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...55 seconds"
+          }
+        ],
+        "kind": {
+          "is": "well",
+          "says": "well"
+        },
+        "name": "Well of Weariness",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area of the well"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 20/20"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Exploits Corpse",

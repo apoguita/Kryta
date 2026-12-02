@@ -59,6 +59,181 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Stone Sheath",
+          "with": "Stone Sheath"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "note": "Notes: foes suffer two damage packets if the caster is targeted.",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "all foes near you and your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_ally",
+          "says": "all foes near you and your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+1...30"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "critical hits"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Stone Sheath",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "As with any doublecast skill, NPCs will use this skill as soon as there is an enemy within the spell's area of effect range of an ally."
+      ],
+      "versions": [
+        "an older version: this skill has changed since its introduction (skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "a foe is targeted"
+          }
+        ],
+        "rule": {
+          "is": "target_redirect",
+          "says": "the enchantment targets the ally nearest to the targeted foe"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

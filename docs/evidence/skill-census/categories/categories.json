@@ -1101,11 +1101,12 @@
    "values": [
     {
      "name": "attacks",
-     "definition": "attacks or attack skills",
+     "definition": "attacks or attack skills, or the adrenaline an attack gains",
      "when_any": {
       "applies_to": [
        "attacks",
-       "attack_skills"
+       "attack_skills",
+       "adrenaline_gain"
       ]
      },
      "examples": [
@@ -1136,12 +1137,13 @@
     },
     {
      "name": "skills",
-     "definition": "skills of any type, of another named type, or one named skill",
+     "definition": "skills of any type, of another named type, or one named skill, or attribute ranks",
      "when_any": {
       "applies_to": [
        "skills",
        "other_skill_types",
-       "named_skill"
+       "named_skill",
+       "attributes"
       ]
      },
      "examples": [
@@ -1188,6 +1190,54 @@
      ],
      "doubt": "enchantments and hexes may mean the spells cast or the effects worn (merge doubt)",
      "skills": 11
+    },
+    {
+     "name": "healing",
+     "definition": "healing, or Health sacrifice",
+     "when_any": {
+      "applies_to": [
+       "healing",
+       "health_sacrifice"
+      ]
+     },
+     "examples": [],
+     "doubt": "added 2026-12-02: the group appears only on standing changes, which the proposals counted without"
+    },
+    {
+     "name": "movement",
+     "definition": "movement speed boosts, or projectiles in flight",
+     "when_any": {
+      "applies_to": [
+       "speed_boosts",
+       "projectiles"
+      ]
+     },
+     "examples": [],
+     "doubt": "added 2026-12-02: the group appears only on standing changes, which the proposals counted without"
+    },
+    {
+     "name": "creatures",
+     "definition": "creatures: a set in range or of a named kind",
+     "when_any": {
+      "applies_to": [
+       "creatures"
+      ]
+     },
+     "examples": [],
+     "doubt": "added 2026-12-02: the group appears only on standing changes, which the proposals counted without"
+    },
+    {
+     "name": "progression",
+     "definition": "experience from combat, bounties and blessings, or items such as festive items and tonics",
+     "when_any": {
+      "applies_to": [
+       "combat_xp",
+       "bounties_and_blessings",
+       "items"
+      ]
+     },
+     "examples": [],
+     "doubt": "added 2026-12-02: the group appears only on standing changes, which the proposals counted without"
     }
    ],
    "why_an_axis": "applies_to says what a clause filters on. Two skills with the same do and change (a cost cut, a recharge) differ only here, and the trigger axis says when, not which kind of action.",
@@ -2529,7 +2579,8 @@
        "is_enchanted",
        "is_hexed",
        "under_other_effect",
-       "overcast"
+       "overcast",
+       "drunk"
       ]
      },
      "examples": [
@@ -2549,7 +2600,9 @@
        "is_using_skill",
        "is_attacking",
        "is_moving",
-       "is_knocked_down"
+       "is_knocked_down",
+       "skill_used_during_effect",
+       "gains_adrenaline"
       ]
      },
      "examples": [
@@ -2595,7 +2648,8 @@
        "is_alive",
        "level_or_rank",
        "attribute_rank",
-       "skill_target"
+       "skill_target",
+       "character_sex"
       ]
      },
      "examples": [

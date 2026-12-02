@@ -55,6 +55,159 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Glimmering Mark",
+          "with": "Glimmering Mark"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Glimmering Mark",
+        "n": 2,
+        "note": "number table: armor-ignoring damage",
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed foes"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "the foe is activating an attack skill"
+          }
+        ],
+        "inside": "Glimmering Mark",
+        "n": 3,
+        "note": "Notes: Blindness is applied before the attack skill hits; quick attack skills activated between two damage packets avoid the Blindness.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "uncertain": "The description says 'foes using attack skills are Blinded'; the trigger is taken from the Notes, which tie it to the damage each second.",
+        "when": {
+          "is": "deals_damage",
+          "says": "when Glimmering Mark deals damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you use a skill that targets this foe (Notes: only skills that directly target the foe, not area effects)",
+            "with": "only skills that directly target the foe, not area effects)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Glimmering Mark",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "foes adjacent to your target"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes do not prioritize martial, attacking, or closely packed foes when using this spell. They will switch targets in most cases to avoid prematurely ending this skill (see discussion): When attacked alone by enemies. When engaging as a result of the player attacking. After being ordered to perform Glimmering Mark before combat. When locked onto a target, in which case Glimmering Mark is cast on another enemy."
+      ],
+      "page_disagrees": [
+        "The description says foes using attack skills are Blinded; the Notes say Blindness is applied only if an attack skill is being activated when Glimmering Mark does damage, so attack skills used between two damage packets avoid it."
+      ],
+      "unusual": "The hex ends when its own caster uses a skill that directly targets the hexed foe.",
+      "versions": [
+        "an older version: Trivia says the skill has changed since its introduction (see its skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

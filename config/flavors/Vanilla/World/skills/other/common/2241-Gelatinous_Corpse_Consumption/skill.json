@@ -27,6 +27,66 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "touched corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse: target touched",
+          "with": "target touched"
+        },
+        "n": 1,
+        "to": {
+          "is": "corpse",
+          "says": "target touched corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "creatures",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: unstable ooze",
+          "with": "unstable ooze"
+        },
+        "n": 2,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Ooze Devourers."
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Creates 3 unstable oozes."
   },

@@ -71,6 +71,232 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Avatar of Grenth",
+          "with": "Avatar of Grenth"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: Disease",
+          "with": "Disease"
+        },
+        "n": 2,
+        "note": "Notes: removes existing Disease when applied, although the description does not state it.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "0...12"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Avatar of Grenth",
+        "n": 3,
+        "note": "Notes: the life stealing occurs before the attack but still requires a successful hit.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "your scythe attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "inside": "Avatar of Grenth",
+        "n": 4,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "whenever you lose a Dervish enchantment"
+        }
+      },
+      {
+        "do": {
+          "is": "cancel_actions",
+          "says": "cancel actions: all",
+          "with": "all"
+        },
+        "inside": "Avatar of Grenth",
+        "n": 5,
+        "note": "Notes: all actions, including skill activations, attacks and movement, are canceled.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this form ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "elite form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "scythe attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "dark"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Disease"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "male necromancer animations"
+              }
+            ],
+            "change": {
+              "is": "appearance",
+              "says": "appearance"
+            },
+            "note": "Notes: regardless of gender or profession; M.O.X. has a unique model."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Avatar of Grenth",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description does not say it removes Disease on use; the Notes say it removes existing Disease when applied."
+      ],
+      "versions": [
+        "The Trivia says the functionality changed since its introduction; see its skill revision history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "45 seconds"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled for 45 seconds"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

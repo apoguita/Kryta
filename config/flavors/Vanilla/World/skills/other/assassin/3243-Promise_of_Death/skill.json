@@ -46,6 +46,135 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Promise of Death",
+          "with": "Promise of Death"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "approximately 10 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: used by Miku; Keiran's Sniper Shot hits for +900 damage on foes hexed with this skill",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "named_state",
+              "says": "Marked"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "can evade attacks"
+            },
+            "note": "description"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "can block attacks"
+            },
+            "note": "Notes: this skill actually prevents blocking"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after approximately 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "approximately 10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Promise of Death",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "If you pay attention to Miku, you can spot her calling when she uses Promise of Death, making it easier to synergize Promise of Death with Keiran's Sniper Shot. It will look like a typical targeting notification."
+      ],
+      "page_disagrees": [
+        "The description says the foe can no longer evade attacks; the Notes say evading is a removed mechanic and the skill actually prevents blocking."
+      ],
+      "unusual": "Its description names evading, a removed game mechanic; the Notes say it prevents blocking instead."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 0.75,

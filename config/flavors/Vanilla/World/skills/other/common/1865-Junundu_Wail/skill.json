@@ -45,6 +45,72 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "Notes: junundu are resurrected at full health and energy. Dead pets and heroes not in Junundu form are not counted; Junundu Young are not counted.",
+        "to": {
+          "is": "dead_allies",
+          "says": "all dead junundu within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "junundu in range",
+            "part": "per_each",
+            "value": "500"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "there are no enemies within earshot"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the user is counted.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Junundu)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

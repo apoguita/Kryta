@@ -33,6 +33,90 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal blunt damage",
+          "with": "blunt"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes in the area of target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes in the area of target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "surrounding foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This monster skill is only used by the fallen god Abaddon.",
+        "Abaddon will use this skill only while not chained and will only hit locations associated to an unchained hand.",
+        "This skill will randomly hit one of the four paths near the central crossing even if no party members are standing there. Abaddon will use his right hand to hit the south and the west and his left to hit the north and the east path."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 40/40"
+      ],
+      "unusual": "Notes: it randomly strikes one of four fixed paths near the central crossing, by which hand is unchained, even when no party member stands there."
+    }
+  },
   "effect": {
     "scale_sentence": "Deals 100 blunt damage and causes knock-down to foes in the area of target."
   },

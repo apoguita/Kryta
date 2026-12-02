@@ -59,6 +59,188 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "full"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "full"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "dead_allies",
+          "says": "target dead party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Unyielding Aura",
+          "with": "Unyielding Aura"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "inside": "Unyielding Aura",
+        "n": 3,
+        "note": "leaves an exploited corpse",
+        "to": {
+          "is": "target_ally",
+          "says": "that party member"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends (you stop maintaining it or it is removed)"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "upkeep (field upkeep: -1)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "death_consequences",
+              "says": "death penalty from dying"
+            },
+            "note": "deaths while enchanted do not incur a death penalty"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "death_consequences",
+              "says": "death counts as a death"
+            },
+            "note": "Notes: teams on Kill Count and Alliance Battle maps are not awarded points for these deaths"
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          },
+          {
+            "is": "removed",
+            "says": "when it is removed"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Unyielding Aura",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target party member"
+          }
+        ],
+        "removable": "yes (the description says 'if this enchantment is removed'; the Notes name enchantment removal from a foe)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Divine Favor 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 3,

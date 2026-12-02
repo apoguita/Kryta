@@ -56,6 +56,154 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Pious Concentration",
+          "with": "Pious Concentration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish enchantment",
+          "with": "one Dervish enchantment"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you have a Dervish enchantment"
+          }
+        ],
+        "inside": "Pious Concentration",
+        "n": 2,
+        "note": "Notes: negates at least one interrupt, even if you have no enchantments; a Power Block hit still disables the skill, which then fails at the last moment.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'you lose 1 Dervish enchantment or Pious Concentration ends'; read as the stance ending when there is no Dervish enchantment to lose.",
+        "when": {
+          "is": "would_be_interrupted",
+          "says": "each time you would have been interrupted"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Pious Concentration",
+          "with": "Pious Concentration"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you have no Dervish enchantment"
+          }
+        ],
+        "inside": "Pious Concentration",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Same reading as clause 2.",
+        "when": {
+          "is": "would_be_interrupted",
+          "says": "each time you would have been interrupted"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "Stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "interruptibility",
+              "says": "can be interrupted"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when you would have been interrupted and lose no Dervish enchantment"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Pious Concentration",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an older version: the functionality has changed since its introduction (skill revision history)"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(5...20 seconds.) Prevents interrupts.",
     "removes": [

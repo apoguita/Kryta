@@ -29,6 +29,49 @@
       "world_or_player_event"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (activated by dropping a Light of Seborhin bundle)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "make_damageable",
+          "says": "make damageable: Harbinger",
+          "with": "Harbinger"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "a Harbinger is next to it"
+          }
+        ],
+        "n": 1,
+        "note": "Dropping the Light of Seborhin next to a Harbinger is the only means by which to damage a Harbinger.",
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "Harbingers next to it"
+        },
+        "uncertain": "The page does not say how much damage is dealt or for how long the Harbinger can be damaged.",
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the Light of Seborhin bundle is dropped"
+        }
+      }
+    ],
+    "kind": {
+      "is": "bundle",
+      "says": "skill (bundle)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 300/300",
+        "bonus scale 50/50"
+      ],
+      "unusual": "It is the only means by which a Harbinger can be damaged, and it is activated by dropping a bundle."
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

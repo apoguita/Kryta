@@ -52,6 +52,150 @@
       "classification"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "Notes: this skill affects animal companions and Flesh Golems, but not other minions.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Kilroy Stonekin",
+          "with": "Kilroy Stonekin"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "The duration is from the Notes ('Normal duration of this shout is 60 seconds').",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50% faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "skill recharge time"
+            },
+            "note": "Scale and bonus scale both hold 50; scale chosen because it is stated first."
+          },
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "50% less"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost"
+            },
+            "note": "Scale and bonus scale both hold 50; bonus chosen because it is stated second."
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+50%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "Scale and bonus scale both hold 50; the page does not say which; scale chosen."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Kilroy Stonekin",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "user_restriction",
+          "says": "used by: only its eponymous NPC",
+          "with": "only its eponymous NPC"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "spirit"

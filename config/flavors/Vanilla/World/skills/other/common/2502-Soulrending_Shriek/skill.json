@@ -36,6 +36,100 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target foe is enchanted"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: being a skill and not a spell, it can remove enchantments such as Shadow Form, Spell Breaker and Vow of Silence.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target foe is enchanted"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "versions": [
+        "Trivia: named Mystic Shriek during the Eye of the North Sneak Peek Weekend."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Removes one enchantment and inflicts Dazed condition (8 seconds) if target foe is enchanted.",
     "scale_sentence": "40 damage."

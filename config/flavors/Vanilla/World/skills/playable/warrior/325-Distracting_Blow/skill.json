@@ -43,6 +43,72 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal no damage"
+        },
+        "n": 1,
+        "note": "Notes: no damage packet is displayed; Barbs and the damage increase from Soul Taker, Order of Pain, Strength of Honor and Conjures do not trigger. A hit is still registered: adrenaline (and energy from a Zealous modifier) is gained, Mark of Fury, Dark Fury, Blood Bond, Soul Taker's sacrifice, Vampiric life stealing, Avatar of Grenth, Grenth's Aura, Order of the Vampire and Splinter Weapon still occur.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 2,
+        "note": "Notes: it must hit to interrupt; a miss (Blind) or Illusionary Weaponry prevents the interruption.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 3,
+        "note": "Notes: scythe attacks hit up to two additional adjacent foes, interrupting them and foes adjacent to them.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "unusual": "An attack that deals no damage yet still registers as a hit for on-hit effects, per the Notes."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

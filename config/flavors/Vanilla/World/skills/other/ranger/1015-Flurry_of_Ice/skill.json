@@ -41,6 +41,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during Wintersday events"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foes",
+            "part": "maximum",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: snowball",
+          "with": "snowball"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "a snowball hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "adrenaline_gain",
+          "says": "activating this skill does not generate adrenaline"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -43,6 +43,71 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "note": "Notes: the arrow leaves the bow 1/4 second into the activation.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a skill"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: deals the additional damage even if skill interruption is prevented; if the target is under Daze, Daze interrupts first and no additional damage is dealt.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description makes the damage depend on the action being interrupted ('If that action was a Skill'); the Notes say the damage is dealt even if the interruption is prevented."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt"

@@ -32,6 +32,61 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantment on you",
+            "part": "per_each",
+            "value": "+5...10"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "bonus damage",
+            "part": "cap",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the bonus damage is for each enchantment on you; the Notes say its bonus damage depends on the number of adjacent foes, and compare it to Eremite's Attack (PvP)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals +5...10 damage (maximum +30) for each enchantment on you.",
     "scale_means": "+ Damage"

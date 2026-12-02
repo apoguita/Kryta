@@ -41,6 +41,67 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_ally",
+      "says": "touched target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...80"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "doubled"
+          }
+        ],
+        "do": {
+          "is": "multiply_effect_amount",
+          "says": "multiply Divine Favor health gain"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "The Notes say this takes the rank of Divine Favor, rounds it down, then multiplies it by 2.",
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "touch spell"
+    }
+  },
   "effect": {
     "causes": [
       "Healing"

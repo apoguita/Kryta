@@ -43,6 +43,107 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "5...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "15...85"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_target",
+          "says": "two foes near your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "set armor penetration"
+        },
+        "modifies": 1,
+        "n": 3,
+        "note": "applies to all damage from Arc Lightning, clauses 1 and 2",
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use Arc Lightning as a generic damage skill. They do not reserve its use for when they are overcast."
+      ],
+      "versions": [
+        "Trivia: the functionality has changed since its introduction (skill history); the block does not describe the older version."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

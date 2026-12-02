@@ -34,6 +34,67 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "projectile speed",
+            "part": "base",
+            "value": "3 times faster"
+          }
+        ],
+        "do": {
+          "is": "change_projectile_speed",
+          "says": "change attack: arrow speed",
+          "with": "arrow speed"
+        },
+        "n": 1,
+        "note": "the Notes say the speed and arc are not altered by Read the Wind, Favorable Winds or the type of bow",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "change attack: cannot be blocked",
+          "with": "cannot be blocked"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Bow Attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 4800/4800"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Unblockable",

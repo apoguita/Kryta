@@ -34,6 +34,62 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "half of current Health"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: a duplicate of this ooze",
+          "with": "a duplicate of this ooze"
+        },
+        "n": 2,
+        "to": {
+          "is": "location",
+          "says": "near you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "unusual": "The creature creates a duplicate of itself."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 5,

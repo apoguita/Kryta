@@ -52,6 +52,158 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Stolen Speed",
+          "with": "Stolen Speed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Stolen Speed",
+          "with": "Stolen Speed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "+100%"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "spell casting time"
+            },
+            "note": "the client's scale is 200/200; the page says 100% longer (concise: doubles)"
+          },
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "-50%"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "casting time of your spells that target this foe"
+            },
+            "note": "applies to the caster of the hex"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Stolen Speed",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "adjacent foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 200/200"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

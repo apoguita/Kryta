@@ -46,6 +46,72 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target ally is under the effects of an enchantment"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: hexes that trigger on casting a spell (Shame, Mark of Subversion, Backfire) can be removed from yourself without triggering their effect.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target ally is under the effects of an enchantment"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the hex is removed and then the condition.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite signet"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "removes": [
       "Condition",

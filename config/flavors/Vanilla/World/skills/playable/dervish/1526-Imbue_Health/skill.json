@@ -41,6 +41,59 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "your current Health",
+            "part": "percent",
+            "value": "5...50"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "maximum",
+            "value": "300"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "The description writes '5...50 of your current Health'; the number table names it '% Healing'.",
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot target yourself"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Heals for 5...50 of your current Health (maximum 300).",
     "causes": [

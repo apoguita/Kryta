@@ -52,6 +52,133 @@
       "limits"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "3...25"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Flesh Golem",
+          "with": "Flesh Golem"
+        },
+        "n": 2,
+        "note": "Notes: its size is determined by its level.",
+        "to": {
+          "is": "corpse",
+          "says": "the nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "exploitable corpses",
+            "part": "base",
+            "value": "1...4"
+          }
+        ],
+        "do": {
+          "is": "leave_corpse",
+          "says": "leave corpses"
+        },
+        "inside": "Flesh Golem",
+        "n": 3,
+        "note": "Notes: these corpses count as dead allies for 'I Will Avenge You!'; Trivia: they can be those of a Norn Commoner, Canthan Peasant, Unsuccessful Novice or Istani Peasant.",
+        "to": {
+          "is": "location",
+          "says": "the Flesh Golem's location"
+        },
+        "uncertain": "the description says only 'leaves'; the concise description says when it dies.",
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "when the Flesh Golem dies"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "source_creature_dies",
+            "says": "when it dies"
+          }
+        ],
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "Flesh Golem",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "your minions"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Notes: the only player skill that can spawn exploitable corpses."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "corpse_requirement",
+          "says": "requires a fresh corpse"
+        }
+      },
+      {
+        "rule": {
+          "is": "summon_limit",
+          "says": "only one Flesh Golem at a time"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

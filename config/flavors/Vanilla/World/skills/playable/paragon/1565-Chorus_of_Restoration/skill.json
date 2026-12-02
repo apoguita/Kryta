@@ -47,6 +47,115 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Chorus of Restoration",
+          "with": "Chorus of Restoration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...90"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Chorus of Restoration",
+        "n": 2,
+        "note": "Notes: heroes use it on recharge, allowing it to trigger itself.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next time that ally uses a shout or chant"
+        }
+      }
+    ],
+    "costs": [
+      "4 Adrenaline"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 shout or chant"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "the next time that ally uses a shout or chant"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Chorus of Restoration",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Notes: \"Unlike regular upkeeping, heroes use this on recharge, allowing it to trigger itself.\""
+      ],
+      "unusual": "The Notes say that using it again on recharge lets the chant trigger itself, since it is itself a chant."
+    }
+  },
   "effect": {
     "causes": [
       "Healing"

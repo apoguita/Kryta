@@ -47,6 +47,137 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "if": [
+          {
+            "is": "energy_comparison",
+            "says": "you have more Energy than target foe"
+          }
+        ],
+        "n": 2,
+        "note": "additional damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "energy_comparison",
+            "says": "you have more Energy than target foe"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "have armor penetration"
+        },
+        "n": 4,
+        "note": "applies to the damage of clauses 1 and 2",
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "5 Overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "versions": [
+        "a PvP version: the page's has-pvp field is set and Trivia points to its PvP skill history",
+        "an older version: Trivia says the skill has changed since its introduction (see its PvE skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

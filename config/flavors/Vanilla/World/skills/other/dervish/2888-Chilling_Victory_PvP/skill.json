@@ -37,6 +37,86 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "you targeted a foe who had less Health than you"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes adjacent to it"
+        },
+        "uncertain": "the page does not say whether this needs the attack to hit; it follows 'If it hits' in the description, so it is read as needing a hit",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 3/15",
+        "bonus scale 10/30"
+      ],
+      "unusual": "The client record gives 120 adrenaline units, 0 Energy and a 1 second recharge, while the page gives 10 Energy and a 10 second recharge; neither page number range (+5...20, 15...60) matches the client amounts (scale 3/15, bonus 10/30)."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -53,6 +53,107 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "lose_adrenaline",
+          "says": "lose adrenaline: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "attack: all adjacent foes",
+          "with": "all adjacent foes"
+        },
+        "n": 2,
+        "note": "Notes: it hits foes adjacent to the user, not to the target, so it can miss kiting foes.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "that foe is suffering from a condition"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: skills like Withering Aura inflict conditions before Yeti Smash hits.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "this attack strikes a foe"
+        }
+      }
+    ],
+    "costs": [
+      "6 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, severely impacting the rest of their skill bar. Heroes will also not wait for conditions to be applied to the target or any targets adjacent to the user before using this skill, wasting its potential.",
+        "In normal and hard mode, the AI will use this skill on a foe even if it is not adjacent to another foe nor suffering from a condition."
+      ],
+      "unused_client_amounts": [
+        "scale 5/20",
+        "bonus scale 5/50"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Hammer Mastery 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

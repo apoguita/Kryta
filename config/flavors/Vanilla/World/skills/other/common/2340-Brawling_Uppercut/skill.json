@@ -42,6 +42,81 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on hit because it is a melee attack.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "set attack property: unblockable",
+          "with": "unblockable"
+        },
+        "n": 2,
+        "note": "This attack cannot be blocked.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Courier Falken."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "Brass Knuckles or Thunderfist's Brass Knuckles"
+          }
+        ],
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires a weapon"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Deals 80 damage."
   },

@@ -42,6 +42,77 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is using a skill"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted skill",
+          "with": "the interrupted skill"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "additional 5...12 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is using a skill"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: disables skills even if the interruption is prevented; a visual effect similar to Blackout appears on the target and foes carrying the same skill.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 8/8"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

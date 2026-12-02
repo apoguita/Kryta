@@ -38,6 +38,121 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "during_flux",
+        "says": "while this Flux is in effect (August 1 - 31, 2011, UTC)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "you are moving"
+          },
+          {
+            "is": "is_moving",
+            "says": "your speed is increased beyond the 15% this effect gives"
+          }
+        ],
+        "inside": "Quickening Terrain",
+        "n": 1,
+        "note": "Notes: works even in PvP outposts, so a character under Sugar Rush or Sugar Jolt can take damage and die within an outpost; on the Isle of the Nameless (PvP) speed boosts from the Masters of Winds can kill; in Alliance Battles players under Battle Cry suffer the loss; \"Fall Back!\" or \"Incoming!\" can counteract the health loss. A death from this in an outpost: you cannot be resurrected, but you can map out or change districts; it does not affect the Survivor title track but causes Death Penalty; deaths on the Isle of the Nameless (PvP) halt progress on the Survivor title track.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "kind": {
+      "is": "flux_effect",
+      "says": "flux effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+15%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "base movement speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "effect_own_behaviour",
+              "says": "affected by this effect"
+            },
+            "if": [
+              {
+                "is": "standing_on_terrain",
+                "says": "under Muddy Terrain"
+              }
+            ],
+            "note": "'Muddy Terrain will prevent Quickening Terrain from affecting allies and foes.'"
+          }
+        ],
+        "granted_by": "the Flux (the page does not say how it is put on)",
+        "kind": {
+          "is": "flux_effect",
+          "says": "flux effect"
+        },
+        "name": "Quickening Terrain",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "Its health loss works in PvP outposts and can kill a character there, who then cannot be resurrected but can map out; such a death causes Death Penalty.",
+      "versions": [
+        "the page says this is a removed or replaced feature: 'The information on this page does not apply to the game as it currently exists.'"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

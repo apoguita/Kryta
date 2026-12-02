@@ -43,6 +43,102 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5"
+          },
+          {
+            "from": "fixed",
+            "of": "2 ranks of Energy Storage",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is Weakened"
+          }
+        ],
+        "n": 3,
+        "note": "the number table gives Energy gain 4.5 at rank 0 and 12 at rank 15",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 5 Energy plus 1 Energy for every 2 ranks of Energy Storage; the number table gives Energy gain = 4.5 at rank 0 and 12 at rank 15."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (skill history)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Earth Damage",

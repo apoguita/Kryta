@@ -62,6 +62,173 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "note": "The description says 'Exploit nearest corpse or sacrifice 66% health'.",
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "uncertain": "The page does not say which of the two is chosen; read as: a corpse is exploited when one is available.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "66%"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "no corpse is exploited"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'or' without saying when the sacrifice is taken instead of the corpse; read as the alternative to clause 1.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Well of Power",
+          "with": "Well of Power"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "location",
+          "says": "the exploited corpse's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "well_spell",
+      "says": "elite well spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "1...6"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "ally within the area of the well"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+2"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "ally within the area of the well"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "well",
+          "says": "well"
+        },
+        "name": "Well of Power",
+        "on": [
+          {
+            "is": "location",
+            "says": "the exploited corpse's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "An older version: the Trivia says this skill has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(10...30 seconds.) Allies in this well have 1...6 Health regeneration and +2 Energy regeneration.",
     "causes": [

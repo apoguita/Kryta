@@ -43,6 +43,138 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: REMOVE",
+          "with": "REMOVE"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakened",
+          "with": "Weakened"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "4...9...10 seconds"
+          }
+        ],
+        "inside": "REMOVE",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "lightning"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "REMOVE",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says your attacks deal lightning damage for 30 seconds; the concise description calls it a 'Removal effect: your attacks deal lightning damage'."
+      ],
+      "unusual": "The page says this skill was never included in the game; it was retired and renamed REMOVE.",
+      "versions": [
+        "The Trivia says some of its functionality resembled the pre-Nightfall release version of Staggering Force (a different skill, not a version of this one)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

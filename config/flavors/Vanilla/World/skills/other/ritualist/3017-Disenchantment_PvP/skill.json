@@ -45,6 +45,136 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...8"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Disenchantment",
+          "with": "Spirit of Disenchantment"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Disenchantment",
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck target"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "inside": "Spirit of Disenchantment",
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck target"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 15...40 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Disenchantment",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Like other spirits, this does not preferentially target foes against which its effect would be useful - in this case, enchanted foes."
+      ],
+      "page_disagrees": [
+        "The description says the spirit dies after 15...40 seconds; the number table gives Duration 10 at rank 0 and 35 at rank 15."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

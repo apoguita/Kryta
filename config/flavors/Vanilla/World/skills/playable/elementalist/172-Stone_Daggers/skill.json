@@ -44,6 +44,106 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "projectiles",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: Stone Dagger",
+          "with": "Stone Dagger"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "8...33"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "each Stone Dagger hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description says 'each projectile inflicts Bleeding' without repeating 'if it hits'; read as on a hit.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "each Stone Dagger hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this spell as a generic damage skill; they do not take into account its effects with overcast."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1800/1800"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Bleeding",

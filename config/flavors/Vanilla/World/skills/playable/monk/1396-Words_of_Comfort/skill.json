@@ -40,6 +40,80 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...65"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20...50"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target ally is suffering from a condition"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say the conditional healing is sent in a separate packet, triggering hexes like Scourge Healing twice.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes cast this spell with a preference for party members suffering from a condition, but will use it as a generic heal if necessary."
+      ],
+      "heroai_disagrees": [
+        "HeroAI requires HasCondition=true; the Hero Usage section says heroes will use it as a generic heal if necessary."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "+ Healing",
     "causes": [

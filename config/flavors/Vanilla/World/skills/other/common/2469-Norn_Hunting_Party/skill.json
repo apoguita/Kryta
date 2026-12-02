@@ -31,6 +31,427 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "reputation points",
+            "part": "base",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Norn",
+          "with": "Norn"
+        },
+        "inside": "Norn Hunting Party",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page writes [1...2] and does not say what the range depends on; scale 1 matches its lower end.",
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_random_bonus",
+          "says": "gain random bonus"
+        },
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "you are alive"
+          }
+        ],
+        "inside": "Norn Hunting Party",
+        "n": 2,
+        "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Strength of the Norn | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20, 25, 30 | 1; 50 | 35, 40 | 50, 55, 60 | 2; 75 | 35, 40 | 50 | 3; 100 | 55, 60 | 80, 90 | 4; 125 | 50, 55 | 80 | 4 | | | | | +5; 150 | 70, 80 | 150 | 4 | | | | +6 | +10; 175 | 70, 80 | 110, 120 | 4 | | | | | +10; 200 | 100 | 150 | 4 | | | | | +15; 225 | 90, 100 | 150 | 4 | | | | +10 | +15; 250 | 110 | 170 | 4 | | | | +10; 275 | 110, 120 | 170 | 4; 300 | 110, 120 | 180 | 4; 325 | 110 ,120 | 170 | 4 | | | | +10; 350 | 110, 120 | 170, 180 | 4 | | | | +10; 375 | 110, 120 | 180 | 4 | | | | +10; 400 | 110, 120 | 170,180 | 4 | | | | +10 | +15. Random bonuses (hard mode values in parentheses): Boss Bounty ('For 5 (10) minutes, you earn +200 (300) reputation points for the next boss you kill.'); Hunt Rampage ('You earn double reputation points for each kill. This bonus ends if your party fails to kill an enemy for 45 (60) seconds.'); Hunt Point Bonus ('For 60 seconds, you earn +5, +10, +15, +20 reputation points per kill.'); Strength of the Norn ('For 60 seconds, you have +100 maximum Health. When Strength of the Norn ends, you gain 100 Health.'); Time Attack ('If your party gets 10 kills in the next 150 (200) seconds, you earn +200 (300) reputation points.'); Hunt Rank Up ('Your hunt rank increases.'); 'You gain 10-120 Norn reputation points (20-180 in Hard Mode).' 'If a player is dead when a blessing is bestowed, they will not receive the blessing.' 'This is a Bounty-like blessing.' 'All bonuses except for increased hunt rank are lost upon death.' 'Hunt Rampage doubles all bonuses, including those from bosses, shrines, Hunt Point Bonuses, and 25 kill rewards.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "50 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "100 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "200 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "250 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "300 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Norn",
+          "with": "Norn"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Norn Hunting Party",
+        "n": 3,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "75 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "225 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "300 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "375 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "450 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Norn",
+          "with": "Norn"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Norn Hunting Party",
+        "n": 4,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "20"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "80"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "100"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 75-99 kills",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 150+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Norn",
+          "with": "Norn"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Norn Hunting Party",
+        "n": 5,
+        "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "90"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "90"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "150"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 75-99 kills",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 150+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Norn",
+          "with": "Norn"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Norn Hunting Party",
+        "n": 6,
+        "note": "From the 'Shrine bonuses' table. 'You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "Blessing"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "kills by your party in this area"
+        ],
+        "granted_by": "Norn ('You must defeat each individual Norn once before they will give you the blessing or any shrine bonuses.')",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Norn Hunting Party",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ],
+      "unusual": "Bug: 'If your party is granted a Hunting Party rank increase while you are dead, your own rank is reduced back to 1.'"
+    },
+    "variant": {
+      "is": "Norn Hunting Party (rank 1)",
+      "matched_by": "scale 1 = the 1 of 'Earn [1...2] Norn reputation point[s]'"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

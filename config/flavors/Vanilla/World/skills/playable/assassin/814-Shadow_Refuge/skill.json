@@ -55,6 +55,125 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shadow Refuge",
+          "with": "Shadow Refuge"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "40...100"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "you are attacking"
+          }
+        ],
+        "inside": "Shadow Refuge",
+        "n": 2,
+        "note": "the concise description says 'heals you'; number table: Healing",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Shadow Refuge ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "5...10"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Shadow Refuge",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says you 'gain 40...100 Health' when it ends; the concise description and number table say it heals you (Healing)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Health regeneration",
     "causes": [

@@ -37,6 +37,94 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...82...100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the foe is already on fire when this skill is cast"
+          }
+        ],
+        "n": 1,
+        "note": "the Notes say that under Glyph of Immolation Burning is applied to the target before the condition is checked, so the target takes damage and nearby foes only suffer Burning",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...6...7 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the foe is not already on fire"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_death_during_cast",
+          "says": "does not fail if the target dies during casting"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

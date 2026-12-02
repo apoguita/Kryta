@@ -45,6 +45,116 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 1,
+        "note": "From the Notes: 'cannot be blocked'.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "400"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 3,
+        "note": "Split evenly among target foe and adjacent foes; Notes: gathering the party around the Flame Djinn spreads the damage.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "uncertain": "As clause 2.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "equal to the damage done to one target"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack (monster skill)"
+    },
+    "notes": {
+      "unusual": "A fixed damage pool split evenly among the target and adjacent foes, with the user gaining life equal to one share."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "touch range"
+        }
+      },
+      {
+        "rule": {
+          "is": "user_restriction",
+          "says": "used by: Flame Djinn in Sorrow's Furnace and the Catacombs of Kathandrax",
+          "with": "Flame Djinn in Sorrow's Furnace and the Catacombs of Kathandrax"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

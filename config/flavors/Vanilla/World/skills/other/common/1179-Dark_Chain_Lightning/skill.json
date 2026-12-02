@@ -34,6 +34,108 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "300"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "foe struck before",
+            "part": "per_each",
+            "value": "10% less"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "modifies": 1,
+        "n": 3,
+        "to": {
+          "is": "foes_around_target",
+          "says": "each nearest foe in succession"
+        },
+        "uncertain": "The page does not say whether 10% less is of the base 300 or of the previous strike, nor when the chain stops.",
+        "when": {
+          "is": "step_within_skill",
+          "says": "after striking the previous foe"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 4,
+        "to": {
+          "is": "foes_around_target",
+          "says": "each nearest foe in succession"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "after striking the previous foe"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "monster attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Dark Chain Lightning is used by Kuunavang in the Unwaking Waters mission."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 30/30"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Deals 300 lightning damage and causes knock-down."
   },

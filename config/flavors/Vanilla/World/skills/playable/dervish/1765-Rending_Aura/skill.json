@@ -58,6 +58,159 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Rending Aura",
+          "with": "Rending Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: the page does not say how many",
+          "with": "the page does not say how many"
+        },
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "the foe is knocked down"
+          },
+          {
+            "is": "is_knocked_down",
+            "says": "the foe was not knocked down by that attack skill"
+          }
+        ],
+        "inside": "Rending Aura",
+        "n": 3,
+        "note": "Notes: if the target is knocked down using an attack skill, it does not remove an enchantment.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "uncertain": "The description says 'remove enchantments' without a count or 'if it hits'; the Note speaks of 'an enchantment'. Count left as the page does not say.",
+        "when": {
+          "is": "uses_skill",
+          "says": "you use an attack skill on a knocked-down foe"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "inside": "Rending Aura",
+        "n": 4,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Rending Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says attack skills 'remove enchantments' (plural); the Notes speak of removing 'an enchantment'."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

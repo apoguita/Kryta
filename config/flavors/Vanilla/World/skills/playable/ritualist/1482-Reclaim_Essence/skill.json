@@ -50,6 +50,104 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill: all your spirits",
+          "with": "all your spirits"
+        },
+        "n": 1,
+        "note": "Notes: destroys any spirit you control so long as it is within party range; wiki range: compass.",
+        "to": {
+          "is": "spirits",
+          "says": "your spirits"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "creature_died",
+            "says": "a Spirit died in this way"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: all your Binding Rituals",
+          "with": "all your Binding Rituals"
+        },
+        "if": [
+          {
+            "is": "creature_died",
+            "says": "a Spirit died in this way"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes seem to use this skill when you cast a spirit as well."
+      ],
+      "versions": [
+        "The Trivia says the functionality changed since its introduction; see its skill revision history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

@@ -32,6 +32,101 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hexes",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within earshot"
+        },
+        "uncertain": "Scale and bonus both hold 1/1; scale given to the hex, stated first.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "conditions",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within earshot"
+        },
+        "uncertain": "Scale and bonus both hold 1/1; bonus given to the condition, stated second.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "hex removed",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "enemies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Captain Bei Chi, Commander Chui Kantu and Elite Ministry Captains."
+      ],
+      "unusual": "Trivia: unlike other chants with 'anthem' in their name, it is not triggered by attack skills."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

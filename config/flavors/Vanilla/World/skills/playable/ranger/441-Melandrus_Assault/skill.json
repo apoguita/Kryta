@@ -43,6 +43,95 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "animal_companion",
+      "says": "the page does not say; your animal companion attacks"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "pet_attack",
+          "says": "pet attempts attack: Melandru's Assault",
+          "with": "Melandru's Assault"
+        },
+        "n": 1,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "armor-ignoring damage (number table); the Notes say it affects foes near the target, not near the user; the bug note says it is a flat 5...20 damage to target and nearby foes in a separate packet",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near the target"
+        },
+        "uncertain": "The description does not say the attack must hit; the hit reading follows the other pet attacks, and the bug note says the damage is a separate packet.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the pet attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "damage",
+          "says": "the damage to nearby foes"
+        },
+        "do": {
+          "is": "cancel_damage_bonuses",
+          "says": "no effect: damage bonuses from Feral Aggression, \"Together as One!\" and Ebon Battle Standard of Honor",
+          "with": "damage bonuses from Feral Aggression, \"Together as One!\" and Ebon Battle Standard of Honor"
+        },
+        "modifies": 2,
+        "n": 3,
+        "note": "bug note: Heal as One does not cause extra life steal and Predatory Bond does not heal for each affected foe",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near the target"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the pet attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "pet attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the animal companion attempts an assault that damages all nearby foes; the bug note says the pet does not actually attack nearby foes but deals a flat 5...20 damage to target and nearby foes in a separate packet."
+      ],
+      "unused_client_amounts": [
+        "duration 10/10"
+      ],
+      "unusual": "A stated bug: the pet does not attack the nearby foes; a separate flat damage packet hits the target and nearby foes, and pet damage and life-steal bonuses do not apply to it.",
+      "versions": [
+        "a PvP version (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

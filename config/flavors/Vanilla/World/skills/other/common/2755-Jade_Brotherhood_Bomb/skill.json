@@ -37,6 +37,134 @@
       "morale_and_death_penalty"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "die",
+          "says": "self destruct"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "damage",
+            "part": "base",
+            "value": "750"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "Notes: dealt as packets of 250 (scale 250); adjacent foes are hit three times.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "damage",
+            "part": "base",
+            "value": "500"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "note": "Notes: dealt as packets of 250 (scale 250); nearby foes are hit twice.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "250"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 4,
+        "note": "Notes: foes in the area are hit once.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "deny_morale_boost",
+          "says": "deny morale boost"
+        },
+        "n": 5,
+        "note": "Notes: unlike other bosses' sacrifice skills, the party will not receive a Morale Boost from defeating the boss.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "the foe party"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "this skill is successfully activated"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "100% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Jade Brotherhood Demolitionists."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 5/5"
+      ],
+      "unusual": "Damage is dealt as packets of 250 hitting closer foes more times; the Notes say it has the highest base sacrifice cost of any skill and that its use denies the boss Morale Boost."
+    }
+  },
   "effect": {
     "scale_sentence": "Self destruct, dealing 750 damage to adjacent foes, 500 damage to nearby foes and 250 damage to foes in the area"
   },

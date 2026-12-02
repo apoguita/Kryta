@@ -55,6 +55,143 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Life Bond",
+          "with": "Life Bond"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage",
+            "part": "percent",
+            "value": "half"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "attack damage"
+        },
+        "do": {
+          "is": "redirect_damage",
+          "says": "redirect damage: half",
+          "with": "half"
+        },
+        "inside": "Life Bond",
+        "n": 2,
+        "note": "Notes: the redirected damage is typeless; it does not trigger Vengeful Weapon or Reversal of Damage.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "target other ally takes damage from an attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "3...30"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "redirected damage"
+        },
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "reduce damage"
+        },
+        "inside": "Life Bond",
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: does not reduce Health sacrifice or loss of Health from skills such as Soul Taker or Dark Aura.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "damage is redirected to you by Life Bond"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Life Bond",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Damage Reduction"

@@ -44,6 +44,94 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: one random spell",
+          "with": "one random spell"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say it does not distinguish between spells that are already disabled or recharging, and that the target's spell remains disabled for the full duration even if you die.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill with the disabled spell",
+          "with": "this skill with the disabled spell"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say that if you die before the duration ends, the stolen spell on your skill bar reverts to Arcane Larceny.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 0/0",
+        "bonus scale 0/0"
+      ],
+      "unusual": "The skill replaces itself on the caster's bar with the spell it disables; on the caster's death it reverts while the target's spell stays disabled, so two spells can be disabled at once (Notes)."
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "target has no spells"
+          }
+        ],
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "cannot be used on a target with no spells (\"That target has no spells to steal.\")"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Disable",

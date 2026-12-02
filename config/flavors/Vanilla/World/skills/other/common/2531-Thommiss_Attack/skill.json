@@ -40,6 +40,90 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "inside": "Thommis's Attack",
+        "n": 1,
+        "to": {
+          "is": "foes_hit",
+          "says": "the attacked foe"
+        },
+        "uncertain": "The page says 'all of Thommis's attacks cause Burning' and does not say 'if it hits'.",
+        "when": {
+          "is": "attacks",
+          "says": "Thommis attacks"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the foe is Burning"
+          }
+        ],
+        "inside": "Thommis's Attack",
+        "n": 2,
+        "to": {
+          "is": "named_creature",
+          "says": "Thommis"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "Thommis strikes a foe"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "passive (monster skill)"
+    },
+    "lasting": [
+      {
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "passive_effect",
+          "says": "passive effect"
+        },
+        "name": "Thommis's Attack",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "Thommis"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Burning"

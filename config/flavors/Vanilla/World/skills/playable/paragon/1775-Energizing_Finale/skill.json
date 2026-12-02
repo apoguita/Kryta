@@ -50,6 +50,120 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target non-spirit ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Energizing Finale",
+          "with": "Energizing Finale"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Energizing Finale",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "other_effect_ends",
+          "says": "whenever a shout or chant ends on that ally"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "echo",
+      "says": "echo"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...35 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "echo",
+          "says": "echo"
+        },
+        "name": "Energizing Finale",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this skill in combat, will attempt to maintain it on as many party members as possible, and will use it even on party members that have full energy. Heroes will not refresh it on party members that already have the effect.",
+        "The caster will prioritize themself when at low energy and not already subject to the effect;",
+        "The caster will then prioritize team members that have high investment in the attribute of their equipped main-hand weapon, whether they meet the requirement or not;",
+        "To break a tie, the caster will prioritize martial primary professions, regardless of weapon type, attribute, or investment;",
+        "Priority is not affected by the presence, use, or investment in shouts or chants on the recipient's skill bar."
+      ],
+      "heroai_disagrees": [
+        "HeroAI records IsOutOfCombat=true; the page's Hero Usage says heroes only use this skill in combat."
+      ],
+      "page_disagrees": [
+        "The wiki target field says 'other allies'; the Hero Usage says the caster prioritizes themself, so it can target self."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot target spirits"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Gain"

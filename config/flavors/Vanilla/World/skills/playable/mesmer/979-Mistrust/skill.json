@@ -52,6 +52,159 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mistrust",
+          "with": "Mistrust"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "fail_skill",
+          "says": "make spell fail: that spell",
+          "with": "that spell"
+        },
+        "inside": "Mistrust",
+        "n": 2,
+        "note": "The Notes say: if the target is not casting an enemy-targeting spell when the hex is applied, it triggers the next time the target tries to cast one; if it is, it triggers when that spell finishes its activation (if the hex remains). Only directly enemy-targeting spells are affected; self-centered spells such as Shockwave are not.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "the next time target foe casts a spell on one of your allies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Mistrust",
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "the next time target foe casts a spell on one of your allies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "the damage of clause 3",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Mistrust",
+        "n": 4,
+        "note": "The number table gives Area Damage 8 at rank 0, 60 at rank 15.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes near target foe"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "the next time target foe casts a spell on one of your allies"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mistrust",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "In all PvE maps aside from the Isle of the Nameless training grounds, Heroes will only use Mistrust against enemy spellcasters."
+      ],
+      "versions": [
+        "A PvP version exists (field has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

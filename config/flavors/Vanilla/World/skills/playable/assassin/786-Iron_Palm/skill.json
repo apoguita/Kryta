@@ -48,6 +48,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the page says 'suffers 5...50 damage'",
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "that foe is suffering from a hex or condition"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "notes": {
+      "unusual": "A touch skill that counts as a lead attack."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "type_classification",
+          "says": "counts as a lead attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Knockdown"

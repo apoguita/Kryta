@@ -45,6 +45,122 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Snaring Web",
+          "with": "Snaring Web"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "launched as a projectile",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and foes near target"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "Snaring Web hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: Crippled is applied as a separate condition and has to be removed independently",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and foes near target"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "Snaring Web hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "100% slower"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "skill activation time"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Snaring Web",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "foes near target"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "Projectile: target and nearby foes are Crippled and activate skills 100% slower (15 seconds.)"
   },

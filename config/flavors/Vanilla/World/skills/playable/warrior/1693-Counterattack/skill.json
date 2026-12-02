@@ -41,6 +41,78 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "attacking foe hit",
+            "part": "per_each",
+            "value": "2...6"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe hit is attacking"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: you gain the energy for each attacking foe you hit (with a scythe). If an interrupt from Daze or Dwarven Battle Stance lands before Counterattack activates on a casting foe, the foe can be in an attacking state and the energy gain can trigger.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you gain 2...6 Energy if you hit an attacking foe; the Notes say you actually gain it for each attacking foe you hit, with a scythe."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

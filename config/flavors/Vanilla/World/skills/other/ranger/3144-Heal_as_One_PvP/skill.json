@@ -42,6 +42,106 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25...145"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "you or your animal companion are below 75% Health"
+          }
+        ],
+        "n": 1,
+        "note": "the Notes say this skill's range is somewhere beyond the compass edge",
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75%"
+          }
+        ],
+        "to": {
+          "is": "animal_companion",
+          "says": "you and your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion is dead"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "uncertain": "The concise says there is no effect if neither you nor your pet are below 75% Health; the page does not say whether the resurrection also needs that.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill (pet skill)"
+    },
+    "notes": {
+      "versions": [
+        "Heal as One (PvE): the Trivia says the skill has changed since its introduction and points to its PvE and PvP skill histories"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Healing",
     "causes": [

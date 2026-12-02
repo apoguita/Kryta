@@ -53,6 +53,152 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mantra of Celerity",
+          "with": "Mantra of Celerity"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Mantra of Celerity",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast a spell"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Mantra of Celerity",
+          "with": "Mantra of Celerity"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you cannot lose 3 Energy"
+          }
+        ],
+        "inside": "Mantra of Celerity",
+        "modifies": 2,
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast a spell"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "elite stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+50%"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute rank: Fast Casting",
+              "with": "Fast Casting"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...90 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when you cast a spell and cannot lose 3 Energy"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Mantra of Celerity",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The page says this skill was removed before the release of Guild Wars Prophecies in 2005."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Cast cost: lose 3 Energy or Mantra of Celerity ends.",
     "duration_sentence": "(30...90 seconds.) Your Fast Casting attribute increases by 50%.",

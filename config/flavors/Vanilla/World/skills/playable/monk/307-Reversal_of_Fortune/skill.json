@@ -51,6 +51,130 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Reversal of Fortune",
+          "with": "Reversal of Fortune"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "that amount"
+          },
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "15...80"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "damage and life steal"
+        },
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Reversal of Fortune",
+        "n": 2,
+        "note": "instead of the damage or life steal. The Notes say the healing occurs before the damage, and that it triggers after damage reduction such as Protective Spirit and Protective Bond.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "would_take_damage",
+          "says": "the next time target ally would take damage or life steal"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 (the next time)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Reversal of Fortune",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes reserve the use of this spell until an ally has fallen below 70% maximum health, at which point they will use it without regard to the size of incoming damage packets."
+      ],
+      "heroai_disagrees": [
+        "HeroAI uses it below LessLife=0.85; the page's Hero Usage says heroes wait until an ally has fallen below 70% maximum health."
+      ],
+      "page_disagrees": [
+        "The description says the ally gains that amount of Health instead of taking it; the Notes say the healing occurs before the damage and can result in a net loss of health, and that at rank 12 it negates up to 134 damage (67 reduced and 67 healed).",
+        "The description says 'gains ... Health'; the number table and concise description call it healing."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Damage Reduction",

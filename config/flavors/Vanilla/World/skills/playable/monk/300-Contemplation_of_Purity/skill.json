@@ -42,6 +42,128 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "the page says 'lose all enchantments'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantment lost",
+            "part": "per_each",
+            "value": "0...80"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "enchantment lost",
+            "part": "per_each",
+            "value": "1"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "hexes and conditions",
+            "part": "cap",
+            "value": "1...8"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 3,
+        "note": "the page says 'lose one hex'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives one maximum of 1...8 'hexes and conditions'; it does not say whether the cap counts hexes and conditions together or each separately. Written as one shared cap on clauses 3 and 4.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "enchantment lost",
+            "part": "per_each",
+            "value": "1"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "hexes and conditions",
+            "part": "cap",
+            "value": "1...8"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 4,
+        "note": "the page says 'lose one condition'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Same shared cap as clause 3.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "notes": {
+      "unusual": "The page states an anomaly: when this (or any skill that removes 'all enchantments') triggers the damage of Mirage Cloak or Aura of Holy Might, only a restricted list of Dervish enchantments trigger it, unlike skills that remove a set number of enchantments."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "You gain 0...80 Health and lose one hex and one condition for each enchantment on you (maximum 1...8 hexes and conditions).",
     "removes": [

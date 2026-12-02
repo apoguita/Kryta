@@ -32,6 +32,79 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Saint Viktor",
+          "with": "Shield of Saint Viktor"
+        },
+        "n": 1,
+        "note": "the Notes say it is activated by dropping the Urn of Saint Viktor or by using the skill Celestial Summoning",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within its radius except heroes, minions and spirits"
+        },
+        "uncertain": "the description says only 'you'; the receivers are taken from the Notes",
+        "when": {
+          "is": "bundle_dropped",
+          "says": "on use (dropping the Urn of Saint Viktor or using Celestial Summoning)"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (bundle skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "80...1280"
+              }
+            ],
+            "change": {
+              "is": "damage_absorption",
+              "says": "damage absorbed"
+            },
+            "note": "the total is divided equally among all allies within its radius except heroes, minions and spirits, each share rounded up (level 1: 40 each for two characters; 27 each for three)"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shield of Saint Viktor",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all allies within its radius except heroes, minions and spirits"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'You are protected ... 80...1280 damage is absorbed'; the Notes say that amount is divided equally among all allies within its radius."
+      ],
+      "unusual": "The absorption is one total split equally among all allies in range, each share rounded up."
+    },
+    "variant": {
+      "is": "Urn level 5",
+      "matched_by": "scale 1280 = the level 5 absorption in the Progression table"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

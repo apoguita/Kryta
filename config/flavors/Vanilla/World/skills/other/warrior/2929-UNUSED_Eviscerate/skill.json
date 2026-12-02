@@ -32,6 +32,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+1...25...31"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...17...20 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Deep Wound lowers the target's maximum Health by 20%",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "8 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "elite axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged."
+      ],
+      "versions": [
+        "The functionality of this skill has changed since its introduction (skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

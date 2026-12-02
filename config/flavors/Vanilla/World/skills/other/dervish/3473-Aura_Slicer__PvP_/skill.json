@@ -35,6 +35,80 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are enchanted"
+          }
+        ],
+        "n": 2,
+        "note": "Cracked Armor is applied after the attack's damage and covers Bleeding",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(5...15 seconds.)Inflicts Bleeding condition.",
     "causes": [

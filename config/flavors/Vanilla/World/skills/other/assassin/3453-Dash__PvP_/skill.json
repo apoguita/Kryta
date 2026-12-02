@@ -47,6 +47,129 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Dash",
+          "with": "Dash"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "50% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "fast enough to pass through and trigger a trap without being affected"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Dash",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "a PvE version of this skill exists (page field has-pve: y); the page does not describe it"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "2 points in Shadow Arts",
+            "part": "per_each",
+            "value": "1 second"
+          },
+          {
+            "from": "fixed",
+            "of": "seconds lowered",
+            "part": "maximum",
+            "value": "6 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "for each 2 points in Shadow Arts"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharge lowered"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Every 2 points in Shadow Arts lowers recharge by 1 second (max 6 seconds).",
     "causes": [

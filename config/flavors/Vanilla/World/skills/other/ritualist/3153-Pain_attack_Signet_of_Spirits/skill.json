@@ -33,6 +33,67 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the Notes say this is used by the three spirits summoned by Signet of Spirits",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "ignore_armor",
+          "says": "ignore armor"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "the Notes say the damage is armor-ignoring",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "ranged attack (spirit monster skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 1/8",
+        "duration 196608/196608 (code)"
+      ],
+      "versions": [
+        "Pain (attack) and Pain: the Notes say not to confuse this skill with them; siblings, not older versions"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Damage"
   },

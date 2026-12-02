@@ -34,6 +34,66 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "n": 1,
+        "note": "Notes: used by Koril the Malignant",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "equal to that ally's current Health"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "the description says healing; the concise says gains Health; heal was chosen from the description",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the caster is healed; the concise description says the caster gains Health."
+      ],
+      "unusual": "Kills an ally outright and gives the caster that ally's current Health."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 0.75,

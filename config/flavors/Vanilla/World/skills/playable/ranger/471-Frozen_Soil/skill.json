@@ -49,6 +49,108 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Frozen Soil",
+          "with": "Spirit of Frozen Soil"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "resurrection skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can activate resurrection skills"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes: it prevents using resurrection skills, not resurrection itself; a creature outside range can resurrect one inside; Unyielding Aura, Lively Was Naomei and Restoration still resurrect when removed, dropped or destroyed but cannot be cast in range; a Scroll of Resurrection still works; skills that resurrect pets are not affected"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...180 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Frozen Soil",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "large spirit"

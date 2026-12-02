@@ -31,6 +31,84 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...41...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5"
+          },
+          {
+            "from": "fixed",
+            "of": "2 ranks of Energy Storage",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is on fire"
+          }
+        ],
+        "n": 2,
+        "note": "the Notes say the energy is granted if the caster is under Double Dragon or Glyph of Immolation, or the target is under Mark of Rodgort, since those apply Burning before Glowing Gaze takes effect",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 1/9"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

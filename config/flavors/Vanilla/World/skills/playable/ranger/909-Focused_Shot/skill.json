@@ -49,6 +49,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "three times faster"
+          }
+        ],
+        "do": {
+          "is": "change_projectile_speed",
+          "says": "change projectile speed"
+        },
+        "n": 1,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make attack unblockable"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description says 'strikes for'; read as on hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: your other attack skills",
+          "with": "your other attack skills"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "8...4 seconds"
+          }
+        ],
+        "n": 4,
+        "note": "Note: the disable effect takes effect on hit.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "unusual": "The disable duration falls with rank (8 seconds at rank 0, 4 at rank 15)."
+    }
+  },
   "effect": {
     "bonus_scale_means": "Disabled Duration",
     "causes": [

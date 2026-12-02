@@ -34,6 +34,85 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "foes"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 1,
+        "note": "Notes: this skill deals earth damage.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes in the blast area"
+        },
+        "uncertain": "Both scale and duration hold 80/80; scale chosen because the page states this damage first and scale is the first client amount.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "250"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Siege Turtles in Gyala Hatchery use this skill."
+      ],
+      "unused_client_amounts": [
+        "duration 80/80"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "can be activated from approximately spirit range"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

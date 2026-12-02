@@ -45,6 +45,115 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "your current location"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ebon Battle Standard of Power",
+          "with": "Ebon Battle Standard of Power"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "you plant it at your current location; the Notes say it is used by Lawrence Crafton",
+        "to": {
+          "is": "location",
+          "says": "your current location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+15"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+24"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Ebon Battle Standard of Power",
+        "on": [
+          {
+            "is": "location",
+            "says": "your current location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

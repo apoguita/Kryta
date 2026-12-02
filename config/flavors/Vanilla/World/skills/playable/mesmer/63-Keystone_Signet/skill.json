@@ -55,6 +55,148 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: your signets except Keystone Signet",
+          "with": "your signets except Keystone Signet"
+        },
+        "n": 1,
+        "note": "The Notes say it only recharges Resurrection Signet or Sunspear Rebirth Signet if another skill disabled them, not if they were used to resurrect; and it recharges all signets, including those without investment in their attribute.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Keystone Signet",
+          "with": "Keystone Signet"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Keystone Signet",
+        "n": 3,
+        "note": "The page lists the skill under armor-ignoring damage.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "all other foes adjacent to your target"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next 0...6 times you use a signet that targets a foe"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Keystone Signet",
+        "n": 4,
+        "note": "The Notes say other signets' bonus effects apply before the interrupt caused by Keystone.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "all other foes adjacent to your target"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next 0...6 times you use a signet that targets a foe"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite signet"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "0...6 signets"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 0...6 signets that target a foe"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Keystone Signet",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -60,6 +60,119 @@
       "obtaining"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: a random Weapon Spell",
+          "with": "a random Weapon Spell"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "chance",
+            "says": "the Weapon Spell is chosen randomly for each ally"
+          },
+          {
+            "is": "skill_or_effect_property",
+            "says": "it cannot be a PvE-only Weapon Spell"
+          }
+        ],
+        "n": 1,
+        "note": "the created Weapon Spells have the same duration as Weapons of Three Forges and their attributes match the caster's Spawning Power rank; since it does not target an ally, it does not remove conditions with Wielder's Remedy",
+        "to": {
+          "is": "allies_around_you",
+          "says": "each non-spirit ally in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "at the caster's Spawning Power rank"
+              }
+            ],
+            "change": {
+              "is": "effect_own_behaviour",
+              "says": "the effect of the chosen Weapon Spell"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "a random Weapon Spell",
+        "note": "the effect window does not list the correct duration",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each non-spirit ally in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Grants each ally a randomly chosen other Weapon Spell; the Notes say the effect window then shows the wrong duration."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE skill: usable only in PvE",
+          "with": "usable only in PvE"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

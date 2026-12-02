@@ -47,6 +47,122 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Searing Heat",
+          "with": "Searing Heat"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "inside": "Searing Heat",
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes near this location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "inside": "Searing Heat",
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes in the area of effect"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Searing Heat ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Searing Heat",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

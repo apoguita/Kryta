@@ -39,6 +39,102 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Empathy Koro",
+          "with": "Empathy Koro"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "8...18 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The client duration is 8 at rank 0 and 20 at rank 15; the page's 8...18 matches it at rank 0 only.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10...26"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Empathy Koro",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The client scale is 10 at rank 0 and 30 at rank 15; the page's 10...26 matches it at rank 0 only.",
+        "when": {
+          "is": "attacks",
+          "says": "whenever target foe attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8...18 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "8...18 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Empathy Koro",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The page's upper values (18 seconds, 26 damage) differ from the client's rank 15 amounts (20 and 30)."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 2,

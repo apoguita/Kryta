@@ -45,6 +45,117 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Signet of Creation",
+          "with": "Signet of Creation"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "all spirits and animated creatures in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: those spirits and creatures",
+          "with": "those spirits and creatures"
+        },
+        "inside": "Signet of Creation",
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "the affected spirits and animated creatures"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "after 30 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+1...6"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            },
+            "note": "the number table and the client say 1...7"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "after 30 seconds, when the creatures are destroyed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Signet of Creation",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "spirits and animated creatures in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 1...6 Health regeneration; the number table says 1 at rank 0 and 7 at rank 15.",
+        "The description says 'spirits and animated creatures'; the concise description says 'spirits and undead servants'."
+      ],
+      "unusual": "The page marks this skill 'Removed'."
+    }
+  },
   "effect": {
     "area": [
       "in the area"

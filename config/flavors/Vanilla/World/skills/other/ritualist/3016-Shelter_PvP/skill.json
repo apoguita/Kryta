@@ -55,6 +55,161 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: previous allied Spirit of Shelter",
+          "with": "previous allied Spirit of Shelter"
+        },
+        "n": 1,
+        "note": "from the Notes",
+        "to": {
+          "is": "spirits",
+          "says": "any previous allied Spirit of Shelter"
+        },
+        "uncertain": "The Notes do not say whether the old spirit is removed before or after the new one is created; it is written first.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...8"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Shelter",
+          "with": "Spirit of Shelter"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the location is from the Notes",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "75...45"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Shelter",
+        "n": 3,
+        "note": "the Notes say it does not lose health when Protective Spirit was applied on the target before Shelter was cast",
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "damage_prevented",
+          "says": "when this spirit prevents damage"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "cap",
+                "value": "10% of maximum Health"
+              }
+            ],
+            "change": {
+              "is": "damage_taken_cap",
+              "says": "maximum health lost from a single attack"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies within its range"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...60 seconds"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when a new allied Spirit of Shelter is created"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Shelter",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "only one allied Spirit of Shelter at a time"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "PvE version: the Trivia says the PvE and PvP versions have different French names"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "spirit"

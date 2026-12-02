@@ -60,6 +60,179 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Deadly Riposte",
+          "with": "Deadly Riposte"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attacks",
+          "says": "melee attacks"
+        },
+        "do": {
+          "is": "block_attack",
+          "says": "block: this attack",
+          "with": "this attack"
+        },
+        "if": [
+          {
+            "is": "wielding_weapon",
+            "says": "you have a sword equipped"
+          }
+        ],
+        "inside": "Deadly Riposte",
+        "n": 2,
+        "to": {
+          "is": "another_action",
+          "says": "the attacker's melee attack"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next melee attack against you"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "wielding_weapon",
+            "says": "you have a sword equipped"
+          }
+        ],
+        "inside": "Deadly Riposte",
+        "n": 3,
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next melee attack against you"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...25 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "wielding_weapon",
+            "says": "you have a sword equipped"
+          }
+        ],
+        "inside": "Deadly Riposte",
+        "n": 4,
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next melee attack against you"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 melee attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after the next melee attack against you"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Deadly Riposte",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "no effect unless you have a sword equipped"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Bleeding",
     "causes": [

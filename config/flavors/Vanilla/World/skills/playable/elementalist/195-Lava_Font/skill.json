@@ -55,6 +55,128 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lava Font",
+          "with": "Lava Font"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "the location where this spell was cast"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "inside": "Lava Font",
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to that location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "change_range",
+          "says": "change area: nearby instead of adjacent",
+          "with": "nearby instead of adjacent"
+        },
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: the area is determined when the spell is cast; becoming Overcast or losing Overcast while it is in effect does not change it.",
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Lava Font",
+        "on": [
+          {
+            "is": "location",
+            "says": "the location where this spell was cast"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "AI using Lava Font out of range",
+        "February 05, 2019 update; please verify changes to AI behavior."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby",

@@ -38,6 +38,101 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on hit because it is an attack.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "end_stance",
+          "says": "end stance: all",
+          "with": "all"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "As clause 1.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: each ended stance",
+          "with": "each ended stance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "As clause 1.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Notes: 'This is used by Mallyx the Unyielding.'"
+      ],
+      "page_disagrees": [
+        "The description says 'Any stances' end; the concise description says 'Ends a stance'."
+      ],
+      "unused_client_amounts": [
+        "scale 10/10"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Ends a stance and disables it (5 seconds)."
   },

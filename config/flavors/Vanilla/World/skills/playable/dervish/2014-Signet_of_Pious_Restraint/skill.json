@@ -44,6 +44,122 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "enchantments",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish",
+          "with": "one Dervish"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description does not say whose enchantment; the concise description says 'your Dervish enchantments', so the reading is you.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment was removed"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes in the area of your target"
+        },
+        "uncertain": "The page says these foes are 'also Crippled' without restating a duration; the reading is the same 5...15 seconds as clause 2.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "versions": [
+        "the page marks a PvP version (field has-pvp: y); it does not describe it"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment was removed"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges 75% faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

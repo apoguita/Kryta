@@ -52,6 +52,114 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Intimidating Aura",
+          "with": "Intimidating Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "Enchantment Spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+40...100"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-1...10"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "if": [
+              {
+                "is": "health_comparison",
+                "says": "the damage is from a foe with less Health than you"
+              }
+            ],
+            "note": "The concise description omits 'less'."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Intimidating Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says you 'take 1...10 less damage'; the concise description says you 'take 1...10 damage' from foes with less Health than you."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Damage reduction",
     "causes": [

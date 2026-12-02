@@ -42,6 +42,101 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during Scarred Psyche"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile"
+        },
+        "n": 1,
+        "note": "concise: fast projectile",
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes near target foe's location"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as the projectile's arrival.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes near target foe's location"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "ignore_armor",
+          "says": "ignore armor"
+        },
+        "modifies": 2,
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this skill's damage"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "The Notes say it is one of the few spells in the game that requires adrenaline."
+    }
+  },
   "effect": {
     "area": [
       "nearby"

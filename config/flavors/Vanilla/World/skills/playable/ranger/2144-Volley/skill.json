@@ -45,6 +45,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove preparation: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foes",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike additional targets"
+        },
+        "n": 2,
+        "note": "Notes: each arrow counts as a separate attack; on-attack and on-hit effects usually trigger multiple times, some only once or not at all.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+1...10"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and up to 3 adjacent foes"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each arrow hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

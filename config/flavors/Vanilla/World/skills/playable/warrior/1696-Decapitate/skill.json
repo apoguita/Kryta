@@ -53,6 +53,168 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "lose_adrenaline",
+          "says": "lose adrenaline: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy: all",
+          "with": "all"
+        },
+        "n": 2,
+        "note": "Notes: the amount of energy loss can be lowered by energy hiding; the energy gain of Zealous Anthem, Weapon of Renewal and Critical Eye occurs before the energy loss.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description does not say 'if it hits'; read as when the attack hits.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 5,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description does not say 'if it hits'; read as when the attack hits.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "critical_hit",
+          "says": "make always critical"
+        },
+        "n": 6,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 7,
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near target foe"
+        },
+        "uncertain": "The page says 'if foe is killed'; read as killed by this attack.",
+        "when": {
+          "is": "self_kills",
+          "says": "target foe is killed by this attack"
+        }
+      }
+    ],
+    "costs": [
+      "7 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "elite axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, severely impacting the rest of their skill bar."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Deep Wound duration",
     "causes": [

@@ -49,6 +49,110 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the number table calls it + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "change_duration",
+          "says": "lengthen knockdown"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "you have 8 Strength or higher"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "'this knockdown lasts 4 seconds'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The client duration is 2/4; the page's 4 seconds equals its rank-15 value, but the page ties it to Strength 8, not to rank, and does not state the 2.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "9 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged."
+      ],
+      "unusual": "Its knockdown length depends on a second attribute (Strength 8 or higher) rather than its own attribute."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "fully charged at exactly 220 units of adrenaline (8 strikes and 20 units)"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Knockdown"

@@ -47,6 +47,115 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Glyph of Immolation",
+          "with": "Glyph of Immolation"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...4 seconds"
+          }
+        ],
+        "inside": "Glyph of Immolation",
+        "n": 2,
+        "note": "Notes: Burning is applied before the effect of the spell; only the targeted foe burns even if the spell has an area of effect; no effect on point blank area-of-effect spells; with projectile spells the burning takes effect after activation, before the projectile moves, so the target burns even if the projectile misses.",
+        "to": {
+          "is": "target_foe",
+          "says": "the targeted foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 1...4; by the order the page states them, the spell count is matched to scale and the Burning duration to bonus.",
+        "when": {
+          "is": "casts_spell",
+          "says": "you use a spell that targets a foe"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "glyph",
+      "says": "glyph"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...4 spells"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 1...4 spells that target a foe"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "glyph",
+          "says": "glyph"
+        },
+        "name": "Glyph of Immolation",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Burning duration",
     "causes": [

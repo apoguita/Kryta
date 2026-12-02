@@ -43,6 +43,114 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The number table names it Armor-ignoring damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and bonus both hold 20/40; scale is chosen because this damage is stated first.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe has a Water Magic hex"
+          }
+        ],
+        "n": 2,
+        "note": "Additional damage.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and nearby foes"
+        },
+        "uncertain": "Scale and bonus both hold 20/40; bonus is chosen because this damage is stated second.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe has a Water Magic hex"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this spell on any target, but with a preference for those suffering from a water magic hex."
+      ],
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

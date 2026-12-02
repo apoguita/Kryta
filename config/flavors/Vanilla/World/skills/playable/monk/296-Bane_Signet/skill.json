@@ -42,6 +42,70 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe was attacking"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this signet as a basic damage skill, ignoring its conditional bonus."
+      ],
+      "heroai_disagrees": [
+        "HeroAI targets attacking enemies only (EnemyAttacking, IsAttacking=true); the page's Hero Usage says heroes use it as a basic damage skill, ignoring its conditional bonus."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Holy Damage",

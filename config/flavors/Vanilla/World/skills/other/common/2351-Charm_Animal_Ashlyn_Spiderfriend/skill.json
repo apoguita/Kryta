@@ -31,6 +31,61 @@
       "world_or_player_event"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_animal",
+      "says": "target animal"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "charm_animal",
+          "says": "charm animal"
+        },
+        "n": 1,
+        "to": {
+          "is": "animal_companion",
+          "says": "target animal"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "bring_companion",
+          "says": "bring companion: your animal companion",
+          "with": "your animal companion"
+        },
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "you have Charm Animal equipped"
+          }
+        ],
+        "n": 2,
+        "note": "your animal companion will travel with you whenever you have Charm Animal equipped",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "charm",
+          "says": "once charmed"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Ashlyn Spiderfriend."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

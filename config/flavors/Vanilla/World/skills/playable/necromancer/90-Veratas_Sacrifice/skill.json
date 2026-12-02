@@ -55,6 +55,139 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Verata's Sacrifice",
+          "with": "Verata's Sacrifice"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "your undead allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: all",
+          "with": "all"
+        },
+        "n": 2,
+        "note": "from your undead allies",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "15% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "passive_effect",
+          "says": "buff"
+        },
+        "name": "Verata's Sacrifice",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "your undead allies"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill when at least two allied minions are below 50% health."
+      ],
+      "page_disagrees": [
+        "The description says 'your undead allies' gain the regeneration; the concise description says '10 undead allied servants'."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "chance",
+            "says": "this spell is successful"
+          },
+          {
+            "is": "has_master",
+            "says": "you have control of 3 or fewer minions"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instantly"
+        }
+      },
+      {
+        "rule": {
+          "is": "usable_despite",
+          "says": "can be used without any minions"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Health Regeneration",

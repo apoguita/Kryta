@@ -37,6 +37,93 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "number table: armor-ignoring damage",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes adjacent to you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: all",
+          "with": "all"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes adjacent to you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "condition removed",
+            "part": "per_each",
+            "value": "5...15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "modifies": 1,
+        "n": 3,
+        "note": "Notes: the damage from removing conditions is not a separate packet of damage.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes adjacent to you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 0/0"
+      ],
+      "versions": [
+        "an older version: Trivia says the functionality has changed since its introduction (see its skill history)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

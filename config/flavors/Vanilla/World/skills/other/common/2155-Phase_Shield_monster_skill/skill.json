@@ -32,6 +32,85 @@
       "on_use"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Phase Shield",
+          "with": "Phase Shield"
+        },
+        "n": 1,
+        "note": "A shield surrounds the golem; the skill causes the Phase Shield effect on all allies within range.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within range"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "of": "damage prevented",
+                "part": "cap",
+                "value": "750"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "prevents up to 750 damage to nearby allies"
+          }
+        ],
+        "counts": [
+          "damage prevented"
+        ],
+        "kind": {
+          "is": "shield",
+          "says": "shield"
+        },
+        "name": "Phase Shield",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "the golem"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "nearby allies"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by G.O.L.E.M. 2.0 when in defense mode.",
+        "They never seem to use this skill unless they take significant damage."
+      ],
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

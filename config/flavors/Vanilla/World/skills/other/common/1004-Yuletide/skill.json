@@ -4,6 +4,9 @@
   "text": {},
   "usage": null,
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "nothing"
     ],
@@ -36,6 +39,274 @@
     "origin": [
       "map_environment"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during Dwayna Vs Grenth matches and repeatable Wintersday quests (excluding Fighting in a Winter Wonderland)"
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "500"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "becomes 500",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "40"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            },
+            "note": "becomes 40",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+4"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            },
+            "note": "4 equals the record's area radius, which is not an amount"
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "your primary attribute"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "set to 0",
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_attack",
+              "says": "can attack without attack skills"
+            },
+            "note": "you may only attack with attack skills"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "none"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "effect of armor rating"
+            },
+            "note": "snowball skills inflict armor-ignoring damage"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "maximum health and energy modified by equipment, consumables or Morale Boosts"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "680"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "if": [
+              {
+                "is": "during_event",
+                "says": "during Snowball Dominance"
+              },
+              {
+                "is": "under_other_effect",
+                "says": "with Journey to the North"
+              }
+            ],
+            "note": "Heart of the Norn has no effect",
+            "replaces": true
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "your primary attribute"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "9"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "if": [
+              {
+                "is": "during_event",
+                "says": "during Snowball Dominance"
+              },
+              {
+                "is": "under_other_effect",
+                "says": "with Journey to the North"
+              }
+            ],
+            "replaces": true
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "only Lieutenant's and Stonefist insignias; runes of Clarity, Purity, Recovery and Restoration"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "armor modifications that have effect"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "only universal HCT and/or HSR mods (affect Yuletide spells); of Enchanting (lengthens Ice Breaker and Ice Fort); Vampiric (-1 health regeneration, no health stolen since you cannot attack); Silencing (longer Dazed); Crippling (longer Crippled); off-hand inscriptions (shorter Blind, Crippled, Dazed or Disease); Furious (more adrenaline gain)"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "weapon modifications that have effect"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "consumables provide speed boosts and health regeneration"
+            },
+            "if": [
+              {
+                "is": "game_mode",
+                "says": "in PvE"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "companion",
+              "says": "pet accompanies you"
+            },
+            "if": [
+              {
+                "is": "during_event",
+                "says": "during Snowball Dominance"
+              },
+              {
+                "is": "skill_bar",
+                "says": "you begin with Heal as One, Charm or Comfort Animal equipped"
+              }
+            ],
+            "note": "It will not deal damage, but can be targeted by foes. If it dies, your skills will still be disabled."
+          }
+        ],
+        "granted_by": "applied to all players during Dwayna Vs Grenth matches and all repeatable Wintersday quests (excluding Fighting in a Winter Wonderland)",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Yuletide",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "all players"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ],
+      "unusual": "Replaces maximum Health and Energy with fixed values and sets the primary attribute to 0. The page also lists the snow fighting skills (Snowball, Mega Snowball, Ice Fort and others) without saying that this effect grants them; the Ice Fort animation always ends after 10 seconds while the effect lasts its full duration."
+    }
   },
   "effect": {},
   "wiki": {

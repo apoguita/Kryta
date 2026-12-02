@@ -43,6 +43,120 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lightning Storm",
+          "with": "Lightning Storm"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Lightning Storm",
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "one foe in that area"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "14...73"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Lightning Storm",
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "one foe in that area"
+        },
+        "uncertain": "The description's 14 matches scale rank 0 but its 73 does not match scale rank 15 (88); the number table gives 88. Recorded as written, from scale.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Lightning Storm",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description and concise description say 14...73 lightning damage; the number table says 14 at rank 0, 88 at rank 15."
+      ]
+    }
+  },
   "effect": {
     "scale_means": "Lightning damage"
   },

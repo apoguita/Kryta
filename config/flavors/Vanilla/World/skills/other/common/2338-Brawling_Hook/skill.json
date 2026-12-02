@@ -37,6 +37,59 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says only 'Target foe takes 30 damage' and does not say 'if it hits'; read as on hit because it is a melee attack.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "Brass Knuckles or Thunderfist's Brass Knuckles"
+          }
+        ],
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires a weapon"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Deals 30 damage."
   },

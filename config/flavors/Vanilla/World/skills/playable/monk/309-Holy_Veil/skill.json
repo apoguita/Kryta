@@ -54,6 +54,119 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Holy Veil",
+          "with": "Holy Veil"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain this enchantment"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "inside": "Holy Veil",
+        "n": 2,
+        "note": "The Notes say recasting this spell on a target on which it is still active will not remove a hex.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Holy Veil ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "1 Energy upkeep (upkeep -1)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "hexes",
+              "says": "hexes"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "twice as long"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "activation time of hexes cast on target ally"
+            },
+            "note": "scale 200/200 read as 200%"
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain this enchantment"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Holy Veil",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use Holy Veil effectively to remove hexes as they immediately stop maintaining this enchantment.",
+        "The foe AI (e.g. Juniper Barks) will continue to maintain Holy Veil when they are hexed and will not stop maintaining it to remove a hex."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Increased Activation Time"

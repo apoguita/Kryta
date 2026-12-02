@@ -51,6 +51,108 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target non-spirit ally"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Bladeturn Refrain",
+          "with": "Bladeturn Refrain"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target non-spirit ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "echo",
+      "says": "echo"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "slashing damage"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+10...40"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "echo",
+          "says": "echo"
+        },
+        "name": "Bladeturn Refrain",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target non-spirit ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "renews": "every time a chant or shout ends on that ally",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot target spirits"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Increased Armor Rating",

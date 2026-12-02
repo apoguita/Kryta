@@ -61,6 +61,167 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "4...14"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Vampirism",
+          "with": "Spirit of Vampirism"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "75...150 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the spirit uses the Vampirism attack skill",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit is created; read as at your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "maximum",
+            "value": "10...20"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Spirit of Vampirism",
+        "n": 2,
+        "note": "Notes: these attacks steal life, so the spirit gets no bonus damage from Signet of Ghostly Might",
+        "to": {
+          "is": "target_of_another",
+          "says": "the foe the spirit attacks"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...20"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Spirit of Vampirism",
+        "n": 3,
+        "note": "Notes: always the same amount, whatever health is left on the target; extra life stealing from Spiritleech Aura gives no extra healing to you",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "4...14"
+              }
+            ],
+            "change": {
+              "is": "level",
+              "says": "level"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 75...150 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "75...150 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Vampirism",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an earlier version: the Trivia say its functionality has changed since its introduction"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Sunspear rank",
+          "with": "Sunspear rank"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

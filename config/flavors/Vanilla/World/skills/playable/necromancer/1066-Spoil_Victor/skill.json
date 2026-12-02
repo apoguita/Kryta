@@ -50,6 +50,122 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spoil Victor",
+          "with": "Spoil Victor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "25...100"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "that creature has less Health than target foe"
+          }
+        ],
+        "inside": "Spoil Victor",
+        "n": 2,
+        "note": "The Notes say it triggers when a healer casts a healing spell on an ally with less health, that self-targeting a healing spell does not cause health loss, and that resurrecting an ally with a spell also triggers it.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "target foe attacks or casts a spell on a creature"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Spoil Victor",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0"
+      ],
+      "versions": [
+        "The page marks that a PvP version exists (field has-pvp: y).",
+        "An older version: the Trivia says the skill has changed since its introduction (PvE and PvP skill histories)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Health Loss"

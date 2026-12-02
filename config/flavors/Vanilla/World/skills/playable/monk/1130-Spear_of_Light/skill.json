@@ -39,6 +39,85 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "26...56"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "note": "Spear of Light flies toward target foe (projectile).",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "number table: '+ Holy damage'; concise: 'more damage'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description says 'deals 15...60 damage if it hits an attacking foe' without 'more'; written as an addition after the concise description and number table.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this spell as a basic damage skill, ignoring its conditional bonus."
+      ],
+      "page_disagrees": [
+        "The description says it 'deals 15...60 damage if it hits an attacking foe'; the concise description says '15...60 more damage' and the number table says '+ Holy damage'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "+ Holy damage",
     "causes": [

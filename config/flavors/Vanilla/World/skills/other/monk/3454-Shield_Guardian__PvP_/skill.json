@@ -56,6 +56,145 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield Guardian",
+          "with": "Shield Guardian"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...4 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...35"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Shield Guardian",
+        "n": 2,
+        "note": "can trigger for each affected party member that blocks an attack",
+        "to": {
+          "is": "allies_around_ally",
+          "says": "all allies in earshot of the party member that blocked"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "when an attack is blocked"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Shield Guardian",
+          "with": "Shield Guardian"
+        },
+        "inside": "Shield Guardian",
+        "n": 3,
+        "note": "ends only on that party member",
+        "to": {
+          "is": "referenced_set",
+          "says": "the party member that blocked"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "when an attack is blocked"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "75%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...4 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "on a party member, when that party member blocks an attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...4 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Shield Guardian",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all party members in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

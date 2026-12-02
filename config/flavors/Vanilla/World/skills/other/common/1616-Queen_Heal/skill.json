@@ -33,6 +33,69 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "adjacent corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "note": "concise: must exploit an adjacent fresh corpse",
+        "to": {
+          "is": "corpse",
+          "says": "one adjacent corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: Queen Heal with Choking Breath, Blinding Breath, or Burning Breath",
+          "with": "Queen Heal with Choking Breath, Blinding Breath, or Burning Breath"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "Skill (monster)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says Queen Heal is replaced; the concise description says Junundu Feast is replaced."
+      ],
+      "unused_client_amounts": [
+        "scale 200/200"
+      ],
+      "unusual": "Using it replaces the skill itself with one of three other skills for 30 seconds."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

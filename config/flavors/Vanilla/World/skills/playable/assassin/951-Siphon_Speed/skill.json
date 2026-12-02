@@ -53,6 +53,133 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Siphon Speed",
+          "with": "Siphon Speed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "Hex Spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "on target foe"
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "your movement speed"
+            },
+            "note": "on you, the caster"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...15 seconds"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies (Notes)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Siphon Speed",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "cast on a moving foe"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Recharges 50% faster if cast on a moving foe.",
     "causes": [

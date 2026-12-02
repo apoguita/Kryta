@@ -37,6 +37,79 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are enchanted"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: Cracked Armor covers Bleeding; Cracked Armor is applied after the attack's damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "versions": [
+        "the page marks a PvP version (field has-pvp: y); it does not describe it"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(5...15 seconds.)Inflicts Bleeding condition.",
     "causes": [

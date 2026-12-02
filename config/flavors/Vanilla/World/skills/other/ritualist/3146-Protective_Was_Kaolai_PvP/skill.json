@@ -45,6 +45,136 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Kaolai's ashes",
+          "with": "Kaolai's ashes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "up to 15...51...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "health",
+            "part": "base",
+            "value": "10...70...85"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Kaolai's ashes",
+        "n": 2,
+        "note": "the Notes say once the item spell has been cast, the party heal cannot be stopped (care is needed with Soul Bind or Scourge Healing)",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members"
+        },
+        "uncertain": "the page does not say whether the ashes are dropped when the duration runs out; I read the Note that the heal cannot be stopped once cast as the heal always happening",
+        "when": {
+          "is": "bundle_dropped",
+          "says": "when you drop his ashes"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "item_spell",
+      "says": "item spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "bundle_dropped",
+            "says": "when you drop his ashes"
+          },
+          {
+            "is": "duration_elapses",
+            "says": "after up to 15...51...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "up to 15...51...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "item_spell",
+          "says": "item spell (held item)"
+        },
+        "name": "Kaolai's ashes",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "renews": "the Notes say it can be maintained indefinitely by re-casting the spell while still holding the ashes",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will maintain this spell both in and out of combat. They will drop the ashes once three or more party members need healing."
+      ],
+      "unused_client_amounts": [
+        "scale 20/20",
+        "bonus 20/95"
+      ],
+      "versions": [
+        "an earlier version: the Trivia says the functionality of this skill has changed since its introduction (skill revision history)"
+      ]
+    },
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "duration 15/60 = 15...51...60 seconds, but scale 20/20 and bonus 20/95 do not match the page's +10 armor and 10...70...85 healing; the page does not describe a PvP version"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

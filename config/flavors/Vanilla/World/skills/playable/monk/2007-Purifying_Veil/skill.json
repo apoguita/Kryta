@@ -54,6 +54,116 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Purifying Veil",
+          "with": "Purifying Veil"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "note": "The client duration is 131072, a code.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "inside": "Purifying Veil",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "upkeep: -1 Energy regeneration"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "conditions",
+              "says": "conditions"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "5...50 faster"
+              }
+            ],
+            "change": {
+              "is": "duration_of_effects_on_bearer",
+              "says": "condition duration"
+            },
+            "note": "The description says '5...50 faster'; the number table says 'Faster condition expiration %'."
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Purifying Veil",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it has a Smiting Prayers animation and sound while in Protection Prayers, because it was originally in the Smiting Prayers line."
+    }
+  },
   "effect": {
     "removes": [
       "Condition"

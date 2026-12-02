@@ -38,6 +38,80 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+19...31"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target was above 90% Health"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "additional damage",
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "90%"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "lead_attack",
+      "says": "lead attack"
+    }
+  },
   "effect": {
     "bonus_scale_means": "+ Damage >90% health",
     "scale_means": "+ Damage"

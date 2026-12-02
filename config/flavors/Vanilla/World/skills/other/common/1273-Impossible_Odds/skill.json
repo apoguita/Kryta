@@ -46,6 +46,157 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "named_creature",
+          "says": "Shiro"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Impossible Odds",
+          "with": "Impossible Odds"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the client's duration is 15",
+        "to": {
+          "is": "named_creature",
+          "says": "Shiro"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: all",
+          "with": "all"
+        },
+        "inside": "Impossible Odds",
+        "n": 3,
+        "note": "from Shiro",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "Shiro hits a foe"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "double_strike",
+              "says": "attacks are double strikes"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "attack_area",
+              "says": "attacks also hit nearby foes"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Impossible Odds",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "Shiro"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This is a monster skill used by Shiro Tagachi when he is at approximately 40% health or below."
+      ],
+      "unused_client_amounts": [
+        "duration 15/15"
+      ],
+      "unusual": "The page gives 10 seconds where the client's duration is 15."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "can be interrupted"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_be_disabled",
+          "says": "cannot be disabled"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

@@ -57,6 +57,161 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Energy Boon",
+          "with": "Energy Boon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "36...60 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the effects are not doubled when you target yourself.",
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target ally"
+        },
+        "when": {
+          "is": "effect_applied",
+          "says": "when this enchantment is first applied"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "2 points you have in Energy Storage",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_applied",
+          "says": "when this enchantment is first applied"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "of": "point of the bearer's maximum Energy",
+                "part": "per_each",
+                "value": "+1...3"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "Notes: it can increase a minion's health; the concise description is more ambiguous than the full description about this."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 36...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "36...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Energy Boon",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will attempt to maintain this on themselves and as many spellcaster party members as possible, in and out of combat."
+      ],
+      "page_disagrees": [
+        "The wiki target field says 'allies or foes'; the descriptions say 'target ally'."
+      ],
+      "versions": [
+        "Trivia: the functionality has changed since its introduction (skill history); the block does not describe the older version."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

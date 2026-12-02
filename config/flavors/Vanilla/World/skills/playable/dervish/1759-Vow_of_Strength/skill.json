@@ -54,6 +54,118 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vow of Strength",
+          "with": "Vow of Strength"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal slashing damage",
+          "with": "slashing"
+        },
+        "if": [
+          {
+            "is": "wielding_weapon",
+            "says": "wielding a scythe"
+          }
+        ],
+        "inside": "Vow of Strength",
+        "n": 2,
+        "note": "Notes: triggers on attack, a hit is not needed; triggers for each adjacent foe hit by Eremite's Attack or Whirlwind Attack; this damage is dealt before the scythe's damage; foes that moved away by the time the attack connects avoid it.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes adjacent to you"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "whenever you attack a foe with your scythe"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Vow of Strength",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality changed since its introduction (an older version)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

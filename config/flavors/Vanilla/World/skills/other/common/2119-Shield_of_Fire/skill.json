@@ -40,6 +40,109 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Fire",
+          "with": "Shield of Fire"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "this creature"
+        },
+        "uncertain": "The page's 20 seconds equals both the client's scale 20 and duration 20; read as duration.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "all damage dealt to this creature"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Shield of Fire",
+        "n": 2,
+        "note": "Notes: health degeneration and life stealing avoid its effects",
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever damage is dealt to this creature"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shield of Fire",
+        "on": [
+          {
+            "is": "you",
+            "says": "this creature"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 20/20"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "cannot recharge slower than normal"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(20 seconds.) Damage dealt to this creature is also inflicted upon the attacker.",
     "scale_sentence": "(20 seconds.) Damage dealt to this creature is also inflicted upon the attacker."

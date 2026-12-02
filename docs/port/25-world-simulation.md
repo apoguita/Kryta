@@ -47,7 +47,7 @@ The world simulation is six parts. Each has its page; this table is where they m
 | scheduling | many copies stepped by a pool, each when it is due; enemies ticked around players | recommended; issues 47, 48, 51 open | this page, "The design (recommended)" |
 | map content | where agents stand, what they do, where they walk: configuration of the map | the piping that holds and walks a body no player owns is built; the map file is not designed; telling a client needs a source (issue 58) | `docs/port/26-simulation-contract.md`, "Where a map's content plugs in" |
 | the enemy AI | HeroAI, ported as the decider | read and planned; issues 52 to 55 open; nothing built | this page, "The enemy AI: HeroAI" |
-| **the mechanics model** | what a body holds - Health, Energy, attributes, effects - and how the mechanics change it and each other | **not designed** (issue 64). Its inputs are gathered; below | `docs/port/20-open-issues.md`, issue 64 |
+| **the mechanics model** | what a body holds - Health, Energy, attributes, effects - and how the mechanics change it and each other | **designed, not built**: `docs/port/31-mechanics-model.md` (issue 64). Its inputs are gathered; below | `docs/port/20-open-issues.md`, issue 64 |
 
 **What the mechanics model is to be designed against.** The design is right when every entry of
 these can be said in it:
@@ -67,7 +67,9 @@ enemies do not exist (issue 62; `docs/port/28-skill-system.md`, "Recordings this
 449 rows of the client's skill table are not in the census, because this tree has not matched their
 pages. The census is each reader's reading, not checked by a second.
 
-**The next step** is the design of the mechanics model, with the owner (issue 64). Nothing in the
+**The next step** is building the mechanics model, whose structure and decisions are taken, and in
+whose terms every skill the census read now states what it does (`docs/port/31-mechanics-model.md`,
+issue 64). Nothing in the
 other parts waits on it except what a body holds; the enemy AI decides with skills, so it needs the
 model before it can act.
 

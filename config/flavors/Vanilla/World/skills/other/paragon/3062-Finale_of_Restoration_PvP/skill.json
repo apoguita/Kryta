@@ -47,6 +47,127 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target non-spirit ally"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Finale of Restoration",
+          "with": "Finale of Restoration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Finale of Restoration",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "other_effect_ends",
+          "says": "a chant or shout ends on that ally"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "echo",
+      "says": "echo"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 times"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...35 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers 5 times"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "echo",
+          "says": "echo"
+        },
+        "name": "Finale of Restoration",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the ally is healed; the concise description says the ally gains 15...75 Health."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot target spirits"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(10...35 seconds.) Target ally gains 15...75 Health the next 5 times a shout or chant ends on that ally.",
     "causes": [

@@ -40,6 +40,92 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "twice as much"
+          }
+        ],
+        "do": {
+          "is": "multiply_effect_amount",
+          "says": "multiply amount"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "it strikes Sarah"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "clause_reference",
+          "says": "clause 1"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (G.O.L.E.M. skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires a weapon (any weapon)"
+        }
+      },
+      {
+        "rule": {
+          "is": "range",
+          "says": "hits in melee range even with ranged weapons"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Steal 75 Health."
   },

@@ -44,6 +44,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 1,
+        "note": "Notes: the damage is armor-ignoring",
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...25 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline (100 units)"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "adrenaline_gain",
+          "says": "gains no adrenaline from use (a touch skill, not an attack)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Piercing damage",
     "causes": [

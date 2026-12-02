@@ -61,6 +61,135 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mist Form",
+          "with": "Mist Form"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...45 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "Energy cost of the spell",
+            "part": "percent",
+            "value": "50...250"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "elemental spells"
+        },
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Mist Form",
+        "n": 2,
+        "note": "Number table: 'Healing %'; a 5 Energy spell heals 2.49...12.49, 10 Energy 5...25, 15 Energy 7.49...37.49, 25 Energy 12.49...62.49. Notes: based on the base cost before modifiers like Glyph of Lesser Energy; fractional amounts are rounded down.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "non-spirit allies in earshot"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "whenever you cast an elemental spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "damage from foes under the effects of Water Magic hexes"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "33% less"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...45 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...45 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Mist Form",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "a PvP version: the page's has-pvp field is set"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

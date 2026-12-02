@@ -52,6 +52,100 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ward Against Foes",
+          "with": "Ward Against Foes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your current location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit foes in this area"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Ward Against Foes",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area around your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The AI cannot detect a ward's presence."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Decreased Movement Speed"

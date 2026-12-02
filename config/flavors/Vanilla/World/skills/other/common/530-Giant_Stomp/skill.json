@@ -32,6 +32,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "note": "Foes carrying Stun Immunity are not knocked down, except through Earthbind; Sadistic and Nomad Giants are not knocked down by it though they do not carry Stun Immunity; also knocks down miniatures. Used by all Giants, Jotun Skullsmasher, Summit Beastmaster and Summit Giant Herder.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in earshot"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "halfway through the activation (after 2 seconds)"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal physical damage",
+          "with": "physical"
+        },
+        "n": 2,
+        "note": "armor-ignoring physical damage, so it is affected by physical damage reduction such as Rune of Absorption",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in earshot"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "halfway through the activation (after 2 seconds)"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack; monster skill"
+    },
+    "notes": {
+      "unusual": "Its effect happens halfway through its stated activation time."
+    }
+  },
   "effect": {
     "area": [
       "earshot"

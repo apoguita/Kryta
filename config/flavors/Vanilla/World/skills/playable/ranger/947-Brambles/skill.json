@@ -47,6 +47,131 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "spirit level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Brambles",
+          "with": "Spirit of Brambles"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: this skill creates a Spirit of Brambles.",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Brambles",
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "the knocked-down creature"
+        },
+        "uncertain": "The 5 damage does not scale; it equals only the rank-0 value of bonus scale 5/20, which is the Bleeding duration, so it is written fixed.",
+        "when": {
+          "is": "knocked_down",
+          "says": "a non-spirit creature is knocked down in its range"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Spirit of Brambles",
+        "n": 3,
+        "to": {
+          "is": "referenced_set",
+          "says": "the knocked-down creature"
+        },
+        "when": {
+          "is": "knocked_down",
+          "says": "a non-spirit creature is knocked down in its range"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "Nature Ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...240 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Brambles",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "spirit"

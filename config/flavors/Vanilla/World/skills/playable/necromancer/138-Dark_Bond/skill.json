@@ -51,6 +51,110 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Dark Bond",
+          "with": "Dark Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "do": {
+          "is": "redirect_damage",
+          "says": "redirect damage"
+        },
+        "if": [
+          {
+            "is": "has_master",
+            "says": "you have a minion under your control"
+          }
+        ],
+        "inside": "Dark Bond",
+        "n": 2,
+        "note": "Your closest minion suffers 75% of that damage for you. Notes: only minions under the caster's control, not other allied minions. The concise says 'nearest servant'.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "your closest minion"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever you receive damage"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Dark Bond",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says that during early alpha the icon and skill effect were different: the energy cost was 15 and the skill was considered a 'Necromancer Life Spending Skill'."
+      ]
+    }
+  },
   "effect": {
     "duration_means": "Duration",
     "scale_sentence": "(30...60 seconds.) Transfers 75% of incoming damage from you to your nearest servant."

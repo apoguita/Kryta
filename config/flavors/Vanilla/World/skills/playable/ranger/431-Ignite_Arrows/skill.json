@@ -48,6 +48,105 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ignite Arrows",
+          "with": "Ignite Arrows"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "3...18"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "inside": "Ignite Arrows",
+        "n": 2,
+        "note": "the Notes say: the damage is armor-respecting; the explosion happens before the arrow hits and whether or not the arrow hits, misses, strays or is blocked; multiple-arrow attacks explode once per arrow; the explosion is not an attack, so attack damage bonuses do not raise it, but Ebon Battle Standard of Honor does; the arrows' own damage type is not changed to fire",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and all foes adjacent to it"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each of your arrows arrives (explodes on contact)"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "preparation",
+      "says": "Preparation"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 24 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24 seconds"
+          }
+        ],
+        "kind": {
+          "is": "preparation",
+          "says": "preparation"
+        },
+        "name": "Ignite Arrows",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the arrows explode 'on contact'; the Notes say the explosion occurs regardless of whether the arrow hits, even if it misses, strays or is blocked."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

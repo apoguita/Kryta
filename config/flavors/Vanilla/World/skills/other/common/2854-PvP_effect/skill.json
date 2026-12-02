@@ -37,6 +37,101 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "the page does not say (bestowed while in a PvP outpost)"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in Player vs. Player maps"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "say_message",
+          "says": "say: \"This is PvP!\"",
+          "with": "\"This is PvP!\""
+        },
+        "inside": "PvP",
+        "n": 1,
+        "note": "from the Notes",
+        "to": {
+          "is": "object_or_world",
+          "says": "team chat"
+        },
+        "when": {
+          "is": "effect_called",
+          "says": "you call this effect"
+        }
+      }
+    ],
+    "kind": {
+      "is": "effect",
+      "says": "effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "altered skills (with \"(PvP)\" added to their names)"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skills behave as their PvP versions"
+            },
+            "note": "for the sake of skill balance"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use PvE-only skills"
+            }
+          }
+        ],
+        "granted_by": "being in a PvP outpost (the Notes: only bestowed while in a PvP outpost)",
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "PvP",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the effect applies in Player vs. Player maps; the Notes say it is only bestowed while in a PvP outpost."
+      ],
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "id and name",

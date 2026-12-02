@@ -48,6 +48,113 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Life Siphon",
+          "with": "Life Siphon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12...24 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "1...3"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "On target foe."
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "1...3"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "caster's health regeneration"
+            },
+            "note": "On you, the caster. The Notes say multiple copies on different foes have a cumulative health regeneration effect."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12...24 seconds"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12...24 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Life Siphon",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the Notes say multiple copies on different foes have a cumulative health regeneration effect"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "An older version: the Trivia says this skill has changed since its introduction."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Health Degeneration",

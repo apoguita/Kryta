@@ -47,6 +47,145 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Find Their Weakness!",
+          "with": "Find Their Weakness!"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "duration and bonus both read 5/20; duration chosen because the page states the shout's duration first.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Find Their Weakness!",
+        "n": 2,
+        "note": "Notes: for attacks that strike more than one foe, only the target gets the damage and Deep Wound.",
+        "to": {
+          "is": "target_of_another",
+          "says": "that ally's target"
+        },
+        "uncertain": "The page says 'the next time target ally attacks' and does not say 'if it hits'.",
+        "when": {
+          "is": "attacks",
+          "says": "the next time that ally attacks"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Find Their Weakness!",
+        "n": 3,
+        "note": "Notes: Agonizing Chop hitting under this shout interrupts the target, which suggests Deep Wound is applied first.",
+        "to": {
+          "is": "target_of_another",
+          "says": "that ally's target"
+        },
+        "uncertain": "duration and bonus both read 5/20; bonus chosen because the page states the Deep Wound duration second.",
+        "when": {
+          "is": "attacks",
+          "says": "the next time that ally attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after that ally's next attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Find Their Weakness!",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill on party members wielding any martial weapon."
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "None"

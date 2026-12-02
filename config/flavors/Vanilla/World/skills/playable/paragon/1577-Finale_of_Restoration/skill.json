@@ -50,6 +50,113 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target non-spirit ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Finale of Restoration",
+          "with": "Finale of Restoration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target non-spirit ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Finale of Restoration",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "other_effect_ends",
+          "says": "whenever a chant or shout ends on that ally"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "echo",
+      "says": "echo"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...35 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "echo",
+          "says": "echo"
+        },
+        "name": "Finale of Restoration",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target non-spirit ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the ally 'is healed for 15...75 Health'; the concise description says the ally 'gains 15...75 Health'."
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); the block does not give its text."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot target spirits"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Healing"

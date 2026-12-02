@@ -43,6 +43,79 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is Bleeding"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is Bleeding"
+          }
+        ],
+        "n": 2,
+        "note": "the description says Deep Wound lowers that foe's maximum Health by 20%",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "sword attack"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Deep Wound duration",
     "causes": [

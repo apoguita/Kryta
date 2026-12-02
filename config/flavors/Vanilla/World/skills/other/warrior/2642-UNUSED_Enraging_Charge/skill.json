@@ -46,6 +46,130 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Enraging Charge",
+          "with": "Enraging Charge"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...13...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "0...2...3 strike[s]"
+          }
+        ],
+        "do": {
+          "is": "gain_adrenaline",
+          "says": "gain adrenaline"
+        },
+        "if": [
+          {
+            "is": "attack_hit",
+            "says": "you hit with a melee attack"
+          }
+        ],
+        "inside": "Enraging Charge",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "you successfully strike a target"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "25%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...13...15 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you successfully strike a target"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...13...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Enraging Charge",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the stance ends when you successfully strike a target; the Notes say it ends before your next successful hit, so attack skills that check for a stance do not see it."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 0/4"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

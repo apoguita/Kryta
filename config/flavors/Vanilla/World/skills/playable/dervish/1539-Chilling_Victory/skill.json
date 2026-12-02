@@ -41,6 +41,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "foe hit who has less Health than you",
+            "part": "per_each",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "the foe hit has less Health than you"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "that foe and all foes adjacent to it"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Scythe Attack"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

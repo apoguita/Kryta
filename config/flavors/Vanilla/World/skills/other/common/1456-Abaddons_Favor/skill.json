@@ -32,6 +32,82 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "70"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target ally is enchanted with Abaddon's Chosen"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "uncertain": "Scale and bonus scale both hold 70; assigned by the order the page states them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "70"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target ally is enchanted with Abaddon's Chosen"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "Scale and bonus scale both hold 70; assigned by the order the page states them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "This monster skill is used by Margonites, excluding those in the Domain of Anguish.",
+        "Because of its long casting time and the short duration of Abaddon's Chosen, the Margonites will very rarely use this skill to good effect. Even when they are able to use it, it is so easily interrupted that they rarely manage to activate it."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

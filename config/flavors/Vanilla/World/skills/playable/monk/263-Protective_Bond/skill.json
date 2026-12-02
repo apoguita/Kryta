@@ -60,6 +60,158 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Protective Bond",
+          "with": "Protective Bond"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "base",
+            "value": "6...3"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Protective Bond",
+        "n": 2,
+        "note": "Notes: the energy loss can be split between several characters maintaining it on one target; the first to cast takes the larger share on an odd split; with differing Protection Prayers ranks the lowest rank is used.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "damage_prevented",
+          "says": "Protective Bond prevents damage"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Protective Bond",
+          "with": "Protective Bond"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you cannot lose the energy"
+          }
+        ],
+        "inside": "Protective Bond",
+        "n": 3,
+        "note": "Notes: if more than one character maintains it and one runs out of energy, all others stop maintaining it.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "The description says 'you lose 6...3 Energy or the spell ends'; read as ending when the energy cannot be paid.",
+        "when": {
+          "is": "damage_prevented",
+          "says": "Protective Bond prevents damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "damage from a single attack or spell"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "cap",
+                "value": "5% max Health"
+              }
+            ],
+            "change": {
+              "is": "damage_taken_cap",
+              "says": "health lost to damage from a single attack or spell"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when it prevents damage and you do not lose 6...3 Energy"
+          },
+          {
+            "is": "maintenance_stopped",
+            "says": "when one of several characters maintaining it runs out of energy"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Protective Bond",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "several characters can maintain it on one target and split the energy loss"
+      }
+    ],
+    "notes": {
+      "unusual": "Several casters maintaining it on one target split its energy loss between them, and all stop maintaining it when one runs out of energy.",
+      "versions": [
+        "The Trivia says it was nerfed (it had been the backbone of a 55 Monk Underworld build, and had a recursion bug that could crash servers); during the beta it was called Mantle of Protection."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Energy loss",
     "causes": [

@@ -31,6 +31,117 @@
       "entry_is_an_effect"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during the final part of the quest Koss's Elixir"
+      }
+    ],
+    "kind": {
+      "is": "effect",
+      "says": "effect (skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_attack",
+              "says": "can attack"
+            },
+            "note": "a Jagged Horror newly formed when a Shambling Horror dies may attack"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use skills"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "disabled"
+              }
+            ],
+            "change": {
+              "is": "ai_behaviour",
+              "says": "hero AI"
+            },
+            "note": "heroes do not respond to flags or forced skill activations and just follow their leader"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "effect_own_behaviour",
+              "says": "affects spirits"
+            },
+            "note": "Anomaly line"
+          }
+        ],
+        "ends": [
+          {
+            "is": "scripted_event",
+            "says": "when the antidote given at the end of the quest is applied"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "upon death"
+          },
+          {
+            "is": "duration_elapses",
+            "says": "when its full duration wears off (the page says the full duration is yet to be determined)"
+          }
+        ],
+        "granted_by": "Herbalist Makala",
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "The Elixir of Strength",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "the entire player party and all allies, including minions"
+          }
+        ],
+        "removable": "removed by the antidote; Bug: sometimes it is not removed, and it often sticks on pets because the antidote is applied only to players",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This disables AI for heroes, so they won't respond to flags or forced skill activations. They will just follow their leader."
+      ],
+      "unusual": "Bug: it is sometimes not removed and often sticks on pets, because the antidote is only applied to players."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

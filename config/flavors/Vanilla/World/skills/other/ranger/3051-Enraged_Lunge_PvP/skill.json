@@ -35,6 +35,70 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (your animal companion attacks)"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "recharging Beast Mastery skill",
+            "part": "per_each",
+            "value": "3...23"
+          },
+          {
+            "from": "bonus_scale",
+            "part": "cap",
+            "value": "60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "Notes: damage is calculated when the skill is activated on the skill bar, not when the companion uses it; Enraged Lunge counts itself as a recharging Beast Mastery skill; recharging skills needed for maximum damage: Beast Mastery 0-6: 8, 7: 7, 8-9: 6, 10-12: 5, 13-17: 4, 18+: 3.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the animal companion's target"
+        },
+        "uncertain": "The description says 'attempts ... that deals'; read as when the attack hits.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your animal companion's Enraged Lunge hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "elite pet attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 3...23 damage (maximum 60) for each of your recharging Beast Mastery skills.",
     "scale_means": "+ Damage"

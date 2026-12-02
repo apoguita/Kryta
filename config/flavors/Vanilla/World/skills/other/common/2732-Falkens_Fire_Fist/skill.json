@@ -47,6 +47,143 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during the quest Cantha Courier Crisis"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "say_message",
+          "says": "say: '...'",
+          "with": "'...'"
+        },
+        "n": 1,
+        "note": "Notes: a speech balloon appears above the character.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "+100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as an attack's hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "say_message",
+          "says": "say: 'PUNCH!'",
+          "with": "'PUNCH!'"
+        },
+        "n": 5,
+        "note": "The description says 'Remember to shout your name.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "the activation completes"
+        }
+      }
+    ],
+    "costs": [
+      "8 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires Brass Knuckles or Thunderfist's Brass Knuckles"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "during_event",
+            "says": "during the quest Cantha Courier Crisis"
+          }
+        ],
+        "rule": {
+          "is": "acquisition",
+          "says": "granted by Courier Falken"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Deals +100 damage to target foe, knocks them down, and sets them on fire (5 seconds).",
     "scale_sentence": "Deals +100 damage to target foe, knocks them down, and sets them on fire (5 seconds)."

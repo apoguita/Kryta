@@ -47,6 +47,130 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...6"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Shadowsong",
+          "with": "Spirit of Shadowsong"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: this skill creates a Spirit of Shadowsong; it is the version of Shadowsong used by Master Riyo.",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "Scale and bonus scale both hold 1/6; by the page's order the level is read as scale and the Blindness duration as bonus.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...6 seconds"
+          }
+        ],
+        "inside": "Spirit of Shadowsong",
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the spirit's target"
+        },
+        "uncertain": "The page says the spirit's attacks cause Blindness and does not say 'if it hits'; written as on each attack.",
+        "when": {
+          "is": "attacks",
+          "says": "the spirit attacks"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "5...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "the spirit's attack damage"
+            },
+            "note": "From the number table only (Damage = 5...20); the description does not state it."
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Shadowsong",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Shadowsong, the version not used by Master Riyo (Notes)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

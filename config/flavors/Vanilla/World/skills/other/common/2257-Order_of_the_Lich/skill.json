@@ -44,6 +44,118 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Order of the Lich",
+          "with": "Order of the Lich"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "all Minions of Zoldark"
+        },
+        "uncertain": "The 15 seconds and the 15 Health both equal scale 15/15 and duration 15/15; duration given to the seconds and scale to the Health.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Order of the Lich",
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the attack's target"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "a minion successfully hits with an attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+3"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Order of the Lich",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "all Minions of Zoldark"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used by Zoldark the Unholy in Vloxen Excavations."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(15 seconds.) All Minions of Zoldark have +3 Health regeneration and steal 15 Health each time they hit with an attack.",
     "duration_sentence": "(15 seconds.) All Minions of Zoldark have +3 Health regeneration and steal 15 Health each time they hit with an attack.",

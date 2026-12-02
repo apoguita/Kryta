@@ -41,6 +41,71 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "range",
+            "part": "base",
+            "value": "half the normal range"
+          }
+        ],
+        "do": {
+          "is": "change_range",
+          "says": "change attack: range",
+          "with": "range"
+        },
+        "n": 1,
+        "note": "the Notes say the range is affected by height and by the style of bow, like other bow attacks",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "number table: + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description says 'strikes for 10...40 damage' without 'if it hits'; read as on a hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Bow Attack"
+    }
+  },
   "effect": {
     "scale_means": "+ Damage"
   },

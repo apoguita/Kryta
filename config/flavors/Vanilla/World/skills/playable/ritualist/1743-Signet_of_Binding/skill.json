@@ -47,6 +47,88 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target enemy-controlled spirit"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "200...50"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "n": 1,
+        "note": "the Notes: if the skill fails due to low Spawning Power, you do not lose Health",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "take_control",
+          "says": "take control: target spirit",
+          "with": "target spirit"
+        },
+        "n": 2,
+        "note": "the Notes: works only on enemy-controlled spirits; hostile NPC spirits not controlled by another creature (Spirit of Portals, Binding Guardians, the Ritualist spirits in Slavers' Exile and Oola's Lab, the four spirits in Mallyx's chamber) are not affected",
+        "to": {
+          "is": "spirits",
+          "says": "target enemy-controlled spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use Signet of Binding to take control of enemy Binding Rituals. They will not use it to take ownership of Nature rituals."
+      ],
+      "unusual": "The Health lost shrinks as rank rises (200 at rank 0, 50 at rank 15); the page's number table is empty.",
+      "versions": [
+        "Prior to the November 12th 2010 update, this skill was tied to Communing and could target any non-allied spirit."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Spawning Power 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Health Loss"

@@ -37,6 +37,65 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target ally, foe or interactive object"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...150"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: a nearby location directly away from your target",
+          "with": "a nearby location directly away from your target"
+        },
+        "n": 2,
+        "note": "The Notes say you can target any NPC, including allies, foes or interactive objects; when self-targeting you step to a random location within earshot distance.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 60/60"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Healing",

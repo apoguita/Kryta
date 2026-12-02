@@ -61,6 +61,130 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Fall Back",
+          "with": "Fall Back"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...15"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "that ally is moving"
+          }
+        ],
+        "inside": "Fall Back",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "on an ally when that ally successfully hits with an attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Fall Back",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all allies within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hero Usage: \"Heroes appropriately use \\\"Fall Back!\\\" to boost the party's speed. They will not use \\\"Fall Back!\\\" if all party members are already under the effects of another movement increasing skill, e.g. Charge. This also applies to consumables that increase movement speed, e.g. Essence of Celerity.\""
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); the block does not give its text."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Health gain",
     "causes": [

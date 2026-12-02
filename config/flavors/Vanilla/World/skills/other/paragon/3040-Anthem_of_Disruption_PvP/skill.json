@@ -48,6 +48,112 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Anthem of Disruption",
+          "with": "Anthem of Disruption"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Anthem of Disruption",
+        "n": 2,
+        "note": "Notes: triggers whether the attack hits, misses, is blocked or is obstructed.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the first target of that attack skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the affected ally uses their next attack skill"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after the ally's next attack skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant effect"
+        },
+        "name": "Anthem of Disruption",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "allies within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Interrupt"

@@ -50,6 +50,113 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Tryptophan Signet",
+          "with": "Tryptophan Signet"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-23...40%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-23...40%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 14...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Tryptophan Signet",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "adjacent foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it snares foes with Natural Resistance and Dhuum, who is immune to conditions, so the slow is not a condition."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

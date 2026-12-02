@@ -60,6 +60,152 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Force",
+          "with": "Shield of Force"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...16 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "inside": "Shield of Force",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent attacking foes"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "an attack is blocked"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Shield of Force",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent attacking foes"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "an attack is blocked"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks against you"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "blocks the next 1 attack"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...16 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after blocking 1 attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...16 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Shield of Force",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "usable_despite",
+          "says": "can be queued while knocked down to avoid being quarterknocked (Notes)"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

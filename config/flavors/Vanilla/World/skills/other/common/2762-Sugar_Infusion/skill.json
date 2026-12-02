@@ -42,6 +42,112 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during Scarred Psyche"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "current health",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health you lost",
+            "part": "percent",
+            "value": "150%"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health you lost",
+            "part": "percent",
+            "value": "200%"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the target is Mad King Thorn"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "replaces": true,
+        "to": {
+          "is": "named_creature",
+          "says": "Mad King Thorn"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot target self"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

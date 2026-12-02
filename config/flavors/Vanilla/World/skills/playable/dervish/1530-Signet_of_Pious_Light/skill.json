@@ -44,6 +44,90 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish enchantment",
+          "with": "one Dervish enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...150"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "Signet"
+    },
+    "notes": {
+      "versions": [
+        "an older name: some time before October 2006 this skill was called 'Signet of Piety'",
+        "an older version: the functionality has changed since its introduction (skill revision history)"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment was removed by clause 1"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Removal effect: recharges 75% faster.",
     "causes": [

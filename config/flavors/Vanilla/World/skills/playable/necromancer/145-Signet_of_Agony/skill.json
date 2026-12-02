@@ -41,6 +41,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "Notes: when used with Contagion and Dark Aura, Dark Aura's damage is triggered twice.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10% Health sacrifice"
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "The AI will only use this skill if at least two foes are within range."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 10/10 (equals the 10% sacrifice)"
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); the Trivia says this skill has changed since its introduction, see its PvE and PvP skill histories."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

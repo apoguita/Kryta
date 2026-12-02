@@ -26,6 +26,53 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...17...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged."
+      ]
+    },
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "bonus 5/20 = Weakness 5...17...20 seconds as on the page, but the client's 80 adrenaline units are not the page's 4 adrenaline; the page does not describe a PvP version"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

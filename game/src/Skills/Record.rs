@@ -5,7 +5,8 @@
 //! - `client`: the client's own record - type, target, costs, timings, amounts, visuals, icons and
 //!   texts. For the game's skills it is generated from the client's table
 //!   (`game/src/DataStores/SkillTable.rs`); for a skill a user makes it is written.
-//! - `effect`: what the skill does - what each amount means, what it causes and removes.
+//! - `does`: what the skill does, in the terms of the mechanics model (`Does.rs`).
+//! - `effect`: what the wiki's fields say each amount means, and what it causes and removes.
 //! - `usage`: when a body uses it - HeroAI's record as it stands (`CustomSkill` and
 //!   `CastConditions`, Py4GW Reforged `Py4GWCoreLib/HeroAI/custom_skill_src/skill_types.py` at
 //!   `007b71d6`), with HeroAI's own field names and values.
@@ -18,6 +19,8 @@ use std::collections::BTreeMap;
 use serde_json::{json, Map, Value};
 
 use crate::data_stores::skill_table::SkillRecord;
+
+use super::does::Does;
 
 /// What kind of value one of HeroAI's `CastConditions` fields holds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -437,6 +440,9 @@ pub struct Skill {
     /// its answers (`Categories.rs`). Which questions and answers exist is the pack's file; a skill
     /// file only names them.
     pub categories: BTreeMap<String, Vec<String>>,
+    /// What the skill does, in the terms of the mechanics model; none for a skill the census did not
+    /// read (`Does.rs`).
+    pub does: Option<Does>,
     /// What the Guild Wars Wiki states about the skill, field for field as the wiki writes it: its
     /// type, target, range, costs, and every row of its number table. Empty for a skill the wiki has
     /// no page for, and for a skill a user makes.
@@ -771,6 +777,7 @@ impl Skill {
             ("text", Value::Object(text)),
             ("usage", usage),
             ("categories", json!(self.categories)),
+            ("does", self.does.as_ref().map(Does::to_json).unwrap_or(Value::Null)),
             ("effect", Value::Object(effect)),
             ("wiki", Value::Object(self.wiki.clone())),
             ("client", client_to_json(&self.client)?),
@@ -794,7 +801,7 @@ impl Skill {
             return refuse("the file is not an object");
         };
         for key in object.keys() {
-            if !["id", "name", "text", "usage", "categories", "effect", "wiki", "client"]
+            if !["id", "name", "text", "usage", "categories", "does", "effect", "wiki", "client"]
                 .contains(&key.as_str())
             {
                 return refuse(format!("the file has no section named `{key}`"));
@@ -912,9 +919,14 @@ impl Skill {
             }
         }
 
+        let does = match object.get("does") {
+            None | Some(Value::Null) => None,
+            Some(value) => Some(Does::from_json(value)?),
+        };
+
         let wiki = section(object, "wiki")?.cloned().unwrap_or_default();
 
-        Ok(Self { id, name: name.to_owned(), client, effect, usage, categories, text, wiki })
+        Ok(Self { id, name: name.to_owned(), client, effect, usage, categories, does, text, wiki })
     }
 }
 
@@ -958,6 +970,10 @@ mod tests {
                 ("aim".to_owned(), vec!["a_foe".to_owned()]),
                 ("vitals".to_owned(), vec!["damage".to_owned()]),
             ]),
+            does: Some(
+                Does::from_json(&serde_json::from_str(crate::skills::does::tests::BLURRED).expect("json"))
+                    .expect("the sample reads"),
+            ),
             wiki: Map::new(),
         }
     }

@@ -57,6 +57,155 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ursan Aura",
+          "with": "Ursan Aura"
+        },
+        "n": 1,
+        "note": "You take on the aspect of the bear.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy: to maximum",
+          "with": "to maximum"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Ursan Aura",
+        "n": 3,
+        "note": "The page does not say how much Energy.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "every time you take or deal damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "duration",
+                "part": "base",
+                "value": "-2"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            },
+            "note": "Notes: a zealous mod does not alter it."
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+20"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+180"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "bear attacks replace your skills"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "Notes: these equate to those of Ursan Blessing at rank 4."
+          }
+        ],
+        "ends": [
+          {
+            "is": "energy_reaches_zero",
+            "says": "when your Energy drops to 0"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Ursan Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Ursan Blessing is a related skill, not an older version: Ursan Aura's temporary skills equal Ursan Blessing's at rank 4, but its own mechanics differ because it was not changed along with Ursan Blessing."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "You have +20 armor and +180 maximum Health.",
     "duration_sentence": "Your Energy returns to maximum and you have -2 Energy degeneration.",

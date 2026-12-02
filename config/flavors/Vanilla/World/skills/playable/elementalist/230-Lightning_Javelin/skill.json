@@ -52,6 +52,121 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: Lightning Javelin",
+          "with": "Lightning Javelin"
+        },
+        "n": 1,
+        "note": "Notes: the projectile is identical to a staff's attack and follows a high arc, similar to a flatbow.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 2,
+        "note": "Notes: it strikes foes adjacent to the target and all foes adjacent to the flight path from the caster, but not foes flanking the caster; if the target evades toward the caster and the projectile misses far, the target takes no damage; if the target is obstructed, other foes in the area are still struck.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes between you and your target"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe is attacking"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "struck foes"
+        },
+        "uncertain": "The description says it interrupts attacking foes; the concise says it interrupts if your target is attacking. The description's reading is written.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "have armor penetration"
+        },
+        "modifies": 2,
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes do not use this skill on non-attacking foes."
+      ],
+      "page_disagrees": [
+        "The description says Lightning Javelin interrupts attacking foes; the concise description says it interrupts if your target is attacking.",
+        "The description says it strikes all foes between you and your target; the Notes say it strikes foes adjacent to the target and to the flight path but not foes flanking the caster, and that the target itself can escape damage while still in the path."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1/10",
+        "duration 0/0"
+      ],
+      "unusual": "Notes say Lightning Javelin and Spear of Lightning are the only two skills that use this line-shaped area of effect."
+    }
+  },
   "effect": {
     "area": [
       "linear"

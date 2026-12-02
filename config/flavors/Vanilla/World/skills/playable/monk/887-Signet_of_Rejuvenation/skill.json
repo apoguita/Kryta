@@ -39,6 +39,79 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "Scale and bonus scale both hold 15...75; scale was named for the first-stated healing, by the order the page gives them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target ally is casting a spell or attacking"
+          }
+        ],
+        "n": 2,
+        "note": "Additional healing; number table gives total healing 30...150.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "Scale and bonus scale both hold 15...75; bonus was named for the additional healing, by the order the page gives them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill as a general heal and do not make active attempts to achieve the conditional heal."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (older version)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Additional healing",
     "causes": [

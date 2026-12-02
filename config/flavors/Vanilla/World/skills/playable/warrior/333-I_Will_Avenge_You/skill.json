@@ -52,6 +52,115 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: I Will Avenge You",
+          "with": "I Will Avenge You"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "of": "dead ally",
+            "part": "per_each",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "allies_dead",
+            "says": "there is at least one dead ally"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: all dead allies on your compass count; without a dead ally the shout appears in a speech bubble but no effect seems to be applied and Echoes do not trigger; used by a PvE foe, all dead PvE foes in compass range count as its allies, even of other creature types; non-stop upkeep needs 5 dead allies, 3 with Enduring Harmony.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "3...7"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "25%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            },
+            "note": "increases by 25%"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_variant",
+            "says": "after 10 seconds for each dead ally"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "of": "dead ally",
+            "part": "per_each",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "I Will Avenge You",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Its duration is multiplied by the number of dead allies on the compass, so it can be kept up indefinitely where allied pets die, per the Notes."
+    }
+  },
   "effect": {
     "area": [
       "none"

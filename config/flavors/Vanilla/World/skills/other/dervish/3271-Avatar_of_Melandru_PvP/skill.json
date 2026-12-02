@@ -60,6 +60,208 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Avatar of Melandru",
+          "with": "Avatar of Melandru"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "conditions",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: two",
+          "with": "two"
+        },
+        "inside": "Avatar of Melandru",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "whenever you lose a Dervish enchantment"
+        }
+      },
+      {
+        "do": {
+          "is": "cancel_actions",
+          "says": "cancel actions: all",
+          "with": "all"
+        },
+        "inside": "Avatar of Melandru",
+        "n": 3,
+        "note": "Notes: all actions, including skill activations, attacks and movement, are canceled",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this form ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "Elite Form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+100"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "Notes: the extra Health is taken away when the form ends, which can lower Health below zero; this does not kill outright, but any damage, degeneration, or healing or regeneration that does not immediately raise Health above zero will"
+          },
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "elemental damage"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+30"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "earth"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "female ranger"
+              }
+            ],
+            "change": {
+              "is": "emotes_and_animations",
+              "says": "animations"
+            },
+            "note": "regardless of gender or profession; the hero M.O.X. has a unique model for this form"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Avatar of Melandru",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "When the form ends its extra Health is removed and Health can go below zero without killing; the character then dies to any damage, degeneration, or healing that does not raise Health above zero."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "seconds",
+            "part": "base",
+            "value": "45"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "this skill is disabled"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(10...90 seconds.) You have +100 maximum Health, +30 elemental armor, and your attacks deal earth damage.",
     "causes": [

@@ -44,6 +44,77 @@
       "classification"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blind",
+          "with": "Blind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...8 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: with a scythe, all foes struck are Blinded",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "count_as_lead_attack",
+          "says": "count as: lead attack",
+          "with": "lead attack"
+        },
+        "n": 2,
+        "note": "Trivia: the only melee attack that is a lead attack without requiring daggers",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Ebon Vanguard rank",
+          "with": "Ebon Vanguard rank"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Blind"

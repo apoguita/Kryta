@@ -30,6 +30,144 @@
       "map_environment"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "while performing missions for the Ascalon Vanguard"
+      },
+      {
+        "is": "in_location",
+        "says": "in pre-Searing Ascalon"
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "player level 10-13: 40 | 25 | 15; level 14-16: 55 | 40 | 25; level 17-20: 70 | 55 | 35"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor rating"
+            },
+            "if": [
+              {
+                "is": "level_or_rank",
+                "says": "against foes level 6 and higher"
+              }
+            ],
+            "note": "overrides your core armor rating, setting it to a fixed amount appropriate for the level of the foes you are facing; example: a level 11 Monk has 15 even in Krytan Vestments (7); the page's three armor columns are not labelled in the block"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no additional armor"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "base armor of shields"
+            },
+            "if": [
+              {
+                "is": "level_or_rank",
+                "says": "against foes level 6 and higher"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "ineffective"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "armor-boosting insignias"
+            },
+            "if": [
+              {
+                "is": "level_or_rank",
+                "says": "against foes level 6 and higher"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "still add armor"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "additional armor modifiers on weapons and offhands"
+            },
+            "note": "e.g. the +7 armor vs. piercing damage on the staff from The Wayward Wizard"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "applied automatically"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "profession-specific armor bonuses"
+            },
+            "note": "e.g. the Warrior's +20 armor vs. physical damage and the Ranger's +30 armor vs. elemental damage"
+          }
+        ],
+        "ends": [
+          {
+            "is": "zoning",
+            "says": "when the Vanguard Quest is marked as completed, after the character has left the current area"
+          }
+        ],
+        "granted_by": "applied when entering an explorable area or outpost with an incomplete Vanguard Quest in the Quest Log",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Vanguard Initiate",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the Notes: removing armor pieces does not disable the effect",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "It replaces the character's core armor rating with a fixed amount set by player level, instead of adding armor."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

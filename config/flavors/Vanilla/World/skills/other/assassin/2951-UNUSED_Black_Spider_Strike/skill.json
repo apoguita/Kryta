@@ -34,6 +34,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...17...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "scale and bonus scale hold the same numbers (5/20); the damage, stated first, is given to scale.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...17...20 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "scale and bonus scale hold the same numbers; the Poisoned duration, stated second, is given to bonus.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "off_hand_attack",
+      "says": "off-hand attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "must strike a hexed foe"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

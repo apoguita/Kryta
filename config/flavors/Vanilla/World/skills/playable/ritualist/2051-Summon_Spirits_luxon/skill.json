@@ -52,6 +52,132 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "in PvE"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: your location",
+          "with": "your location"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "for each spirit you control in compass range"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: unlike other shadow steps it does not cancel skills the spirits were activating; on or below a bridge the spirits may move to either side; an area damage over time spell on a spirit sometimes moves with it.",
+        "to": {
+          "is": "spirits",
+          "says": "spirits you control"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "60...100"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "to": {
+          "is": "spirits",
+          "says": "spirits you control"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "more than one spirit of the same type is within compass range"
+          }
+        ],
+        "modifies": 1,
+        "n": 3,
+        "note": "Notes: the nearest shadow steps to your location and the others are destroyed.",
+        "to": {
+          "is": "spirits",
+          "says": "the spirits of that type other than the nearest"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The number table gives Health gain 60 at rank 0 and no value at rank 15; the description says 60...100."
+      ],
+      "versions": [
+        "the Kurzick version, a sibling on the same page, not an older version",
+        "the page says the functionality has changed since its introduction; it does not describe the older version"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "level_or_rank",
+            "says": "the character has reached the first allegiance rank, Kurzick/Luxon Supporter"
+          },
+          {
+            "is": "level_or_rank",
+            "says": "the character is level 20"
+          }
+        ],
+        "rule": {
+          "is": "acquisition",
+          "says": "learned from a Kurzick Bureaucrat or Luxon Scavenger for 3,000 faction"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Luxon",
+      "matched_by": "the row's name says luxon; the page gives the same numbers for the Kurzick and Luxon versions and differs only in icon"
+    }
+  },
   "effect": {
     "area": [
       "none"

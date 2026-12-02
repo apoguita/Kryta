@@ -51,6 +51,134 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self (Kanaxai)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Nightmare Refuge",
+          "with": "Nightmare Refuge"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you (Kanaxai)"
+        },
+        "uncertain": "The page says 'target' and 'this creature'; read as Kanaxai himself, since the heal goes to Kanaxai and the client target code is 0.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1,000"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Nightmare Refuge",
+        "n": 2,
+        "to": {
+          "is": "named_creature",
+          "says": "Kanaxai"
+        },
+        "when": {
+          "is": "own_effect_expires",
+          "says": "Nightmare Refuge remains active for its entire duration"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "skill_failure",
+              "says": "chance that spells targeting this creature fail"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Nightmare Refuge",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "Kanaxai"
+          }
+        ],
+        "removable": "yes: the Notes name Revealed and Inspired Enchantment",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(10 seconds.) 50% chance to block and spells targeting this creature have 50% chance to fail.",
     "duration_sentence": "(10 seconds.) 50% chance to block and spells targeting this creature have 50% chance to fail."

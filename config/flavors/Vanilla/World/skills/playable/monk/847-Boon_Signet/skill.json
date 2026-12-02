@@ -54,6 +54,148 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...80"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Boon Signet",
+          "with": "Boon Signet"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "n": 2,
+        "note": "The description states the effect without naming it; the client duration is 196608.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not name the lasting effect; it is written here under the skill's name.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20...100"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "Healing Prayers and Protection Prayers spells that target an ally"
+        },
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Boon Signet",
+        "n": 3,
+        "note": "Notes: the spell does not need an innate healing effect to gain the benefit; non-targetable skills such as Aegis, Heal Party and Light of Deliverance do not trigger it.",
+        "to": {
+          "is": "target_ally",
+          "says": "that spell's target ally"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast your next Healing Prayers or Protection Prayers spell that targets an ally"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite signet"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          },
+          {
+            "is": "bearer_event",
+            "says": "with no effect upon using a Healing Prayers resurrection spell"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "kind": {
+          "is": "passive_effect",
+          "says": "buff"
+        },
+        "name": "Boon Signet",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the next spell 'heals for an additional 20...100 Health', suggesting an increase to the spell's base healing; the Notes say the spell does not have to have an innate healing effect to gain the benefit."
+      ],
+      "unusual": "Lasts indefinitely without an upkeep until a qualifying targeted spell is cast (the Notes call it one of the few such skills)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Your next Healing or Protection Prayer spell that targets an ally heals for 20...100 Health.",
     "causes": [

@@ -49,6 +49,153 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Wastrel's Worry",
+          "with": "Wastrel's Worry"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "effect_ending",
+            "says": "the hex did not end early"
+          }
+        ],
+        "inside": "Wastrel's Worry",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "after 3 seconds, when this hex ends"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "the damage of clause 2",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "effect_ending",
+            "says": "the hex did not end early"
+          }
+        ],
+        "inside": "Wastrel's Worry",
+        "n": 3,
+        "note": "the number table gives Area Damage 15...75",
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes adjacent to target foe"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "after 3 seconds, when this hex ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "early, with no damage, if that foe successfully uses a skill (an interrupted or cancelled skill does not count)"
+          },
+          {
+            "is": "ends_early",
+            "says": "early for any reason, with no damage (Notes)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Wastrel's Worry",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "casting it on a foe already hexed with it has no effect"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says it ends early and does no damage if the foe uses a skill; the Notes say it does no damage if it ends early for any reason."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

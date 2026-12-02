@@ -38,6 +38,59 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: the same enchantment",
+          "with": "the same enchantment"
+        },
+        "n": 2,
+        "note": "Notes: works on all of a minion master's minions, since the game treats them as a party; can remove a doublecast enchantment from both the caster and its ally if they are in the same party.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "all of that foe's party members"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "a PvP version exists (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "party"

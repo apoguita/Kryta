@@ -33,6 +33,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "25...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal dark damage",
+          "with": "dark"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Necromancer (the user) dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantments",
+            "part": "base",
+            "value": "1...4"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: several",
+          "with": "several"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Necromancer (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Necromancer (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Necromancer (the user) dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    }
+  },
   "effect": {
     "causes": [
       "Disease",

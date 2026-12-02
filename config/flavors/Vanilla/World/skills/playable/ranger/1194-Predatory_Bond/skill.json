@@ -54,6 +54,130 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Predatory Bond",
+          "with": "Predatory Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...31"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Predatory Bond",
+        "n": 2,
+        "note": "Notes: the health gain only occurs on a successful hit.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "your animal companion makes a successful attack"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout effect"
+        },
+        "name": "Predatory Bond",
+        "on": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says your companion 'heals you for 1...31 Health'; the concise description says 'you gain 1...31 Health'."
+      ],
+      "versions": [
+        "a PvP version (the page marks has-pvp)",
+        "an older version: the functionality has changed since its introduction (PvE skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "usable_despite",
+          "says": "can be used when your pet is dead"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "None"

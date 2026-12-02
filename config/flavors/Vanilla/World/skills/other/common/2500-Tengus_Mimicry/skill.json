@@ -43,6 +43,131 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target (a party member)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Tengu's Gaze",
+          "with": "Tengu's Gaze"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "From the Notes.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: the shout used",
+          "with": "the shout used"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "the target is under Tengu's Gaze"
+          }
+        ],
+        "inside": "Tengu's Gaze",
+        "n": 2,
+        "note": "The Tengu repeats the shout. Notes: Tengu can copy PvE-only skills.",
+        "to": {
+          "is": "you",
+          "says": "this Tengu"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the target uses a shout"
+        }
+      },
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: the chant used",
+          "with": "the chant used"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "the target is under Tengu's Gaze"
+          }
+        ],
+        "inside": "Tengu's Gaze",
+        "n": 3,
+        "note": "Notes: this skill also mimics chants.",
+        "to": {
+          "is": "you",
+          "says": "this Tengu"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the target uses a chant"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Tengu's Gaze",
+        "on": [
+          {
+            "is": "target_unspecified",
+            "says": "target"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Tengu repeats shouts and chants used by a watched player, including PvE-only skills."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "counterability",
+          "says": "can be countered like any shout, by skills such as Vocal Minority or Well of Silence"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Skill Copying"

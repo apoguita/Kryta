@@ -44,6 +44,130 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target minion"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy: target minion",
+          "with": "target minion"
+        },
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target minion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Pain",
+          "with": "Spirit of Pain"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "150 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "location",
+          "says": "in place of the destroyed minion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Pain",
+        "n": 3,
+        "to": {
+          "is": "target_of_another",
+          "says": "the spirit's target"
+        },
+        "uncertain": "The page says only 'This Spirit deals 30 damage'; read as the damage of its attacks.",
+        "when": {
+          "is": "attacks",
+          "says": "the spirit attacks"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "15% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 150 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "150 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Pain",
+        "on": [
+          {
+            "is": "location",
+            "says": "where the destroyed minion was"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Elite Ministry Purgers."
+      ],
+      "unusual": "It destroys an enemy minion and replaces it with a spirit on the caster's side."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "This spirit deals 30 damage and dies after 150 seconds.",
     "duration_sentence": "This spirit deals 30 damage and dies after 150 seconds.",

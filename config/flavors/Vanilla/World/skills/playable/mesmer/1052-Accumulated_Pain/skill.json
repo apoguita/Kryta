@@ -40,6 +40,89 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The causes list names Armor-ignoring Damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is suffering from 2 or more hexes"
+          }
+        ],
+        "n": 2,
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "2 hexes"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "There are two independent criteria that determine hero usage for this skill. A target must either be: under the effects of two or more hexes. below 25% health."
+      ],
+      "versions": [
+        "The page marks that a PvP version exists (field has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Inflicts Deep Wound condition (5...20 seconds) if target foe has 2 or more hexes.",
     "causes": [

@@ -37,6 +37,85 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target illusory image"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy: target illusory image",
+          "with": "target illusory image"
+        },
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target illusory image"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "0"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes in the area of the destroyed illusory image"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "0 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes in the area of the destroyed illusory image"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0"
+      ],
+      "unusual": "The page states 0 damage and Dazed for 0 seconds, matching the client's zero amounts; it targets an illusory image rather than a foe or ally."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

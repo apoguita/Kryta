@@ -52,6 +52,174 @@
       "classification"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_animal",
+      "says": "target animal"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "charm_animal",
+          "says": "charm animal"
+        },
+        "n": 1,
+        "note": "once charmed, it becomes your animal companion",
+        "to": {
+          "is": "animal_companion",
+          "says": "target animal"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "become_hostile",
+          "says": "become hostile"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "nearby heroes or henchmen"
+          }
+        ],
+        "n": 2,
+        "note": "the Notes warn that the target will become hostile and could be killed; flag allies farther away and/or set heroes to avoid combat",
+        "to": {
+          "is": "animal_companion",
+          "says": "target animal"
+        },
+        "uncertain": "The Notes give this as a warning when charming near heroes or henchmen; the reading taken is that the target turns hostile while being charmed.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "companion",
+              "says": "travels with you"
+            },
+            "if": [
+              {
+                "is": "skill_bar",
+                "says": "you have Charm Animal equipped"
+              }
+            ],
+            "note": "the Notes say the pet remains even if this skill is replaced with another (e.g. Disarm Trap); if you rezone keeping the replacement skill, the pet does not zone with you"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "benefit from a higher Beast Mastery rank"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "pet's attacks"
+            },
+            "note": "the Notes also say you recover more quickly if your pet dies with a higher rank"
+          }
+        ],
+        "ends": [
+          {
+            "is": "does_not_end",
+            "says": "if you rezone and retain a replacement skill instead of Charm Animal, the pet does not zone with you"
+          }
+        ],
+        "kind": {
+          "is": "pet",
+          "says": "pet"
+        },
+        "name": "animal companion",
+        "on": [
+          {
+            "is": "animal_companion",
+            "says": "the charmed animal"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The page states an anomaly: occasionally a charmed animal keeps the red wording of a hostile enemy just after the charm completes.",
+      "versions": [
+        "There are six special versions of this skill, notably the one used in the Codex Arena.",
+        "Before the Fourth Anniversary Update, you could charm animals of any level.",
+        "The skill has changed since its introduction (skill revision history).",
+        "Charm Animal (disambiguation) lists other uses."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "maximum",
+            "value": "4 levels above you"
+          }
+        ],
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot charm an animal more than 4 levels above you"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "activates only if you do not have an animal companion and the target is a charmable animal"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "can target friendly and hostile creatures, but not allies nor animals already charmed to be pets"
+        }
+      },
+      {
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "fails to activate on an invalid target, with an error message in red text"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "unaffected by your rank in Beast Mastery"
+        }
+      },
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "PvE characters and heroes have to charm their own pets; PvP players start off with an Elder Wolf"
+        }
+      }
+    ],
+    "variant": {
+      "is": "ambiguous",
+      "matched_by": "rows 3065 Charm Animal1 and 3066 Charm Animal2 hold the same numbers and the page does not tell them apart"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

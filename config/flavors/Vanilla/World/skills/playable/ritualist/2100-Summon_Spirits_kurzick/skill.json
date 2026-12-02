@@ -53,6 +53,116 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: your location",
+          "with": "your location"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "the spirit is within compass range"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: unlike other shadow steps, it does not cancel skills the spirits were activating; on or below a bridge the spirits may land on either side",
+        "to": {
+          "is": "spirits",
+          "says": "all spirits you control"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "60...100"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "to": {
+          "is": "spirits",
+          "says": "all spirits you control"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: all but the nearest of the same type",
+          "with": "all but the nearest of the same type"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "more than one spirit of the same type is within compass range"
+          }
+        ],
+        "modifies": 1,
+        "n": 3,
+        "note": "from the Notes: the nearest shadow steps, the others are destroyed",
+        "to": {
+          "is": "spirits",
+          "says": "the other spirits of that type"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "The Notes say that when several spirits of the same type are in compass range, the nearest is moved and the others are destroyed; and that an area damage-over-time spell on a spirit sometimes moves with it.",
+      "versions": [
+        "Luxon version: the same skill on the same page, with a different icon",
+        "an earlier version: the Trivia say its functionality has changed since its introduction"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Allegiance rank",
+          "with": "Allegiance rank"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Kurzick version",
+      "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions"
+    }
+  },
   "effect": {
     "area": [
       "none"

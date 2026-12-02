@@ -44,6 +44,149 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Isaiah's Balance",
+          "with": "Isaiah's Balance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: used by Confessor Isaiah",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "25 Energy"
+          }
+        ],
+        "applies_to": {
+          "is": "skills",
+          "says": "skills"
+        },
+        "do": {
+          "is": "set_skill_cost",
+          "says": "set cost: that skill",
+          "with": "that skill"
+        },
+        "inside": "Isaiah's Balance",
+        "n": 2,
+        "replaces": true,
+        "to": {
+          "is": "another_action",
+          "says": "that skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "a hexed foe next uses a skill"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "seconds",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "applies_to": {
+          "is": "skills",
+          "says": "skills"
+        },
+        "do": {
+          "is": "change_recharge",
+          "says": "set recharge: that skill",
+          "with": "that skill"
+        },
+        "inside": "Isaiah's Balance",
+        "n": 3,
+        "replaces": true,
+        "to": {
+          "is": "another_action",
+          "says": "that skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "a hexed foe next uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Isaiah's Balance",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "nearby foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Sets the next skill's Energy cost and recharge to fixed values instead of adding to them."
+    }
+  },
   "effect": {
     "area": [
       "nearby"

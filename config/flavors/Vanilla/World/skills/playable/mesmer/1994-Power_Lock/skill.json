@@ -43,6 +43,81 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells and chants"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell or chant"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted skill",
+          "with": "the interrupted skill"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "an additional 5...13 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell or chant"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say it disables skills even if interruption is prevented.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the skill is disabled for an additional 5...13 seconds; the concise description says it is disabled for 5...13 seconds."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

@@ -34,6 +34,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...50...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "if": [
+          {
+            "is": "condition_was_removed",
+            "says": "a condition was removed"
+          }
+        ],
+        "n": 2,
+        "note": "a bug line on the page says the effect area is actually nearby foes",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "foes in the area of target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this as a general condition removal skill; they do not prioritize targets with foes in range."
+      ],
+      "page_disagrees": [
+        "The description says foes 'in the area' take damage; a bug line on the page says the effect area is actually nearby foes."
+      ],
+      "unusual": "The page states a bug: the damage area is nearby foes rather than the area."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

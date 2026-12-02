@@ -47,6 +47,137 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: celestial horror",
+          "with": "celestial horror"
+        },
+        "n": 1,
+        "note": "The Notes say the minion counts as a Flesh Golem but does not leave an exploitable corpse.",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The level 25 and the 25 Health both equal scale 25/25; scale is named for both.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "celestial horror",
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "your party"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the celestial horror successfully lands an attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "celestial horror",
+        "n": 3,
+        "to": {
+          "is": "allies_around_you",
+          "says": "your party"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the celestial horror successfully lands an attack"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "celestial horror",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "each Necromancer can only control one at a time (Notes)"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The causes list names Life Stealing; the description says only that your party gains Health and Energy."
+      ],
+      "unused_client_amounts": [
+        "duration 0/0"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "can only be recharged when gaining a Morale Boost (the Notes say the descriptions omit this)"
+        }
+      },
+      {
+        "rule": {
+          "is": "summon_limit",
+          "says": "only one celestial horror controlled at a time per Necromancer; can be Echoed (Notes)"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

@@ -47,6 +47,121 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target spirit"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy spirit: target",
+          "with": "target"
+        },
+        "n": 1,
+        "note": "the Notes: can target and destroy enemy spirits; can be recast on an existing Spirit of Fury",
+        "to": {
+          "is": "spirits",
+          "says": "target spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...14"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Fury",
+          "with": "Spirit of Fury"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the spirit uses the Gaze of Fury attack skill",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "uncertain": "The page does not say where the spirit appears.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "5...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "the spirit's attack damage"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Fury",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The page marks a PvP version (has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

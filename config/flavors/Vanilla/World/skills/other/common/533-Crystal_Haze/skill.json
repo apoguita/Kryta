@@ -47,6 +47,124 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Crystal Haze",
+          "with": "Crystal Haze"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "gain_overcast",
+          "says": "gain overcast"
+        },
+        "inside": "Crystal Haze",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed foe"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the hexed foe uses a skill that costs Energy"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell; monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Crystal Haze",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "foes nearby target"
+          }
+        ],
+        "removable": "yes: removing it before Glint takes damage is futile since she uses it again; Inspired Hex and Revealed Hex remove it (they will not be replaced by this skill, but you still gain the energy)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The only creature that uses this skill is the dragon Glint. She will use it as long as her health is full or near full (approximately 90%). Removing it before Glint takes damage is futile, as she will immediately use it again."
+      ],
+      "versions": [
+        "This skill's description was changed with the \"Overcast\" update."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

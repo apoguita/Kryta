@@ -49,6 +49,109 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Sharpen Daggers",
+          "with": "Sharpen Daggers"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attacks",
+          "says": "dagger attacks"
+        },
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "inside": "Sharpen Daggers",
+        "n": 2,
+        "note": "Notes: attacks while wielding daggers trigger it, so melee attacks are included; secondary targets of skills such as Golden Phoenix Strike or Death Blossom do not trigger it. Bleeding covers conditions inflicted by attack skills; with Apply Poison, Poison covers Bleeding; with Poison Tip Signet the conditions apply in order.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe struck"
+        },
+        "uncertain": "The page says 'your dagger attacks cause Bleeding' without saying 'if it hits'; read as on hit.",
+        "when": {
+          "is": "attack_hits",
+          "says": "your dagger attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "Enchantment Spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Sharpen Daggers",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Before the August 6, 2009 update, this skill affected non-dagger attacks as well."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Bleeding"

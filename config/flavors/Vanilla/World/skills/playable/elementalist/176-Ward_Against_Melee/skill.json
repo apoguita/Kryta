@@ -55,6 +55,108 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ward Against Melee",
+          "with": "Ward Against Melee"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your current location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "melee attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Ward Against Melee",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area around your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this spell as soon as one or more allies in the area are under melee attack.",
+        "The AI cannot detect a ward's presence. While remaining inside would be favorable, even flagged NPCs characters will run out of its protection whenever hit."
+      ],
+      "heroai_disagrees": [
+        "The page's Hero Usage says heroes use it as soon as one or more allies in the area are under melee attack; HeroAI's record says EnemiesInRange=322.0, EnemyCount=3."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Block"

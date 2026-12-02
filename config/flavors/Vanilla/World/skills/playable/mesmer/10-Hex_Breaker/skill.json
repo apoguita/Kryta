@@ -52,6 +52,134 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Hex Breaker",
+          "with": "Hex Breaker"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...80 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "fail_skill",
+          "says": "make fail: that hex",
+          "with": "that hex"
+        },
+        "inside": "Hex Breaker",
+        "n": 2,
+        "note": "Notes: rather than causing the cast to fail, it prevents the hex from being applied to you; initial effects (e.g. Dark Prison's Shadow Step) still take place; AoE hexes like Rust still apply to all other targets; end effects of hexes like Shatterstone do not trigger.",
+        "to": {
+          "is": "another_action",
+          "says": "that hex"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "the next time you are the target of a hex"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...46"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Hex Breaker",
+        "n": 3,
+        "to": {
+          "is": "source_of_event",
+          "says": "the caster of that hex"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "the next time you are the target of a hex"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 hex"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...80 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...80 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Hex Breaker",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the hex fails; the Notes say the hex is instead prevented from being applied to the user, with its initial effects still taking place."
+      ],
+      "versions": [
+        "During beta testing this skill was called 'Mantra of Hex Shattering'."
+      ]
+    }
+  },
   "effect": {
     "duration_means": "Duration",
     "scale_means": "Damage"

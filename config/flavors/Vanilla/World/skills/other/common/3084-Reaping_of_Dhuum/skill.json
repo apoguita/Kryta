@@ -44,6 +44,126 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_hit",
+          "says": "a new target with each strike"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "each strike"
+        }
+      },
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike each foe only once"
+        },
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "during this attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "strikes",
+            "part": "maximum",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "end_attack",
+          "says": "end this attack"
+        },
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "after the fourth strike"
+        }
+      },
+      {
+        "do": {
+          "is": "end_attack",
+          "says": "end this attack"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "no eligible targets are within the area of the last strike"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "after a strike"
+        }
+      },
+      {
+        "do": {
+          "is": "become_untargetable",
+          "says": "become untargetable"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "during this attack"
+          }
+        ],
+        "n": 5,
+        "note": "the page says Dhuum is untargetable during this attack",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "during this attack"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack (monster skill)"
+    },
+    "notes": {
+      "unusual": "One attack strikes up to four different foes in turn, each only once, moving on from the area of the last strike, and the user is untargetable while it lasts."
+    }
+  },
   "effect": {
     "scale_sentence": "Dhuum deals 200 damage to a new target with each strike."
   },

@@ -39,6 +39,89 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "pet_attack",
+          "says": "make pet attack: Maiming Strike",
+          "with": "Maiming Strike"
+        },
+        "n": 1,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "number table: + Damage",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the pet's attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...15 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the pet's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "Pet Attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Crippled duration",
     "causes": [

@@ -48,6 +48,117 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Explosive Growth",
+          "with": "Explosive Growth"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20...65"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "foes hit",
+            "part": "maximum",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Explosive Growth",
+        "n": 2,
+        "note": "Notes: 'create' includes spawning minions, Asura summons and Ebon Vanguard Assassin; it triggers once for each creature created (Animate Bone Minions, Aura of the Lich, Signet of Spirits); Animate Shambling Horror triggers it twice (on animation and when the Jagged Horror spawns); Jagged Horrors from Jagged Bones trigger it.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near that creature"
+        },
+        "when": {
+          "is": "creature_created",
+          "says": "whenever you create a creature"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Explosive Growth",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use this enchantment while in combat."
+      ],
+      "heroai_disagrees": [
+        "Hero Usage says heroes only use it while in combat; HeroAI's record has IsOutOfCombat=true."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -41,6 +41,82 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...100"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe is below 50% Health"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe is below 50% Health"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill against foes with less than 50% health, even when full on health and energy."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes use it against foes below 50% Health even when full on health and energy; HeroAI's record uses it only when the caster's energy or life is low (LessEnergy=0.6, LessLife=0.6)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

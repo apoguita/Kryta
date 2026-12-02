@@ -49,6 +49,124 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spirit's Gift",
+          "with": "Spirit's Gift"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Spirit's Gift",
+        "n": 2,
+        "note": "Notes: 'create' includes spawning minions, Asura summons and Ebon Vanguard Assassin; it triggers once for each creature created (Animate Bone Minions, Aura of the Lich, Signet of Spirits trigger it for each creature; Animate Shambling Horror triggers it twice, once on animation and once when the Jagged Horror spawns; Jagged Horrors from Jagged Bones trigger it). The healing occurs before any effect of a spirit's death when renewing it.",
+        "to": {
+          "is": "allies_around_ally",
+          "says": "all allies near that creature"
+        },
+        "when": {
+          "is": "creature_created",
+          "says": "whenever you create a creature"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "inside": "Spirit's Gift",
+        "n": 3,
+        "note": "page: 'lose 1 condition'",
+        "to": {
+          "is": "allies_around_ally",
+          "says": "all allies near that creature"
+        },
+        "when": {
+          "is": "creature_created",
+          "says": "whenever you create a creature"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Spirit's Gift",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use this enchantment while in combat."
+      ],
+      "heroai_disagrees": [
+        "The page's Hero Usage says heroes only use this enchantment while in combat; HeroAI marks it IsOutOfCombat=true."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

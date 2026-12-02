@@ -258,7 +258,8 @@ the three, deciding each disagreement by counting the data and recording it. The
 applied to all 3,051 skills apart from the readers (`categories/skills-categorised.json`). Every
 group is reached by some value except the seven that only record that a page said nothing.
 
-22 axes, 193 values:
+22 axes, 197 values (four added to `action_scope` on 2026-12-02, for the groups that appear only
+on standing changes):
 
 | axis | the question |
 |---|---|
@@ -316,6 +317,10 @@ rules to the census and writes, on 2026-12-02:
   `for_its_carrier`), each answer with its definition;
 - a `categories` section in 3,050 `skill.json` files, each question the skill has an answer to with
   its answers.
+
+The census is also written into every skill it read as the `does` section, in terms
+(`docs/port/31-mechanics-model.md`, "How a skill states what it does"); for that, the 216 phrases
+no group held were placed, and `if` gained two groups, so the merged files hold 542 groups.
 
 The world reads `categories.json` with the skills, and a skill naming a question or an answer it
 does not have stops the load (`game/src/Skills/Categories.rs`). A pack can add its own questions and

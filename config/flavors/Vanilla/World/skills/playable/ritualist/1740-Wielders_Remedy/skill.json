@@ -45,6 +45,111 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Wielder's Remedy",
+          "with": "Wielder's Remedy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "conditions",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: two",
+          "with": "two"
+        },
+        "inside": "Wielder's Remedy",
+        "n": 2,
+        "note": "the Game mechanics section: does not work with Weapon of Aggression (it only self-targets) or Weapons of Three Forges (it does not target an ally)",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast a weapon spell on an ally"
+        }
+      }
+    ],
+    "costs": [
+      "3 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Wielder's Remedy",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will not maintain this enchantment outside of combat."
+      ],
+      "heroai_disagrees": [
+        "HeroAI marks the skill IsOutOfCombat=true; the page says heroes will not maintain this enchantment outside of combat."
+      ],
+      "versions": [
+        "The Trivia says the functionality changed since its introduction (an older version in its skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "duration_means": "Duration",
     "removes": [

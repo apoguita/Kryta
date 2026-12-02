@@ -49,6 +49,116 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Winter",
+          "with": "Spirit of Winter"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "elemental damage"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "cold"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "damage type"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes say it changes the elemental damage received to cold, not the damage output of a weapon; it does not trigger Conjure Frost but does trigger cold damage reception triggers such as Spinal Shivers"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...240 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Winter",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'creatures within its range'; the concise description says it does not affect spirits."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1/16"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "large spirit"

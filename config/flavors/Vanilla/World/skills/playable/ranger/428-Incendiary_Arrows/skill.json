@@ -42,6 +42,77 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foes",
+            "part": "maximum",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "hit additional foes"
+        },
+        "n": 1,
+        "note": "the Notes say it also hits foes behind you if they are in nearby range of the target, and it does not remove the current preparation",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...3 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and the foes near your target hit"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as applying to those foes the arrows are shot at.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Elite Bow Attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

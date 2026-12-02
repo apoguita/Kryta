@@ -29,6 +29,44 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "900"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "divided among target and all nearby foes",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes near it"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "unusual": "The damage is a total divided among everyone it strikes."
+    }
+  },
   "effect": {
     "scale_sentence": "Deals 900 damage, divided among target and all nearby foes."
   },

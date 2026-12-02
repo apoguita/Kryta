@@ -45,6 +45,80 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...8 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: Crippled is applied to each foe hit.",
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "you have more Health than target foe"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "uncertain": "The page does not say this needs a hit, nor whom the foes are adjacent to; read as on use, adjacent to the target.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "6 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "scythe attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The concise description says it cripples target foe; the Notes say Crippled is applied to each foe hit."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

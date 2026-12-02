@@ -43,6 +43,127 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Signet of Mystic Speed",
+          "with": "Signet of Mystic Speed"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "self-targeting enchantments (enchantments targeted at the caster and all untargeted enchantment spells, including party-wide ones)"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "instant"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "activation of skills"
+            },
+            "note": "they are still queued and cannot be cast while moving, knocked down etc.; aftercast is not bypassed"
+          },
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "Flash enchantments"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "effect_own_behaviour",
+              "says": "Flash enchantments consume uses"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "1...3...3 self-targeting enchantments"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 1...3...3 self-targeting enchantments"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Signet of Mystic Speed",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "Bug: the counter does not reset if the signet is recast before the original duration ends"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 15/15",
+        "bonus scale 33/33",
+        "duration 5/20"
+      ],
+      "unusual": "Bug: the counter does not reset if the signet is recast before the original duration ends. None of the client record's amounts match the page's numbers."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

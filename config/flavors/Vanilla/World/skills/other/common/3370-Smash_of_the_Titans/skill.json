@@ -38,6 +38,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "150"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Frost Titans, Rotting Titans, Armageddon Lords and Titan bosses during the hard mode Titan quests."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "All Adjacent Foes are Knocked Down and struck for 150 damage."
   },

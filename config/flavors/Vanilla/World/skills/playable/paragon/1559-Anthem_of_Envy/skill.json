@@ -50,6 +50,120 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (allies within earshot)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Anthem of Envy",
+          "with": "Anthem of Envy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the foe has more than 50% Health"
+          }
+        ],
+        "inside": "Anthem of Envy",
+        "n": 2,
+        "note": "Notes: triggers and ends the next time an attack skill successfully hits a foe with more than 50% health; if the attack skill hits multiple foes, only one foe takes the bonus damage.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the next attack skill used by that ally hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 adrenaline"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "Chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "the next time an attack skill successfully hits a foe with more than 50% health"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Anthem of Envy",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "a PvP version (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(10 seconds.) Allies in earshot do 10...25 damage with their next attack skill.",
     "scale_means": "Damage"

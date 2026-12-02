@@ -49,6 +49,134 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during Wintersday events"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ice Fort",
+          "with": "Ice Fort"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say a small ice structure surrounds the player and remains if the player moves, even though the effect ends; with a 20% of Enchanting mod the enchantment remains 12 seconds but the animation disappears after 10 seconds.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell (snow fighting)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "can be knocked down"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "conditions"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "all incoming damage"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "reduced to 0"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "The Notes say Avatar of Grenth's life stealing can bypass this enchantment, since it is not damage."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you move"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Ice Fort",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The AI cannot exploit the benefits of this skill properly, since they will move while under this enchantment.",
+        "This skill is used by Grentch and Snowman from summoning stones."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Knockdown Immunity",

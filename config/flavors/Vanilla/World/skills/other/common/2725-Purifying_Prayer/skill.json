@@ -33,6 +33,98 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hexes",
+            "part": "base",
+            "value": "2...4"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: several",
+          "with": "several"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "conditions",
+            "part": "base",
+            "value": "2...4"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: several",
+          "with": "several"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "hex removed",
+            "part": "per_each",
+            "value": "1 foe"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_ally",
+          "says": "foes near target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Initiate Tsuriai, Xan Hei, and Elite Ministry Clerics."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 0.5,

@@ -50,6 +50,124 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "4...10"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a hex was removed"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: energy is still gained when the hex is monster-only and cannot be stolen.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description joins removal and energy gain with 'and'; the concise text calls the energy gain a removal effect. Read as needing a removal.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill with the removed hex",
+          "with": "this skill with the removed hex"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a hex was removed"
+          },
+          {
+            "is": "skill_or_effect_property",
+            "says": "the hex is not monster-only"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: monster-only hexes (e.g. Crystal Bonds) cannot be stolen. If you are casting the copied hex when the 20 seconds end, the casting fails.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "It replaces itself on the skill bar with the hex it removed, for 20 seconds."
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the removed hex is monster-only"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instantly when it cannot steal a monster-only hex"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "not susceptible to recharge-lengthening skills like Diversion"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Gain",

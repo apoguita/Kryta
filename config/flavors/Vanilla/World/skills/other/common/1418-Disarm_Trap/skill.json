@@ -36,6 +36,62 @@
       "map_objects"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the mission (special: Mission; Nightfall PvE-only)",
+        "with": "Mission; Nightfall PvE-only)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "interact_object",
+          "says": "disarm trap: activated sentry trap",
+          "with": "activated sentry trap"
+        },
+        "if": [
+          {
+            "is": "trap_state",
+            "says": "the sentry trap is activated and has not discharged"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say Sentry Traps take 5 seconds to activate, and that this skill has an earshot range but does not need a target.",
+        "to": {
+          "is": "object_or_world",
+          "says": "an activated sentry trap in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted"
+        }
+      },
+      {
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "takes up one slot on your skill bar when acquired"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

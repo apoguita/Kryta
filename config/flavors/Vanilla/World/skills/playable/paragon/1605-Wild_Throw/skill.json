@@ -48,6 +48,104 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_stance",
+          "says": "remove stance: all",
+          "with": "all"
+        },
+        "n": 2,
+        "note": "any stance being used by your target ends",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: non-spear attack skills",
+          "with": "non-spear attack skills"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say whether the disable happens on use or only if the attack hits; read as on use because it is stated without a condition.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "7 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Spear Attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this as a generic damage skill and won't save it for removing stances."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Ends target's stance.Disables your non-spear attack skills for 3 seconds.",
     "causes": [

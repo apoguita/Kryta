@@ -26,6 +26,57 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "while controlling an Obelisk Flag Stand"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "note": "projectile; Anomaly: the damage is treated as coming from the target struck (Reversal of Damage on the target: no damage taken, but the target deals itself the Reversal of Damage amount); Bug: each statue around an Obelisk Flag Stand inflicts one Fireball of 28 fire damage on a randomly selected single target, not adjacent foes, once or twice every 3 seconds depending on how many statues the foe is in range of",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the ball of fire strikes"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect (spell)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 80 fire damage to target and adjacent foes; the Bug line says each statue deals 28 fire damage to a random single target and not to adjacent foes."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1800/1800"
+      ],
+      "unusual": "Anomaly: its damage is treated as coming from the target it strikes, so a reflection effect on the target hurts the target itself."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

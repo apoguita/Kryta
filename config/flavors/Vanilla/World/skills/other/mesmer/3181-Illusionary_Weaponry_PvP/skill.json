@@ -55,6 +55,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Illusionary Weaponry",
+          "with": "Illusionary Weaponry"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Illusionary Weaponry",
+        "n": 2,
+        "note": "the concise description says in place of other damage or effects from melee attacks",
+        "replaces": true,
+        "to": {
+          "is": "target_foe",
+          "says": "your target"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "you make a melee attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "melee attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "neither"
+              }
+            ],
+            "change": {
+              "is": "miss_chance",
+              "says": "your melee attacks hit or fail to hit"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Illusionary Weaponry",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Melee attacks neither hit nor miss; a fixed spell damage replaces the attack's damage and effects."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Deals 20...60 damage to foes in place of other damage or effects from melee attacks.",
     "scale_means": "Damage"

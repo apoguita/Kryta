@@ -52,6 +52,142 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Call to the Torment",
+          "with": "Call to the Torment"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: a duplicate of the creature",
+          "with": "a duplicate of the creature"
+        },
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "the creature is still alive"
+          }
+        ],
+        "inside": "Call to the Torment",
+        "n": 2,
+        "note": "the Notes say duplicates spawn with full health and energy, can use this skill, drop no loot, give no Lightbringer points or experience, are not part of any party, and are allies of other Torment creatures and Margonites",
+        "to": {
+          "is": "location",
+          "says": "this location"
+        },
+        "uncertain": "The 'still alive' condition is from the Notes: killing the creature within the 5 seconds is the only way to prevent the duplicate.",
+        "when": {
+          "is": "delay_after_use",
+          "says": "after 5 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "named_state",
+              "says": "kneeling"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "double"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when the creature is killed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "kneel",
+          "says": "kneel"
+        },
+        "name": "Call to the Torment",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by most Torment creatures in the Realm of Torment once their health drops below 50%. Bosses do not use this skill."
+      ],
+      "unusual": "The creature summons a duplicate of itself, which can itself use the skill."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "cannot be interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Summoned Creature"

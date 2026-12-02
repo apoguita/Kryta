@@ -43,6 +43,126 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Intimidating Aura",
+          "with": "Intimidating Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "that foe has less Health than you"
+          }
+        ],
+        "inside": "Intimidating Aura",
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "you strike a foe"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Intimidating Aura",
+          "with": "Intimidating Aura"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "that foe has less Health than you"
+          }
+        ],
+        "inside": "Intimidating Aura",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "you strike a foe"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy (page infobox; the client record says energy 15)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you strike a foe who has less Health than you"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Intimidating Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The page says this skill was never included in the game; its infobox numbers (10, 0.25, 8) do not match the client record (energy 15, activation 1s, recharge 10s). Trivia says it was renamed REMOVE."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

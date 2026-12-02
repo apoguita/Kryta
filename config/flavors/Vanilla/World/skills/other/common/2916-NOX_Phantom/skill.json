@@ -49,6 +49,141 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: N.O.X. Phantom",
+          "with": "N.O.X. Phantom"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "Phantom Bit",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "add target: one additional foe",
+          "with": "one additional foe"
+        },
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "the target is already hexed with this skill"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "referenced_set",
+          "says": "each such target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: N.O.X. Phantom",
+          "with": "N.O.X. Phantom"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "the target is already hexed with this skill"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "referenced_set",
+          "says": "each such target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "replaced_or_recast",
+            "says": "when the target is hit by this skill again (takes 200 damage and loses the hex)"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "N.O.X. Phantom",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "one additional foe for each Phantom Bit"
+          }
+        ],
+        "removable": "yes (the Notes name Inspired Hex and Revealed Hex as effective at removing it)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 60/60"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Any targets already hexed with this skill take 200 damage and lose the hex."
   },

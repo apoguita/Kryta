@@ -48,6 +48,138 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Agony",
+          "with": "Spirit of Agony"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit is created; 'your location' is the reading for a ritual with no target.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...10"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Agony",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes within earshot"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "foe hurt",
+            "part": "per_each",
+            "value": "3...10"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Agony",
+        "n": 3,
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Agony",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill upon entering combat. They make no attempts to move closer to foes before casting and they do not take into consideration the number of enemies within earshot. They will not recast it unless they have moved out of spirit range or if the spirit has died."
+      ],
+      "versions": [
+        "a PvP version (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

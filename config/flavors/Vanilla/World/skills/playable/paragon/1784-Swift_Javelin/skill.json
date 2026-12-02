@@ -48,6 +48,100 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "twice as fast"
+          }
+        ],
+        "do": {
+          "is": "change_projectile_speed",
+          "says": "change projectile speed"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are under the effects of an enchantment"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are under the effects of an enchantment"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "spear attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires a spear"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Unblockable",

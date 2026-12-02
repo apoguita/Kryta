@@ -42,6 +42,127 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Destruction",
+          "with": "Spirit of Destruction"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "second the spirit was alive",
+            "part": "per_each",
+            "value": "1...10"
+          },
+          {
+            "from": "fixed",
+            "of": "damage",
+            "part": "maximum",
+            "value": "150"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Spirit of Destruction",
+        "n": 2,
+        "note": "the Notes say the damage is armor-ignoring lightning damage, and give a table of the lifespan needed to reach 150 damage per Channeling Magic rank (150 seconds at 0 down to 11 at 21)",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "when this spirit dies"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "seconds this spirit has been alive"
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when destroyed (the Notes suggest Rupture Soul)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Destruction",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

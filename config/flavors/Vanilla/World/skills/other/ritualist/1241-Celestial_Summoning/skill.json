@@ -40,6 +40,143 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "in PvE"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Archemorous and Saint Viktor",
+          "with": "Archemorous and Saint Viktor"
+        },
+        "n": 1,
+        "note": "Notes: its range is less than the aggro bubble.",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage per packet",
+            "part": "base",
+            "value": "200"
+          },
+          {
+            "from": "fixed",
+            "of": "packets",
+            "part": "minimum",
+            "value": "5"
+          },
+          {
+            "from": "fixed",
+            "of": "packets per foe",
+            "part": "maximum",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "From the Notes, not the description: at least 5 packets of 200 damage; the same foe cannot be struck by more than one packet.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes within range"
+        },
+        "uncertain": "The Notes do not say whether the damage is dealt by the summoned figures or when; it is read as part of the use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "level",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Saint Viktor",
+          "with": "Shield of Saint Viktor"
+        },
+        "n": 3,
+        "note": "From the Notes: a level 5 Shield of Saint Viktor effect.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members within range"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Celestial, PvE-only)"
+    },
+    "lasting": [
+      {
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shield of Saint Viktor",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members within range"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says only that Archemorous and Saint Viktor are summoned; the Notes add damage and a Shield of Saint Viktor effect, and say the descriptions omit the Morale Boost recharge."
+      ],
+      "unused_client_amounts": [
+        "duration 6/6"
+      ],
+      "unusual": "Its recharge is a Morale Boost rather than a time (the client record says recharge 0s); the descriptions do not mention this."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "recharges only when you gain a Morale Boost"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

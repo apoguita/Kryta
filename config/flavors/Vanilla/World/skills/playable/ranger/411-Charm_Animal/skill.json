@@ -48,6 +48,112 @@
       "classification"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_animal",
+      "says": "target animal"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "charm_animal",
+          "says": "make companion: target animal",
+          "with": "target animal"
+        },
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "you do not have an animal companion"
+          },
+          {
+            "is": "creature_type",
+            "says": "the target is a charmable animal"
+          }
+        ],
+        "n": 1,
+        "note": "the Notes say the target becomes hostile while being charmed and nearby heroes or henchmen could kill it",
+        "to": {
+          "is": "animal_companion",
+          "says": "target animal"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "bring_companion",
+          "says": "bring companion"
+        },
+        "n": 2,
+        "note": "the Notes say if you replace this skill the pet stays with you, but if you rezone with the replacement the pet does not zone with you; PvE characters and heroes charm their own pets, PvP players start with an Elder Wolf",
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "while_equipped",
+          "says": "while this skill is equipped"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "Skill"
+    },
+    "notes": {
+      "unusual": "The Trivia says this has the longest activation of all skills usable by players.",
+      "versions": [
+        "Six special versions of this skill, notably the one used in the Codex Arena.",
+        "Before the Fourth Anniversary Update, animals of any level could be charmed.",
+        "During early alpha testing it was called 'Charm Lynx'."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "levels above you",
+            "part": "maximum",
+            "value": "4"
+          }
+        ],
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot charm an animal more than 4 levels above you"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "activates only if you have no animal companion and the target is a charmable animal"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "can target friendly and hostile creatures, but not allies nor animals already charmed as pets"
+        }
+      },
+      {
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "fails to activate on an invalid target, with an error message"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "unaffected by Beast Mastery rank"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 10,

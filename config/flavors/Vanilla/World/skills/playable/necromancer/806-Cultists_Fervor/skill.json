@@ -54,6 +54,149 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Cultist's Fervor",
+          "with": "Cultist's Fervor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "rank of Soul Reaping",
+            "part": "per_each",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "number table: Duration = 5 at rank 0, 50 at rank 15",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "inside": "Cultist's Fervor",
+        "n": 2,
+        "note": "Notes: using Plague Sending while enchanted transfers the Bleeding to the target instantly.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "each time you cast a Necromancer spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "Necromancer spells"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "of": "energy",
+                "part": "base",
+                "value": "-1...6"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost"
+            },
+            "note": "the description says the spells 'cost 1...6 Energy'; the concise says '1...6 less Energy'; number table: Energy reduction"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after its duration"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "rank of Soul Reaping",
+            "part": "per_each",
+            "value": "3 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Cultist's Fervor",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says your Necromancer spells 'cost 1...6 Energy to cast'; the concise description says they 'cost 1...6 less Energy' (number table: Energy reduction)."
+      ],
+      "versions": [
+        "Trivia: the functionality has changed since its introduction (skill revision history); the block does not describe the older version."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

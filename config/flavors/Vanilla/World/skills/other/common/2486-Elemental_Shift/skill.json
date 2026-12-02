@@ -48,6 +48,152 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Elemental Shift",
+          "with": "Elemental Shift"
+        },
+        "n": 1,
+        "note": "The creature becomes attuned to a different element.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "change skill set: the newly attuned element's skill set",
+          "with": "the newly attuned element's skill set"
+        },
+        "n": 2,
+        "note": "Notes: Chromatic Drakes use it to switch between their four skill sets.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_energy",
+          "says": "set energy: full",
+          "with": "full"
+        },
+        "n": 3,
+        "note": "From the Notes.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_overcast",
+          "says": "remove overcast: all",
+          "with": "all"
+        },
+        "n": 4,
+        "note": "Notes: overcast is reset to none.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skills: the newly obtained skill bar",
+          "with": "the newly obtained skill bar"
+        },
+        "n": 5,
+        "note": "Notes: used versions of Elemental Shift themselves are not recharged.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "form (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "a different element"
+              }
+            ],
+            "change": {
+              "is": "named_state",
+              "says": "attuned element"
+            }
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Elemental Shift",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "It swaps the user's whole skill bar for another element's set, refilling energy and clearing overcast. Notes: during a Simple Thievery bug a player using it became a drake with 80 maximum energy until zoning.",
+      "versions": [
+        "Notes: there is a different version of this skill for each of the four skill sets (siblings, not older versions)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "used versions of Elemental Shift are not recharged by the shift; cycling through all four skill sets within the 30 second recharge leaves the next set's Elemental Shift still recharging"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

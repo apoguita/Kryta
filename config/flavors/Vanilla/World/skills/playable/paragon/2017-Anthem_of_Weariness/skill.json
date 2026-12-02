@@ -50,6 +50,119 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Anthem of Weariness",
+          "with": "Anthem of Weariness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...16 seconds"
+          }
+        ],
+        "inside": "Anthem of Weariness",
+        "n": 2,
+        "note": "Notes: the condition is applied before the attack hits; with area attack skills such as Whirlwind Attack it applies only to the target, not every foe hit.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the target of that attack skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the ally's next attack skill is successfully activated"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when the ally uses an attack skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Anthem of Weariness",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will maintain this skill both in and out of combat to support upkeep of echoes."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Weakness"

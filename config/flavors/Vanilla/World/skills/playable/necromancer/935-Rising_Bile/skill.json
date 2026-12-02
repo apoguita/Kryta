@@ -47,6 +47,117 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Rising Bile",
+          "with": "Rising Bile"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "second Rising Bile was in effect",
+            "part": "per_each",
+            "value": "1...6"
+          },
+          {
+            "from": "other",
+            "of": "damage",
+            "part": "maximum",
+            "value": "20...120"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Rising Bile",
+        "n": 2,
+        "note": "Notes: if the hexed foe dies, all foes in the area are damaged; the game counts the hex as ended if the target dies.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "the hexed foe and all foes in the area"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Rising Bile ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "Hex Spell"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "seconds Rising Bile was in effect"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when the hexed foe dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Rising Bile",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "Notes: re-casting Rising Bile has no effect; it still expires after the initial 20 seconds."
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction; see its skill revision history."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

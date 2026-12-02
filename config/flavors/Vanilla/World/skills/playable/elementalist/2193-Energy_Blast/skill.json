@@ -34,6 +34,50 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "point of Energy you have",
+            "part": "per_each",
+            "value": "1...2"
+          },
+          {
+            "from": "bonus_scale",
+            "part": "cap",
+            "value": "130"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "armor-ignoring damage (number table and category); the energy you have is counted when the spell finishes casting, after the 5 Energy cost is spent (Notes)",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "the spell finishes casting"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 1...2 damage (maximum 130) for each point of Energy you have.",
     "scale_means": "Armor-ignoring damage per energy"

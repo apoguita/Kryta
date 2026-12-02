@@ -61,6 +61,141 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Glaive's ashes",
+          "with": "Glaive's ashes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "up to 30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "you hold her ashes",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...85"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Glaive's ashes",
+        "n": 2,
+        "note": "the Notes: this damage benefits from the 20% armor penetration",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "you drop her ashes"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "item_spell",
+      "says": "item spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "Ritualist skills"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "20%"
+              }
+            ],
+            "change": {
+              "is": "armor_penetration",
+              "says": "armor penetration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after up to 30...60 seconds"
+          },
+          {
+            "is": "bundle_dropped",
+            "says": "when you drop her ashes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "up to 30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "item_spell",
+          "says": "item spell"
+        },
+        "name": "Glaive's ashes",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only cast this spell when there are foes adjacent to them. Under no circumstances will they drop the ashes, nor will they make any attempt to move closer to foes."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y).",
+        "During the Nightfall PvP weekend this skill was called Destructive was Zuuyun.",
+        "In the first version this item spell could be cast on allies."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

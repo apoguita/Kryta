@@ -33,6 +33,94 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "touched foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "uncertain": "scale and bonus both hold 20/35; scale chosen as the first amount the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: 'Crippled covers bleeding.'",
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus 20/35"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Piercing damage",
     "causes": [

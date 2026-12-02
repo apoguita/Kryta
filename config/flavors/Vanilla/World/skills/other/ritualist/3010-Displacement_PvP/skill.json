@@ -55,6 +55,143 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Displacement",
+          "with": "Spirit of Displacement"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "inside": "Spirit of Displacement",
+        "n": 2,
+        "note": "the Notes say Shielding Urn in Saltspray Beach Alliance Battles can take the damage this spirit takes",
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "every time an attack is blocked by this spirit's block chance"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "incoming attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "75%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies within its range"
+              }
+            ],
+            "note": "the number table also gives 'Blocks X hits' 1...4 and 'Max effective blocks' 4...6, which the description does not state"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Displacement",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Since this spirit will usually die very quickly, it is best to use this skill before the fight starts so that when it actually does begin, this skill will be ready to use again."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "spirit"

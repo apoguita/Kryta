@@ -67,6 +67,202 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...85"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Rust",
+          "with": "Rust"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "other_skill_types",
+          "says": "signets"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          },
+          {
+            "is": "is_using_skill",
+            "says": "that foe is casting a signet"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: only if the target is casting a signet when struck.",
+        "to": {
+          "is": "foes_hit",
+          "says": "struck foes"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "when a foe is struck with Rust"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "other_skill_types",
+          "says": "signets"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: that signet",
+          "with": "that signet"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          },
+          {
+            "is": "is_using_skill",
+            "says": "that foe is casting a signet"
+          }
+        ],
+        "n": 4,
+        "note": "Notes: only a single signet is disabled, and it is disabled even if the target is under an effect that prevents interruption.",
+        "to": {
+          "is": "foes_hit",
+          "says": "struck foes"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "when a foe is struck with Rust"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "other_skill_types",
+              "says": "signets"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "twice as long"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "signet activation time"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Rust",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "adjacent foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says struck foes have their signets (plural) interrupted and disabled; the Notes say Rust disables only a single signet, and only if the target is casting a signet when struck."
+      ],
+      "unusual": "The Notes say the signet is disabled even if the target is under an effect that prevents interruption."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_death_during_cast",
+          "says": "does not fail if the target dies before the skill completes casting"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

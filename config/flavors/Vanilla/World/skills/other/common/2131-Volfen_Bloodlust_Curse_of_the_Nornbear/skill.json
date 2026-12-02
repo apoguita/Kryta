@@ -45,6 +45,120 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during the Curse of the Nornbear quest"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Volfen Bloodlust",
+          "with": "Volfen Bloodlust"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and all adjacent allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout (Curse of the Nornbear skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "scripted_flag",
+              "says": "can detect the presence of Svanir"
+            },
+            "if": [
+              {
+                "is": "under_other_effect",
+                "says": "on you"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Volfen Bloodlust",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "adjacent allies"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says you and all adjacent allies attack faster; the concise description says all adjacent allies."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

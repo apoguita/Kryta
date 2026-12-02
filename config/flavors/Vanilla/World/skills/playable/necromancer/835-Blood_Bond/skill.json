@@ -49,6 +49,136 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Blood Bond",
+          "with": "Blood Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Blood Bond",
+        "n": 2,
+        "note": "Notes: spirits gain health when attacking these foes; foes attacking masterless minions hexed with it gain health.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "whenever an ally hits one of them with an attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "base",
+            "value": "20...100"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Blood Bond",
+        "n": 3,
+        "to": {
+          "is": "allies_around_ally",
+          "says": "all allies adjacent to that foe"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "if one of these foes dies while hexed"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...12 seconds"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when the hexed foe dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Blood Bond",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "foes adjacent to target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Trivia: the functionality has changed since its introduction (skill history); the block does not describe the older version."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

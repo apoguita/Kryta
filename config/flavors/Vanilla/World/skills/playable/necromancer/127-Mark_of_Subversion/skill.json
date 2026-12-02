@@ -49,6 +49,127 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mark of Subversion",
+          "with": "Mark of Subversion"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "fail_skill",
+          "says": "cause to fail: that spell",
+          "with": "that spell"
+        },
+        "inside": "Mark of Subversion",
+        "n": 2,
+        "note": "Notes: triggered by any ally-targeted spell, even if the caster targets itself; not triggered by untargeted spells that affect the caster or the caster's allies.",
+        "to": {
+          "is": "another_action",
+          "says": "that spell"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "the next time target foe casts a spell that targets an ally of that foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "10...92"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Mark of Subversion",
+        "n": 3,
+        "note": "You steal from that foe.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "the next time target foe casts a spell that targets an ally of that foe"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mark of Subversion",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Life Stealing"

@@ -50,6 +50,132 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Dark Aura",
+          "with": "Dark Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "inside": "Dark Aura",
+        "n": 2,
+        "to": {
+          "is": "foes_around_ally",
+          "says": "foes adjacent to target ally"
+        },
+        "when": {
+          "is": "sacrifices_health",
+          "says": "whenever target ally sacrifices Health"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Dark Aura",
+        "n": 3,
+        "note": "The concise description calls it a damage cost.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "sacrifices_health",
+          "says": "whenever target ally sacrifices Health"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Dark Aura",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will maintain this skill on party members with one of the following skills: Contagion, Soul Taker, Signet of Agony, Touch of Agony, Wallow's Bite.",
+        "Heroes will maintain this skill on allies under Masochism, when: They are wielding a melee weapon. They have two or more adjacent enemies.",
+        "Targets with sacrifice skills and adjacent enemies are prioritized in combat.",
+        "Heroes do not prioritize team members by their number of skills with a health sacrifice.",
+        "Skills that are manually disabled are still counted.",
+        "If triggered too rapidly in PvE, creatures will flee the AoE."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

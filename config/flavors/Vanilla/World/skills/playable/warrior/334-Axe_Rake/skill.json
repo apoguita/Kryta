@@ -43,6 +43,87 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "4...16"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a Deep Wound"
+          }
+        ],
+        "n": 1,
+        "note": "the number table calls it + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a Deep Wound"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill sparingly when the conditional effect cannot be met, but with lower priority than skills with greater/additional effect(s)."
+      ],
+      "versions": [
+        "earlier versions in its skill history (not described on this page)"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Crippled"

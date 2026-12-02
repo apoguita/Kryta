@@ -42,6 +42,63 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "you have less than 50...80 Health"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the requirement can be met by using skills such as Illusion of Weakness.",
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50...80"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on hit. The threshold is read as a percentage of Health per the number table.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "lead_attack",
+      "says": "Lead Attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 'less than 50...80 Health'; the number table names the value '% Health'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "+ Damage",
     "scale_means": "% Health"

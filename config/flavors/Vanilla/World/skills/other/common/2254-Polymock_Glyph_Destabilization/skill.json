@@ -39,6 +39,97 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Polymock Glyph Destabilization",
+          "with": "Polymock Glyph Destabilization"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Polymock Glyph Destabilization",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "target foe uses a glyph"
+        }
+      }
+    ],
+    "costs": [
+      "4 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (Polymock)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Polymock Glyph Destabilization",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(12 seconds.) Causes 10 Energy loss whenever target foe uses a glyph.",
     "scale_sentence": "(12 seconds.) Causes 10 Energy loss whenever target foe uses a glyph."

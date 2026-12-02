@@ -55,6 +55,166 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Magnetic Aura",
+          "with": "Magnetic Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Magnetic Aura",
+          "with": "Magnetic Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...8 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "block_attack",
+          "says": "block attack"
+        },
+        "inside": "Magnetic Aura",
+        "n": 3,
+        "to": {
+          "is": "another_action",
+          "says": "the attack"
+        },
+        "when": {
+          "is": "attacked",
+          "says": "the next attack against you"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Magnetic Aura",
+        "n": 4,
+        "note": "Notes: it does not reflect damage but deals a set amount to the attacker upon blocking an attack.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "when": {
+          "is": "attack_blocked",
+          "says": "when it blocks an attack"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it blocks one attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Magnetic Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "party members in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The concise description says it reflects 10...50 damage to the attacker; the Notes say it does not reflect damage but deals a set amount upon blocking."
+      ],
+      "unused_client_amounts": [
+        "scale 100/100"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

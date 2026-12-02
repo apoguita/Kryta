@@ -48,6 +48,121 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Song of Purification",
+          "with": "Song of Purification"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each ally within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "inside": "Song of Purification",
+        "n": 2,
+        "note": "Notes: using Shadow Sanctuary under this chant does not remove the Blindness it causes, because you are blinded after this skill's effect is activated. It prevents Bleeding from Cultist's Fervor: the Bleeding gets a duration of zero, which triggers Fragility and similar skills twice.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "that ally uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "3 Adrenaline"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...6 skills"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after that ally uses 1...6 skills"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Song of Purification",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each ally within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it gives Bleeding from Cultist's Fervor a duration of zero, which triggers Fragility and similar skills twice."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(20 seconds.) Allies in earshot lose one condition with their next 1...6 skill[s].",
     "removes": [

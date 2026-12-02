@@ -50,6 +50,148 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Weapon of Remedy",
+          "with": "Weapon of Remedy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "up to 20...80"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Weapon of Remedy",
+        "n": 2,
+        "note": "the Notes: takes effect as soon as damage is dealt",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time target ally takes damage or life steal from a foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "conditions",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: two",
+          "with": "two"
+        },
+        "inside": "Weapon of Remedy",
+        "n": 3,
+        "note": "the Notes: a condition from the triggering attack or skill is removed only if applied before the damage; attack skills and preparations apply their conditions after the damage; enchantments such as Grenth's Grasp and Double Dragon apply theirs before",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the next time target ally takes damage or life steal from a foe"
+        }
+      }
+    ],
+    "costs": [
+      "3 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 time (the next time)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Weapon of Remedy",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality changed since its introduction (an older version in its skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Life Stealing"

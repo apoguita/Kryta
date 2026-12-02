@@ -42,6 +42,105 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "lose_adrenaline",
+          "says": "lose adrenaline: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "Notes: lost after you hit, so you gain no adrenaline from the hit; lost even if the attack misses",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The client's scale is 1/40, matching the page's 5...40 only at rank 15; named scale as the nearest amount.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "damage",
+          "says": "the additional damage from this skill only"
+        },
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "double damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe was below 50% Health"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: does not double base damage or buffs",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "8 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "sword attack"
+    },
+    "notes": {
+      "unusual": "This row's client record has no adrenaline cost and a 1.25s activation, matching neither the page nor its guard variant.",
+      "versions": [
+        "Trivia: the Luxon Guard and Kurzick Guard have a variant equipped in towns and outposts with a two second activation, no adrenaline cost and an additional 32 damage."
+      ]
+    },
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "client adrenaline 0 matches the Trivia's guard variant (no adrenaline), but activation 1.25s matches neither 2 seconds nor the page; scale 1...40 matches the page's 5...40 only at rank 15 and not the guards' 32"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 5...40 more damage if target foe is below 50% Health.",
     "causes": [

@@ -32,6 +32,79 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "600"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "A jet of lava shoots out to target foe.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "halve damage"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target foe is under the effects of an enchantment"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "the damage is halved",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by The Great Destroyer in Hard mode."
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Deals 600 damage."
   },

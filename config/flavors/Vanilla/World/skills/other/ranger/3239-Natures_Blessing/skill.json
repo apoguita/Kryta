@@ -53,6 +53,152 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Nature's Blessing",
+          "with": "Nature's Blessing"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: also affects White Mantle while they are temporarily allied for dialogue",
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and allies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "50"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds between",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Nature's Blessing",
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and allies within earshot"
+        },
+        "uncertain": "the description can be read as a single heal and a hex removed every second; the concise description reads both every second, which is the reading chosen",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 1 second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "seconds between",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "inside": "Nature's Blessing",
+        "n": 3,
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and allies within earshot"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 1 second"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Nature's Blessing",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "allies within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "A stance whose effect reaches allies within earshot."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "part of the Keiran Thackeray (disguise) replacement skillbar"
+        }
+      },
+      {
+        "rule": {
+          "is": "energy_cost_rule",
+          "says": "energy cost reduced by Expertise"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

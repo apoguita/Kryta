@@ -58,6 +58,166 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse (untargeted)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse: nearest",
+          "with": "nearest"
+        },
+        "n": 1,
+        "note": "Concise: exploits a fresh corpse.",
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...17"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: shambling horror",
+          "with": "shambling horror"
+        },
+        "n": 2,
+        "to": {
+          "is": "corpse",
+          "says": "the exploited corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "level",
+            "part": "base",
+            "value": "0...15"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: jagged horror",
+          "with": "jagged horror"
+        },
+        "if": [
+          {
+            "is": "has_master",
+            "says": "the shambling horror has a master"
+          }
+        ],
+        "inside": "shambling horror",
+        "n": 3,
+        "note": "Notes: masterless Shambling Horrors do not spawn a Jagged Horror; the level is set by the caster's Death Magic rank when the Shambling Horror was created; the spawned Jagged Horror triggers Explosive Growth, Boon of Creation and Spirit's Gift; with Jagged Bones two Jagged Horrors are produced.",
+        "to": {
+          "is": "location",
+          "says": "in place of the shambling horror"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "when the shambling horror dies"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25 seconds"
+          }
+        ],
+        "inside": "jagged horror",
+        "n": 4,
+        "note": "Duration from Notes: the bleeding lasts for 25 seconds.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the jagged horror's target"
+        },
+        "uncertain": "The page says 'with each of its attacks', not 'if it hits'; written as each attack.",
+        "when": {
+          "is": "attack_hits",
+          "says": "each of the jagged horror's attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "source_creature_dies",
+            "says": "when it dies"
+          }
+        ],
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "shambling horror",
+        "on": [
+          {
+            "is": "corpse",
+            "says": "the exploited corpse"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      },
+      {
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "jagged horror",
+        "on": [
+          {
+            "is": "location",
+            "says": "where the shambling horror died"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "corpse_requirement",
+          "says": "requires a corpse"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

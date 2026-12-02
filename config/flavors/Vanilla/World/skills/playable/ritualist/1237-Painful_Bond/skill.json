@@ -49,6 +49,110 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Painful Bond",
+          "with": "Painful Bond"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "8...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Painful Bond",
+        "n": 2,
+        "note": "The concise description words it as 'Spirits do 8...20 more damage against these foes'. Notes: synergizes with Anguish.",
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed foe"
+        },
+        "when": {
+          "is": "struck_by_attack",
+          "says": "whenever the hexed foe is hit by a spirit's attack"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Painful Bond",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_target",
+            "says": "foes near target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes and enemies will use this skill on targets that are in the area of an allied spirit, regardless of whether that spirit can actually attack and regardless of the fact that attacking spirits have a much higher attack range."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -43,6 +43,80 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "10%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "add armor penetration"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "uncertain": "The description puts the armor penetration in the 'if it hits' sentence; it is read as applying to this attack.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "unusual": "The page marks this skill as a duplicate (special: Duplicate).",
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); it is not described in the block."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "the arrow leaves the bow partway into the activation, as attack skills hit halfway through their stated activation time"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "10% armor penetration.",
     "causes": [

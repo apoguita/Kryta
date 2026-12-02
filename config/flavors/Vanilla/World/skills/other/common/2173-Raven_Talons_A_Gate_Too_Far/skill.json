@@ -30,6 +30,71 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during A Gate Too Far"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "uncertain": "The description puts '9 seconds' after Crippled only; the concise description gives 9 seconds for both conditions, which is the reading taken.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (A Gate Too Far skill)"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

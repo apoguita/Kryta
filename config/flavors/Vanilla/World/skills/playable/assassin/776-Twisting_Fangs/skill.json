@@ -43,6 +43,99 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: each of the two attacks inflicts both conditions; Deep Wound covers Bleeding.",
+        "to": {
+          "is": "foes_hit",
+          "says": "struck foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: each of the two attacks inflicts both conditions.",
+        "to": {
+          "is": "foes_hit",
+          "says": "struck foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "dual_attack",
+      "says": "dual attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow an off-hand attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Bleeding and Deep Wound duration",
     "causes": [

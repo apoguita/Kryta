@@ -43,6 +43,94 @@
       "classification"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "arrows",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot arrows: 3 simultaneously",
+          "with": "3 simultaneously"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "percent",
+            "value": "40...25%"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal less damage"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "the reduction falls as rank rises; Notes: bonus damage (Conjure spells, Glass Arrows, certain weapon spells) is not reduced",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "versions": [
+        "Luxon version: the same skill on the same page, with a different icon",
+        "an earlier version: the Trivia say the skill has changed since its introduction"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Allegiance rank",
+          "with": "Allegiance rank"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Kurzick version",
+      "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions"
+    }
+  },
   "effect": {
     "scale_means": "% Damage reduction"
   },

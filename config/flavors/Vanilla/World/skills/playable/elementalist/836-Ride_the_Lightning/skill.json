@@ -53,6 +53,131 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target ally or foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target",
+          "with": "target"
+        },
+        "n": 1,
+        "note": "Notes: mechanically the same as a shadow step.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blind",
+          "with": "Blind"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...5 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: adjacent to the target, not the user's initial location.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes adjacent to the target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "10...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "your target is a foe"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "set armor penetration"
+        },
+        "modifies": 3,
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "5 Overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "Notes: the only shadow step skill that can move the user to any target, foe or ally.",
+      "versions": [
+        "The page's field 'has-pvp: y' marks a PvP version of this skill; the block does not describe it. The Notes mention 'its PvP version'.",
+        "Trivia: the functionality has changed since its introduction (PvE and PvP skill histories)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

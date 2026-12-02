@@ -29,6 +29,74 @@
       "creature_lifecycle"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "applies_when": [
+      {
+        "is": "title_rank",
+        "says": "the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode (Ebon Vanguard rank)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vanguard Commendation",
+          "with": "Vanguard Commendation"
+        },
+        "inside": "Veteran Vanguard Patrol",
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "Blessing"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "kills"
+        ],
+        "granted_by": "Ascalonian Refugee or Ebon Vanguard Scout; 'This blessing is granted instead of Vanguard Patrol if the character has already achieved rank 8 or higher in normal mode, or rank 10 in hard mode.'",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Veteran Vanguard Patrol",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

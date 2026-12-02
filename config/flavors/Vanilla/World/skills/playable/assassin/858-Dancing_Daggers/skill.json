@@ -42,6 +42,90 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "projectiles",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectiles: Dancing Daggers",
+          "with": "Dancing Daggers"
+        },
+        "n": 1,
+        "note": "Notes: the skill makes a bell sound once per projectile.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "dagger that hits",
+            "part": "per_each",
+            "value": "5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "each Dancing Dagger hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 1800/1800"
+      ],
+      "unusual": "A spell that counts as a lead attack (an attack-chain step)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "half the normal range"
+        }
+      },
+      {
+        "rule": {
+          "is": "type_classification",
+          "says": "counts as a lead attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Earth Damage"

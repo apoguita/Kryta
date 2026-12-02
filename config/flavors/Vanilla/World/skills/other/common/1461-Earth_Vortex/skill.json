@@ -49,6 +49,127 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Earth Vortex",
+          "with": "Earth Vortex"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_target",
+          "says": "the area around target"
+        },
+        "uncertain": "The page says 'this area'; read as the area of the target foe.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "inside": "Earth Vortex",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "the foe is using a skill when struck"
+          }
+        ],
+        "inside": "Earth Vortex",
+        "n": 3,
+        "note": "the page does not say how long",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "a foe is struck"
+        }
+      }
+    ],
+    "costs": [
+      "8 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Earth Vortex",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used by Prophet Varesh in the Ruins of Morah."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Deals 15 earth damage every second to all foes in the area.",
     "scale_sentence": "(30 seconds.) Deals 15 earth damage every second to all foes in the area."

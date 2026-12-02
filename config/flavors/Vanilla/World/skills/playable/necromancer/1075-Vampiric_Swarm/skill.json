@@ -36,6 +36,104 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "maximum",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 1,
+        "note": "The Notes say casting requires a target in spell range.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and duration both hold 15/60; scale is chosen because the number is an amount of Health.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "maximum",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 2,
+        "note": "The timing and the area rule come from the Notes.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "a second foe in the area of the target"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "1 second after spell activation"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "maximum",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 3,
+        "note": "The timing and the area rule come from the Notes.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "a third foe in the area of the second affected foe"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "2 seconds after spell activation"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 15/60"
+      ],
+      "unusual": "The life steal hops from foe to foe: the second and third steals come 1 and 2 seconds after activation, each from a foe in the area of the previous one (Notes).",
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

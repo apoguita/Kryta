@@ -53,6 +53,125 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike also: adjacent foes",
+          "with": "adjacent foes"
+        },
+        "n": 1,
+        "note": "Notes: a single attack that can hit multiple foes; the foes hit are those adjacent to the user, not the target; with a scythe each target is hit only once; it fails to hit kiting foes who have moved away.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "convert_damage_type",
+          "says": "change damage type: holy",
+          "with": "holy"
+        },
+        "n": 2,
+        "note": "Notes: the base attack's damage is converted to armor-respecting holy damage, doubling damage to undead but voiding boosts such as Conjure Frost.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+13...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "foes hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each attack that hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe is attacking"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "foes_hit",
+          "says": "foes hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each attack that hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 'Attack target and adjacent foes'; the Notes say the foes hit are those adjacent to the user, not the target."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "versions": [
+        "The page says the functionality has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

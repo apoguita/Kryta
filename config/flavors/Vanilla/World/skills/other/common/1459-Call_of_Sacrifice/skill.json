@@ -40,6 +40,115 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Call of Sacrifice",
+          "with": "Call of Sacrifice"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale, bonus scale and duration all hold 20; the seconds are given to duration and the remaining two by the order the page states them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Call of Sacrifice",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 20; the threshold is stated first and given scale, this amount bonus.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "health_threshold",
+            "says": "when target is at less than 20% Health"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Call of Sacrifice",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "yes; the Notes say Inspired Hex and Revealed Hex are particularly effective, since they recharge instantly on monster skills",
+        "stacking": "the page does not say",
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20%"
+          }
+        ]
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used by Commander Varesh in the Ruins of Morah mission."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

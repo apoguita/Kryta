@@ -36,6 +36,53 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "condition on target foe",
+            "part": "per_each",
+            "value": "5...35"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "maximum",
+            "value": "130"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The number table calls it armor-ignoring damage per condition. Notes: with zero conditions it deals an instance of 0 damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "versions": [
+        "A PvP version exists (has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 5...35 damage (maximum 130) for each condition on target foe.",
     "scale_means": "Armor-ignoring damage per condition"

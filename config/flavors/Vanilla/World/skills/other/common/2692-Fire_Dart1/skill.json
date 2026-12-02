@@ -31,6 +31,79 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "fire projectile"
+        },
+        "n": 1,
+        "note": "the Notes say the range is approximately half the compass range and that it is blockable",
+        "to": {
+          "is": "object_or_world",
+          "says": "outward"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "33"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "targets"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_unspecified",
+          "says": "targets"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "id",

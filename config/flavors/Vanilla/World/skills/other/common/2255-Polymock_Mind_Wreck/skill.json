@@ -42,6 +42,113 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Polymock Mind Wreck",
+          "with": "Polymock Mind Wreck"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Polymock Mind Wreck",
+        "n": 2,
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "2 Energy"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "target foe casts a spell that costs less than 2 Energy"
+        }
+      }
+    ],
+    "costs": [
+      "2 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (Polymock)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Polymock Mind Wreck",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Mind Wrack - the Notes say the name is misspelled as 'Mind Wreck' and point to the skill Mind Wrack."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(15 seconds.) Causes 75 Health loss whenever target foe casts a spell that costs less than 2 Energy.",
     "duration_sentence": "(15 seconds.) Causes 75 Health loss whenever target foe casts a spell that costs less than 2 Energy.",

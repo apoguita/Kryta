@@ -45,6 +45,107 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Poison Tip Signet",
+          "with": "Poison Tip Signet"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poison",
+          "with": "Poison"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "8...15 seconds"
+          }
+        ],
+        "inside": "Poison Tip Signet",
+        "n": 2,
+        "note": "Notes: only the nearest target when an attack hits multiple foes; the condition is applied after the strike",
+        "to": {
+          "is": "foes_hit",
+          "says": "the attacked foe"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "your next attack"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after your next attack, including a missed or obstructed one (Notes)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "signet effect"
+        },
+        "name": "Poison Tip Signet",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Poison"

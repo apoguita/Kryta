@@ -42,6 +42,111 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish enchantment",
+          "with": "one Dervish enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "bonus 1/1 equals both '1 Dervish enchantment' and the foes' '1 enchantment'; it is named for both.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "a Dervish enchantment was removed by clause 1"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: one of several skills that can remove enchantments that prevent spell targeting.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "uncertain": "bonus 1/1 equals both '1 Dervish enchantment' and the foes' '1 enchantment'; it is named for both.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "a Dervish enchantment was removed by clause 1"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: the damage is dealt after the enchantment removal.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill when at least two foes are in range."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

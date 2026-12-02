@@ -33,6 +33,66 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "travel_to_map",
+          "says": "throw into lava"
+        },
+        "n": 1,
+        "note": "Trivia: it actually teleports the target into the lava pit.",
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (G.O.L.E.M. skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 150/150",
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "unusual": "It throws (teleports) the touched foe into a lava pit and works only in one predefined area of Ashford Catacombs: 1070 AE."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "only works near a suitably hot lava pit"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "in_location",
+            "says": "in Ashford Catacombs: 1070 AE",
+            "with": "1070 AE"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "disabled anywhere except a predefined area around a lava pit"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

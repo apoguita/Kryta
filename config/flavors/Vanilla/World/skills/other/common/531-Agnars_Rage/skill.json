@@ -49,6 +49,143 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during the quest Warrior's Challenge"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "note": "self-targeted, so Empathy does not trigger",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in earshot"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "halfway through the activation (after 3 seconds)"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "the Notes say it deals no base damage",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in earshot"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "halfway through the activation (after 3 seconds)"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Health regeneration",
+          "with": "Health regeneration"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 3,
+        "note": "the Notes say the skill itself gives no regeneration and has no duration; the regeneration is applied on its target",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not name the applied effect; the Healing Breeze Agnars Rage page in this block says it is applied by Agnar's Rage.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack; monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Health regeneration",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says you gain +10 Health regeneration for 5 seconds; the Notes say the skill provides no regeneration itself and has no duration, and applies it on its target instead.",
+        "The description says it does 25 damage; the Notes say it deals no base damage."
+      ],
+      "unusual": "An attack skill whose regeneration is given by applying a separate effect rather than by the skill itself."
+    }
+  },
   "effect": {
     "area": [
       "earshot"

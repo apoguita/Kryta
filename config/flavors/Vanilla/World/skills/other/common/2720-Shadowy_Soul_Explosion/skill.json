@@ -44,6 +44,124 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "25...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all enemies in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Assassin (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shadowy Soul Explosion speed",
+          "with": "Shadowy Soul Explosion speed"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...14 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Afflicted in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Assassin (the user) dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "+25%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "Notes: no effect in hard mode, as all monsters already have increased movement speed."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "+25%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            },
+            "note": "Notes: no effect in hard mode, as all monsters already have increased attack speed."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...14 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...14 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shadowy Soul Explosion speed",
+        "on": [
+          {
+            "is": "creatures_of_a_kind",
+            "says": "all Afflicted in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Increased Movement Speed",

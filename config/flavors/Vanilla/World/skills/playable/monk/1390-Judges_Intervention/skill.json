@@ -53,6 +53,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Judge's Intervention",
+          "with": "Judge's Intervention"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "negate damage"
+        },
+        "inside": "Judge's Intervention",
+        "n": 2,
+        "note": "The Notes say the triggering damage is calculated before damage reduction; it will not trigger if minions die from their natural health degeneration.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "would_take_fatal_damage",
+          "says": "target ally receives damage that would be fatal"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...180"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "inside": "Judge's Intervention",
+        "n": 3,
+        "note": "The page lists it in the category Armor-ignoring damage.",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "one foe near target ally"
+        },
+        "when": {
+          "is": "would_take_fatal_damage",
+          "says": "target ally receives damage that would be fatal"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 (the next time)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Judge's Intervention",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use it on allies who have low health and are not in combat, such as minions when travelling between mobs. (February 05, 2019 update; please verify changes to AI behavior.)"
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1/3"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -56,6 +56,136 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Malign Intervention",
+          "with": "Malign Intervention"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...17"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: masterless bone horror",
+          "with": "masterless bone horror"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "target foe leaves an exploitable corpse"
+          }
+        ],
+        "inside": "Malign Intervention",
+        "n": 2,
+        "note": "The Notes say the spell requires an exploitable corpse but does not exploit the corpse. The bone horror is masterless: it does not trigger skills that depend on summoned creature creation such as Boon of Creation and does not gain extra max health from Spawning Power.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "the area of the dead foe"
+        },
+        "uncertain": "The page does not say where the bone horror appears; 'the area of the dead foe' is written from the corpse requirement.",
+        "when": {
+          "is": "creature_dies",
+          "says": "target foe dies while hexed with Malign Intervention"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "-20%"
+              }
+            ],
+            "change": {
+              "is": "healing_received",
+              "says": "benefit from healing"
+            },
+            "note": "Notes: healing modifiers stack multiplicatively; with Deep Wound or Lingering Curse it amounts to -36% healing. The client bonus scale 80/80 is 100 minus 20."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when target foe dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Malign Intervention",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes tend to spam this skill regardless of whether the target or enemy group has healing skills, leading to several extra Bone Horrors per fight."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 80/80"
+      ],
+      "unusual": "The creature summoned on the hexed foe's death is masterless, belonging to no side; the Notes say Verata's Gaze can take control of it."
+    }
+  },
   "effect": {
     "area": [
       "none"

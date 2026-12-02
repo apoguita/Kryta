@@ -40,6 +40,57 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe has less than 50% Health"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Spear Attack"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Deep Wound duration",
     "causes": [

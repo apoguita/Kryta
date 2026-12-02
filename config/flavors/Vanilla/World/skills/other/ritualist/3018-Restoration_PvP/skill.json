@@ -46,6 +46,133 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: the page does not say its name",
+          "with": "the page does not say its name"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "base",
+            "value": "5...50"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "zero"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "allies_dead",
+            "says": "not every party member has died before the spirit (Notes)"
+          }
+        ],
+        "inside": "Restoration spirit",
+        "n": 2,
+        "note": "the number table calls the health '% Health'; the Notes say it can resurrect the caster and bypasses Frozen Soil's effect",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members in the area"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "when this spirit dies"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Restoration spirit",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "cannot be cast in the area of a Frozen Soil spirit"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "% Health",
     "causes": [

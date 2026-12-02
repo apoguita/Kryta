@@ -34,6 +34,80 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "cannot_miss",
+          "says": "set attack: cannot miss",
+          "with": "cannot miss"
+        },
+        "n": 1,
+        "note": "Notes: a slow-moving projectile, launched after 1/2 second (halfway through the activation); it can still be dodged or obstructed.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "set attack: cannot be blocked",
+          "with": "cannot be blocked"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "n": 3,
+        "note": "Notes: the hit deals 0 damage; the 100 Health loss bypasses all forms of damage reduction and does not trigger abilities such as Spirit Bond. Used only by Skeletons of Dhuum.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack (monster skill)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the Bone Spike deals 100 damage; the Notes say it deals 0 damage and causes 100 Health loss."
+      ],
+      "unusual": "An attack that deals 0 damage and instead causes Health loss that bypasses all damage reduction."
+    }
+  },
   "effect": {
     "scale_sentence": "A Bone Spike shoots out, dealing 100 damage to target foe."
   },

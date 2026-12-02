@@ -34,6 +34,80 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "43...47"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the number table gives 15 at rank 0, 75 at rank 15",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "the description's 43...47 matches neither end of the scale 15/75; written from scale because the number table names this damage as scale.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "26...29"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "that foe is under the effects of a hex or enchantment"
+          }
+        ],
+        "n": 2,
+        "note": "the number table gives 5 at rank 0, 50 at rank 15",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to your target"
+        },
+        "uncertain": "the description's 26...29 matches neither end of the bonus 5/50; written from bonus because the number table names this damage as bonus.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "page_disagrees": [
+        "the description says 43...47 damage and 26...29 to adjacent foes; the number table says 15 at rank 0 to 75 at rank 15 and 5 at rank 0 to 50 at rank 15."
+      ],
+      "versions": [
+        "Unnatural Signet: the Notes say the skill IDs are the only difference"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

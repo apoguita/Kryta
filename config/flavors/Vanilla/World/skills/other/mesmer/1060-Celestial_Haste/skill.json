@@ -48,6 +48,117 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (affects your entire party)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Celestial Haste",
+          "with": "Celestial Haste"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "your entire party"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50% faster"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "casting speed"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "all skills"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "skill recharge"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Celestial Haste",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your entire party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "can only be recharged when gaining a Morale Boost (the Notes say the descriptions omit this)"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

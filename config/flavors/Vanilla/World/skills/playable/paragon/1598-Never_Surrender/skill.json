@@ -52,6 +52,111 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Never Surrender",
+          "with": "Never Surrender"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "that party member is below 75% Health"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: only allies below 75% Health at the moment of use receive it; it continues even when their Health goes above 75%.",
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75%"
+          }
+        ],
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+1...5"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Never Surrender",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members within earshot below 75% Health"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Notes: \"Heroes use this skill when a party member is below 75% health.\""
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); the block does not give its text."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(15 seconds.) Party members in earshot gain 1...5 Health regeneration.",
     "causes": [

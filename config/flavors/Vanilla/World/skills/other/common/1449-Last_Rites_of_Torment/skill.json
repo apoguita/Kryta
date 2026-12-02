@@ -51,6 +51,122 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Last Rites of Torment",
+          "with": "Last Rites of Torment"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "within a certain radius of the Blasphemy upon its death"
+          }
+        ],
+        "n": 1,
+        "note": "the Notes say it is cast on the party after The Blasphemy has died, as an AoE",
+        "to": {
+          "is": "foes_around_you",
+          "says": "the Blasphemy's foes"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "the Blasphemy dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "inside": "Last Rites of Torment",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed foe"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "when the hexed foe is the target of a skill or attack"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (passive monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Last Rites of Torment",
+        "on": [
+          {
+            "is": "foes_around_you",
+            "says": "the Blasphemy's foes"
+          }
+        ],
+        "removable": "yes; the Notes say Inspired Hex or Revealed Hex can quickly remove it because it is a monster skill",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 60/60"
+      ],
+      "unusual": "A hex put on its user's foes when the user dies, which speeds them up while damaging them when targeted."
+    }
+  },
   "effect": {
     "causes": [
       "Increased Movement Speed"

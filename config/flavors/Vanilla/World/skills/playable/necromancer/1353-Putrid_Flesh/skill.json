@@ -39,6 +39,65 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target own animated undead minion"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy minion: target",
+          "with": "target"
+        },
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target animated undead minion of yours"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_target",
+          "says": "all foes near that creature"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "A hero minion master will wait until one of their minions is close enough to a foe before using this skill."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

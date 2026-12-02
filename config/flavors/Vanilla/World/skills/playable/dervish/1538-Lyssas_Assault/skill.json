@@ -47,6 +47,94 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted skill",
+          "with": "the interrupted skill"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "additional 1...10 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are enchanted"
+          },
+          {
+            "is": "interruption_succeeded",
+            "says": "a skill was interrupted"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "change damage: percent of normal",
+          "with": "percent of normal"
+        },
+        "n": 3,
+        "note": "This attack does 50% normal damage.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Scythe Attack"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "This attack does 50% of normal damage.",
     "causes": [

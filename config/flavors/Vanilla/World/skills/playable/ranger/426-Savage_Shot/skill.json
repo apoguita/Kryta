@@ -43,6 +43,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "13...28"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a spell"
+          }
+        ],
+        "n": 2,
+        "note": "the Notes say it deals the additional damage even if spell interruption is prevented",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Bow Attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Normal mode foe AI will only use this skill to interrupt spells. Hero and hard mode foe AI will also use this to interrupt non-spell skills."
+      ],
+      "heroai_disagrees": [
+        "The page says Hero AI also uses this to interrupt non-spell skills; HeroAI files it for foes casting spells (EnemyCastingSpell)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt"

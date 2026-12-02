@@ -52,6 +52,134 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Assassins Promise",
+          "with": "Assassins Promise"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Assassins Promise",
+        "n": 2,
+        "note": "The Notes say each caster whose Assassin's Promise is on the foe receives the energy gain and the recharge.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "if target foe dies"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: all",
+          "with": "all"
+        },
+        "inside": "Assassins Promise",
+        "n": 3,
+        "note": "The Notes say it recharges itself, and only recharges Resurrection Signet, Sunspear Rebirth Signet or Celestial skills if they were disabled by another skill, not if they were used successfully.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "if target foe dies"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...15 seconds"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when target foe dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Assassins Promise",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "stacks (the Notes say it stacks, each caster receiving the effect)"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will not cast this skill on targets already hexed with Assassin's Promise, even though it can be stacked (i.e. each caster will receive the energy gain and skill recharge when the foe dies)."
+      ],
+      "unusual": "The recharge does not apply to Resurrection Signet, Sunspear Rebirth Signet or Celestial skills that were used successfully, only ones disabled by another skill."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Gain",

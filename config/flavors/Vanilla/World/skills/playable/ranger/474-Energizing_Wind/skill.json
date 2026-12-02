@@ -50,6 +50,141 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...6"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Energizing Wind",
+          "with": "Spirit of Energizing Wind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...60 second[s]"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "all skills"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-15"
+              },
+              {
+                "from": "fixed",
+                "part": "minimum",
+                "value": "10 Energy"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes: with Quickening Zephyr, 10 and 15 Energy skills are cheaper with Energizing Wind applied last and 25 Energy skills with Quickening Zephyr applied last; Expertise is calculated after Energizing Wind"
+          },
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "all skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "25% slower"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge time"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 1...60 second[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...60 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Energizing Wind",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an older version (the page says its functionality changed; see its skill revision history)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "large spirit"

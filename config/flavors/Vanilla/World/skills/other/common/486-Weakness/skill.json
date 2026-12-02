@@ -5,6 +5,7 @@
   "usage": null,
   "categories": {
     "action_scope": [
+      "skills",
       "damage"
     ],
     "condition_tested": [
@@ -23,6 +24,91 @@
     "origin": [
       "entry_is_an_effect"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "kind": {
+      "is": "condition",
+      "says": "condition"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "Heavy weapon upgrades extend its duration by 33%",
+          "a Rune of Clarity and the inscription \"Only the Strong Survive\" reduce its duration by 20% each"
+        ],
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "the equipped weapon's base damage"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "-66%"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "note": "bonus damage (e.g. from attack skills or \"I Am The Strongest!\") is not reduced"
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "all attributes"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "if": [
+              {
+                "is": "attribute_rank",
+                "says": "the attribute is above rank 0"
+              }
+            ],
+            "note": "attributes at rank 0 are not affected even when boosted by runes or skills such as Master of Magic; title skills are not affected; can drop a character below weapon or skill requirements"
+          }
+        ],
+        "granted_by": "other skills (the page lists skills that cause weakness)",
+        "kind": {
+          "is": "condition",
+          "says": "condition"
+        },
+        "name": "Weakness",
+        "on": [
+          {
+            "is": "bearer",
+            "says": "the affected character"
+          }
+        ],
+        "removable": "the page does not say (it links a list of condition removal skills)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says you deal 66% less damage with attacks; the Game mechanics section says only the equipped weapon's base damage is reduced and bonus damage is not."
+      ],
+      "unused_client_amounts": [
+        "scale 64/64",
+        "duration 20/20"
+      ]
+    }
   },
   "effect": {},
   "wiki": {

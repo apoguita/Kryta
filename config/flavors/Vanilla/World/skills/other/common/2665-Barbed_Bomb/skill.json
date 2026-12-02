@@ -35,6 +35,77 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "during The Rise of the White Mantle Bonus Mission"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the Barbed Bomb is dropped"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the Barbed Bomb is dropped"
+        }
+      }
+    ],
+    "kind": {
+      "is": "bundle",
+      "says": "skill (bundle)"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "bundle_rule",
+          "says": "activated by dropping a Barbed Bomb"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

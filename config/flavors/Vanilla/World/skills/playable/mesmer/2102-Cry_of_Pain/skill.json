@@ -63,6 +63,166 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "25...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "that foe was suffering from a Mesmer hex"
+          }
+        ],
+        "n": 2,
+        "note": "armor-ignoring (number table); Notes: applied whether or not a skill was interrupted",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Cry of Pain degeneration",
+          "with": "Cry of Pain degeneration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "that foe was suffering from a Mesmer hex"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: applied whether or not a skill was interrupted",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "3...5"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "Notes: affects spirits"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say (the Notes say it is not a hex)"
+        },
+        "name": "Cry of Pain degeneration",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "foes in the area"
+          }
+        ],
+        "removable": "no: the Notes say it cannot be removed",
+        "renews": "a second Cry of Pain renews the duration",
+        "stacking": "does not stack; a second Cry of Pain renews the duration"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an earlier version, before the June 18, 2009 update"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Sunspear rank",
+          "with": "Sunspear rank"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

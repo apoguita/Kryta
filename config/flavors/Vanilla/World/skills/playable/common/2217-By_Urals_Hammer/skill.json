@@ -57,6 +57,148 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "full"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "full"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "dead_allies",
+          "says": "all dead party members in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: By Ural's Hammer!",
+          "with": "By Ural's Hammer!"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "dead_allies",
+          "says": "resurrected party members"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "die",
+          "says": "die"
+        },
+        "inside": "By Ural's Hammer!",
+        "n": 3,
+        "note": "this skill does not incur a death penalty",
+        "to": {
+          "is": "referenced_set",
+          "says": "affected party members"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this effect ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+25...33%"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "By Ural's Hammer!",
+        "on": [
+          {
+            "is": "dead_allies",
+            "says": "resurrected party members"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "It resurrects dead party members only for 30 seconds, and they die when the effect ends, without a death penalty.",
+      "versions": [
+        "an earlier version: the page says the functionality has changed since its introduction (see its skill history)"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Resurrect all dead party members in earshot with full Health and Energy.",
     "scale_means": "Increased damage&nbsp;%"

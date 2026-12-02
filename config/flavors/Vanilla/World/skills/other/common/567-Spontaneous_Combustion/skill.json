@@ -37,6 +37,98 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target foe (touch)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spontaneous Combustion",
+          "with": "Spontaneous Combustion"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "inside": "Spontaneous Combustion",
+        "n": 2,
+        "note": "'Target catches on fire'.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "die",
+          "says": "explode"
+        },
+        "inside": "Spontaneous Combustion",
+        "n": 3,
+        "note": "'and explodes'.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say when the target explodes or what the explosion does.",
+        "when": {
+          "is": "unstated",
+          "says": "the page does not say"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "touch hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Spontaneous Combustion",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 10/10",
+        "bonus scale 1000/1000",
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "The page says this skill was only used by Gwen at the end of the Guild Wars Beta event in towns."
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

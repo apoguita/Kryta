@@ -42,6 +42,99 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "any target: ally, foe, interactive object or yourself",
+      "with": "ally, foe, interactive object or yourself"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: if you self-target while adjacent to a charmable animal, it is poisoned but does not turn hostile.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes adjacent to you"
+        },
+        "uncertain": "scale and duration both hold 5...20; duration chosen because the number table calls it 'Poison duration'.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: a nearby location directly away from your target",
+          "with": "a nearby location directly away from your target"
+        },
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "you target something other than yourself"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: can be used to jump on or off bridges, shorter hills, or walls.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: a random location within earshot",
+          "with": "a random location within earshot"
+        },
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "you target yourself"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "from the Notes",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus 156/156"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

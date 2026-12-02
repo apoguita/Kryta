@@ -42,6 +42,79 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantments",
+            "part": "base",
+            "value": "0...2"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "maximum",
+            "value": "5...65"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment is removed"
+          }
+        ],
+        "n": 2,
+        "note": "The concise calls this the removal effect.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "At rank 0 the number of enchantments removed is 0, so the skill removes nothing and steals nothing.",
+      "versions": [
+        "The Trivia says this skill's functionality has changed since its introduction; see its skill history."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Removal effect: you steal 5...65 Health.",
     "causes": [

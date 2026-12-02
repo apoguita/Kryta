@@ -41,6 +41,182 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "energy per second",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "you are within the ward-like area (about 33% larger than cast range)"
+          }
+        ],
+        "n": 1,
+        "note": "the page calls it 'drains 2 Energy per second', equivalent to 6 pips of energy degeneration; a large ward-like effect appears when someone is in range",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in range"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "you are within the smaller range"
+          }
+        ],
+        "n": 2,
+        "note": "the interval 50 matches bonus scale 50; the tower in Perdition Rock pulses 4 times as often, on a 12 and 13 second cycle",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in range"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "once every 50 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "you are within the smaller range"
+          }
+        ],
+        "n": 3,
+        "note": "armor-ignoring damage, dealt when the effect is applied; Perdition Rock pulses 4 times as often",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in range"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "once every 50 seconds"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mursaat Tower",
+          "with": "Mursaat Tower"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "you are within the smaller range"
+          }
+        ],
+        "n": 4,
+        "note": "this is when the skill appears in your effects monitor; Perdition Rock pulses 4 times as often",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "players in range"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "once every 50 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "-1"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Mursaat Tower",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "players in range"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description lists four effects together; the Notes say the effects are more complex than written, split into two parts with different ranges and timings (the energy drain constant in a larger radius, the rest pulsed every 50 seconds in a smaller one)."
+      ],
+      "unusual": "Two parts of one skill act on different radii and schedules: a continuous energy drain in a larger area and a pulse every 50 seconds in a smaller one."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

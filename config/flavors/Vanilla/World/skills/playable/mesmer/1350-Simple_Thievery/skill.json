@@ -49,6 +49,144 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "another_action",
+          "says": "target foe's action"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted skill",
+          "with": "the interrupted skill"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a skill"
+          },
+          {
+            "is": "interruption_succeeded",
+            "says": "the interruption was not prevented"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: will not disable a skill if it is prevented from interrupting that skill.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill with the interrupted skill",
+          "with": "this skill with the interrupted skill"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a skill"
+          },
+          {
+            "is": "interruption_succeeded",
+            "says": "the interruption was not prevented"
+          }
+        ],
+        "n": 3,
+        "note": "Concise gives the 5...20 seconds to both the disable and the copy.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "no skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges normally"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "seconds",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "a skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled after the copy effect ends"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Interrupt",

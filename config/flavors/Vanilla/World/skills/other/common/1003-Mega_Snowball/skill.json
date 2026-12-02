@@ -39,6 +39,88 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during Wintersday events"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile: very slow-moving snowball",
+          "with": "very slow-moving snowball"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (snow fighting)"
+    },
+    "notes": {
+      "ai_usage": [
+        "It's also used by various Snowmen in the Secret Lair of the Snowmen."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 800/800"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Very slow projectile: deals 75 damage and causes knock-down."
   },

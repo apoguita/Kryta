@@ -52,6 +52,143 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: Crippled",
+          "with": "Crippled"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description says 'For 5...11 seconds you are no longer Crippled'; the concise text calls it an initial effect that removes Crippled. Read as the initial removal.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Illusion of Haste",
+          "with": "Illusion of Haste"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "inside": "Illusion of Haste",
+        "n": 3,
+        "note": "Notes: the cripple duration is reduced to 1 second with both a 'Swift as the Wind' inscription and a Rune of Restoration.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "33% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...11 seconds"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when reapplied while still on you"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Illusion of Haste",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "Notes: when reapplied while still active, the enchantment ends, Crippled is applied, then it is reapplied; this triggers Vow of Piety and Contagion."
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'For 5...11 seconds you are no longer Crippled'; the concise text says only that the initial effect removes Crippled."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) and does not describe it."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

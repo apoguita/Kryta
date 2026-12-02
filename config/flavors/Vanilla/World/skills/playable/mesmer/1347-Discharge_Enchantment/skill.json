@@ -39,6 +39,58 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "percent",
+            "value": "20...50"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "that foe is hexed"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Decreased Recharge Time"

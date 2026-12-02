@@ -53,6 +53,151 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Illusion of Pain",
+          "with": "Illusion of Pain"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the duration can be increased (e.g. Mantra of Persistence, or re-applying the hex) without affecting the healing.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...10"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Illusion of Pain",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "36...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Illusion of Pain",
+        "n": 3,
+        "note": "Notes: removing the hex early (e.g. via Cure Hex) triggers the healing; a cover hex prevents this. The healing does not trigger Scourge Healing. It is about 50% of the hex's maximum damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Illusion of Pain ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "3...10"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "Notes: maximum health degeneration at rank 14 and above; the damage table assumes only 10 pips due to cap."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "removed",
+            "says": "when removed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Illusion of Pain",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "yes, e.g. via Cure Hex (removal triggers the end healing)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The AI only uses this skill on targets whose health is below two thirds of maximum."
+      ],
+      "unusual": "A hex that heals its target when it ends, including when removed early.",
+      "versions": [
+        "The page marks a PvP version (has-pvp) without describing it."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Healing",
     "causes": [

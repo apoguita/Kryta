@@ -54,6 +54,101 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "your current location"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ward of Stability",
+          "with": "Ward of Stability"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...25 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your current location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "Ward Spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "can be knocked down"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in the ward"
+              }
+            ],
+            "note": "Allied spirits are not affected."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...25 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...25 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Ward of Stability",
+        "on": [
+          {
+            "is": "location",
+            "says": "your current location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "February 05, 2019 update; please verify changes to AI behavior."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Knockdown Immunity"

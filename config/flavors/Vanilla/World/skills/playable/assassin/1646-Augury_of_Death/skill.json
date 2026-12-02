@@ -50,6 +50,149 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Augury of Death",
+          "with": "Augury of Death"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Augury of Death",
+        "n": 2,
+        "note": "Notes: the Deep Wound is applied before the damage; if it brings the foe's Health below zero, that foe dies.",
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "health_drops_below",
+          "says": "the next time damage would drop target foe's Health below 50%"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: that foe",
+          "with": "that foe"
+        },
+        "inside": "Augury of Death",
+        "n": 3,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "health_drops_below",
+          "says": "the next time damage would drop target foe's Health below 50%"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "Hex Spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...35 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Augury of Death",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "half the normal range"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(5...35 seconds.) Inflict Deep Wound condition (5...20 seconds) and Shadow Step to target foe the next time damage would drop this foe's Health below 50%.",
     "causes": [

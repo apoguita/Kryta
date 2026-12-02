@@ -64,6 +64,188 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Avatar of Dwayna",
+          "with": "Avatar of Dwayna"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "lose hex: one",
+          "with": "one"
+        },
+        "inside": "Avatar of Dwayna",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "whenever you use a Dervish attack skill"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Avatar of Dwayna",
+        "n": 3,
+        "note": "Notes: does not heal spirits; does heal minions.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies in earshot"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "whenever you lose a Dervish enchantment"
+        }
+      },
+      {
+        "do": {
+          "is": "cancel_actions",
+          "says": "cancel actions: all",
+          "with": "all"
+        },
+        "inside": "Avatar of Dwayna",
+        "n": 4,
+        "note": "Notes: all actions, including skill activations, attacks and movement, are canceled.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this form ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "elite form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "holy"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "female monk animations"
+              }
+            ],
+            "change": {
+              "is": "appearance",
+              "says": "appearance"
+            },
+            "note": "Notes: regardless of gender or profession; M.O.X. has a unique model."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Avatar of Dwayna",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The page has a PvP version (has-pvp); the Trivia says the functionality changed, see its skill history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "45 seconds"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled for 45 seconds"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

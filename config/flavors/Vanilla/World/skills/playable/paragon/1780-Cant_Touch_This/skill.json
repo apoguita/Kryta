@@ -53,6 +53,124 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Can't Touch This!",
+          "with": "Can't Touch This!"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies within earshot"
+        },
+        "uncertain": "The page does not say whether the effect sits on each ally or on the caster; written on allies within earshot.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "touch skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "skill_failure",
+              "says": "touch skills used against them succeed"
+            },
+            "if": [
+              {
+                "is": "allegiance",
+                "says": "used by a foe"
+              }
+            ],
+            "note": "Notes: does not work against Touch of Dhuum nor Smash of the Titans; does not prevent friendly touch skills and does not count them."
+          }
+        ],
+        "charges": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...5 touch skills"
+          }
+        ],
+        "counts": [
+          "hostile touch skills used against allies within earshot"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 1...5 touch skills fail"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Can't Touch This!",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "allies within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will not use this skill on their own unless an enemy in combat activates a touch skill. They will not proactively use it to prevent touch skills, nor as a basic shout to trigger Echoes."
+      ],
+      "unusual": "The Notes say this is the only skill that prevents touch skills.",
+      "versions": [
+        "The page has a PvP version (field has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(20 seconds.) The next 1...5 touch-range skill[s] used against allies within earshot fail[s].",
     "scale_sentence": "(20 seconds.) The next 1...5 touch-range skill[s] used against allies within earshot fail[s]."

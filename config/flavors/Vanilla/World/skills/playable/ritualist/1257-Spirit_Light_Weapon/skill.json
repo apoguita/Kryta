@@ -50,6 +50,149 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spirit Light Weapon",
+          "with": "Spirit Light Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Spirit Light Weapon",
+        "n": 2,
+        "note": "Notes: at 12 Restoration Magic this equals 10.5 pips of Health regeneration (21 within earshot of a spirit); 13 pips at 16 (26 within earshot of a spirit).",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "Scale and bonus scale both hold 5/25; the base gain is stated first, so it is read as scale.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "that ally is within earshot of a spirit"
+          }
+        ],
+        "inside": "Spirit Light Weapon",
+        "n": 3,
+        "note": "The concise description calls it '5...25 more healing per second'.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "Scale and bonus scale both hold 5/25; the additional gain is stated second, so it is read as bonus.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Spirit Light Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will cast Spirit Light Weapon to overwrite non-defensive weapon spells when the target's health is at critical levels."
+      ],
+      "page_disagrees": [
+        "The description says the ally 'gains' an additional 5...25 Health per second; the concise description calls it '5...25 more healing per second'."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Health Gain"

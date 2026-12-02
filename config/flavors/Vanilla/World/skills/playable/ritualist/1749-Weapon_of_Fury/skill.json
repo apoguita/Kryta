@@ -12,6 +12,9 @@
     "TargetAllegiance": "AllyMartial"
   },
   "categories": {
+    "action_scope": [
+      "attacks"
+    ],
     "aim": [
       "an_ally"
     ],
@@ -51,6 +54,130 @@
     ],
     "vitals": [
       "energy_gain"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Weapon of Fury",
+          "with": "Weapon of Fury"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Weapon of Fury",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "that ally successfully hits with an attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "adrenaline_gain",
+              "says": "the standard adrenaline gain from hitting with an attack"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "100% more"
+              }
+            ],
+            "change": {
+              "is": "adrenaline_gain",
+              "says": "adrenaline gain"
+            },
+            "note": "the Notes: other effects that generate adrenaline are not doubled, even if part of the attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Weapon of Fury",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the Notes: stacks additively with Dark Fury and Mark of Fury; does not stack with \"For Great Justice!\", Focused Anger, or Infuriating Heat"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will cast Weapon of Fury on attacking allies with priority to those with enhanced attack-rating and/or striking multiple foes."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
     ]
   },
   "effect": {

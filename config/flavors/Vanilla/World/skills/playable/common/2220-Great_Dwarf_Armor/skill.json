@@ -53,6 +53,128 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Great Dwarf Armor",
+          "with": "Great Dwarf Armor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "22...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+24"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "note": "scale and bonus scale both hold 24; the first +24 stated is read as scale, the Destroyer one as bonus"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+60"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks by Destroyers"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+24"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "note": "additional"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 22...40 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "22...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Great Dwarf Armor",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Increased Armor Rating",

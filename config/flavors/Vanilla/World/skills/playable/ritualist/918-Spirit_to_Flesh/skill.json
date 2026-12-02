@@ -45,6 +45,65 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_ally",
+      "says": "target touched allied spirit"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy spirit: target",
+          "with": "target"
+        },
+        "n": 1,
+        "to": {
+          "is": "spirits",
+          "says": "target touched allied spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...240"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "note": "Notes: healing takes place before any effects gained by destroying a spirit.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all nearby allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "touch spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 'Spell'; the wiki type and concise say 'Touch spell'."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -54,6 +54,159 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...8"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: the page does not say its name",
+          "with": "the page does not say its name"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe is stationary"
+          }
+        ],
+        "inside": "Wanderlust spirit",
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "whenever this spirit's attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "70...50"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe is stationary"
+          }
+        ],
+        "inside": "Wanderlust spirit",
+        "n": 3,
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "whenever this spirit's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "elite binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Wanderlust spirit",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "profession",
+            "says": "the user is a primary PvP-only Ritualist"
+          }
+        ],
+        "rule": {
+          "is": "usable_without_unlock",
+          "says": "usable even if not unlocked on the account"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

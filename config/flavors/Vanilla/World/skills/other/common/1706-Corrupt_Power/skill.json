@@ -33,6 +33,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "all foes"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "strikes",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "5 times over the next 3 seconds"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove stance or enchantment: one",
+          "with": "one"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "each foe"
+        },
+        "when": {
+          "is": "step_within_skill",
+          "says": "each strike"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This is only used by the fallen god Abaddon.",
+        "Abaddon will use this skill only when he is not chained."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "All foes take 30 damage 5 times over the next 3 seconds.",
     "duration_sentence": "All foes take 30 damage 5 times over the next 3 seconds.",

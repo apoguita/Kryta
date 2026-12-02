@@ -37,6 +37,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal more holy damage"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "the foe has an enchantment on it"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "affected foes"
+        },
+        "uncertain": "The description gives 25 once for a foe with an enchantment; the concise gives 25 for each enchantment. The description's reading is used.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout (monster skill)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 25 more holy damage to foes that have an enchantment; the concise description says 25 more for each enchantment on them."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

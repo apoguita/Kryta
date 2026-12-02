@@ -65,6 +65,171 @@
       "classification"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Eternal Aura",
+          "with": "Eternal Aura"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "n": 1,
+        "note": "client duration 196608",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "percent",
+            "value": "40...50%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "20...30%"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "inside": "Eternal Aura",
+        "n": 2,
+        "note": "Notes: revives instantly",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members in the area"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      },
+      {
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "effect_ending",
+            "says": "it was ended by the caster's death"
+          }
+        ],
+        "inside": "Eternal Aura",
+        "modifies": 2,
+        "n": 3,
+        "note": "from the Notes",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The Notes do not say the caster's health and energy; read as the same as clause 2.",
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+100"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "removed",
+            "says": "when removed"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Eternal Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the Notes say enchantment removal skills or teardown skills end it on command",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it has no duration and lasts indefinitely without an upkeep, and that when ended by the caster's death it also resurrects the caster.",
+      "versions": [
+        "an earlier version: the Trivia say its functionality has changed since its introduction"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Sunspear rank",
+          "with": "Sunspear rank"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

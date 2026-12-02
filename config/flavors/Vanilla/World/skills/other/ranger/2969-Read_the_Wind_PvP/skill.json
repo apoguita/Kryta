@@ -51,6 +51,129 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Read the Wind",
+          "with": "Read the Wind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "preparation",
+      "says": "preparation"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "your arrows"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "twice as fast"
+              }
+            ],
+            "change": {
+              "is": "projectile_flight",
+              "says": "arrow speed"
+            },
+            "note": "the Notes say it reduces both arc and flight time and makes them equal for all bow types"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "your arrows"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "reduced; the same for all bow types"
+              }
+            ],
+            "change": {
+              "is": "projectile_flight",
+              "says": "arrow arc"
+            },
+            "if": [
+              {
+                "is": "skill_or_effect_property",
+                "says": "the bow attack skill does not set its own arc (Broad Head Arrow, Needling Shot, Quick Shot and similar ignore it; Arcing Shot's arc is reduced)"
+              }
+            ],
+            "note": "from the Notes"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 24 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24 seconds"
+          }
+        ],
+        "kind": {
+          "is": "preparation",
+          "says": "preparation"
+        },
+        "name": "Read the Wind",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "its arrow speed effect does not stack with Favorable Winds; Favorable Winds still adds its damage"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 4800/4800"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Increased Projectile Speed"

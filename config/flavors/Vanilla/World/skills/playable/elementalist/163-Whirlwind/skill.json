@@ -50,6 +50,98 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe is attacking"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the enemies do not have to be attacking the user to be knocked down; an effective knock down even with no points in Air Magic.",
+        "to": {
+          "is": "foes_hit",
+          "says": "attacking foes struck by Whirlwind"
+        },
+        "uncertain": "The page does not give the knock-down's length.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "change_range",
+          "says": "change area: nearby instead of adjacent",
+          "with": "nearby instead of adjacent"
+        },
+        "if": [
+          {
+            "is": "overcast",
+            "says": "you are Overcast"
+          }
+        ],
+        "modifies": 1,
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will attempt to move within melee range of their target in order to use this spell."
+      ],
+      "unused_client_amounts": [
+        "duration 2/2"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent",

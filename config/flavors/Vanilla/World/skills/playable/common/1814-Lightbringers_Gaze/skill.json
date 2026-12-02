@@ -54,6 +54,130 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe (demonic servant of Abaddon)"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target is a demonic servant of Abaddon"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target is a demonic servant of Abaddon"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "rank of Lightbringer attained",
+            "part": "per_each",
+            "value": "1 additional foe"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike additional foes"
+        },
+        "modifies": 1,
+        "n": 3,
+        "note": "Notes: the secondary hits can affect non-demonic enemies, provided the initial target was valid.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "uncertain": "The page says it 'strikes' additional foes; read as the same holy damage and interrupt.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled for 15 seconds after use"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "can only target demonic servants of Abaddon; fails with a notice against other foes"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "Quickening Zephyr and Serpent's Quickness decrease the recharge and the disabling time"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

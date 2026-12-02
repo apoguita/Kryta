@@ -38,6 +38,99 @@
       "creature_lifecycle"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by a blessing"
+    },
+    "applies_when": [
+      {
+        "is": "game_mode",
+        "says": "in normal mode"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Hunt Rampage",
+          "with": "Hunt Rampage"
+        },
+        "inside": "Hunt Rampage",
+        "n": 1,
+        "note": "Progression: Normal Mode 45 seconds; Hard Mode 60 seconds.",
+        "thresholds": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "45...60 seconds"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_fails_to_kill",
+          "says": "your party fails to kill an enemy for 45...60 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "Reputation blessing"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "double"
+              }
+            ],
+            "change": {
+              "is": "title_points",
+              "says": "reputation points earned for each kill"
+            },
+            "note": "Anomaly: 'This doubles reputation points from all sources, not just kills: points received from NPCs at resurrection shrines; points from Vanquish completion if you can maintain the buff to the last group.' Read 'double' as scale 200 (200%)."
+          }
+        ],
+        "counts": [
+          "seconds since your party last killed an enemy"
+        ],
+        "ends": [
+          {
+            "is": "party_fails_to_kill",
+            "says": "if your party fails to kill an enemy for 45...60 seconds"
+          }
+        ],
+        "granted_by": "a chance every 25 kills while affected by one of the Eye of the North title-track blessings (Asura, Deldrimor, Norn, Ebon Vanguard); 'Hunt Rampage is a Blessing that has a chance to be granted after every 25 kills.'",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Hunt Rampage",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "'Hunt Rampage and the bonus from Northern Support weeks are multiplied consecutively, resulting in quadruple points.'"
+      }
+    ],
+    "notes": {
+      "unusual": "The page marks as an anomaly that it doubles reputation from all sources, not just kills (resurrection shrine NPCs, Vanquish completion). It ends on a gap between kills rather than after a set time."
+    },
+    "variant": {
+      "is": "ambiguous",
+      "matched_by": "duration 45 = Normal Mode '45 seconds'; rows 2450, 2462 and 2474 hold the same numbers"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

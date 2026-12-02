@@ -46,6 +46,140 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "health",
+            "part": "base",
+            "value": "your current Health"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "base",
+            "value": "15...100"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Death Pact Signet",
+          "with": "Death Pact Signet"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "120 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target party member"
+        },
+        "uncertain": "The page does not name the link; it is recorded under the skill's name.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "die",
+          "says": "die"
+        },
+        "inside": "Death Pact Signet",
+        "n": 3,
+        "note": "The Notes say you do not incur a Death Penalty if you die because the target died.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "the next time that ally dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 120 seconds"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "the next time that ally dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "120 seconds"
+          }
+        ],
+        "kind": {
+          "is": "link",
+          "says": "link between two bodies"
+        },
+        "name": "Death Pact Signet",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "target_ally",
+            "says": "target party member"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 15...100 Energy; the concise description says 15...100 maximum Energy and the number table says % Energy."
+      ],
+      "versions": [
+        "the PvE version of this skill; the Trivia says its functionality has changed since its introduction (PvE and PvP skill histories)"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "% Energy",
     "duration_sentence": "For 120 seconds, you die the next time this party member dies."

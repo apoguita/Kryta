@@ -40,6 +40,77 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...130"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "your target was below 50% Health"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "takes additional seconds to recharge"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "the increased recharge is not reduced by effects such as Serpent's Quickness"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "+20 recharge time if target foe is below 50% Health.",
     "causes": [

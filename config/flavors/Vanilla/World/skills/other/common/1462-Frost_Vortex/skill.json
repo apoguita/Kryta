@@ -49,6 +49,142 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Frost Vortex",
+          "with": "Frost Vortex"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_target",
+          "says": "the area around target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "inside": "Frost Vortex",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "percent",
+            "value": "90%"
+          }
+        ],
+        "do": {
+          "is": "slow_movement",
+          "says": "slow movement"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe is moving when struck"
+          }
+        ],
+        "inside": "Frost Vortex",
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "a foe is struck"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Frost Vortex",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used by Prophet Varesh in the Ruins of Morah."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 40/40"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Deals 50 cold damage every 3 seconds to all foes in the area.",
     "scale_sentence": "(30 seconds.) Deals 50 cold damage every 3 seconds to all foes in the area."

@@ -49,6 +49,121 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "spirits",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: spirit",
+          "with": "spirit"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the spirits are a Spirit of Anger, a Spirit of Hate and a Spirit of Suffering, and they use the Pain attack skill. It triggers Boon of Creation, Spirit's Gift and Explosive Growth on all three spirits.",
+        "to": {
+          "is": "location",
+          "says": "the area around you"
+        },
+        "uncertain": "The page does not say where the spirits appear; 'the area around you' is assumed from the untargeted skill.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "5...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "the spirits' attack damage"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "after 60 seconds (the spirits die)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Anger, Spirit of Hate, Spirit of Suffering",
+        "on": [
+          {
+            "is": "spirits",
+            "says": "three new spirits"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill upon entering combat, however, they will not recast it unless they have moved out of spirit range or if all the spirits have died.",
+        "Because the attack range of the summoned spirits is significantly smaller than spirit range, this may lead to situations where the spirits are too far from enemies to attack, yet the Hero will refrain from recasting them unless the aforementioned conditions are met."
+      ],
+      "unusual": "Trivia: the only player-usable, non-ritual skill that creates spirits.",
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) but does not describe it; Trivia refers to PvE and PvP skill revision history.",
+        "Trivia: during The Tengu Accords, Master Togo summons the same three spirits with Call to the Spirit Realm (a different skill, not an older version)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Damage",
     "causes": [

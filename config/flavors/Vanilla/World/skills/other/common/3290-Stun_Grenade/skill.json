@@ -37,6 +37,108 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "say_message",
+          "says": "say: \"Stun grenade out!\"",
+          "with": "\"Stun grenade out!\""
+        },
+        "n": 1,
+        "note": "Notes: similar to shouts",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal blunt damage",
+          "with": "blunt"
+        },
+        "n": 2,
+        "note": "a projectile spell (category)",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

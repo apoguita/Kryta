@@ -46,6 +46,102 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mark of Pain",
+          "with": "Mark of Pain"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "inside": "Mark of Pain",
+        "n": 2,
+        "note": "Notes: triggers when the target receives a physical damage packet, even a packet of 0 damage; the hexed foe does not take this damage, only foes adjacent to it; causes the area damage over time scatter effect. Category: armor-ignoring damage.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to target foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever target foe takes physical damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mark of Pain",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it triggers on a physical damage packet of 0 damage."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

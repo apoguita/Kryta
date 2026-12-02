@@ -36,6 +36,91 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "named_creature",
+      "says": "N.O.X."
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Bit Golem Rectifier",
+          "with": "Bit Golem Rectifier"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while maintained"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "named_creature",
+          "says": "N.O.X."
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Bit Golem Rectifier",
+        "n": 2,
+        "to": {
+          "is": "named_creature",
+          "says": "N.O.X."
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "upkeep (field upkeep: -1)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell (monster)"
+    },
+    "lasting": [
+      {
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while maintained"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Bit Golem Rectifier",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "N.O.X."
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "for 10 every second."
   },

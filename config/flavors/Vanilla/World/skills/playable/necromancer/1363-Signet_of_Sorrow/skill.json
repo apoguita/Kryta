@@ -37,6 +37,59 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will attempt to avoid using this skill unless either of the two conditions are met"
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "target foe is near a corpse or has a dead pet"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instantly"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Recharge"

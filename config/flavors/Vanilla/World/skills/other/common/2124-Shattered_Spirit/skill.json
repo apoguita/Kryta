@@ -33,6 +33,71 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hexes",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: 2",
+          "with": "2"
+        },
+        "n": 1,
+        "note": "the page says 'target boss'",
+        "to": {
+          "is": "target_foe",
+          "says": "target boss"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "hex removed in this way",
+            "part": "per_each",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal more damage"
+        },
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack (monster skill)"
+    },
+    "notes": {
+      "unusual": "It removes hexes from the target it attacks, which the page calls 'target boss', and deals more damage for each one removed."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Removal effect: +50 damage for each hex removed.",
     "scale_sentence": "This attack removes 2 hexes on target boss."

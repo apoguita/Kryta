@@ -35,6 +35,70 @@
       "items"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "the party member the Iron Forgeman moves the molten metal over"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "the page does not say"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "Notes: a number of small to medium damage packets over a short period; the closer an ally is to the target of the effect, the more damage they take.",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "creatures in range"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "a few seconds after the Iron Forgeman moves a container of molten metal over a party member, when the metal drops"
+        }
+      },
+      {
+        "do": {
+          "is": "inventory_item",
+          "says": "hatch item: Black Moa Chick",
+          "with": "Black Moa Chick"
+        },
+        "if": [
+          {
+            "is": "holding_item",
+            "says": "carrying a completed Incubator Kit"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the creature hit"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "a creature is hit by this effect"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 120/120",
+        "duration 5/5"
+      ],
+      "unusual": "Damage grows the closer one stands to the target, and being hit hatches the Black Moa Chick from a completed Incubator Kit."
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

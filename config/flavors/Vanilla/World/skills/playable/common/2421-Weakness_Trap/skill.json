@@ -54,6 +54,159 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Weakness Trap",
+          "with": "Weakness Trap"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...20 seconds"
+          }
+        ],
+        "inside": "Weakness Trap",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "when the trap is triggered"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "24...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Weakness Trap",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "when the trap is triggered"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the foe is a Charr"
+          }
+        ],
+        "inside": "Weakness Trap",
+        "n": 4,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Charr"
+        },
+        "uncertain": "The page says 'All Charr are knocked down'; read as the Charr among the nearby foes.",
+        "when": {
+          "is": "trap_triggered",
+          "says": "when the trap is triggered"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "trap",
+      "says": "trap"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "trap",
+          "says": "trap"
+        },
+        "name": "Weakness Trap",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted while activating"
+        }
+      },
+      {
+        "rule": {
+          "is": "energy_cost_rule",
+          "says": "energy cost not reduced by Expertise"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Lightning damage",
     "causes": [

@@ -50,6 +50,122 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment was removed"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: energy is still gained when the enchantment is monster-only and cannot be stolen.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description joins removal and energy gain with 'and'; the concise text calls the energy gain a removal effect. Read as needing a removal.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill with the removed enchantment",
+          "with": "this skill with the removed enchantment"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment was removed"
+          },
+          {
+            "is": "skill_or_effect_property",
+            "says": "the enchantment is not monster-only"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: monster-only enchantments (e.g. Demonic Agility) cannot be stolen. Stolen enchantments you need to maintain (e.g. Holy Veil) remain active with upkeep cost when Inspired Enchantment ends.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use the copied skill as they normally would do.",
+        "Maintained enchantments that heroes would dismiss can be disabled to be maintained for the duration of the copy effect. When the copy effect ends the enchantment will be dropped as soon as the AI dictates it to (i.e. the hero is not in a situation where it would normally maintain the enchantment). Out of combat, Blessed Aura, Divine Boon and Unyielding Aura are the only maintained enchantments that the AI won't immediately dismiss."
+      ],
+      "unusual": "It replaces itself on the skill bar with the enchantment it removed, for 20 seconds."
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the removed enchantment is monster-only"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instantly when it cannot steal a monster-only enchantment"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Gain",

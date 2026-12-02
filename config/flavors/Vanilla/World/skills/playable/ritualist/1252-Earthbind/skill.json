@@ -51,6 +51,137 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...14"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Earthbind",
+          "with": "Spirit of Earthbind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...45 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50...25"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Earthbind",
+        "n": 2,
+        "note": "Notes: the spirit loses Health on every successful knock-down, whether or not the length was affected.",
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "knocked_down",
+          "says": "whenever a non-spirit foe within its range is knocked down"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "minimum",
+                "value": "3 seconds"
+              }
+            ],
+            "change": {
+              "is": "duration_of_effects_applied",
+              "says": "knock-down duration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "the foe is a non-spirit foe within the spirit's range"
+              }
+            ],
+            "note": "Notes: it allows knocking down foes who have Stun Immunity, but has no effect against other knock-down prevention such as Dwarven Stability or Ward of Stability."
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "after 15...45 seconds (the spirit dies)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...45 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Earthbind",
+        "on": [
+          {
+            "is": "spirits",
+            "says": "a new spirit"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "non-spirit foes within its range"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) but does not describe it."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "spirit"

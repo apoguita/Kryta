@@ -41,6 +41,92 @@
       "map_objects"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "55...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "note": "armor-ignoring damage (category); point blank (field pbaoe: self)",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "reveal_hidden",
+          "says": "ping on compass: hidden objects",
+          "with": "hidden objects"
+        },
+        "n": 2,
+        "note": "Notes: the locations ping yellow and are marked by a green shimmer for a short period; no yellow ping for objects already shimmering",
+        "to": {
+          "is": "object_or_world",
+          "says": "hidden objects within compass range"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "reveal_hidden",
+          "says": "reveal: hidden objects",
+          "with": "hidden objects"
+        },
+        "n": 3,
+        "note": "Notes: hidden objects are only in dungeons (none in Fronis Irontoe's Lair, Slavers' Exile, or underground instances entered as part of a primary quest); they include ghostly allies, Hidden Treasures, secret passages and switches that open doors; the skill is required to spawn the Silver Vaettir",
+        "to": {
+          "is": "object_or_world",
+          "says": "hidden objects in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 50/50"
+      ],
+      "unusual": "It reveals and pings hidden objects (treasures, secret passages, switches, ghostly allies) and is required to spawn the Silver Vaettir. The November 3, 2011 update fixed a bug that kept hidden treasures from spawning."
+    }
+  },
   "effect": {
     "area": [
       "in the area"

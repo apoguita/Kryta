@@ -59,6 +59,138 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Soul Taker",
+          "with": "Soul Taker"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...20"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "inside": "Soul Taker",
+        "n": 2,
+        "note": "Notes: the sacrifice occurs for each hit rather than each attack (Cyclone Axe or Whirlwind Attack can trigger it multiple times, Vigorous Spirit once, Illusionary Weaponry not at all), and occurs even if the attack misses or is blocked.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "scale and bonus hold the same numbers; scale is given to the sacrifice, which the description states first",
+        "when": {
+          "is": "attack_hits",
+          "says": "each time one of your attacks hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+15...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage of your attacks"
+            },
+            "note": "Notes: the concise description is correct: the damage is armor-ignoring bonus damage"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Soul Taker",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The Notes say the health sacrifice occurs for each hit, and also that it occurs even if the attack misses or is blocked; the Trivia says that before the 30th April 2020 patch it also triggered if the attack missed or failed, implying it no longer does."
+      ],
+      "unusual": "The Trivia says this is the only ability that sacrifices a flat amount of health.",
+      "versions": [
+        "Prior to the 30th April 2020 patch, life sacrifice also triggered if the attack missed or failed; the page says the functionality has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Sacrifice",
     "causes": [

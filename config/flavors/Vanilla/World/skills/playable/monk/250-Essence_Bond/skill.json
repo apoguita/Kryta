@@ -50,6 +50,113 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Essence Bond",
+          "with": "Essence Bond"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "physical or elemental damage"
+        },
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Essence Bond",
+        "n": 2,
+        "note": "Notes: it does not trigger unless damage is taken (so not through Shielding Hands when damage is prevented), but it triggers through Shield of Absorption.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "target ally takes physical or elemental damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Essence Bond",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "As with any maintained enchantment, heroes only use this skill during combat and stop maintaining it at other times.",
+        "They will use it on any ally taking damage and will even maintain it on multiple allies (will stop maintaining when they are no longer taking damage)."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes only use this skill during combat and stop maintaining it at other times; HeroAI marks it IsOutOfCombat=true."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Energy Gain"

@@ -62,6 +62,145 @@
       "obtaining"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "your current location"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ebon Battle Standard of Honor",
+          "with": "Ebon Battle Standard of Honor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your current location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "armor-respecting damage"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+8...15"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              },
+              {
+                "is": "within_skill_area",
+                "says": "the damage dealer remains standing in the ward"
+              }
+            ],
+            "note": "Notes: not only attacks; all armor-respecting damage, including indirect damage (Smoldering Embers, Spike Trap, Fire Storm); not typed armor-ignoring damage (Holy, Shadow) nor the physical damage of Splinter Weapon or Whirling Defense. The bonus damage is armor-ignoring and is part of the original damage packet (Barbs and Mark of Pain do not trigger again)."
+          },
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "armor-respecting damage"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+7...10"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              },
+              {
+                "is": "creature_type",
+                "says": "against Charr"
+              }
+            ],
+            "note": "additional to the +8...15"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 14...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Ebon Battle Standard of Honor",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area at your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says allies 'strike for' extra damage (attacks); the Notes say it increases all armor-respecting damage, not only attacks."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "+ Damage vs. Charr",
     "duration_means": "Duration",

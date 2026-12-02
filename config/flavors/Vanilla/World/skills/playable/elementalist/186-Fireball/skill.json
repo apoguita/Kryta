@@ -44,6 +44,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: ball of fire",
+          "with": "ball of fire"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "7...112"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and nearby foes"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as when the ball strikes.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile strikes"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 1800/1800"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_death_during_cast",
+          "says": "does not fail if the target dies during casting"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

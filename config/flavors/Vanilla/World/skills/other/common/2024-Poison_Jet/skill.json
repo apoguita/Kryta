@@ -23,6 +23,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "66"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal elemental damage",
+          "with": "elemental"
+        },
+        "n": 1,
+        "note": "The description says \"inflicting 66 damage\"; the Notes say the damage is elemental and that this is applied if walking into gas blown out by Poison traps in Bloodstone Caves, Bogroot Growths, Cathedral of Flames, and Shards of Orr.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the gas"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "uncertain": "Bonus scale and duration both hold 10; by the order of the record (damage scale, then bonus scale) the Poison duration is taken as bonus scale, as on the other jets and spouts.",
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the gas"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The page gives the effect type as Environment effect, but the description begins \"Spell.\"."
+      ],
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

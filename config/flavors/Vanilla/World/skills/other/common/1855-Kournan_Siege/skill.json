@@ -44,6 +44,123 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "foes"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: siege fire",
+          "with": "siege fire"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "A signal flare is fired to summon siege fire from any nearby garrisons. Notes: used by Kournan Field Commanders; effective range goes beyond spirit range with Kournan Spotters.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "the area around the target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "siege fire",
+        "n": 2,
+        "note": "every 3 seconds matches bonus 3/3",
+        "to": {
+          "is": "foes_hit",
+          "says": "targets hit by the siege fire"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "siege fire",
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "targets hit by the siege fire"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "siege fire",
+        "on": [
+          {
+            "is": "foes_around_target",
+            "says": "the area around the target"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it hits the area with several smaller packets of damage over a few seconds rather than one large packet, unlike most other siege attacks."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

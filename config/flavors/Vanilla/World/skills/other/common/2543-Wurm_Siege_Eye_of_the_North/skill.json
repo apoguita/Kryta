@@ -38,6 +38,105 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "fire projectile"
+        },
+        "n": 1,
+        "note": "can reach across compass range",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 2,
+        "note": "from the Notes",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits its target"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "part": "minimum",
+            "value": "1 damage at the edge of earshot range"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 3,
+        "note": "the area damage decreases with distance",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes within the area of its impact"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile impacts"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Frostmaw the Kinslayer and Frost Siege Wurms."
+      ],
+      "unused_client_amounts": [
+        "scale 125/125",
+        "bonus scale 75/75"
+      ],
+      "unusual": "Its area damage decreases with distance from the impact, to a minimum of 1 at the edge of earshot range."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "can reach across compass range"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

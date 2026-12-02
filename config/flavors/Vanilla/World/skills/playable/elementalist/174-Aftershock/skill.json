@@ -37,6 +37,81 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...85"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "uncertain": "Scale and bonus scale both hold 15/85; scale chosen for the first amount the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15...85 additional"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "the foe is knocked down"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "knocked-down nearby foes"
+        },
+        "uncertain": "Scale and bonus scale both hold 15/85; bonus scale chosen for the second amount the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "an older version: the page says the functionality of this skill has changed since its introduction (the skill history is not in the block)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

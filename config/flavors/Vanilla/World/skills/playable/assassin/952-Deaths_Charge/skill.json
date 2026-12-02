@@ -45,6 +45,92 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target foe",
+          "with": "target foe"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "65...200"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "that foe has more Health than you"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "become_hostile",
+          "says": "make hostile"
+        },
+        "if": [
+          {
+            "is": "allegiance",
+            "says": "the target is non-hostile (e.g. a charmable animal)"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: if you invoke this on a non-hostile target, it will turn hostile.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use Death's Charge to close in on foes even if the heal effect isn't needed."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Shadow Step",

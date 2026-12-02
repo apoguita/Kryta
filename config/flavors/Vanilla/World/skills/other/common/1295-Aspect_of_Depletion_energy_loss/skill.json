@@ -33,6 +33,107 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Deep"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "10"
+          },
+          {
+            "from": "duration",
+            "of": "seconds between triggers",
+            "part": "base",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Aspect of Depletion",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 30 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "point of Energy lost by clause 1",
+            "part": "per_each",
+            "value": "8"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "inside": "Aspect of Depletion",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 30 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "source_creature_dies",
+            "says": "when the Kanaxai Aspect of Depletion is killed"
+          }
+        ],
+        "granted_by": "Room 4 of the Deep",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Aspect of Depletion",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Aspect of Depletion (energy depletion damage) is a sibling effect of the same name on its own page, not an older version."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

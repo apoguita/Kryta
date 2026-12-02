@@ -48,6 +48,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...7"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Anguish",
+          "with": "Spirit of Anguish"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...45 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Anguish",
+        "n": 2,
+        "note": "the Notes say the spirit uses the Anguish attack skill",
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "double damage"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "the foe is hexed"
+          }
+        ],
+        "inside": "Spirit of Anguish",
+        "modifies": 2,
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "dies after 15...45 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...45 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Anguish",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

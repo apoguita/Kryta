@@ -50,6 +50,117 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Patient Spirit",
+          "with": "Patient Spirit"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: an 'of Enchanting' weapon mod makes it end after 3 seconds instead of 2.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "effect_ending",
+            "says": "the enchantment did not end prematurely"
+          }
+        ],
+        "inside": "Patient Spirit",
+        "n": 2,
+        "note": "Notes: Unyielding Aura, Healer's Covenant, Aura of Faith and Healer's Boon affect this healing if active the moment it occurs.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 2 seconds"
+          },
+          {
+            "is": "ends_early",
+            "says": "prematurely (then no healing)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Patient Spirit",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this spell as a generic heal, however, they do not consider the fact that it heals after the enchantment has ended. They may use this skill and then immediately use another skill that causes healing without waiting for Patient Spirit to expire. As such, they can often waste energy by overhealing."
+      ],
+      "versions": [
+        "the page says the functionality has changed since its introduction; it does not describe the older version"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Healing"

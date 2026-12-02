@@ -36,6 +36,56 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "touched dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "percent",
+            "value": "20...65"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "42...90"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "uncertain": "The description writes '20...65 Health and 42...90 Energy'; the number table labels them '% Health' and '% Energy'. Read as percents.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "touch spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the member returns with 20...65 Health and 42...90 Energy; the number table labels the same numbers as % Health and % Energy."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "% Energy",
     "scale_means": "% Health"

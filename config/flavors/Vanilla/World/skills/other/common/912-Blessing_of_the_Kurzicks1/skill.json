@@ -38,6 +38,188 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "applies_when": [
+      {
+        "is": "game_mode",
+        "says": "in normal mode"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "gain_faction",
+          "says": "gain faction: Kurzick",
+          "with": "Kurzick"
+        },
+        "inside": "Blessing of the Kurzicks",
+        "n": 1,
+        "note": "Kurzick foe deaths also count, e.g. during In the Army (Luxon)",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "a level 20+ creature is killed"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "125"
+          }
+        ],
+        "do": {
+          "is": "gain_faction",
+          "says": "gain faction: Kurzick",
+          "with": "Kurzick"
+        },
+        "if": [
+          {
+            "is": "creature_died",
+            "says": "at least 13 foes have been killed, including the boss"
+          }
+        ],
+        "inside": "Blessing of the Kurzicks",
+        "n": 2,
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "13 foes"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "a boss is killed"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foe killed",
+            "part": "per_each",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "gain_faction",
+          "says": "gain faction: Kurzick",
+          "with": "Kurzick"
+        },
+        "if": [
+          {
+            "is": "creature_died",
+            "says": "fewer than 13 foes have been killed"
+          }
+        ],
+        "inside": "Blessing of the Kurzicks",
+        "n": 3,
+        "note": "ten times the number of foes killed (e.g. if the boss is the fifth to die, 50 points); in hard mode the factor is 20",
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "13 foes"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The factor ten equals scale 10; scale is named by rule 2.",
+        "when": {
+          "is": "party_kills",
+          "says": "a boss is killed"
+        }
+      }
+    ],
+    "costs": [
+      "100 (the page does not name the currency)"
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "blessing"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+25"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+3"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "counts": [
+          "foes killed while this lasts"
+        ],
+        "granted_by": "a Kurzick Priest",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Blessing of the Kurzicks",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "stacks with the Blessing of the Luxons, if available: a total of +50 health and +6 health regeneration, and both Kurzick and Luxon faction are earned (the opposing faction is lost when you donate)"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "Anomalies: Kurzick Priests in the area offer the blessing again and take 100 although it gives no benefit; under both blessings the faction display sometimes layers over the experience display."
+    },
+    "variant": {
+      "is": "normal mode",
+      "matched_by": "scale 10 = faction per level 20+ creature in normal mode; bonus scale 125 = boss faction in normal mode"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

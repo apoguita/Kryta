@@ -39,6 +39,65 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "health",
+            "part": "maximum",
+            "value": "your current Health"
+          },
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "5...35"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "Notes: it can resurrect a character with 1 health.",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says '5...35 Energy'; the number table calls the amount '% Energy'.",
+        "The description says 'up to your current Health'; the concise description says 'at your current Health'."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "half the normal range"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_means": "% Energy"
   },

@@ -43,6 +43,89 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "target foe's location"
+    },
+    "applies_when": [
+      {
+        "is": "holding_item",
+        "says": "while holding an Improvised Fire Bomb"
+      },
+      {
+        "is": "in_location",
+        "says": "during Raid on Shing Jea Monastery"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "throw projectile: Improvised Fire Bomb",
+          "with": "Improvised Fire Bomb"
+        },
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "300"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "the bomb explodes"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "the bomb explodes"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "area": [
       "in the area"

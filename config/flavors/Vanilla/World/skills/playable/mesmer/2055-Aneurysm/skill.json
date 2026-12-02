@@ -38,6 +38,98 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "all Energy"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 1,
+        "note": "the page says 'regains all Energy'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "point of Energy gained in this way",
+            "part": "per_each",
+            "value": "1...3"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description puts '(Maximum 1...30)' after both effects; the number table names it 'Maximum energy loss', so the maximum is written on clause 3 only.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "point of Energy gained in this way",
+            "part": "per_each",
+            "value": "1"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "maximum",
+            "value": "1...30"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "uncertain": "Whether 'adjacent' is measured from target foe the page does not say; the reading is adjacent to target foe.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

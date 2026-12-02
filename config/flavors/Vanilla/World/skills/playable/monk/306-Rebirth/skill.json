@@ -46,6 +46,113 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "percent",
+            "value": "25%"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "zero"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "teleport",
+          "says": "teleport to: your location",
+          "with": "your location"
+        },
+        "n": 2,
+        "note": "the causes list names this Shadow Step",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: all",
+          "with": "all"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...3 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "all of your remaining Energy"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 4,
+        "note": "The Notes say the amount lost can be lowered by energy hiding.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "causes": [
       "Disable",

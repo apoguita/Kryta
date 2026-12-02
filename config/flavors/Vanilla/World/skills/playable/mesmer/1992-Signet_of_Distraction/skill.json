@@ -43,6 +43,74 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted spell",
+          "with": "the interrupted spell"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "of": "signet you have equipped",
+            "part": "per_each",
+            "value": "1...5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "target foe is casting a spell"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say it bypasses anti-interrupt skills: even when the spell cannot be interrupted it becomes disabled and cannot complete casting.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

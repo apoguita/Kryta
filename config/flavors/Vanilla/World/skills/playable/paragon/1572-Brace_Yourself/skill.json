@@ -57,6 +57,145 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Brace Yourself",
+          "with": "Brace Yourself"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "prevent_knockdown",
+          "says": "negate knock down"
+        },
+        "inside": "Brace Yourself",
+        "n": 2,
+        "note": "Notes: works with self-inflicted knock down (Grapple, Desperation Blow, Drunken Blow). If a single effect knocks the ally down multiple times, the knock down is not prevented.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "would_be_knocked_down",
+          "says": "the next time that ally would be knocked down"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Brace Yourself",
+        "n": 3,
+        "note": "Notes: the damage is inflicted even if the knock down would be prevented by other effects such as \"I Am Unstoppable!\" or Balanced Stance, and also when a single effect knocks the ally down multiple times.",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "all foes near that ally"
+        },
+        "when": {
+          "is": "would_be_knocked_down",
+          "says": "the next time that ally would be knocked down"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 knock down"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...15 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "the next time that ally would be knocked down"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Brace Yourself",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hero Usage: \"Heroes will sometimes use this skill on an ally that just got knocked down, but not always (often other skills will take priority) and not preventing the knockdown when doing so. They will try to use it preemptively on an ally that has a skill that knocks down the user.\""
+      ],
+      "page_disagrees": [
+        "The description says the foes take damage 'instead' of the knock down; the Notes say that when a single effect knocks the ally down multiple times the damage is dealt but the knock down is not prevented."
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); the block does not give its text."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot target self"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

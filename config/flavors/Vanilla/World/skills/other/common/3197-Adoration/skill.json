@@ -32,6 +32,69 @@
       "morale_and_death_penalty"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "Notes: used by Missing Children; use of Scourge Healing in this case will not injure the healer",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "1%"
+          }
+        ],
+        "do": {
+          "is": "morale_boost",
+          "says": "give morale boost"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "notes": {
+      "unusual": "A monster heal that also gives a morale boost; the Notes say Scourge Healing does not injure the healer in this case."
+    }
+  },
   "effect": {
     "causes": [
       "Health Gain",

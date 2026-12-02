@@ -15,6 +15,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "creatures"
+    ],
     "effect_traffic": [
       "places_effect",
       "applies_condition"
@@ -49,6 +52,126 @@
     "use_form": [
       "spell"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Radiation Field",
+          "with": "Radiation Field"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Disease",
+          "with": "Disease"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12...20 seconds"
+          }
+        ],
+        "inside": "Radiation Field",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when the portal ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "creatures",
+              "says": "foes in the area"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "4...6"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "Notes: does not affect spirits."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Radiation Field",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The page calls it a Ward Spell, but the description says 'When the portal ends'."
+      ],
+      "versions": [
+        "The Trivia says its functionality has changed since its introduction; the page gives no details."
+      ]
+    }
   },
   "effect": {
     "bonus_scale_sentence": "(5 seconds.) Causes 4...6 Health degeneration to foes in the area.",

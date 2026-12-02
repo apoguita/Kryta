@@ -48,6 +48,232 @@
       "creature_lifecycle"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "during_flux",
+        "says": "every September (UTC-7)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: The Boss",
+          "with": "The Boss"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "no one is the boss"
+          },
+          {
+            "is": "damage_property",
+            "says": "the player died from damage, not from health degeneration, health loss, Life Draining or life stealing"
+          }
+        ],
+        "inside": "Like a Boss",
+        "n": 1,
+        "note": "the concise description also says killing the boss makes you the boss; clause 3 covers that from the boss's side",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_kills",
+          "says": "you kill another player"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove lasting effect: The Boss",
+          "with": "The Boss"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "you are the boss"
+          }
+        ],
+        "inside": "Like a Boss",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "you die"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: The Boss",
+          "with": "The Boss"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "you are the boss"
+          },
+          {
+            "is": "damage_property",
+            "says": "you died from damage, not from health degeneration, health loss, Life Draining or life stealing"
+          }
+        ],
+        "inside": "Like a Boss",
+        "n": 3,
+        "to": {
+          "is": "source_of_event",
+          "says": "the player who killed you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "another player kills you"
+        }
+      }
+    ],
+    "kind": {
+      "is": "flux_effect",
+      "says": "Flux effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "flux_effect",
+          "says": "flux effect"
+        },
+        "name": "Like a Boss",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      },
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-20"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-33%"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "skill activation time"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+3"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+1"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "bearer_dies",
+            "says": "when you die"
+          }
+        ],
+        "kind": {
+          "is": "passive_effect",
+          "says": "buff"
+        },
+        "name": "The Boss",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "A single buff passes from player to player: only one player is the boss, and whoever kills the boss by damage takes the buff.",
+      "versions": [
+        "Before the September 26, 2013 update, henchmen gained the Boss buff after killing a player or henchman even if someone else still had it, which allowed one player and more than one henchman to have it.",
+        "After the September 26, 2013 update and before the January 16, 2014 update, players gained the Boss buff after killing another player even if someone else still had it, which allowed more than one player to have it.",
+        "Trivia: in effect every September since 2012, following UTC+-0 in 2012 and UTC-7 from 2013 onward."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

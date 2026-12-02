@@ -4,6 +4,9 @@
   "text": {},
   "usage": null,
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "self"
     ],
@@ -36,6 +39,123 @@
     ],
     "trigger": [
       "on_use"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Grail of Might",
+          "with": "Grail of Might"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 minutes"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "a Grail of Might item"
+    ],
+    "kind": {
+      "is": "consumable",
+      "says": "Consumable"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+100"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "all of your attributes"
+            },
+            "by": [
+              {
+                "from": "duration",
+                "part": "base",
+                "value": "+1"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 minutes"
+          },
+          {
+            "is": "does_not_end",
+            "says": "does not end when the party member dies ('This effect, Armor of Salvation, and Essence of Celerity do not end on a party member when that member dies unlike most other effects gained from using a consumable.')"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 minutes"
+          }
+        ],
+        "kind": {
+          "is": "consumable_effect",
+          "says": "item effect"
+        },
+        "name": "Grail of Might",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
     ]
   },
   "effect": {},

@@ -45,6 +45,154 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Purifying Flame",
+          "with": "Purifying Flame"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "10...10"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Purifying Flame",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "uncertain": "The page does not say how often the damage is dealt; and it writes 10...10 while the client scale runs 10 to 40.",
+        "when": {
+          "is": "while_effect_active",
+          "says": "while it lasts"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "enchantments",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "inside": "Purifying Flame",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Purifying Flame ends"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "hexes",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "inside": "Purifying Flame",
+        "n": 4,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in the area"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Purifying Flame ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Purifying Flame",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Initiate Shunyuang and Elite Ministry Mage"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "When Purifying Flame ends, foes in the area lose 1 enchantment, and allies in the area lose 1 hex.",
     "duration_sentence": "Deals 10...10 damage to foes in the area (5 seconds)."

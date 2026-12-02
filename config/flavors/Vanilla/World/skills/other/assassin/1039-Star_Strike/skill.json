@@ -58,6 +58,204 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "in PvE"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Star Strike",
+          "with": "Star Strike"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and your party"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "20"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "celestial attackers",
+            "part": "maximum",
+            "value": "6"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: celestial attacker",
+          "with": "celestial attacker"
+        },
+        "inside": "Star Strike",
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "near the attacker"
+        },
+        "uncertain": "The page does not say where the celestial attacker appears; 'near the attacker' is not stated.",
+        "when": {
+          "is": "attack_hits",
+          "says": "upon every successful hit by you or a party member"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Celestial, PvE-only)"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "celestial attackers called forth (maximum of 6)"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "party_bonus",
+          "says": "party-wide effect"
+        },
+        "name": "Star Strike",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "you and your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      },
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "inherent health degeneration"
+            },
+            "note": "The Notes say Celestial Assassins are not minions."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "allegiance",
+              "says": "turns hostile when its master is killed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "regenerates health outside of combat"
+            },
+            "note": "like normal creatures"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "companion",
+              "says": "follows the party"
+            },
+            "note": "The Notes say they continue to attack foes aggroed by a party member."
+          }
+        ],
+        "kind": {
+          "is": "summoned_creature",
+          "says": "summoned creature"
+        },
+        "name": "Celestial Assassin",
+        "on": [
+          {
+            "is": "foes_around_target",
+            "says": "the area near the foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The Notes say the skill descriptions omit that this skill can only be recharged when gaining a Morale Boost."
+      ],
+      "unusual": "Recharges only on a Morale Boost, and the creatures it summons are not minions: no degeneration, not hostile on master death, and they do not follow the party."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "recharges only when gaining a Morale Boost"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

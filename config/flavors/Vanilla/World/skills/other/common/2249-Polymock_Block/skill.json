@@ -44,6 +44,112 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Polymock Block",
+          "with": "Polymock Block"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "fail_skill",
+          "says": "make spell fail: that spell",
+          "with": "that spell"
+        },
+        "inside": "Polymock Block",
+        "n": 2,
+        "note": "the next one only",
+        "to": {
+          "is": "another_action",
+          "says": "the enemy spell"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "an enemy spell targets you"
+        }
+      }
+    ],
+    "costs": [
+      "2 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell (Polymock)"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell (the next)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 2 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after the next enemy spell that targets you fails"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Polymock Block",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "\"Watch Yourself!\" - the Trivia says this skill uses that skill's icon; it is named differently from the icon's regular skill."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(2 seconds.) The next enemy spell that targets you fails."
   },

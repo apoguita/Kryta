@@ -47,6 +47,81 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "note": "The Notes say that if the target is skill queuing, this attack can interrupt two skills, inflicting 20 Overcast with one attack.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "gain_overcast",
+          "says": "cause overcast"
+        },
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was casting a spell"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say this skill inflicts Overcast on its target even if the interruption is prevented.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "dual_attack",
+      "says": "dual attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The activation field says 1/2 second; the Notes say that as an attack skill the activation time is actually 1/4 second."
+      ],
+      "unusual": "The Notes say it is the only dual attack that does not require an off-hand attack to precede it, and that it can interrupt two queued skills for 20 Overcast."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow a lead attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

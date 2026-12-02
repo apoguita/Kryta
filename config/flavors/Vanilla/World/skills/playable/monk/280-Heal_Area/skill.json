@@ -38,6 +38,50 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (self and adjacent creatures)"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "30...180"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "The concise description says adjacent allies and foes. Notes: only the caster receives bonus healing from Divine Favor; it does not heal spirits because spirits are immune to healing.",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "you and all adjacent creatures"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "AI will have a very low priority in casting this spell when foes are within its range."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

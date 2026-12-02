@@ -44,6 +44,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike additional targets: adjacent foes",
+          "with": "adjacent foes"
+        },
+        "n": 1,
+        "note": "The Notes say it makes one attack and one hit for each available target, and the foes hit are those adjacent to the user, not the target.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each attack that hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes ignore the area of effect bonus of this skill completely. Heroes will often activate this skill on recharge, or as soon as energy is sufficient."
+      ],
+      "page_disagrees": [
+        "The description says it attacks target foe and adjacent foes; the Notes say the foes hit are those adjacent to the user, not the target."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

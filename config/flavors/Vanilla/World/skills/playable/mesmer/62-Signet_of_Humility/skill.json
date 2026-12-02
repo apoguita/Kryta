@@ -35,6 +35,70 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: elite",
+          "with": "elite"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...16 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say it disables all of the target's elite skills (players can have several by copying skills; some NPCs have several).",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: non-Mesmer",
+          "with": "non-Mesmer"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says target foe's elite skill (one) is disabled; the Notes say all of the target's elite skills are disabled."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Disables your non-Mesmer skills (4 seconds).",
     "causes": [

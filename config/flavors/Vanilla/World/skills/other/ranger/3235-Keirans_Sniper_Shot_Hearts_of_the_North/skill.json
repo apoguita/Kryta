@@ -52,6 +52,154 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "the page does not say 'if it hits'; read as an attack's hit",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "the page does not say 'if it hits'; read as an attack's hit",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "+900"
+          },
+          {
+            "from": "fixed",
+            "of": "chance",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "chance",
+            "part": "percent",
+            "value": "100%"
+          }
+        ],
+        "do": {
+          "is": "set_hit_chance",
+          "says": "set chance: clause 3",
+          "with": "clause 3"
+        },
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "target foe is Marked"
+          }
+        ],
+        "modifies": 3,
+        "n": 4,
+        "replaces": true,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "say_message",
+          "says": "speak quote"
+        },
+        "n": 5,
+        "note": "one of the quotes listed on the page",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "deals_damage",
+          "says": "the extra damage is inflicted"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "part of the Keiran Thackeray (disguise) replacement skillbar"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "25% chance of dealing +900 damage; 100% chance on Marked target.",
     "scale_sentence": "Deals +50 damage to target foe."

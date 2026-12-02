@@ -42,6 +42,95 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blind",
+          "with": "Blind"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...7 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 1,
+        "note": "'the resulting dust cloud will blind adjacent foes'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "uncertain": "The page does not say adjacent to whom; the infobox marks it pbaoe self and the wiki target untargeted.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blind",
+          "with": "Blind"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...7 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 2,
+        "note": "from the Notes: the target is also blinded",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The Notes do not give the target's Blind duration; the same 3...7 seconds is assumed.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, but only when the target is knocked down.",
+        "Normal mode foe AI will use this skill on any target, including a target that is not knocked down; they will not wait to use this skill on a knocked down target even if they have a skill that can cause knock down (e.g. Grawl). Hero and hard mode foe AI will only use this skill on a knocked down target."
+      ],
+      "page_disagrees": [
+        "The description and concise description name only adjacent foes as blinded; the Notes say they fail to note that the target is also blinded."
+      ],
+      "versions": [
+        "a pre-release version named 'Belly Rupture' that described blood spatter and required the target to be 'on the ground' (Trivia)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

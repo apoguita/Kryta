@@ -32,6 +32,73 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target spirit"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "all"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 1,
+        "to": {
+          "is": "spirits",
+          "says": "target spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "energy the spirit lost",
+            "part": "percent",
+            "value": "15...30"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "The number table also lists Energy gain = 4...9, which matches no client amount.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "notes": {
+      "versions": [
+        "Spirit Siphon, the version not used by Master Riyo (Notes)"
+      ]
+    }
+  },
   "effect": {
     "scale_means": "% Energy"
   },

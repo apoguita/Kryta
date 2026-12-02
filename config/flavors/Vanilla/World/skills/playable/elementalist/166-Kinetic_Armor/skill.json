@@ -47,6 +47,116 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Kinetic Armor",
+          "with": "Kinetic Armor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: any other enchantment spell cast by the user will cover Kinetic Armor.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "renew lasting effect: Kinetic Armor",
+          "with": "Kinetic Armor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "inside": "Kinetic Armor",
+        "n": 2,
+        "note": "Notes: the duration is affected by enchantment modifiers at the time it is renewed.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "whenever you cast a spell"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+20...80"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Kinetic Armor",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "renews": "whenever you cast a spell, it is renewed for 12 seconds",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Increased Armor Rating",

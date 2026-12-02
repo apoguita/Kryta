@@ -38,6 +38,102 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Enchantment Collapse",
+          "with": "Enchantment Collapse"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "infinite"
+          }
+        ],
+        "n": 1,
+        "note": "duration from the Notes",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "inside": "Enchantment Collapse",
+        "n": 2,
+        "note": "the Notes say this also takes effect when an enchantment's duration ends",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "each time target foe loses an enchantment"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "bearer_dies",
+            "says": "upon death"
+          },
+          {
+            "is": "removed",
+            "says": "by hex removal"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "infinite"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Enchantment Collapse",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "yes; the Notes say Inspired Hex and Revealed Hex are particularly effective, since they recharge instantly on monster skills",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used by Prophet Varesh in the Ruins of Morah mission."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

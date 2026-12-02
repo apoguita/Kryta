@@ -36,6 +36,105 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "note": "The description says Deathly Swarm flies out slowly and strikes up to three targets in the area; the timing is from the Notes.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "1 second after spell activation"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 2,
+        "note": "From the Notes.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "a second foe in the area of the primary target"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "2 seconds after spell activation"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 3,
+        "note": "From the Notes.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "a third foe in the area of the secondary target"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "3 seconds after spell activation"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says Deathly Swarm 'flies out slowly'; the Notes say it is a non-projectile spell that strikes after a fixed delay."
+      ],
+      "unused_client_amounts": [
+        "duration 10/10"
+      ],
+      "unusual": "The Notes say it strikes in timed steps: the target after 1 second, a second foe near it after 2 seconds, a third foe near that one after 3 seconds.",
+      "versions": [
+        "The Trivia says during early development this skill was called 'Vile Swarm'."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

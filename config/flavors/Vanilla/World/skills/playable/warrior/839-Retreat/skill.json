@@ -52,6 +52,101 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Retreat",
+          "with": "Retreat"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "allies_dead",
+            "says": "there are dead allies within earshot"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: with no dead allies in earshot no speech bubble appears; the corpse of a Flesh Golem counts.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "your party"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...11 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout effect"
+        },
+        "name": "Retreat",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'your party' moves faster; the concise description says 'party members in earshot'."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

@@ -43,6 +43,61 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "spirit destroyed by this skill",
+            "part": "per_each",
+            "value": "50...100"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "The Notes say healing occurs before spirits are destroyed, and the healing is caused by the caster and will trigger hexes like Scourge Healing. Destroying the Spirit of Restoration resurrects allies but they do not get the healing.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: spirit",
+          "with": "spirit"
+        },
+        "n": 2,
+        "to": {
+          "is": "spirits",
+          "says": "all nearby allies' spirits"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "area": [
       "nearby",

@@ -44,6 +44,123 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target hostile animated undead"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "release_bond",
+          "says": "break bond: master",
+          "with": "master"
+        },
+        "if": [
+          {
+            "is": "has_master",
+            "says": "target has a master"
+          }
+        ],
+        "n": 1,
+        "note": "Description: 'making it hostile to all other creatures'.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target hostile animated undead"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "take_control",
+          "says": "become master"
+        },
+        "if": [
+          {
+            "is": "has_master",
+            "says": "target has no master"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say effects on the minion are not taken over (Death Nova still damages the enemies of whoever cast it; Dwayna's Sorrow heals the caster's party), except Jagged Bones, which creates a minion under whoever controls the minion when it dies.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target hostile animated undead"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "60...80"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "has_master",
+            "says": "target has no master"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target hostile animated undead"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes generally do not use this skill effectively on their own; They only activate this skill if their current target is a minion. This typically only happens when the party leader attacks this minion, which usually causes all heroes/henchmen in the party to attack the same target, often killing the minion before Verata's Gaze is cast. Due to the recharge, try to target already masterless minions for best effect."
+      ],
+      "versions": [
+        "An older version: the Trivia says the functionality of this skill has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Death Magic 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Healing"

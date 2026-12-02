@@ -47,6 +47,124 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 1,
+        "note": "Notes: the knockdown occurs at Air Magic 0.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "have armor penetration"
+        },
+        "modifies": 2,
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this skill"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "be unblockable"
+        },
+        "n": 4,
+        "note": "Notes: it cannot be blocked.",
+        "to": {
+          "is": "this_skill",
+          "says": "this skill"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "10 Overcast"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "versions": [
+        "an older version: Trivia says the skill has changed since its introduction (see its skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "type_classification",
+          "says": "not a spell: does not count toward the spell counts of Glyph of Elemental Power or Glyph of Energy, but still gets their stat boost",
+          "with": "does not count toward the spell counts of Glyph of Elemental Power or Glyph of Energy, but still gets their stat boost"
+        }
+      },
+      {
+        "rule": {
+          "is": "usable_despite",
+          "says": "can be used while Blinded or under anti-melee hexes such as Ineptitude"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

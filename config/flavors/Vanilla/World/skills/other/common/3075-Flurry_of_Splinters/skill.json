@@ -34,6 +34,76 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "set attack: cannot be blocked",
+          "with": "cannot be blocked"
+        },
+        "n": 1,
+        "note": "Notes: 'penetrate all defenses' is literal - protective and blocking skills have no effect; it can still be dodged or obstructed; the projectile launches after 1 second (halfway through the activation).",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hit",
+            "part": "per_each",
+            "value": "35"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "other foes hit",
+            "part": "maximum",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the attack damage is always 0; if the projectile fails to hit, the animation plays but no creature in range takes damage. Used only by Skeletons of Dhuum.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and foes in longbow range"
+        },
+        "uncertain": "The page says 35 damage per hit over 3 seconds and also that the attack damage is always 0; read as the skill's 35 damage per hit being separate from the attack's own damage.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack (monster skill)"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "A flurry of Bone Splinters shoots out, hitting target foe and up to 5 foes in longbow range for 35 damage per hit over 3 seconds.",
     "duration_sentence": "A flurry of Bone Splinters shoots out, hitting target foe and up to 5 foes in longbow range for 35 damage per hit over 3 seconds.",

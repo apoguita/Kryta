@@ -40,6 +40,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "recharging dagger attack",
+            "part": "per_each",
+            "value": "5...16"
+          },
+          {
+            "from": "bonus_scale",
+            "part": "cap",
+            "value": "60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The Notes say this skill counts itself as recharging, and give the number of recharging melee attack skills needed for maximum damage: 8 at Dagger Mastery 0-4 down to 3 at 20+.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "dual_attack",
+      "says": "dual attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description counts 'recharging dagger attack' skills; the Notes count 'recharging melee attack skills'."
+      ],
+      "unusual": "The damage bonus counts the skill itself among the recharging attacks."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow an off-hand attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 5...16 damage (maximum 60) for each recharging dagger attack.",
     "requires": [

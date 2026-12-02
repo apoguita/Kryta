@@ -43,6 +43,105 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "animal_companion",
+      "says": "the page does not say; your animal companion attacks"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "pet_attack",
+          "says": "pet attempts attack: Brutal Strike",
+          "with": "Brutal Strike"
+        },
+        "n": 1,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the pet's target"
+        },
+        "uncertain": "Scale and bonus scale both hold 5...35; the first damage stated is taken as scale.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the pet attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the struck foe's Health is below 50%"
+          }
+        ],
+        "n": 3,
+        "note": "additional damage",
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 5...35; the additional damage, stated second, is taken as bonus.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the pet attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "pet attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ],
+      "versions": [
+        "a development-era skill 'Call of Ferocity' used this icon; the page does not say whether it worked the same (Trivia)"
+      ]
+    }
+  },
   "effect": {
     "scale_means": "+ Damage"
   },

@@ -56,6 +56,118 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Air of Enchantment",
+          "with": "Air of Enchantment"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "enchantments"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-10"
+              },
+              {
+                "from": "bonus_scale",
+                "part": "minimum",
+                "value": "1 Energy"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost of enchantments cast on this ally"
+            },
+            "note": "Notes: this includes self-targeting enchantments the recipient casts (Flash Enchantments, Attunements); party-wide enchantments that do not target an ally (Aegis, Orders) cost less when used by the recipient; Doublecast Enchantment Spells are affected only if the target is under Air of Enchantment, not the caster; enchantments that target a foe cost less if the target is under Air of Enchantment, not the caster."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Air of Enchantment",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "During the Factions beta this skill was called Serenity; its functionality has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

@@ -58,6 +58,156 @@
       "limits"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "14...20"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Ruby Djinn",
+          "with": "Ruby Djinn"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "40...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say where the Ruby Djinn appears; 'you' names the summoner.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Immolate"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skills"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "15 Fire Magic"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "if": [
+              {
+                "is": "level_or_rank",
+                "says": "at level 20 (rank 5)"
+              }
+            ],
+            "note": "Notes"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "less than normal range for wands and spells"
+              }
+            ],
+            "change": {
+              "is": "attack_range",
+              "says": "attack range"
+            },
+            "note": "Notes"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 40...60 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when it dies (it leaves a non-exploitable corpse)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "40...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "summoned_creature",
+          "says": "summoned creature"
+        },
+        "name": "Ruby Djinn",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "the summoned Ruby Djinn"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "only 1 Asura Summon can be active at a time"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an earlier version: the page says the skill has changed (see its skill revision history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "summon_limit",
+          "says": "only 1 Asura Summon can be active at a time"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Summoned Creature"

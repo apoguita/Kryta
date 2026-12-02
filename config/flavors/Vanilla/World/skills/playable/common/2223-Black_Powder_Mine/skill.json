@@ -53,6 +53,168 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Black Powder Mine",
+          "with": "Black Powder Mine"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the trap is placed; 'your location' is the reading for a trap with no target.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Black Powder Mine",
+        "n": 2,
+        "note": "number table names it Fire damage",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "Black Powder Mine is triggered"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "7...10 seconds"
+          }
+        ],
+        "inside": "Black Powder Mine",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "uncertain": "The description puts the 7...10 seconds after Bleeding; the concise description and number table give it to both Blindness and Bleeding.",
+        "when": {
+          "is": "trap_triggered",
+          "says": "Black Powder Mine is triggered"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "7...10 seconds"
+          }
+        ],
+        "inside": "Black Powder Mine",
+        "n": 4,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "Black Powder Mine is triggered"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "trap",
+      "says": "trap"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "trap",
+          "says": "trap"
+        },
+        "name": "Black Powder Mine",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says foes are struck for 20...30 damage with no type; the number table calls it Fire damage."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted while activating"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

@@ -46,6 +46,108 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skills: all except this skill",
+          "with": "all except this skill"
+        },
+        "n": 1,
+        "note": "the Notes say it recharges Resurrection Signet, Sunspear Rebirth Signet or Celestial skills only if another skill disabled them, not if they were used successfully",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: all",
+          "with": "all"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...4 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the duration falls as rank rises",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the attack misses"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Elite Bow Attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description calls it a '50% miss chance'; the Notes say it is actually a 50% fail chance that cannot be prevented by effects such as Asuran Scan."
+      ],
+      "unusual": "Its attribute-linked failure, unlike a normal attack skill failure, still puts the skill into recharge (Notes)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "chance to fail",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Expertise 7 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "chance",
+            "says": "the 50% failure happens"
+          }
+        ],
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "still goes into recharge when it fails"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Recharge",

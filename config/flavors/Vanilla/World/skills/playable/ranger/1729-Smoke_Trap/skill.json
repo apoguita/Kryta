@@ -46,6 +46,144 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Smoke Trap",
+          "with": "Smoke Trap"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "uncertain": "The page does not say where the trap is placed.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...10 seconds"
+          }
+        ],
+        "inside": "Smoke Trap",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "Smoke Trap is triggered"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...10 seconds"
+          }
+        ],
+        "inside": "Smoke Trap",
+        "n": 3,
+        "note": "the Notes: Blind covers dazed",
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "Smoke Trap is triggered"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "trap",
+      "says": "trap"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "trap",
+          "says": "trap"
+        },
+        "name": "Smoke Trap",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "while activating this skill"
+          }
+        ],
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

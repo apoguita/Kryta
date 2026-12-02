@@ -44,6 +44,161 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during the Wintersday quests Operation: Crush Spirits and Fighting in a Winter Wonderland",
+        "with": "Crush Spirits and Fighting in a Winter Wonderland"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Blizzard",
+          "with": "Blizzard"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "inside": "Blizzard",
+        "n": 2,
+        "note": "concise: hits foes adjacent to target's initial location",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to the blizzard"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "inside": "Blizzard",
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to the blizzard"
+        },
+        "uncertain": "The page does not say whether the conditions are applied every second or once; written with the damage's timing.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "inside": "Blizzard",
+        "n": 4,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to the blizzard"
+        },
+        "uncertain": "The page does not say whether the conditions are applied every second or once; written with the damage's timing.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "8 adrenaline"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Blizzard",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by the champions and generals of Balthazar, Dwayna, Melandru and Grenth during the Wintersday quests Operation: Crush Spirits and Fighting in a Winter Wonderland."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Applies Cripple and Blind (5 seconds).",
     "scale_sentence": "Deals 50 cold damage each second."

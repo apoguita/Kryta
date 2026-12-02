@@ -32,6 +32,82 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Domain of Pain"
+      },
+      {
+        "is": "in_location",
+        "says": "during the Gate of Pain"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "if": [
+          {
+            "is": "interruption_succeeded",
+            "says": "the skill was not interrupted, failed or canceled"
+          }
+        ],
+        "inside": "Dreadful Pain",
+        "n": 1,
+        "note": "Applied after skill activation. The damage is applied before the Divine Favor healing bonus. Union affects the damage, reducing it to 5.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "you activate a skill"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "being in the Domain of Pain or during the Gate of Pain",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Dreadful Pain",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

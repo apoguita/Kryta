@@ -43,6 +43,143 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Weapon of Shadow",
+          "with": "Weapon of Shadow"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...7 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "inside": "Weapon of Shadow",
+        "n": 2,
+        "note": "The Notes say attackers are blinded after their attack.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "when": {
+          "is": "struck_by_attack",
+          "says": "whenever that ally is struck by an attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "hits",
+            "part": "base",
+            "value": "1...3"
+          }
+        ],
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blinded",
+          "with": "Blinded"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "inside": "Weapon of Shadow",
+        "n": 3,
+        "to": {
+          "is": "target_of_another",
+          "says": "that ally's target"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the next 1...3 times that ally hits with an attack"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...3 hits"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...7 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...7 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Weapon of Shadow",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the functionality of this skill has changed since its introduction (an older version, see its skill revision history)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Target ally's next 1...3 attack[s] inflict Blindness (5 seconds) if they hit.",
     "causes": [

@@ -32,6 +32,72 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "the page does not say"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "Notes: the skill's type is not specified in its description; killing several Afflicted at once causes a massive spike.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "the Afflicted creature dies"
+        }
+      },
+      {
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal double damage"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the creature is a boss"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "Notes: 'Bosses will deal double damage.'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "the Afflicted creature dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "passive monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Afflicted in Factions, but not in Winds of Change."
+      ],
+      "unused_client_amounts": [
+        "scale 1/112"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

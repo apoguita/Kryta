@@ -35,6 +35,103 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "+5...17...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "added to the attack's damage ('you strike for +5...17...20 damage')",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "1...7...8 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe was suffering from Weakness"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "the description says 'also', which I read as on the same hit; 1...7...8 matches no client amount",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill regardless if an enemy is suffering from weakness."
+      ],
+      "unused_client_amounts": [
+        "scale 10/40"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "adrenaline",
+            "part": "base",
+            "value": "140 units"
+          }
+        ],
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "requires exactly 140 units of adrenaline to be fully charged (5 strikes and 15 units)"
+        }
+      }
+    ],
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "bonus 5/20 = +5...17...20 damage and adrenaline 140 units = the Notes' 140 units; scale 10/40 matches nothing on the page, which does not describe a PvP version"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

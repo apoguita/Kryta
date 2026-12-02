@@ -48,6 +48,109 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lead the Way",
+          "with": "Lead the Way"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "of": "ally within earshot",
+            "part": "per_each",
+            "value": "1...5 seconds"
+          },
+          {
+            "from": "scale",
+            "part": "cap",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+25%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after its duration"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "of": "ally within earshot",
+            "part": "per_each",
+            "value": "1...5 seconds"
+          },
+          {
+            "from": "scale",
+            "part": "cap",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Lead the Way",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Notes: \"Heroes use this skill on moving party members in combat.\""
+      ],
+      "heroai_disagrees": [
+        "The page's Notes say heroes use this skill on moving party members in combat; HeroAI's record has IsOutOfCombat=true."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Target ally moves 25% faster for 1...5 seconds (maximum of 30 seconds) for each ally in earshot.",
     "causes": [

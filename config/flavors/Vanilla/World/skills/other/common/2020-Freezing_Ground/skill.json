@@ -32,6 +32,84 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in Darkrime Delves"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "note": "the concise description calls it a hidden trap",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "uncertain": "Scale and bonus scale both hold 50; by the order the page states them, the damage is matched to scale.",
+        "when": {
+          "is": "trap_triggered",
+          "says": "the trap is triggered"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "33%"
+          }
+        ],
+        "do": {
+          "is": "slow_movement",
+          "says": "slow movement"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "uncertain": "Scale and bonus scale both hold 50; by the order the page states them, the 50 seconds is matched to bonus scale.",
+        "when": {
+          "is": "trap_triggered",
+          "says": "the trap is triggered"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "A hidden trap that deals 50 cold damage and slows movement by 33% (50 seconds).",
     "scale_sentence": "A hidden trap that deals 50 cold damage and slows movement by 33% (50 seconds)."

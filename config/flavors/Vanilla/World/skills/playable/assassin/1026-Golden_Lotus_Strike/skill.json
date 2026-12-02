@@ -43,6 +43,77 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...8"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are under the effects of an enchantment"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say energy is only gained if the attack hits.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "lead_attack",
+      "says": "lead attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description states the energy gain separately from the hit; the Notes say energy will only be gained if the attack hits."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

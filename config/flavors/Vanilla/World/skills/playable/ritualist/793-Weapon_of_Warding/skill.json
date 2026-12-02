@@ -47,6 +47,112 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Weapon of Warding",
+          "with": "Weapon of Warding"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+2...4"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...8 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Weapon of Warding",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill on party members that are being attacked, and on party members below 70% health.",
+        "They will cast Weapon of Warding to overwrite non-defensive weapon spells when the target's health is at critical levels, and are more cautious about attacking while under its effects (possibly due to the PvP version's \"Ends if target ally attacks\" function)."
+      ],
+      "versions": [
+        "a PvP version, which 'Ends if target ally attacks' (Hero Usage); field has-pvp: y",
+        "earlier versions: the page says the functionality has changed since its introduction in PvE and PvP; it does not describe them"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Health regeneration",
     "causes": [

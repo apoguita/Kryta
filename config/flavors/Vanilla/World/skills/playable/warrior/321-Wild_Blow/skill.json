@@ -46,6 +46,96 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "lose_adrenaline",
+          "says": "lose adrenaline: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "Notes: adrenaline loss won't occur if the attack is interrupted.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "critical_hit",
+          "says": "make critical hit"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "end_stance",
+          "says": "end stance: any",
+          "with": "any"
+        },
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "target is using a stance"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: with a scythe it can end the stances of and critical-hit up to three adjacent foes.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this as a generic damage skill and won't save it for removing stances."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Unblockable",

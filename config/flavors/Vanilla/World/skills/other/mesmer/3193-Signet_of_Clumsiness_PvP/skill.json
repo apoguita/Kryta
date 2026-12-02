@@ -44,6 +44,113 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "attacks",
+          "says": "attacks"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: damage is still dealt when the interruption is prevented",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          },
+          {
+            "is": "is_using_skill",
+            "says": "the foe is using an attack skill"
+          },
+          {
+            "is": "interruption_succeeded",
+            "says": "the interruption is not prevented"
+          }
+        ],
+        "n": 3,
+        "note": "the page gives no knockdown duration",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes using attack skills"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The concise description lists the damage as an interruption effect; the Notes say the damage is still received when interruption is prevented."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

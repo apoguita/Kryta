@@ -26,6 +26,81 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal elemental damage",
+          "with": "elemental"
+        },
+        "n": 1,
+        "note": "Poisonous gas spouts forth. The description says \"inflicting 50 damage\"; the Notes say the damage is elemental yet ignores armor, and that this is applied if walking into poisoned gas in Arachni's Haunt, Bloodstone Caves, Cathedral of Flames, Shards of Orr, Sparkfly Swamp, or other swampy areas in Eye of the North.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the poisoned gas"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the poisoned gas"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The page gives the effect type as Environment effect, but the description begins \"Spell.\"."
+      ],
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "damage_rule",
+          "says": "damage ignores armor"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

@@ -49,6 +49,116 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Hundred Blades",
+          "with": "Hundred Blades"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal slashing damage",
+          "with": "slashing"
+        },
+        "inside": "Hundred Blades",
+        "n": 2,
+        "note": "Notes: triggers on attack, so you do not have to hit; with Whirlwind Attack it triggers for each adjacent foe attacked; this damage is inflicted before the damage from your sword; foes that moved away before the attack connects avoid it.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "you attack with a sword"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Hundred Blades",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "heroai_disagrees": [
+        "The page's target is untargeted; HeroAI records it as Enemy / Offensive."
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); it is not described in the block.",
+        "The Trivia says the skill was non-elite before the release of Prophecies and that its functionality has changed since its introduction; the older versions are not described."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -42,6 +42,67 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "60...180"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "Notes: sacrifice occurs before healing, so this can kill the caster used as a self heal without spirits around.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "17% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "If no spirits are within earshot, Heroes will prefer using other healing skills, but will use this spell if none are available. Unlike some other healing skills (such as Word of Healing), the AI will not use Spirit Light to heal non-party ally NPCs."
+      ],
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (older version)."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "any spirits are within earshot"
+          }
+        ],
+        "rule": {
+          "is": "health_sacrifice_rule",
+          "says": "no Health sacrifice"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Healing"

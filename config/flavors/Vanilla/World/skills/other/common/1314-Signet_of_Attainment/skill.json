@@ -42,6 +42,214 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "a nearby dead boss"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "capture_skill",
+          "says": "choose skill: one skill of a nearby dead boss",
+          "with": "one skill of a nearby dead boss"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "a dead boss of your primary or current secondary profession is within range"
+          }
+        ],
+        "n": 1,
+        "note": "the pick window shows skills from all bosses in range of the character's primary and current secondary profession; it does not show skills of the other eight professions or monster skills; Anomaly: the actual range is larger than earshot",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill",
+          "with": "this skill"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "the skill is not already known"
+          },
+          {
+            "is": "capture_eligibility",
+            "says": "the skill's campaign is linked to the account"
+          }
+        ],
+        "n": 2,
+        "note": "permanently replaced by the chosen skill; on return to an outpost you have one less capture signet in the skills panel; if no skill is captured, the signet is kept for later",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_captured",
+          "says": "a skill is chosen and the capture button is pressed"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "level you have earned",
+            "part": "per_each",
+            "value": "250 XP"
+          }
+        ],
+        "do": {
+          "is": "gain_experience",
+          "says": "gain experience"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "the captured skill was elite"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_captured",
+          "says": "a skill is captured"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 point"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain title progress: Skill Hunter",
+          "with": "Skill Hunter"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "the character learns a new elite"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_captured",
+          "says": "a skill is captured"
+        }
+      },
+      {
+        "do": {
+          "is": "say_message",
+          "says": "show message: No valid skills were found. You can only capture skills that correspond to your profession.",
+          "with": "No valid skills were found. You can only capture skills that correspond to your profession."
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "no valid skills for your professions"
+          }
+        ],
+        "n": 5,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet (PvE-only)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the signet is replaced by the chosen skill; the Capture notes say the capture button is greyed out for already known skills and for skills of campaigns not linked to the account."
+      ],
+      "unusual": "It permanently replaces itself on the skill bar with a skill taken from a dead boss.",
+      "versions": [
+        "Before the June 8th, 2005 update the skill had to be activated at the same time the targeted boss activated the desired skill.",
+        "The Trivia says its functionality has changed since its introduction (see its skill history; no details on the page)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE skill: cannot be equipped for PvP or by heroes",
+          "with": "cannot be equipped for PvP or by heroes"
+        }
+      },
+      {
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "multiple copies can be obtained"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "up to three copies on the skill bar"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "more than one elite on the bar after capturing"
+          }
+        ],
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "on zoning only one elite is kept; extra elites on the left side of the skill bar are dropped"
+        }
+      },
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "cannot be Echoed, unlocked, or learned by using a skill tome"
+        }
+      },
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "must be used in the dead boss's vicinity"
+        }
+      }
+    ],
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "the page describes Signet of Capture; its Trivia says the skill was once intended to be called 'Signet of Attainment', this row's name; the record holds no amounts to match"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

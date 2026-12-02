@@ -33,6 +33,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: snowball",
+          "with": "snowball"
+        },
+        "n": 1,
+        "note": "The snowball is slow-moving.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "0"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale, bonus and duration all hold 0; scale chosen as the first amount.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the snowball hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Kimberly."
+      ],
+      "unusual": "The page states the snowball deals 0 damage."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

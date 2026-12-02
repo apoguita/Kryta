@@ -42,6 +42,111 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "40...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the struck foe is Burning"
+          }
+        ],
+        "n": 2,
+        "note": "The number table names this '+ Cold damage' and gives a total damage of 50...120.",
+        "to": {
+          "is": "foes_hit",
+          "says": "burning foes struck"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the struck foe is Burning"
+          }
+        ],
+        "n": 3,
+        "note": "The Notes say the interruption takes effect before the additional damage.",
+        "to": {
+          "is": "foes_hit",
+          "says": "burning foes struck"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this spell as a basic damage skill. They do not take into consideration its conditional effect."
+      ],
+      "page_disagrees": [
+        "The description calls the extra amount 'additional 40...80 damage'; the number table calls it '+ Cold damage'."
+      ],
+      "unused_client_amounts": [
+        "duration 2/2"
+      ],
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

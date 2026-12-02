@@ -41,6 +41,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "number table: '+ Damage'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "20%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "add armor penetration"
+        },
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, but with lower priority than skills with greater/additional effect(s)."
+      ],
+      "page_disagrees": [
+        "The adrenaline field says 5 strikes; the Notes say the skill requires exactly 120 units of adrenaline, '4 strikes and 20 units'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "20% armor penetration.",
     "scale_means": "+ Damage"

@@ -43,6 +43,69 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "that foe was casting a spell"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "each interrupted foe"
+        },
+        "when": {
+          "is": "interrupted",
+          "says": "a foe is interrupted by this skill"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Junundu)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 300/300"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

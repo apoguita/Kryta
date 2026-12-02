@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "self"
     ],
@@ -59,6 +62,204 @@
       "elite",
       "obtaining",
       "timing"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove effect: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "You lose all effects. Notes: all Upkeep Enchantments you maintain are removed.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Volfen Blessing",
+          "with": "Volfen Blessing"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "You take on the aspect of the wolf.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "elite form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "80"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            },
+            "note": "set to 80"
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "660...700"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "set to 660...700"
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+2...4"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "all attributes"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "All your attributes are set to 0."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "wolf attacks"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "Wolf attacks replace your skills; Totem of Man cannot be used for the first 30 seconds as it is recharging."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "requires a weapon for its skills"
+            },
+            "note": "The blessing and its skills can be used while carrying bundles."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Volfen Blessing",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "It removes all effects and replaces the skill bar with wolf attacks for its duration, restoring the bar when it ends."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "starts recharging when the form ends"
+        }
+      }
     ]
   },
   "effect": {

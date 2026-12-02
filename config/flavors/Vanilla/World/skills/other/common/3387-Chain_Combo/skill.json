@@ -35,6 +35,129 @@
       "skill_reaction"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "during_flux",
+        "says": "while this Flux is in effect (every July, UTC-7; every July since 2012)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "stack",
+            "part": "per_each",
+            "value": "5%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage bonus",
+            "part": "cap",
+            "value": "30%"
+          }
+        ],
+        "do": {
+          "is": "damage_bonus_stacks",
+          "says": "add stack: damage bonus",
+          "with": "damage bonus"
+        },
+        "inside": "Chain Combo",
+        "n": 1,
+        "note": "Notes: No Attribute skills are treated as if they share an attribute: alternating one with an attribute-based skill increases the bonus. For area damage over time and damage over time skills, the bonus is increased when the skill's damage is applied, not when the skill is activated.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "you use a skill with a different attribute than the last skill you used"
+        }
+      },
+      {
+        "do": {
+          "is": "damage_bonus_stacks",
+          "says": "reset stacks: damage bonus",
+          "with": "damage bonus"
+        },
+        "inside": "Chain Combo",
+        "n": 2,
+        "note": "Notes: two No Attribute skills in a row reset the bonus. For area damage over time and damage over time skills, the bonus is reset when the skill's damage is applied, not when the skill is activated.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "you use a skill with the same attribute as the last skill you used"
+        }
+      }
+    ],
+    "kind": {
+      "is": "flux_effect",
+      "says": "flux effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "of": "stack",
+                "part": "per_each",
+                "value": "5%"
+              },
+              {
+                "from": "bonus_scale",
+                "part": "cap",
+                "value": "30%"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "note": "Notes: the damage increase is rounded half to even (Power Shot, rank 6 Marksmanship, 30% bonus: 46 instead of 45.5; rank 12: 58 instead of 58.5)."
+          }
+        ],
+        "counts": [
+          "damage bonus stacks (one per skill used with a different attribute than the last)"
+        ],
+        "ends": [
+          {
+            "is": "period_ends",
+            "says": "when the Flux period ends"
+          }
+        ],
+        "granted_by": "the page does not say (a Flux)",
+        "kind": {
+          "is": "flux_effect",
+          "says": "flux effect"
+        },
+        "name": "Chain Combo",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code; the page states no duration)"
+      ],
+      "unusual": "The page states an anomaly: its descriptions use both 'max' and 'maximum', inconsistent with other descriptions. The Notes say the bonus does not reset upon death."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

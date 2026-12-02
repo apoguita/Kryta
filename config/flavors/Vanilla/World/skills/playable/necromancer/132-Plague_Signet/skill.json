@@ -48,6 +48,85 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "conditions",
+          "says": "negative conditions"
+        },
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: all",
+          "with": "all"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "of": "remaining duration",
+            "part": "percent",
+            "value": "100...200"
+          }
+        ],
+        "n": 1,
+        "note": "from you",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "The AI will not prioritize fleshy targets when using this skill to transfer bleeding (for instance using it on minions even if their master is in range)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Curses 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      },
+      {
+        "rule": {
+          "is": "usable_without_unlock",
+          "says": "usable by primary PvP-only Necromancers even if not unlocked on the account"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Condition"

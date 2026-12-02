@@ -29,6 +29,52 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "percent",
+            "value": "50%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "the cost is from the client record; the page gives no fields",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "uncertain": "scale and bonus both hold 50; chosen by the order the page states Health and Energy",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Resurrects target party member with 50% Health and 50% Energy.",
     "scale_sentence": "Resurrects target party member with 50% Health and 50% Energy."

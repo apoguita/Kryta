@@ -46,6 +46,85 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "full Health"
+          },
+          {
+            "from": "scale",
+            "of": "Sunspear rank attained",
+            "part": "per_each",
+            "value": "10% Energy"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "Notes: scales linearly with Sunspear rank.",
+        "to": {
+          "is": "dead_allies",
+          "says": "target dead party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "teleport",
+          "says": "move to: your location",
+          "with": "your location"
+        },
+        "n": 2,
+        "note": "The page lists 'causes: Shadow Step'.",
+        "to": {
+          "is": "dead_allies",
+          "says": "target dead party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The concise description says 'dead ally'; the description says 'dead party member', and the Notes say the concise description is wrong."
+      ],
+      "unusual": "Its recharge is a morale boost rather than a time."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_source",
+          "says": "can only be used once per mission unless recharged by a morale boost"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Shadow Step"

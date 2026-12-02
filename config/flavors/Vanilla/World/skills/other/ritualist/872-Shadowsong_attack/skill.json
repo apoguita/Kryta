@@ -35,6 +35,82 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...6 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "As clause 1.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "ranged attack (spirit monster skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608"
+      ],
+      "versions": [
+        "Sibling, not an older version: Shadowsong (871) is the ritualist skill that creates the spirit."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "user_restriction",
+          "says": "used by: the Spirit of Shadowsong summoned by the ritualist skill Shadowsong",
+          "with": "the Spirit of Shadowsong summoned by the ritualist skill Shadowsong"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Blindness duration",
     "scale_means": "Damage"

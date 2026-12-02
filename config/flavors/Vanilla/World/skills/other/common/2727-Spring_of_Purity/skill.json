@@ -41,6 +41,130 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spring of Purity",
+          "with": "Spring of Purity"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "hexes",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "inside": "Spring of Purity",
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "adjacent allies"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every two seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantments",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "inside": "Spring of Purity",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every two seconds"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "trap",
+      "says": "trap (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "trap",
+          "says": "trap"
+        },
+        "name": "Spring of Purity",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Initiate Shuji, Jiao Kuai the Swift, and Elite Ministry Rangers."
+      ],
+      "unusual": "Trivia: the only trap that does not state that it is easily interrupted; it acts every two seconds on allies and foes rather than being triggered."
+    }
+  },
   "effect": {
     "duration_sentence": "Every two seconds, Spring of Purity removes 1 hex from adjacent allies, and removes 1 enchantment from adjacent foes (10 seconds).",
     "scale_sentence": "Every two seconds, Spring of Purity removes 1 hex from adjacent allies, and removes 1 enchantment from adjacent foes (10 seconds)."

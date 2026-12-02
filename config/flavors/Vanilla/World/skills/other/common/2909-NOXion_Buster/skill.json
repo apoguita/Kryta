@@ -32,6 +32,54 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "350"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "Countdown is in effect"
+          }
+        ],
+        "rule": {
+          "is": "interruptibility",
+          "says": "cannot be interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Deals 350 damage to target foe."
   },

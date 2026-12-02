@@ -48,6 +48,127 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Tongue Whip",
+          "with": "Tongue Whip"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-12"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "50%"
+              }
+            ],
+            "change": {
+              "is": "miss_chance",
+              "says": "miss chance"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "similar to being drunk"
+              }
+            ],
+            "change": {
+              "is": "visual_effects",
+              "says": "screen effect"
+            },
+            "note": "from the Notes"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Tongue Whip",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target touched foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Khabuus, Z'him Monns, Gokir Patriarch and Ophil Patriarch in Bogroot Growths."
+      ],
+      "page_disagrees": [
+        "the description says the hex causes -12 Health degeneration and a 50% chance to miss; the concise description says it causes knock-down (3 seconds) and inflicts a Deep Wound (10 seconds).",
+        "the description says 'target touched foe'; the infobox range and the concise description say Half range."
+      ],
+      "unusual": "The page says it induces a screen effect similar to being drunk."
+    }
+  },
   "effect": {
     "causes": [
       "Health Degeneration",

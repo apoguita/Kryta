@@ -38,6 +38,74 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "arrows",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot arrows"
+        },
+        "n": 1,
+        "note": "the arrows are shot simultaneously; Notes: triggers Empathy only once",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25% less"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "deal less damage"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "Notes: bonus damage (Conjure spells, Glass Arrows, certain weapon spells) is not reduced.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 16/16"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

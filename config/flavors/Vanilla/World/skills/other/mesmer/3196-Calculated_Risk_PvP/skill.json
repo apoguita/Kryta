@@ -52,6 +52,135 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Calculated Risk",
+          "with": "Calculated Risk"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "chance",
+            "part": "percent",
+            "value": "50%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "maximum",
+            "value": "15...60"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "attack damage"
+        },
+        "do": {
+          "is": "redirect_damage",
+          "says": "redirect damage: to the attacker",
+          "with": "to the attacker"
+        },
+        "inside": "Calculated Risk",
+        "n": 2,
+        "note": "the damage from that attack is done to the hexed foe instead",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "target foe attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "attack damage dealt"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...12 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Calculated Risk",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Maximum damage",
     "duration_means": "Duration",

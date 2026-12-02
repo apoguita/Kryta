@@ -52,6 +52,144 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Reversal of Damage",
+          "with": "Reversal of Damage"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "5...75"
+          }
+        ],
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "negate damage"
+        },
+        "inside": "Reversal of Damage",
+        "n": 2,
+        "note": "The Notes say damage above the maximum is reduced by the maximum and the rest is taken; the reversal is calculated before other damage reduction; it still prevents damage when there is no foe to redirect to (environmental damage).",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "would_take_damage",
+          "says": "target ally would take damage"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "that damage"
+          },
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "5...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "inside": "Reversal of Damage",
+        "n": 3,
+        "note": "The Notes say the damage is holy damage.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the foe dealing the damage"
+        },
+        "when": {
+          "is": "would_take_damage",
+          "says": "target ally would take damage"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 (the next time)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Reversal of Damage",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the foe takes that damage 'instead' (maximum 5...75); the Notes say damage above the maximum is still taken by the target, reduced only by the maximum."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Damage Reduction",

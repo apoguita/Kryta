@@ -15,6 +15,9 @@
     "aim": [
       "self"
     ],
+    "condition_tested": [
+      "bearer_effects"
+    ],
     "context": [
       "pve_only"
     ],
@@ -51,6 +54,169 @@
     ],
     "use_rules": [
       "prerequisites"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Drunken Master",
+          "with": "Drunken Master"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "72...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+10...15%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "if": [
+              {
+                "is": "drunk",
+                "says": "you were not drunk while activating this skill"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+10...15%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            },
+            "if": [
+              {
+                "is": "drunk",
+                "says": "you were not drunk while activating this skill"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+25...33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "if": [
+              {
+                "is": "drunk",
+                "says": "you were drunk while activating this skill"
+              }
+            ],
+            "note": "instead of 10...15%; Notes: one 1-point alcohol just before activation is enough"
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+25...33%"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            },
+            "if": [
+              {
+                "is": "drunk",
+                "says": "you were drunk while activating this skill"
+              }
+            ],
+            "note": "instead of 10...15%"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 72...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "72...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Drunken Master",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "cannot be used without at least Deldrimor rank 1 (it is awarded along with 1,500 reputation points)"
+        }
+      }
     ]
   },
   "effect": {

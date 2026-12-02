@@ -45,6 +45,126 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Empathy",
+          "with": "Empathy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...13...15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...46...55"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Empathy",
+        "n": 2,
+        "note": "any attack triggers it, whether or not it hits (missed, blocked, Illusionary Weaponry); once for each attack of multi-attack skills and for each foe hit with a scythe; triggers on failed attack skills (anomaly)",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "whenever target foe attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "-1...12...15"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "attack damage dealt"
+            },
+            "note": "effective while the target is hexed: an attack landing after the hex ends deals normal damage; an attack begun before the hex but landing after it deals less"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...13...15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...13...15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Empathy",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hard Mode AI enemies will only cast this on a martial profession wielding a martial weapon."
+      ],
+      "versions": [
+        "A PvP-only version exists: Empathy (PvP)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

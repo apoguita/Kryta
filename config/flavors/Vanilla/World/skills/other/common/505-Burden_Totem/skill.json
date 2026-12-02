@@ -44,6 +44,98 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Burden Totem",
+          "with": "Burden Totem"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "the foe stands in the area of a Slow Totem"
+          }
+        ],
+        "n": 1,
+        "note": "the 2-second interval is from the Notes",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes standing in the area of a Slow Totem"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 2 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell; bundle"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "33% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Burden Totem",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 75/75"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Target foe moves 33% slower."
   },

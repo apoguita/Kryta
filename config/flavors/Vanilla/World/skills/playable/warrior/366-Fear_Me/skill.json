@@ -60,6 +60,134 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "2...6"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: \"Fear Me!\"",
+          "with": "\"Fear Me!\""
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...15 second[s]"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "4 adrenaline"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "melee attacks"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+5...30"
+              }
+            ],
+            "change": {
+              "is": "critical_hits",
+              "says": "critical hit chance"
+            },
+            "if": [
+              {
+                "is": "is_moving",
+                "says": "against stationary foes"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...15 second[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...15 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout effect"
+        },
+        "name": "\"Fear Me!\"",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The adrenaline field says 4; the Notes say it requires exactly 80 units, 3 strikes and 5 units."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "fully charged at exactly 80 units of adrenaline (3 strikes and 5 units)"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

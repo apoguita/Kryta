@@ -50,6 +50,152 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Soul Ignition",
+          "with": "Soul Ignition"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "remove_overcast",
+          "says": "remove overcast"
+        },
+        "inside": "Soul Ignition",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "scale and bonus scale both hold 1...2; the overcast reduction is stated first, so it is read as scale",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...2 seconds"
+          }
+        ],
+        "inside": "Soul Ignition",
+        "n": 3,
+        "note": "the Burning duration matches the overcast removed; at all ranks Burning is continuous for skills like Fragility and Contagion, and is reapplied the next second if removed",
+        "to": {
+          "is": "foes_around_you",
+          "says": "you and all adjacent foes"
+        },
+        "uncertain": "the description gives no Burning duration; the number table gives Burning duration 1...2 and the Notes say it is applied every second. Read as bonus scale because it is stated second",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep: -1 Energy regeneration"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when you have no overcast (anomaly; not in the description)"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Soul Ignition",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description does not say it ends; the anomaly note says it ends automatically when the user has no overcast.",
+        "The page lists it as PvE-only (field pve-only: y); the anomaly note says the description fails to say it is a PvE skill."
+      ],
+      "unusual": "It ends by itself when you have no overcast; the Trivia calls it the only non-elite PvE-only skill sold by regular skill trainers."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "type_classification",
+          "says": "upkeep enchantment: maintained",
+          "with": "maintained"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE skill: usable only in PvE",
+          "with": "usable only in PvE"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -45,6 +45,128 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Splinter Weapon",
+          "with": "Splinter Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "5...40"
+          },
+          {
+            "from": "fixed",
+            "of": "foes hit",
+            "part": "maximum",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Splinter Weapon",
+        "n": 2,
+        "note": "causes: Physical Damage",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "uncertain": "The page does not say whether the attack must hit; read as on each attack, as written.",
+        "when": {
+          "is": "attacks",
+          "says": "on each of target ally's next 1...5 attacks"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...5 attacks"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 1...5 attacks"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Splinter Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says up to 4 adjacent foes; the concise description says 3 adjacent foes."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

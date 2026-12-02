@@ -18,6 +18,9 @@
     "aim": [
       "self"
     ],
+    "condition_tested": [
+      "bearer_effects"
+    ],
     "effect_traffic": [
       "places_effect"
     ],
@@ -48,6 +51,113 @@
     ],
     "use_form": [
       "spell"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Dwarven Stability",
+          "with": "Dwarven Stability"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24...30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "other_skill_types",
+              "says": "stances"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "55...100% longer"
+              }
+            ],
+            "change": {
+              "is": "duration_of_effects_applied",
+              "says": "duration of your stances"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "can be knocked down"
+            },
+            "if": [
+              {
+                "is": "drunk",
+                "says": "you activated this skill while drunk"
+              }
+            ],
+            "note": "Notes: one 1-point alcohol just before activating is enough."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 24...30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "24...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Dwarven Stability",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
     ]
   },
   "effect": {

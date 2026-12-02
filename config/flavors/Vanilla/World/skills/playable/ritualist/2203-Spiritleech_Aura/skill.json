@@ -57,6 +57,126 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spiritleech Aura",
+          "with": "Spiritleech Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: applied on activation to spirits within range; not to spirits summoned or brought within earshot afterwards",
+        "to": {
+          "is": "spirits",
+          "says": "your spirits within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Spiritleech Aura",
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the attacked foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 5...20; the page states less damage first and Health stealing second, so less damage is read as scale and stealing as bonus.",
+        "when": {
+          "is": "attacks",
+          "says": "the spirit attacks"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "spirit attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-5...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Spiritleech Aura",
+        "on": [
+          {
+            "is": "spirits",
+            "says": "your spirits within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill inefficiently in builds with multiple spirits, activating it before they have summoned all spirits available to them."
+      ],
+      "versions": [
+        "an earlier version that was an Enchantment spell, until the June 19, 2009 update; the page says the functionality has changed (see its skill revision history)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

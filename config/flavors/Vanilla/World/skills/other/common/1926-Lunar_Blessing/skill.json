@@ -4,6 +4,9 @@
   "text": {},
   "usage": null,
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "self"
     ],
@@ -38,6 +41,98 @@
     "trigger": [
       "on_use"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lunar Blessing",
+          "with": "Lunar Blessing"
+        },
+        "n": 1,
+        "note": "source: Lunar Fortune",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "consumable",
+      "says": "consumable (skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "the primary profession's primary attribute and the primary and secondary professions' secondary attributes; not attributes obtained through blessings or Seven Weapons Stance"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+1"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "while in this area"
+              }
+            ],
+            "note": "all of your attributes are boosted by 1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "leaves_area_or_range",
+            "says": "when you leave this area (the description says 'while in this area')"
+          },
+          {
+            "is": "mount_or_transform",
+            "says": "when you mount a Siege Devourer or a Junundu"
+          },
+          {
+            "is": "mount_or_transform",
+            "says": "when you transform into Spirit Form"
+          }
+        ],
+        "kind": {
+          "is": "consumable_effect",
+          "says": "consumable effect"
+        },
+        "name": "Lunar Blessing",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "stacks with the bonus from Candy Corn, Golden Egg and Grail of Might, allowing for a +4 bonus in total; does not end when you die"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "Unlike most effects gained from consumables, it does not end when you die."
+    }
   },
   "effect": {},
   "wiki": {

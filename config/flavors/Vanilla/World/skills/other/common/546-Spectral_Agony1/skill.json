@@ -51,6 +51,198 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spectral Agony",
+          "with": "Spectral Agony"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Mursaat use it as often as its recharge allows",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spectral Agony",
+          "with": "Spectral Agony"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the user is a Jade construct"
+          }
+        ],
+        "n": 2,
+        "note": "Jade constructs do not activate it directly",
+        "to": {
+          "is": "referenced_set",
+          "says": "the damaged target"
+        },
+        "when": {
+          "is": "deals_damage",
+          "says": "the user deals damage to a target"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...81"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spectral Agony",
+        "n": 3,
+        "note": "The bug note says it is armor-ignoring damage, not health loss, and is affected by damage modifiers and damage reduction (Spirit Bond, Seed of Life, Protective Spirit). Reduced by infused armor: 81/42/29/22/16/9 per second for 0-5 infused pieces. Persists through resurrection.",
+        "to": {
+          "is": "referenced_set",
+          "says": "the affected foe"
+        },
+        "uncertain": "Scale is 3 at rank 0 and 100 at rank 15; the page's 81 does not equal the rank 15 value, read as scale because the low end matches.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill; monster skill"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "each piece of infused armor on the target reduces its slow, degeneration and health loss (infusion table: total health loss 505/310/235/180/130/75 for 0-5 pieces)"
+        ],
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "maximum",
+                "value": "80% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "33/23/18/12/7% with 1-5 infused armor pieces"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "maximum",
+                "value": "80% slower"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "maximum",
+                "value": "80% slower"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "skill activation speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-1...30"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "note": "30/13/9/7/5/3 for 0-5 infused armor pieces; the game caps health degeneration at -10, beyond which it hinders regeneration but causes no additional loss"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Spectral Agony",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Mursaat use this skill as often as its recharge time allows."
+      ],
+      "page_disagrees": [
+        "The description says the target loses Health each second; the bug note says it does not cause health loss but armor-ignoring damage affected by damage reduction."
+      ],
+      "unusual": "Its strength is reduced by the number of infused armor pieces the target wears, and its health loss persists through resurrection.",
+      "versions": [
+        "Players can use a form of Spectral Agony by playing Saul D'Alessio during The Rise of the White Mantle (Bonus Mission Pack)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(5 seconds.) Target foe has &#45;1...30 Health degeneration; moves, attacks, and uses skills 80% slower; and loses 3...81 Health each second.",
     "duration_sentence": "(5 seconds.) Target foe has &#45;1...30 Health degeneration; moves, attacks, and uses skills 80% slower; and loses 3...81 Health each second."

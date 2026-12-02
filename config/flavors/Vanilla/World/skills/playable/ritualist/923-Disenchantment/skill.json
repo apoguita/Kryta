@@ -49,6 +49,129 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Disenchantment",
+          "with": "Spirit of Disenchantment"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit is created; written as your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Disenchantment",
+        "n": 2,
+        "note": "Notes: the spirit uses the Disenchantment attack skill and does not preferentially target enchanted foes.",
+        "to": {
+          "is": "foes_hit",
+          "says": "anyone struck by its attack"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack strikes"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "inside": "Spirit of Disenchantment",
+        "n": 3,
+        "to": {
+          "is": "foes_hit",
+          "says": "anyone struck by its attack"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack strikes"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...35 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Disenchantment",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The page marks that a PvP version exists (has-pvp)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

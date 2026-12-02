@@ -50,6 +50,143 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Shadowsong",
+          "with": "Spirit of Shadowsong"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 second[s]"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the spirit uses the Shadowsong attack skill.",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit is created; written as your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Shadowsong",
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the spirit's target"
+        },
+        "uncertain": "The page says 'the spirit's attacks deal'; it does not say 'if it hits'. Written as when the attack hits.",
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...6 second[s]"
+          }
+        ],
+        "inside": "Spirit of Shadowsong",
+        "n": 3,
+        "to": {
+          "is": "target_of_another",
+          "says": "the spirit's target"
+        },
+        "uncertain": "As clause 2.",
+        "when": {
+          "is": "attack_hits",
+          "says": "the spirit's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when the spirit dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Shadowsong",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The page marks a PvP version (has-pvp) without describing it.",
+        "Sibling, not an older version: Shadowsong attack (872) is the skill the spirit uses."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

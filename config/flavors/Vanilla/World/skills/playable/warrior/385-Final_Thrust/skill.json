@@ -46,6 +46,102 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "lose_adrenaline",
+          "says": "lose adrenaline: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "Notes: you lose all adrenaline after you hit (no adrenaline from the hit) and even if the attack misses.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...40 more damage"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "double damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe was below 50% Health"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: only the additional damage this skill adds is doubled, not base damage or buffs.",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "8 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "sword attack"
+    },
+    "notes": {
+      "versions": [
+        "The Trivia describes a variant used by the Luxon Guard and Kurzick Guard in towns and outposts: a two second activation time, no adrenaline required, and an additional 32 damage."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 5...40 more damage if target foe is below 50% Health.",
     "causes": [

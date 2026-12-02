@@ -43,6 +43,94 @@
       "morale_and_death_penalty"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "15%"
+          }
+        ],
+        "do": {
+          "is": "death_penalty",
+          "says": "apply death penalty"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "that foe has 60% Death Penalty"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target touched foe"
+        },
+        "when": {
+          "is": "deals_damage",
+          "says": "Touch of Dhuum steals health from the foe"
+        }
+      }
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill (monster skill)"
+    },
+    "notes": {
+      "unusual": "Kills a foe outright when it steals health from a foe already at 60% Death Penalty, and adds Death Penalty to a living foe."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "counterability",
+          "says": "not stopped by \"Can't Touch This!\""
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

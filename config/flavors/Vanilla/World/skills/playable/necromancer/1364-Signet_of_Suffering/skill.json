@@ -46,6 +46,137 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Signet of Suffering",
+          "with": "Signet of Suffering"
+        },
+        "n": 2,
+        "note": "Notes: has no duration (one of the few skills that last indefinitely without an upkeep).",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "2...16 seconds"
+          }
+        ],
+        "inside": "Signet of Suffering",
+        "n": 3,
+        "note": "Notes: the Bleeding is applied first when using a skill, so it triggers the conditional effects of skills such as Oppressive Gaze, Vile Miasma and Necrosis.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the target of that skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next Necromancer skill that targets a foe"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite signet"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 Necromancer skill that targets a foe"
+          }
+        ],
+        "ends": [
+          {
+            "is": "after_triggers",
+            "says": "after the next Necromancer skill that targets a foe"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "196608 (the page: has no duration)"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Signet of Suffering",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The page's fields give target 'foes' and aoe 'adjacent', but the description is self-cast and names no area effect."
+      ],
+      "versions": [
+        "an older version: this skill's current functionality previously belonged to Barbed Signet (PvP)",
+        "an older version: prior to the March 18, 2011 update this skill belonged to Curses"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

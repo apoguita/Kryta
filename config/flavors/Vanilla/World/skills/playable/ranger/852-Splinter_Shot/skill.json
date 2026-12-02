@@ -38,6 +38,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+3...15"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "Notes: the target does not suffer the conditional damage from a block.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes in the area of your target"
+        },
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the attack is blocked"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says all foes in the area of your target take the damage; the Notes say the target itself does not."
+      ],
+      "versions": [
+        "Sibling, not an older version: a monster skill in Eye of the North has the same name."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "in the area"

@@ -30,6 +30,138 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "applies_when": [
+      {
+        "is": "during_flux",
+        "says": "while this Flux is in effect (every November, UTC-7; every November since 2012)"
+      }
+    ],
+    "kind": {
+      "is": "flux_effect",
+      "says": "flux effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+3"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            },
+            "if": [
+              {
+                "is": "skill_bar",
+                "says": "all the skills on your bar use the same attribute"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+100"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "if": [
+              {
+                "is": "skill_bar",
+                "says": "all the skills on your bar use the same attribute"
+              }
+            ],
+            "note": "100 is in none of the client amounts (the record's area radius field is 100)."
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-25%"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost of skills"
+            },
+            "if": [
+              {
+                "is": "skill_bar",
+                "says": "all the skills on your bar use the same attribute"
+              }
+            ],
+            "note": "Notes: the effects of Expertise and Mysticism are applied before the Flux reduction (at 14 Expertise a 10 Energy skill is reduced to 4, then to 3)."
+          }
+        ],
+        "ends": [
+          {
+            "is": "period_ends",
+            "says": "when the Flux period ends"
+          }
+        ],
+        "granted_by": "the page does not say (a Flux)",
+        "kind": {
+          "is": "flux_effect",
+          "says": "flux effect"
+        },
+        "name": "All In",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code; the page states no duration)"
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "any number of No Attribute skills are equipped along with skills from one attribute"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "No Attribute skills do not break the same-attribute condition"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "in_location",
+            "says": "you have entered an outpost, match or Isle of the Nameless (PvP)"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "the benefit is decided on entry and nothing can make you gain or lose it afterwards"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

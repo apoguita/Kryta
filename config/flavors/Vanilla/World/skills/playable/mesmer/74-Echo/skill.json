@@ -49,6 +49,147 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Echo",
+          "with": "Echo"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Scale and duration both hold 30/30; the enchantment's 30 seconds is stated first and assigned to duration.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: the next skill you use",
+          "with": "the next skill you use"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "inside": "Echo",
+        "n": 2,
+        "note": "The Notes say the copying triggers first, before the effects of the skill that triggers it (copying Blackout disables the copy for 5 seconds); if the copied skill can copy another skill, that skill's copy duration is used and bypasses Echo's 30 seconds.",
+        "to": {
+          "is": "this_skill",
+          "says": "this skill"
+        },
+        "uncertain": "Scale and duration both hold 30/30; the copy's 30 seconds is stated second and assigned to scale.",
+        "when": {
+          "is": "uses_skill",
+          "says": "the next skill you use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Echo",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "no skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges normally"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "a skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled after the copy ends"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Skill Copying"

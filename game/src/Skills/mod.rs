@@ -9,6 +9,8 @@
 //! - `Catalog.rs`: every skill of a world, read once from the flavor's `World/skills/` tree.
 //! - `Categories.rs`: the questions a pack categorises its skills by, and the answers each allows,
 //!   from the pack's `categories.json`.
+//! - `Does.rs`: what a skill does, in the terms of the mechanics model.
+//! - `Terms.rs`: the terms a pack's skills are written in, from the pack's `terms.json`.
 //! - `Factory.rs`: what can be worked out from a record alone - its amounts at a rank and the kind
 //!   of cast it is. Casting, combat and what a client is sent are not here and are not designed.
 
@@ -16,14 +18,20 @@
 pub mod catalog;
 #[path = "Categories.rs"]
 pub mod categories;
+#[path = "Does.rs"]
+pub mod does;
 #[path = "Factory.rs"]
 pub mod factory;
 #[path = "Record.rs"]
 pub mod record;
+#[path = "Terms.rs"]
+pub mod terms;
 
 pub use catalog::Catalog;
 pub use categories::{Answer, Categories, Question};
+pub use does::{Change, Clause, Does, Lasting, Part, PartKind, Rule, Source, Term, Variant};
 pub use record::{
     Conditions, Coordination, Effect, Nature, Skill, SkillError, SkillType, TargetAllegiance, Text,
     Usage,
 };
+pub use terms::{TermDefinition, Terms};

@@ -36,6 +36,57 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "party member within earshot (health)",
+            "part": "per_each",
+            "value": "5...20"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "party member within earshot (energy)",
+            "part": "per_each",
+            "value": "1...4"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "Notes: party members within earshot counts any living party members, including the user, not dead ones.",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "uncertain": "The number table labels the amounts '% Health' and '% Energy'; the description does not say percent. Written as the description states them.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 5...20 Health and 1...4 Energy; the number table labels them '% Health' and '% Energy'."
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Resurrects target party member (5...20 Health and 1...4 Energy for each party member in earshot).",
     "scale_means": "% Health"

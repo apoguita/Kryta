@@ -47,6 +47,123 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "45...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "30...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "additional damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: the Cracked Armor is applied before any damage from this skill",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "6 adrenaline (150 units)"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description states the damage first and Cracked Armor after it; the Notes say the Cracked Armor is applied before any damage from this skill."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "adrenaline_gain",
+          "says": "gains no adrenaline from use (a touch skill, not an attack)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Inflicts 30...50 damage and Cracked Armor (14...20 seconds) if target foe is knocked down.",
     "causes": [

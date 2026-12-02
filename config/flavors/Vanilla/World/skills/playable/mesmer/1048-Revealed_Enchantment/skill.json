@@ -48,6 +48,121 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "note": "The Notes say the energy gain happens even when the enchantment is a monster-only one that cannot be stolen.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill",
+          "with": "this skill"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the enchantment is not monster-only"
+          }
+        ],
+        "n": 3,
+        "note": "Revealed Enchantment is replaced with the enchantment removed from target foe. The Notes say a stolen enchantment you maintain (such as Mending) remains active when Revealed Enchantment ends.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "an enchantment is removed"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: this skill",
+          "with": "this skill"
+        },
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the enchantment is monster-only (for example Demonic Agility)"
+          }
+        ],
+        "modifies": 3,
+        "n": 4,
+        "note": "From the Notes: Revealed Enchantment recharges instantly.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "an enchantment is removed"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use the copied skill as they normally would do.",
+        "Maintained enchantments that heroes would dismiss can be disabled to be maintained for the duration of the copy effect. When the copy effect ends the enchantment will be dropped as soon as the AI dictates it to (i.e. the hero is not in a situation where it would normally maintain the enchantment). Out of combat, Blessed Aura, Divine Boon and Unyielding Aura are the only maintained enchantments that the AI won't immediately dismiss."
+      ],
+      "unusual": "The skill slot is replaced for 20 seconds by the enchantment it removed."
+    }
+  },
   "effect": {
     "causes": [
       "Energy Gain",

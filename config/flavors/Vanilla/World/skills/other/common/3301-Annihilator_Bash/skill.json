@@ -36,6 +36,101 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: Blindness",
+          "with": "Blindness"
+        },
+        "n": 1,
+        "note": "concise: initial effect",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "uncertain": "The page does not say from whom the blind condition is removed.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "end_stance",
+          "says": "end stance: current",
+          "with": "current"
+        },
+        "n": 2,
+        "note": "concise: initial effect",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "note": "the page does not give a knock-down duration",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "2 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Melee Attack (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Annihilator Golem."
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Deals +50 damage."
   },

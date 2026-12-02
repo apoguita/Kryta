@@ -52,6 +52,128 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "allies"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Saidra's Ashes",
+          "with": "Saidra's Ashes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "300 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "the page: 'Hold Saidra's Ashes for up to 300 seconds'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Saidra's Ashes",
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "when you drop her ashes"
+        }
+      }
+    ],
+    "kind": {
+      "is": "item_spell",
+      "says": "item spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+30"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 300 seconds"
+          },
+          {
+            "is": "bundle_dropped",
+            "says": "when you drop her ashes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "300 seconds"
+          }
+        ],
+        "kind": {
+          "is": "item_spell",
+          "says": "item spell"
+        },
+        "name": "Saidra's Ashes",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "can only be used in Sparkfly Swamp, the only place Saidra's Ashes are found"
+        }
+      },
+      {
+        "rule": {
+          "is": "bundle_rule",
+          "says": "any profession can find and use her ashes"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "When you drop her ashes, all party members are healed for 200 Health.",
     "duration_sentence": "Hold Saidra's Ashes for up to 300 seconds.",

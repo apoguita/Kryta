@@ -43,6 +43,106 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "strike all foes between you and your target"
+        },
+        "n": 1,
+        "note": "Notes: a line-shaped area of effect; the attack counts as an attack only against the target, and all other enemies are dealt the listed lightning damage as a separate instance.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 2,
+        "note": "Notes: against the target the listed lightning damage is added to the spear's base damage; Conjure Lightning's bonus damage triggers for this attack.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes between you and your target"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "convert_damage_type",
+          "says": "change damage type: lightning",
+          "with": "lightning"
+        },
+        "n": 3,
+        "note": "From the Notes: the attack deals lightning damage, not only the bonus damage.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "give armor penetration"
+        },
+        "n": 4,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Spear Attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description reads as if only the bonus damage is lightning damage; the Notes say the whole attack deals lightning damage."
+      ],
+      "unusual": "The Notes say this and Lightning Javelin are the only two skills that use a line-shaped area of effect."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "25% armor penetration.",
     "causes": [

@@ -42,6 +42,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says the companion 'attempts' a Bestial Mauling; read as on a hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your animal companion's Bestial Mauling hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "the foe is knocked down"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your animal companion's Bestial Mauling hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "pet attack"
+    },
+    "notes": {
+      "versions": [
+        "an older version: the functionality has changed since its introduction (skill revision history)"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Dazed"

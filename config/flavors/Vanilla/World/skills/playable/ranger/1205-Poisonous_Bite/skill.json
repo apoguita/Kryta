@@ -34,6 +34,50 @@
       "companion_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says the companion 'attempts' a Poisonous Bite; read as on a hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your animal companion's Poisonous Bite hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "pet attack"
+    },
+    "notes": {
+      "versions": [
+        "an older version: the functionality has changed since its introduction (skill revision history)"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Poison"

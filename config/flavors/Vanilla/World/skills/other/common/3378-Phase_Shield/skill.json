@@ -47,6 +47,120 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Phase Shield",
+          "with": "Phase Shield"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "named_creature",
+          "says": "the golem"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove effect: Spectral Agony",
+          "with": "Spectral Agony"
+        },
+        "inside": "Phase Shield",
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "shielded targets"
+        },
+        "uncertain": "the page does not say when Spectral Agony is removed; read as part of the shield",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (G.O.L.E.M. skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "damage to nearby allies"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "cap",
+                "value": "250"
+              }
+            ],
+            "change": {
+              "is": "damage_absorption",
+              "says": "damage prevented"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shield",
+          "says": "shield"
+        },
+        "name": "Phase Shield",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "the golem"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "nearby allies"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(20 seconds.) A shield around the golem prevents up to 250 damage to nearby allies.",
     "scale_sentence": "(20 seconds.) A shield around the golem prevents up to 250 damage to nearby allies."

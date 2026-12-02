@@ -45,6 +45,92 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...8 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe was suffering from Weakness"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 adrenaline (140 units)"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill regardless if an enemy is suffering from weakness."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "140 units"
+          }
+        ],
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "requires exactly 140 units of adrenaline to be fully charged (5 strikes and 15 units)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Deep Wound duration",
     "causes": [

@@ -41,6 +41,93 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "projectiles",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile: two, at target foe's location",
+          "with": "two, at target foe's location"
+        },
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "150"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes near target foe's location"
+        },
+        "uncertain": "The page does not say whether 150 is dealt per projectile or once.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectiles land"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes near target foe's location"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectiles land"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "10 Overcast"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (devourer skill)"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot target a foe near you"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

@@ -36,6 +36,89 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "projectiles",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "the page does not say whether 100 is per projectile or in total",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectiles strike"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "Thunder Bit",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "add target: one additional foe",
+          "with": "one additional foe"
+        },
+        "modifies": 1,
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "2 projectiles strike target foe for 100 damage.",
     "scale_sentence": "2 projectiles strike target foe for 100 damage."

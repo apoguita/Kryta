@@ -47,6 +47,140 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: We Shall Return!",
+          "with": "We Shall Return!"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "party members within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "percent",
+            "value": "10...75"
+          }
+        ],
+        "applies_to": {
+          "is": "skills",
+          "says": "resurrection skills"
+        },
+        "do": {
+          "is": "resurrect",
+          "says": "add to resurrection: Health",
+          "with": "Health"
+        },
+        "inside": "We Shall Return!",
+        "n": 2,
+        "note": "Notes: the bonus percentage is added to the resurrection skill's Health level, not applied as a factor; to use with Lively Was Naomei it must be active when the ashes are dropped; does not affect Restoration (PvP).",
+        "to": {
+          "is": "dead_allies",
+          "says": "the fallen ally resurrected"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "whenever an affected party member uses a resurrection skill"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "5...50"
+          }
+        ],
+        "applies_to": {
+          "is": "skills",
+          "says": "resurrection skills"
+        },
+        "do": {
+          "is": "resurrect",
+          "says": "add to resurrection: Energy",
+          "with": "Energy"
+        },
+        "inside": "We Shall Return!",
+        "n": 3,
+        "note": "Notes: added to the resurrection skill's Energy level, not a factor; at rank 15 with Resurrection Signet the target gets 75% Energy, not 37.5%.",
+        "to": {
+          "is": "dead_allies",
+          "says": "the fallen ally resurrected"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "whenever an affected party member uses a resurrection skill"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout effect"
+        },
+        "name": "We Shall Return!",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "More energy %",
     "duration_sentence": "(10 seconds.) Whenever party members in earshot use a resurrection skill, their fallen allies return with 10...75 more Health and 5...50 more Energy.",

@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "movement"
+    ],
     "aim": [
       "self"
     ],
@@ -47,6 +50,116 @@
     "use_form": [
       "self_state"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Zojun's Haste",
+          "with": "Zojun's Haste"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "33% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "projectiles",
+              "says": "projectiles"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "27...75"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            },
+            "note": "Notes: 'projectiles' means ranged attacks from weapons, not projectile spells. The description gives no % sign; the number table says 'Block chance %'."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...11 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you attack"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...11 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Zojun's Haste",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use Zojun's Haste both in and out of combat as a speed boost. While under its effects, they will not attack if they are wielding a melee weapon. They will, however, attack if they are wielding a ranged weapon"
+      ]
+    }
   },
   "effect": {
     "bonus_scale_sentence": "(5...11 seconds.) You move 33% faster and have 27...75 chance to block projectiles.",

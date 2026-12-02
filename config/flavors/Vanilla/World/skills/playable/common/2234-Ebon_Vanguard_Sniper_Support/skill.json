@@ -51,6 +51,166 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "54...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...25 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "chance",
+            "part": "percent",
+            "value": "10%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "540...900"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "modifies": 1,
+        "n": 3,
+        "note": "additional damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "chance",
+            "part": "percent",
+            "value": "25%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "540...900"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target foe is a Charr"
+          }
+        ],
+        "modifies": 1,
+        "n": 4,
+        "note": "additional damage; the page says 'if this attack hits a Charr'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say whether the 25% chance against Charr replaces or adds to the 10% chance; written as a separate clause.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "say_message",
+          "says": "show chat message: one of several quotes",
+          "with": "one of several quotes"
+        },
+        "n": 5,
+        "note": "from Trivia: quotes such as 'Snap! Headshot!' and 'One arrow one kill,'",
+        "to": {
+          "is": "object_or_world",
+          "says": "the chat window"
+        },
+        "when": {
+          "is": "deals_damage",
+          "says": "the additional damage is inflicted"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "A spell the page calls an 'attack' with a chance of a large extra hit, and on that extra hit a quote appears in the chat window."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Additional piercing damage",
     "causes": [

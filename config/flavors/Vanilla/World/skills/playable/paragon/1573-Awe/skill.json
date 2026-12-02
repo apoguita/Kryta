@@ -39,6 +39,51 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 1,
+        "note": "The concise description says: no effect unless target is knocked-down.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "this skill hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    }
+  },
   "effect": {
     "causes": [
       "Dazed"

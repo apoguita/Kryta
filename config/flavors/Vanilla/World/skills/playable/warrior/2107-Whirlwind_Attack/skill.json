@@ -49,6 +49,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "hit additional foes"
+        },
+        "n": 1,
+        "note": "attacks target and adjacent foes; Notes: a single attack that can hit multiple foes; the foes hit are those adjacent to the user; with a scythe each target is hit only once",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "13...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "number table calls it '+ Damage'; Notes: misses kiting foes, including the target, that have moved away",
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "6 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says it attacks 'target and adjacent foes'; the Notes say the foes hit are those adjacent to the user, not the target."
+      ],
+      "versions": [
+        "an older icon, used until the July 17, 2007 update"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Sunspear rank",
+          "with": "Sunspear rank"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

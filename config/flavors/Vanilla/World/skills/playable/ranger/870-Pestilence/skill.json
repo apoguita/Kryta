@@ -51,6 +51,120 @@
       "ritual"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Pestilence",
+          "with": "Spirit of Pestilence"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit is created; written as your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "spread_condition",
+          "says": "spread condition: all",
+          "with": "all"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the receiving creature is already suffering from a condition"
+          },
+          {
+            "is": "creature_type",
+            "says": "the receiving creature is not a spirit"
+          }
+        ],
+        "inside": "Spirit of Pestilence",
+        "n": 2,
+        "note": "from the creature that died",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "creatures in the area already suffering from a condition"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "any creature within the spirit's range dies"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...180 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when the spirit dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Pestilence",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area around the spirit"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says conditions spread to any creature in the area with a condition; the concise says spirits are not affected."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "large spirit"

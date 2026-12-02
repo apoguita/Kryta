@@ -48,6 +48,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Viper's Nest",
+          "with": "Viper's Nest"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "inside": "Viper's Nest",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "the trap is triggered"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "inside": "Viper's Nest",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "trap_triggered",
+          "says": "the trap is triggered"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "trap",
+      "says": "trap"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "trap",
+          "says": "trap"
+        },
+        "name": "Viper's Nest",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an older version: the skill has changed since its introduction (skill revision history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "interruptibility",
+          "says": "easily interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

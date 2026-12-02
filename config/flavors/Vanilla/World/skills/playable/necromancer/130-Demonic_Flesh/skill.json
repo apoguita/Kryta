@@ -48,6 +48,107 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Demonic Flesh",
+          "with": "Demonic Flesh"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "inside": "Demonic Flesh",
+        "n": 2,
+        "note": "Notes: does not trigger on failed dagger attack skills; does not damage the foe you used the triggering skill on, even if that foe is adjacent to you.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all other foes adjacent to you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "whenever you use a skill that targets a foe"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Demonic Flesh",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 80/200"
+      ],
+      "versions": [
+        "The Trivia says the functionality of this skill has changed since its introduction; see its skill revision history."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

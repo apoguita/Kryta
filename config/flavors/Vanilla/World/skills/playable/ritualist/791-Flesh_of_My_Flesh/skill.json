@@ -43,6 +43,98 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "half your Health"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "n": 1,
+        "note": "Notes: the health loss occurs before the resurrection.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "health",
+            "part": "base",
+            "value": "your current Health"
+          },
+          {
+            "from": "scale",
+            "of": "energy",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "the description and concise give the target '5...20 Energy'; the number table names it '% Energy'",
+        "the description says the target comes back with 'your current Health'; the concise description says 'half your current Health'"
+      ],
+      "versions": [
+        "a PvP version (field has-pvp: y); the page does not describe it",
+        "an earlier version: the page says the functionality has changed since its introduction; it does not describe it"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "minimum",
+            "value": "2 Health"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "the caster must have at least 2 Health to resurrect the target"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Health Loss"

@@ -38,6 +38,86 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (activated by dropping the Urn of Saint Viktor or by Celestial Summoning)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Saint Viktor",
+          "with": "Shield of Saint Viktor"
+        },
+        "n": 1,
+        "note": "The description says 'You'; the Notes say the absorption is divided among all allies within its radius except heroes, minions and spirits.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and allies within its radius"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the Urn of Saint Viktor is dropped, or Celestial Summoning is used"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (bundle)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "80...1280"
+              }
+            ],
+            "change": {
+              "is": "damage_absorption",
+              "says": "damage absorbed"
+            },
+            "note": "The Notes say the amount is divided equally among the allies in the radius, rounded up: a level 1 urn shields the player and Danika from 40 damage each (total 80); with Jamei also there, each is shielded by 27."
+          }
+        ],
+        "ends": [
+          {
+            "is": "after_triggers",
+            "says": "when 80...1280 damage has been absorbed"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Shield of Saint Viktor",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "allies_around_you",
+            "says": "allies within its radius except heroes, minions and spirits"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 0/15",
+        "bonus scale 0/0",
+        "duration 0/0"
+      ],
+      "unusual": "The damage absorption is a shared total divided equally among allies in the radius, excluding heroes, minions and spirits, with the amount scaling with the urn's level (Notes)."
+    }
+  },
   "effect": {},
   "wiki": {
     "campaign": [

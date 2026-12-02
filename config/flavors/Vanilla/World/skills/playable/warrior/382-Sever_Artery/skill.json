@@ -36,6 +36,45 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...25 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the last part of the description (losing Health over time) is superfluous.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "3 adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "sword attack"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Bleeding duration",
     "causes": [

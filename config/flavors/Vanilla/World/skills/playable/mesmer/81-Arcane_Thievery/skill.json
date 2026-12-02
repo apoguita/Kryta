@@ -45,6 +45,109 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: one random spell",
+          "with": "one random spell"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say it does not distinguish between spells already disabled or recharging; it can steal a spell already disabled by another skill, or a recharging spell whose recharge exceeds this disable. The Notes say the target's spell stays disabled for the full duration even if you die.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill with the disabled spell",
+          "with": "this skill with the disabled spell"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Description: 'Arcane Thievery is replaced by that spell'.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description gives one duration for the whole sentence; the reading that the replacement lasts the same 5...35 seconds is taken from 'For 5...35 seconds' governing both halves.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "revert skill: the stolen spell to this skill",
+          "with": "the stolen spell to this skill"
+        },
+        "modifies": 2,
+        "n": 3,
+        "note": "From the Notes; the Notes say this allows two spells to be disabled at once if you are resurrected before the earlier disable has ended.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "you die before the duration of Arcane Thievery has ended"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "The skill replaces itself on your skill bar with the spell it disables on the target, reverting if you die."
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "target has no spells"
+          }
+        ],
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "cannot be activated on a target with no spells; the message 'That target has no spells to steal.' appears"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Disable",

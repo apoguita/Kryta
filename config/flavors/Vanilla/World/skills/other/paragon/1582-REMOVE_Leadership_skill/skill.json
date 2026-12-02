@@ -42,6 +42,115 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: REMOVE Leadership skill",
+          "with": "REMOVE Leadership skill"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "ally affected by your chants and shouts",
+            "part": "per_each",
+            "value": "2"
+          },
+          {
+            "from": "bonus_scale",
+            "part": "cap",
+            "value": "8"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "REMOVE Leadership skill",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say when the Energy is gained; this reads it as each time your chants and shouts affect allies while the stance lasts.",
+        "when": {
+          "is": "uses_skill",
+          "says": "your chants and shouts affect allies"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "REMOVE Leadership skill",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Trivia: a retired skill that was renamed REMOVE (field categorize: n)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "(15...60 seconds.) You gain 2 Energy for each ally affected by your chants and shouts (maximum 8 Energy).",
     "duration_sentence": "(15...60 seconds.) You gain 2 Energy for each ally affected by your chants and shouts (maximum 8 Energy).",

@@ -36,6 +36,79 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...75"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "ally within earshot",
+            "part": "per_each",
+            "value": "10...20"
+          },
+          {
+            "from": "fixed",
+            "part": "cap",
+            "value": "140"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "note": "Notes: the 140 maximum is the total healing of the skill, not just the bonus; a miniature counts as an ally; with 0 Leadership 11 allies are needed for 140, at 12 Leadership only 5.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you 'gain' Health; the number table names both amounts 'Healing' and the Notes call it 'healing'.",
+        "The description reads the 140 maximum as on the per-ally Health; the Notes say it is the total of the skill, not just the bonus."
+      ],
+      "unusual": "The Notes say a miniature counts as an ally for the per-ally Health."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "You also gain 10...20 Health (maximum 140) for each ally in earshot.",
     "causes": [

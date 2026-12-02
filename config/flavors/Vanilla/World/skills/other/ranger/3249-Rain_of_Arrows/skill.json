@@ -39,6 +39,67 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foes near your target",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "hit additional foes"
+        },
+        "n": 1,
+        "note": "shoots arrows at target foe and up to 3 foes near your target",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe struck"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each arrow hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "Bow Attack"
+    }
+  },
   "effect": {
     "area": [
       "nearby"

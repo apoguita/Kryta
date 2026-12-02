@@ -13,7 +13,8 @@
   },
   "categories": {
     "action_scope": [
-      "spells"
+      "spells",
+      "movement"
     ],
     "aim": [
       "self"
@@ -50,6 +51,131 @@
     "use_form": [
       "self_state"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Glyph of Swiftness",
+          "with": "Glyph of Swiftness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "glyph",
+      "says": "glyph"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "your next spells"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge time"
+            },
+            "note": "The Notes say it recharges a spell from any attribute."
+          },
+          {
+            "applies_to": {
+              "is": "projectiles",
+              "says": "projectiles from the affected spells"
+            },
+            "by": [
+              {
+                "from": "other",
+                "part": "percent",
+                "value": "200% faster"
+              }
+            ],
+            "change": {
+              "is": "projectile_flight",
+              "says": "projectile speed"
+            },
+            "note": "200 matches the client's area radius 200, not one of the three amounts."
+          }
+        ],
+        "charges": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...5 spells"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 1...5 spells"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "glyph",
+          "says": "glyph"
+        },
+        "name": "Glyph of Swiftness",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use skills indiscriminately after invoking Glyph of Swiftness."
+      ],
+      "versions": [
+        "The Trivia says the skill has changed since its introduction (skill history)."
+      ]
+    }
   },
   "effect": {
     "bonus_scale_sentence": "(15 seconds.) Your next 1...5 spell[s] recharge 25% faster and projectiles from them move 200% faster.",

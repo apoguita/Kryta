@@ -53,6 +53,168 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50...240"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "Illusion of Weakness from an earlier casting is not on you"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: you do not lose health again if you recast before the initial casting expires; no health is lost if cast as soon as you are resurrected, due to temporary invulnerability.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Illusion of Weakness",
+          "with": "Illusion of Weakness"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: has no duration; lasts indefinitely without an upkeep.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Illusion of Weakness",
+          "with": "Illusion of Weakness"
+        },
+        "if": [
+          {
+            "is": "damage_property",
+            "says": "the damage does not kill you"
+          }
+        ],
+        "inside": "Illusion of Weakness",
+        "n": 3,
+        "note": "Notes: a damage packet must reduce you to less than 25% maximum health without killing you.",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25%"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "health_drops_below",
+          "says": "damage drops your Health below 25% of your maximum"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50...240"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Illusion of Weakness",
+        "n": 4,
+        "note": "The number table and causes call this Healing; the description says 'gain'.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "health_threshold",
+            "says": "when damage drops your Health below 25% of your maximum without killing you"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Illusion of Weakness",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Be careful using this skill on heroes. If they accumulate death penalty, or if for other reasons their maximum health drops below the health loss for this skill, they will use it regardless, killing themselves in the process. It may be wise to disable this on your heroes should they acquire death penalty."
+      ],
+      "page_disagrees": [
+        "The description says you 'gain 50...240 Health' when it ends; the number table and causes list call it 'Healing'."
+      ],
+      "unusual": "The page says it is one of the few skills that last indefinitely without an upkeep."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Ends if damage drops your Health below 25% of your maximum.",
     "causes": [

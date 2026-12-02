@@ -36,6 +36,53 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target animated undead ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "100...400"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 1,
+        "note": "Notes: can only heal you for the health the target has left; minion health follows health=level*20+80.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target animated undead ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this skill on their own minions, when under 50 % health."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes use this skill when under 50% health; HeroAI's record uses LessLife=0.4."
+      ],
+      "unusual": "It steals Health from an allied creature rather than a foe."
+    }
+  },
   "effect": {
     "area": [
       "none"

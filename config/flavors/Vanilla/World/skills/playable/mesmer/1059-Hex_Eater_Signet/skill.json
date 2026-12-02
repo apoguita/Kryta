@@ -44,6 +44,90 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_ally",
+      "says": "target touched ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target touched ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "adjacent allies",
+            "part": "maximum",
+            "value": "2...5"
+          }
+        ],
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 2,
+        "note": "The Notes say the affected party members are picked from first to last in the party window.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "adjacent allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "hex removed this way",
+            "part": "per_each",
+            "value": "1...4"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "touch signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "It's advised to equip this skill in ranged-only teams, to avoid heroes walking into the frontline."
+      ],
+      "unused_client_amounts": [
+        "duration 0/0"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

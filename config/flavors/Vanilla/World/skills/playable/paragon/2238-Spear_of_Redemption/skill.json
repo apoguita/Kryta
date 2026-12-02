@@ -40,6 +40,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description says 'you deal 5...20 damage'; the number table calls it '+ Damage'; read as damage added to the attack.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 2,
+        "note": "Notes: works well if blinded; can be used behind an object to remove a condition.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the attack fails to hit"
+        }
+      }
+    ],
+    "costs": [
+      "3 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "spear attack"
+    },
+    "notes": {
+      "unusual": "It removes a condition from the user only when the attack misses."
+    }
+  },
   "effect": {
     "removes": [
       "condition"

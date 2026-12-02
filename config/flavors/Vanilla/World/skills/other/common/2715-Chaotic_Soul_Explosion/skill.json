@@ -33,6 +33,88 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "enchantments",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: several",
+          "with": "several"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Mesmer (the user) dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantment lost",
+            "part": "per_each",
+            "value": "25...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "each foe in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Mesmer (the user) dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "enchantment lost",
+            "part": "per_each",
+            "value": "1...4"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "each foe in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Mesmer (the user) dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    }
+  },
   "effect": {
     "causes": [
       "Energy Loss"

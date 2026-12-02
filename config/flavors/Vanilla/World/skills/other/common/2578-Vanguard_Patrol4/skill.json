@@ -34,6 +34,401 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "creature your party slays in this area",
+            "part": "per_each",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives 1...2; this row's scale 2 equals the upper value, but the page does not say which mode or rank gives 2.",
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "kill",
+            "part": "per_each",
+            "value": "+2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "if": [
+          {
+            "is": "level_or_rank",
+            "says": "at Vanguard Patrol Rank 2"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 2,
+        "note": "'You earn an additional +2 reputation points per kill.' The Notes say getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Read as Rank 2 because scale 2 equals its +2; the same number also matches clause 1's upper value.",
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_random_bonus",
+          "says": "gain random bonus"
+        },
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "you are not dead when the blessing is bestowed"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 3,
+        "note": "Random bonuses section: Boss Bounty ('For 5 minutes, you earn +200 reputation points for the each boss you kill'), Hunt Rampage (double reputation per kill, ends if the party fails to kill for 45 seconds), Hunt Point Bonus ('For 60 seconds, you earn +4, +6, +10 reputation points per kill'), Time Attack ('If your party gets 10 kills in the next 60 seconds, you earn +200 reputation points'), Vanguard Commendation ('For 60 seconds, you have +4 Health regeneration'), Hunt Rank Up ('Your hunt rank increases'). Notes: if a player is dead when a blessing is bestowed, they will not receive it; Boss Bounty is lost on death; Hunt Rampage and Hunt Point Bonus stack (+20 points instead of only +10).",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "of": "kills",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25 kills: 10, 15, 20; 50: 30, 35, 40; 75: 30, 35, 40; 100: 50, 55, 60; 125: 60; 150: 70, 80, 150; 175: 70; 200: 90, 100; 225: 100; 250: 120; 275: 120; 300: 120; 325: 120; 350: 110; 375: 110"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 4,
+        "note": "From the Kill bonuses table, Reputation; the page marks this section incomplete.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The table does not separate normal and hard mode and does not say whether this reputation is one of the random bonuses or always given.",
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25 kills: 1; 50: 2; 75: 3; 100 and more: 4"
+          }
+        ],
+        "do": {
+          "is": "hunt_rank",
+          "says": "raise maximum hunt rank"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 5,
+        "note": "From the Kill bonuses table, Rank increase cap.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "Hunt Point Bonus: 100 kills: +4; 125: +4; 150: +6; 175: +6; 200: +10; 225: +10; 250: +10"
+          }
+        ],
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: one of Boss Bounty, Hunt Rampage, Hunt Point Bonus, Time Attack, Vanguard Commendation",
+          "with": "one of Boss Bounty, Hunt Rampage, Hunt Point Bonus, Time Attack, Vanguard Commendation"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 6,
+        "note": "From the Kill bonuses table; its other bonus cells are empty in the page.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Read as the possible random bonuses, with the Hunt Point Bonus values the table gives.",
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "hunt_rank",
+          "says": "raise hunt rank"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 7,
+        "note": "'Your hunt rank increases.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives no number; written as one rank.",
+        "when": {
+          "is": "blessing_bonus_or_rank",
+          "says": "the random bonus is Hunt Rank Up"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10-100"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 8,
+        "note": "'You gain 10-100 Vanguard reputation points.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The line follows Vanguard Commendation in the Random bonuses section; the page does not say whether it belongs to Vanguard Commendation or is its own bonus.",
+        "when": {
+          "is": "blessing_bonus_or_rank",
+          "says": "the random bonus is Vanguard Commendation"
+        }
+      },
+      {
+        "do": {
+          "is": "hunt_rank",
+          "says": "lower hunt rank to: 1",
+          "with": "1"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 9,
+        "note": "Bug, as the page states it.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "blessing_bonus_or_rank",
+          "says": "your party is granted a Vanguard Patrol rank increase while you are dead"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "0-49 total kills: 50 points; 50-99: 100 points; 100-149: 150 points; 150-199: 200 points; 200-249: 250 points; 250+: 300 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 10,
+        "note": "Automatic; the bonus depends on your total number of kills, including the boss.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_kills",
+          "says": "you kill a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "0-49 total kills: 75 points; 50-99: 150 points; 100-149: 225 points; 150-199: 300 points; 200-249: 375 points; 250+: 450 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Vanguard Patrol",
+        "n": 11,
+        "note": "Automatic; the bonus depends on your total number of kills, including the boss.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_kills",
+          "says": "you kill a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25-49 kills: 20; 50-74: 40; 75-99: 40; 100-124: 60; 125-149: 60; 150+: 100"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Vanguard",
+          "with": "Vanguard"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 12,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table by kills but does not say what triggers a shrine bonus; read as a bonus received at a shrine.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is received"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25-49 kills: 1; 50-74: 2; 75-99: 3; 100-124: 4; 125-149: 4; 150+: 4"
+          }
+        ],
+        "do": {
+          "is": "hunt_rank",
+          "says": "raise maximum hunt rank"
+        },
+        "inside": "Vanguard Patrol",
+        "n": 13,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table by kills but does not say what triggers a shrine bonus; read as a bonus received at a shrine.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is received"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "blessing"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "creatures your party slays in this area",
+          "total kills",
+          "Vanguard Patrol rank"
+        ],
+        "granted_by": "Ascalonian Refugee, Ebon Vanguard Scout",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Vanguard Patrol",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608"
+      ],
+      "unusual": "The page states a bug: if your party is granted a Vanguard Patrol rank increase while you are dead, your own rank is reduced back to 1.",
+      "versions": [
+        "Vanguard Patrol Rank 3: a sibling row on the same page ('You earn an additional +3 reputation points per kill'), not an older version.",
+        "Vanguard Patrol Rank 4: a sibling row on the same page ('You earn an additional +4 reputation points per kill'), not an older version."
+      ]
+    },
+    "variant": {
+      "is": "ambiguous",
+      "matched_by": "scale 2 matches both the base blessing's 1...2 points (its upper value) and Vanguard Patrol Rank 2's additional +2; Vanguard Patrol4 is the only Vanguard Patrol row in this block"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

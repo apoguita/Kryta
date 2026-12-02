@@ -29,6 +29,96 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "33"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "note": "The description says \"inflicting 33 damage\"; the Notes say the projectile inflicts cold damage. The Notes say it is applied when one walks near a stationary turret in Norrhart Domains and several dungeons in Eye of the North.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "uncertain": "Scale and bonus scale both hold 33; by the page's order the damage is taken as scale. The page does not say \"if it hits\".",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "movement speed",
+            "part": "percent",
+            "value": "33%"
+          }
+        ],
+        "do": {
+          "is": "slow_movement",
+          "says": "slow movement"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "uncertain": "Scale and bonus scale both hold 33; by the page's order the slow is taken as bonus scale.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "darts",
+            "part": "base",
+            "value": "3"
+          },
+          {
+            "from": "fixed",
+            "of": "seconds between volleys",
+            "part": "base",
+            "value": "five"
+          }
+        ],
+        "rule": {
+          "is": "activation_timing",
+          "says": "Ice Darts are shot three at a time every five seconds"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "id and name",

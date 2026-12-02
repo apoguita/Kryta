@@ -45,6 +45,111 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Protector's Defense",
+          "with": "Protector's Defense"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...8 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "any ally adjacent to you during the duration is affected; it disappears and reapplies if they leave and come back; it can give allied spirits a chance to block",
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies adjacent to you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "75%"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block chance"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4...8 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you move (shadow stepping and teleporting do not end it)"
+          },
+          {
+            "is": "leaves_area_or_range",
+            "says": "on an ally, when that ally leaves adjacent range"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4...8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Protector's Defense",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "allies adjacent to you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes call it the only skill that can give allied spirits a chance to block; it is restricted in Codex Arena."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

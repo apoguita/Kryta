@@ -35,6 +35,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 1,
+        "note": "Notes: holy damage is already doubled against undead, so minions take quadruple the listed damage.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "double damage"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target foe is a summoned creature"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this spell as a basic damage skill. They will not reserve it for summoned creatures."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Holy Damage"

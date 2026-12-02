@@ -55,6 +55,135 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Holy Wrath",
+          "with": "Holy Wrath"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage taken",
+            "part": "percent",
+            "value": "66%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "maximum",
+            "value": "5...50"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "attack damage"
+        },
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "inside": "Holy Wrath",
+        "n": 2,
+        "note": "Notes: triggers only on damage from attacks, not the indirect damage of skills such as Hundred Blades or Vow of Strength.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the source of the damage"
+        },
+        "uncertain": "66% is in none of the scaled amounts; the client record's area radius is 66, which may or may not be where it is held - written as fixed.",
+        "when": {
+          "is": "takes_damage",
+          "says": "target other ally takes attack damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10 times"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...30 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after dealing damage 1...10 times"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Holy Wrath",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Trivia says the skill's functionality has changed since its introduction (see its skill history); the older version is not described."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Maximum damage",
     "causes": [

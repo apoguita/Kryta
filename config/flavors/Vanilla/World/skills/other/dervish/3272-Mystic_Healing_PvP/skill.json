@@ -37,6 +37,83 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...65"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Scale and bonus both hold 5...65; scale is given to the first heal the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...65"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "the party member is enchanted"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: the healing has an infinite range, larger than party range",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all enchanted party members"
+        },
+        "uncertain": "Scale and bonus both hold 5...65; bonus is given to the second heal the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "unusual": "The page notes the party heal has infinite range, larger than party range."
+    }
+  },
   "effect": {
     "area": [
       "party"

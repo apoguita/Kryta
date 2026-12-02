@@ -51,6 +51,119 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mantra of Recall",
+          "with": "Mantra of Recall"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...25"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "effect_ending",
+            "says": "the enchantment was not renewed before it ended"
+          }
+        ],
+        "inside": "Mantra of Recall",
+        "n": 2,
+        "note": "The Notes say the caster will not gain energy if the enchantment is renewed before it ends, that removing it with a self-enchantment removal skill (e.g. Contemplation of Purity) forcefully triggers the energy gain, and that an of Enchanting weapon upgrade delays the energy gain.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Mantra of Recall ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "removed",
+            "says": "when removed (the Notes say a self-enchantment removal skill triggers the energy gain)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Mantra of Recall",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the Notes say a self-enchantment removal skill can remove it",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The enchantment gives no benefit while it lasts; its only effect is on ending. The Trivia says it is the only Mantra that is not a Stance."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Gain"

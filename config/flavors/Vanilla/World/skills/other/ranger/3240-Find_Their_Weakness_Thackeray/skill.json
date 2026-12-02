@@ -52,6 +52,151 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Find Their Weakness",
+          "with": "Find Their Weakness"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "uncertain": "scale and duration both hold 20; duration chosen for the shout's 20 seconds",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+50"
+          }
+        ],
+        "applies_to": {
+          "is": "attacks",
+          "says": "attacks"
+        },
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Find Their Weakness",
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the target of that attack"
+        },
+        "when": {
+          "is": "attacks",
+          "says": "target ally next attacks"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "inside": "Find Their Weakness",
+        "n": 3,
+        "to": {
+          "is": "target_of_another",
+          "says": "the target of that attack"
+        },
+        "uncertain": "scale and duration both hold 20; scale chosen for the second 20 seconds the page states",
+        "when": {
+          "is": "attacks",
+          "says": "target ally next attacks"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Find Their Weakness",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "heroai_disagrees": [
+        "The page says the shout targets an ally; HeroAI records its target as Self."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "energy_cost_rule",
+          "says": "energy cost reduced by Expertise"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "None"

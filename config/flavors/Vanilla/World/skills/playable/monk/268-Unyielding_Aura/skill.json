@@ -71,6 +71,186 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Unyielding Aura",
+          "with": "Unyielding Aura"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "full Health"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "full Energy"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "the party member is within casting range"
+          }
+        ],
+        "inside": "Unyielding Aura",
+        "n": 2,
+        "note": "Notes: the resurrected party member cannot activate skills with a cast time for 1 second; when dismissed it resurrects even in Frozen Soil range; if you die while maintaining it another dead party member resurrects at your corpse; if a party resigns while maintaining it the enchantments end and resurrect players after resigning.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "one random other party member"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      },
+      {
+        "do": {
+          "is": "teleport",
+          "says": "teleport to: your location",
+          "with": "your location"
+        },
+        "inside": "Unyielding Aura",
+        "n": 3,
+        "to": {
+          "is": "dead_allies",
+          "says": "the resurrected party member"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "Monk spells"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+15...60"
+              }
+            ],
+            "change": {
+              "is": "healing_done",
+              "says": "healing of your spells"
+            },
+            "note": "Notes: does not affect Health regeneration, Divine Favor healing, or indirect healing from enchantments such as Dwayna's Sorrow."
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when you die"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Unyielding Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes dismiss Unyielding Aura the instant a party member dies in range to resurrect them. They also give a low priority to re-casting it during combat."
+      ],
+      "page_disagrees": [
+        "The description says Monk spells heal for '15...60 more Health'; the number table names it '% Extra healing'."
+      ],
+      "unusual": "Its end effect resurrects a random other party member with full Health and Energy and teleports them to you, so dismissing the enchantment is a resurrection.",
+      "versions": [
+        "the page has a PvP version (field has-pvp: y)",
+        "Before the September 10, 2008 update it resurrected a party member from any location on the map; since then the dead party member must be within casting range."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "under the effects of Frozen Soil"
+          }
+        ],
+        "rule": {
+          "is": "nonfunctional",
+          "says": "cannot be cast"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

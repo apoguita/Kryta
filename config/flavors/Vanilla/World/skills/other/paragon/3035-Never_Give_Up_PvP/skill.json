@@ -35,6 +35,62 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "ally is below 75% Health"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75%"
+          }
+        ],
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

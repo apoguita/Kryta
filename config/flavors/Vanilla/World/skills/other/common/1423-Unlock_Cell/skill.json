@@ -28,6 +28,63 @@
       "map_objects"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "object",
+      "says": "a holding cell in range"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "open_door",
+          "says": "open: holding cell",
+          "with": "holding cell"
+        },
+        "n": 1,
+        "to": {
+          "is": "object_or_world",
+          "says": "the holding cell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "the skill completes"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "one cell key"
+          }
+        ],
+        "do": {
+          "is": "inventory_item",
+          "says": "consume item: cell key",
+          "with": "cell key"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "the skill completes"
+        }
+      }
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "notes": {
+      "ai_usage": [
+        "Zhed will use this skill anytime he is in range of a holding cell and not within aggro radius of an enemy."
+      ],
+      "unusual": "The Notes say the skill is deprecated, probably intended for the Kodonur Crossroads mission, where players use Cell Keys instead."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 4,

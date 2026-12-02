@@ -65,6 +65,186 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "note": "The description says 'Exploit nearest corpse or sacrifice 66% health'.",
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "uncertain": "The page does not say which of the two is chosen; read as: a corpse is exploited when one is available.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "66%"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "no corpse is exploited"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'or' without saying when the sacrifice is taken instead of the corpse; read as the alternative to clause 1.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Well of the Profane",
+          "with": "Well of the Profane"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...20 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "location",
+          "says": "the exploited corpse's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "inside": "Well of the Profane",
+        "n": 4,
+        "note": "The Notes say it removes all enchantments any time the well is entered.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes in the area of the well"
+        },
+        "when": {
+          "is": "in_area",
+          "says": "when a foe is in or enters the well"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "well_spell",
+      "says": "well spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "targetability",
+              "says": "can be the target of enchantments"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foe in the area of the well"
+              }
+            ],
+            "note": "The Notes say foes in this well cannot be targeted by enchantment spells that target a foe, like Ice Spear."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "well",
+          "says": "well"
+        },
+        "name": "Well of the Profane",
+        "on": [
+          {
+            "is": "location",
+            "says": "the exploited corpse's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 40/40"
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Death Magic 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Exploits Corpse"

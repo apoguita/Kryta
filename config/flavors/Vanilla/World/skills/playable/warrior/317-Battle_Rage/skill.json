@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "attacks"
+    ],
     "aim": [
       "self"
     ],
@@ -49,6 +52,119 @@
     ],
     "use_rules": [
       "elite"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Battle Rage",
+          "with": "Battle Rage"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "4 Adrenaline (80 units; the Notes say 3 strikes and 5 units)"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "adrenaline_gain",
+              "says": "base adrenaline from hitting with an attack"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "double"
+              }
+            ],
+            "change": {
+              "is": "adrenaline_gain",
+              "says": "adrenaline gained from attacks"
+            },
+            "note": "The Notes say it does not increase other attack effects that grant adrenaline (such as Knee Cutter and Steelfang Slash)."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you use any non-adrenal skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Battle Rage",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "The Notes say it does not stack with other skills which increase adrenaline gain, such as \"For Great Justice!\"."
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
     ]
   },
   "effect": {

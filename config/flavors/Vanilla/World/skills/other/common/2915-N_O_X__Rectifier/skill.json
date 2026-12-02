@@ -36,6 +36,96 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target Bit Golem"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: N.O.X. Rectifier",
+          "with": "N.O.X. Rectifier"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while maintained"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target Bit Golem"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "N.O.X. Rectifier",
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target Bit Golem"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "upkeep (field upkeep: -1)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell (monster)"
+    },
+    "lasting": [
+      {
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while maintained"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "N.O.X. Rectifier",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target Bit Golem"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "the Notes say it was replaced with Bit Golem Rectifier"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Heals target Bit Golem for 3 every second."
   },

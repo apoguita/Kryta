@@ -32,6 +32,41 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally (the character who talked to the Siege Devourer)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Siege Devourer",
+          "with": "Siege Devourer"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "the character stays in adjacent range of the Siege Devourer until the skill activates"
+          }
+        ],
+        "n": 1,
+        "note": "The character mounts the siege devourer and can command it to move and use its skills.",
+        "to": {
+          "is": "target_ally",
+          "says": "the character who talked to it"
+        },
+        "when": {
+          "is": "player_action_in_disguise",
+          "says": "when a character talks to the Siege Devourer and answers \"Yes\""
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 4,

@@ -32,6 +32,65 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (caused when a Fire Bomb bundle explodes)"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "note": "Notes: Fire Bombs are created by the Firebomb skill of Ilsundur, Lord of Fire",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "when the firebomb explodes"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "object_explodes",
+          "says": "when the firebomb explodes"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet (bundle effect)"
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -55,6 +55,150 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spinal Shivers",
+          "with": "Spinal Shivers"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Spinal Shivers",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever target foe is struck for cold damage while using a skill"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "8...3"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Spinal Shivers",
+        "n": 3,
+        "note": "The concise calls this the interruption cost.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "interrupted",
+          "says": "whenever target foe is interrupted by Spinal Shivers"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Spinal Shivers",
+          "with": "Spinal Shivers"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you do not lose 8...3 Energy"
+          }
+        ],
+        "inside": "Spinal Shivers",
+        "modifies": 3,
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says 'you lose 8...3 Energy or Spinal Shivers ends'; read as: the hex ends when you cannot pay the Energy.",
+        "when": {
+          "is": "interrupted",
+          "says": "whenever target foe is interrupted by Spinal Shivers"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...40 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when you do not lose the Energy on an interrupt"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Spinal Shivers",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The scaled Energy cost paid per interrupt falls as rank rises (8 at rank 0, 3 at rank 15), and failing to pay ends the hex."
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

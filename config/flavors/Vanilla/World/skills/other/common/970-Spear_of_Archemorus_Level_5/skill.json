@@ -41,6 +41,146 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...235"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spear of Archemorus",
+        "n": 1,
+        "note": "Archemorus deals the damage. The Notes say the damage is staggered: the spear seems to hit about two targets per second. The danger zone is the same size as the aggro bubble.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "any enemy within the spear's danger zone"
+        },
+        "uncertain": "The page's '10...235' spans the five levels; this row's scale 235 is its high end.",
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the spear is dropped"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "level_or_rank",
+            "says": "the spear is level 2 or above"
+          }
+        ],
+        "inside": "Spear of Archemorus",
+        "n": 2,
+        "note": "From the Notes: the knock-down is simultaneous.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes within the area of effect"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "Archemorus raises his spear 2-3 seconds after the item was dropped"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "450 damage at level 1 to 1,900 damage at level 5"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the enemy is Zhu Hanuku"
+          }
+        ],
+        "inside": "Spear of Archemorus",
+        "modifies": 1,
+        "n": 3,
+        "note": "From the Notes: the spear deals increased damage to Zhu Hanuku.",
+        "to": {
+          "is": "named_creature",
+          "says": "Zhu Hanuku"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the spear is dropped"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (bundle)"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "deaths within its radius (allies, minions, spirits, foes and resurrected foes)"
+        ],
+        "ends": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "bundle",
+          "says": "bundle"
+        },
+        "name": "Spear of Archemorus",
+        "on": [
+          {
+            "is": "you",
+            "says": "its carrier"
+          },
+          {
+            "is": "location",
+            "says": "the ground where it lies"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "A bundle that is powered by every death within its radius and is triggered by being dropped.",
+      "versions": [
+        "Sibling rows: Spear of Archemorus Levels 1 to 4 are described by the same page."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "bundle_rule",
+          "says": "powered by the souls of those dying within its radius, whether it is carried or on the ground"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Level 5",
+      "matched_by": "scale 235 = the high end of '10...235' damage; the row's name says Level 5"
+    }
+  },
   "effect": {
     "area": [
       "nearby"

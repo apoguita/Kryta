@@ -45,6 +45,84 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "in Kilroy's Tournaments or in hard mode Fronis Irontoe's Lair"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "attack_twice",
+          "says": "strike twice"
+        },
+        "n": 1,
+        "note": "You attack twice.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "dealing 50 damage each time",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; read as on each hit because it is a melee attack.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "each attack hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Only available for use in Kilroy's Tournaments and in Hard Mode Fronis Irontoe's Lair and used by Courier Falken."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "Brass Knuckles or Thunderfist's Brass Knuckles"
+          }
+        ],
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires a weapon"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Attack twice for 50 damage each time."
   },

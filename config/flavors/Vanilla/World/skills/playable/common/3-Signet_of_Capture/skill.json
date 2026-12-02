@@ -51,6 +51,179 @@
       "title_and_reward"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "in PvE"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "capture_skill",
+          "says": "choose skill: one skill of a nearby dead Boss",
+          "with": "one skill of a nearby dead Boss"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "a dead Boss of your profession is nearby"
+          }
+        ],
+        "n": 1,
+        "note": "The skill-pick window shows skills from all bosses within range that belong to your primary profession and current secondary; it does not show skills of the other eight professions or monster skills. The capture button is greyed out for skills you already know and for skills from campaigns not linked to the account. If none: 'No valid skills were found. You can only capture skills that correspond to your profession.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill with the chosen skill",
+          "with": "this skill with the chosen skill"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "permanently"
+          }
+        ],
+        "n": 2,
+        "note": "When you return to an outpost, you have one less capture signet available in the skills panel.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_captured",
+          "says": "a skill is chosen"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "level you have earned",
+            "part": "per_each",
+            "value": "250 XP"
+          }
+        ],
+        "do": {
+          "is": "gain_experience",
+          "says": "gain experience"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "that skill was elite"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_captured",
+          "says": "a skill is chosen"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 point"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain title progress: Skill Hunter",
+          "with": "Skill Hunter"
+        },
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "that skill is an elite new to the character"
+          }
+        ],
+        "n": 4,
+        "note": "From the Notes: each time a character learns a new elite, they gain another point of progress in the relevant Skill Hunter title track.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The Notes state this for learning a new elite in general; read here as following a capture.",
+        "when": {
+          "is": "skill_captured",
+          "says": "a skill is chosen"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet (PvE-only)"
+    },
+    "notes": {
+      "unusual": "It permanently replaces itself on the skill bar with a skill taken from a dead boss, and several copies may be held.",
+      "versions": [
+        "An older version: prior to the June 8th, 2005 update, the skill had to be activated at the same time the targeted boss activated the desired skill.",
+        "The page says the functionality changed since its introduction and points to its skill history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only: cannot be equipped for PvP or by heroes",
+          "with": "cannot be equipped for PvP or by heroes"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "copies on the skill bar",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "multiple copies can be obtained; up to three copies can be equipped on the skill bar"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "capture_eligibility",
+            "says": "you have more than one elite after capturing"
+          }
+        ],
+        "rule": {
+          "is": "skill_bar_rule",
+          "says": "when you zone, only one elite is kept; extra elites on the left side of the skill bar are dropped"
+        }
+      },
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "cannot be Echoed, unlocked, or learned by using a skill tome"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Skill Copying"

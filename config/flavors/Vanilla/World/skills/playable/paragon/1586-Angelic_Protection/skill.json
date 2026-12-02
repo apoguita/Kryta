@@ -54,6 +54,125 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Angelic Protection",
+          "with": "Angelic Protection"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "the damage over 250...80"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "damage_property",
+            "says": "that ally takes more than 250...80 damage in that second"
+          }
+        ],
+        "inside": "Angelic Protection",
+        "n": 2,
+        "note": "Notes: the damage is taken first and then healed, so damage beyond remaining Health kills; it protects against many small damage packets; it is not triggered by Health sacrifice (Blood is Power). It mimics the Guild Lord's Amulet of Protection.",
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "250...80"
+          }
+        ],
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "damage taken each second"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "skill effect"
+        },
+        "name": "Angelic Protection",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Its threshold falls as rank rises (250 at rank 0, 80 at rank 15), and it heals per second whatever damage exceeds that threshold."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot target self"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Healing"

@@ -70,6 +70,426 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill instantly"
+        },
+        "inside": "Siege Devourer",
+        "n": 1,
+        "note": "The Siege Devourer dies instead of you.",
+        "to": {
+          "is": "named_creature",
+          "says": "the Siege Devourer"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "when your health goes to 0"
+        }
+      },
+      {
+        "do": {
+          "is": "teleport",
+          "says": "place at: next to the Siege Devourer's corpse",
+          "with": "next to the Siege Devourer's corpse"
+        },
+        "inside": "Siege Devourer",
+        "n": 2,
+        "note": "The form ends.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "when your health goes to 0"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_health",
+          "says": "set health: full",
+          "with": "full"
+        },
+        "inside": "Siege Devourer",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "when your health goes to 0"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_energy",
+          "says": "set energy: full",
+          "with": "full"
+        },
+        "inside": "Siege Devourer",
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "when your health goes to 0"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "remove creature: the Siege Devourer",
+          "with": "the Siege Devourer"
+        },
+        "inside": "Siege Devourer",
+        "n": 5,
+        "note": "Trivia: the Siege Devourer completely disappears and is replaced by your corpse.",
+        "to": {
+          "is": "named_creature",
+          "says": "the Siege Devourer"
+        },
+        "when": {
+          "is": "player_action_in_disguise",
+          "says": "when you resign while mounted"
+        }
+      }
+    ],
+    "kind": {
+      "is": "form",
+      "says": "form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "can_move",
+              "says": "can command the siege devourer to move and use its skills"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "1,000"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "fixed to this value; health bonuses from equipped items do not affect it"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "25"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            },
+            "note": "fixed to this value; energy bonuses from equipped items do not affect it"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "primary attribute rank"
+            },
+            "note": "set to zero"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "none"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "effect of equipment properties and consumables on maximum health, maximum energy and energy regeneration"
+            },
+            "note": "they otherwise work as expected"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "auto attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "armor-ignoring typeless"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            },
+            "note": "unaffected by attributes; vampiric and zealous weapons still have their effects"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "auto attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "55 (melee)"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "auto attack damage"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "wielding a sword, axe or hammer"
+              }
+            ]
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "auto attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "40 (melee)"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "auto attack damage"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "wielding a dagger"
+              }
+            ],
+            "note": "may deal double attacks"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "auto attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "35 (melee)"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "auto attack damage"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "wielding a scythe"
+              }
+            ],
+            "note": "may hit a second foe adjacent to target foe"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "auto attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "40 (ranged)"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "auto attack damage"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "wielding a bow, staff or wand"
+              }
+            ],
+            "note": "range and attack speed depend on weapon"
+          },
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "auto attacks"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "55 (ranged)"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "auto attack damage"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "wielding a spear"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "the Siege Devourer skills and two blank slots"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "replaces all skills, including Signets of Capture"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "affected by Morale Boost"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "scripted_flag",
+              "says": "can talk to a Siege Devourer"
+            },
+            "note": "Trivia"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "much higher; no first-person zoom"
+              }
+            ],
+            "change": {
+              "is": "visual_effects",
+              "says": "camera"
+            },
+            "note": "Trivia"
+          }
+        ],
+        "ends": [
+          {
+            "is": "mount_or_transform",
+            "says": "when you use Dismount"
+          },
+          {
+            "is": "mount_or_transform",
+            "says": "when your health goes to 0 (the Siege Devourer dies instead)"
+          },
+          {
+            "is": "zoning",
+            "says": "upon zoning into a dungeon or outpost"
+          },
+          {
+            "is": "mount_or_transform",
+            "says": "temporarily lost when starting a mini-mission, reappearing after completion"
+          }
+        ],
+        "granted_by": "the Mount skill, used by a Siege Devourer on the character that talked to it, after a hostile Siege Devourer is reduced below 20% Health and turns neutral",
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Siege Devourer",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "A mount: the character rides a creature that replaces their health, energy, attacks and skill bar, and the creature dies in their place. Trivia: the Siege Devourer model responds to /dance and to /sit followed by /stand."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "companion_and_form_persistence",
+          "says": "kept when zoning between the three Charr Homelands explorable areas"
+        }
+      },
+      {
+        "rule": {
+          "is": "companion_and_form_persistence",
+          "says": "any pet you have before entering the form still follows you"
+        }
+      },
+      {
+        "rule": {
+          "is": "companion_and_form_persistence",
+          "says": "while dismounted, the Siege Devourer becomes neutral"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "campaign": [

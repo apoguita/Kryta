@@ -31,6 +31,96 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: a random skill currently in use by a friend or foe within earshot",
+          "with": "a random skill currently in use by a friend or foe within earshot"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "This skill is replaced by the copied skill.",
+        "to": {
+          "is": "this_skill",
+          "says": "this skill"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "set_attribute_level",
+          "says": "set attribute level: the caster's rank in that attribute",
+          "with": "the caster's rank in that attribute"
+        },
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "another_action",
+          "says": "the copied skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the copied skill is used"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "0"
+          }
+        ],
+        "do": {
+          "is": "set_attribute_level",
+          "says": "set attribute level: 0",
+          "with": "0"
+        },
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the copied skill was itself already copied by Monkey See, Monkey Do"
+          }
+        ],
+        "modifies": 2,
+        "n": 3,
+        "note": "From the Notes.",
+        "to": {
+          "is": "another_action",
+          "says": "the copied skill"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the copied skill is used"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "unusual": "The skill replaces itself for 20 seconds with a random skill in use by anyone, friend or foe, within earshot."
+    }
+  },
   "effect": {
     "causes": [
       "Skill Copying"

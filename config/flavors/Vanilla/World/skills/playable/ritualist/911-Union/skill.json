@@ -55,6 +55,152 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Union",
+          "with": "Spirit of Union"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "uncertain": "The page does not say where the spirit is created; written as your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "damage and life steal"
+        },
+        "do": {
+          "is": "reduce_incoming_damage",
+          "says": "reduce damage"
+        },
+        "inside": "Spirit of Union",
+        "n": 2,
+        "note": "Notes: also affects allied minions; Shelter and Union apply in the order they were created.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever a non-spirit ally in its range takes damage or life steal"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15"
+          },
+          {
+            "from": "other",
+            "part": "maximum",
+            "value": "the amount of damage it prevents"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Union",
+        "n": 3,
+        "note": "Notes: if a damage packet deals less than 15 damage, the spirit only takes damage equal to the amount it prevents.",
+        "to": {
+          "is": "spirits",
+          "says": "the spirit"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever a non-spirit ally in its range takes damage or life steal"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...60 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when it dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Union",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes do not use Union in response to other party members taking damage or entering combat. Rather, they use Union when the hero itself has entered combat or aggroed an enemy."
+      ],
+      "versions": [
+        "The page marks that a PvP version exists (has-pvp)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "spirit"

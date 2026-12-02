@@ -27,6 +27,94 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "33"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "A flaming projectile flies outward. The Notes say these can be seen in certain dungeons such as Cathedral of Flames, and it is used in The Flight North.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "targets"
+        },
+        "uncertain": "The page does not say \"if it hits\"; the projectile is read as having to reach its targets.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "targets"
+        },
+        "uncertain": "The page does not say \"if it hits\"; read the same as clause 1.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The page gives the effect type as Environment effect, but the description begins \"Skill.\"."
+      ],
+      "unused_client_amounts": [
+        "duration 0/0"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "projectile range approximately half the compass range"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "in_location",
+            "says": "in The Flight North"
+          }
+        ],
+        "rule": {
+          "is": "counterability",
+          "says": "can be blocked"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

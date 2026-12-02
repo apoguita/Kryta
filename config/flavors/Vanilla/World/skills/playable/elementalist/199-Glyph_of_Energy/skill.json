@@ -53,6 +53,138 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Glyph of Energy",
+          "with": "Glyph of Energy"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "glyph",
+      "says": "elite glyph"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "spells cause Overcast"
+            },
+            "note": "Notes: only the base overcast cost of spells is cancelled; Arcane Languor and Iron Mist still cause overcast on spells; Over the Limit still generates passive overcast; Equinox and Sheer Exhaustion will not cause overcast."
+          },
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-10...25"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+1...2"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks: elemental attributes",
+              "with": "elemental attributes"
+            },
+            "note": "Notes: non-spell elemental skills (Lightning Touch, Shock, Glyph of Immolation, Glyph of Swiftness) take the bonus and do not count as a use; any elemental attribute raised to at least 9 triggers the bonus armor from Prismatic Insignia."
+          }
+        ],
+        "charges": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...3 spells"
+          }
+        ],
+        "ends": [
+          {
+            "is": "after_triggers",
+            "says": "after your next 1...3 spells"
+          },
+          {
+            "is": "after_triggers",
+            "says": "a cancelled spell still consumes one use"
+          }
+        ],
+        "kind": {
+          "is": "glyph",
+          "says": "glyph"
+        },
+        "name": "Glyph of Energy",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use expensive spells or spells that cause Overcast while under the effects of this glyph.",
+        "If using the skill at high Energy Storage, using such skills with a low recharge time (e.g. Lightning Hammer, Obsidian Flame, Rodgort's Invocation, and Vapor Blade) can help make full use of the big energy pool."
+      ],
+      "unusual": "The page says it has no duration and lasts indefinitely without an upkeep; the number of spells it affects (1...3) matches the client's duration amount."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Gain 1...2 to all elemental attributes.",
     "causes": [

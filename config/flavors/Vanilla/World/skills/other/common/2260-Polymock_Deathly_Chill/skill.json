@@ -32,6 +32,81 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "+50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "that foe is above 50% Health"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "additional damage",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Both the 50% threshold and the 50 additional damage equal bonus 50/50.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "1 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (Polymock)"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 50 more damage if target foe's Health is above 50%.",
     "scale_sentence": "Deals 100 damage."

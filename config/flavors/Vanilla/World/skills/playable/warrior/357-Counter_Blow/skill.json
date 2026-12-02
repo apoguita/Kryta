@@ -40,6 +40,51 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, but only when the target is attacking.",
+        "If used against a target that is in the middle of casting a spell while they are under the effect of Daze, or if Dwarven Battle Stance is in effect, the interrupt will land before Counter Blow activates. Making it possible to cause the knockdown effect if the enemy is set to an \"attacking\" state."
+      ],
+      "unused_client_amounts": [
+        "duration 2/2"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Knockdown"

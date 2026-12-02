@@ -22,6 +22,7 @@
       "a_place"
     ],
     "condition_tested": [
+      "bearer_action",
       "surroundings"
     ],
     "context": [
@@ -59,6 +60,112 @@
     ],
     "use_rules": [
       "obtaining"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "your current location"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ebon Battle Standard of Wisdom",
+          "with": "Ebon Battle Standard of Wisdom"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your current location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "ward_spell",
+      "says": "ward spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "44...60%"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "chance to halve skill recharge"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies in this area"
+              },
+              {
+                "is": "skill_used_during_effect",
+                "says": "spells they cast"
+              }
+            ],
+            "note": "Notes: stacks with other sources (e.g. weapon mod) but recharge is still capped at half; at max rank with a 40/40 weapon set, a 74% chance. It applies to the recharge already reduced for Mesmer spells by Fast Casting in PvE."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 14...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "14...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "ward",
+          "says": "ward"
+        },
+        "name": "Ebon Battle Standard of Wisdom",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area at your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      }
     ]
   },
   "effect": {

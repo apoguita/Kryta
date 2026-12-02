@@ -40,6 +40,112 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Blessing of the Kirin",
+          "with": "Blessing of the Kirin"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "nearby allies of this Kirin"
+        },
+        "uncertain": "The description does not say who carries the enchantment; the Notes treat it as an enchantment on the ally ('if Blessing of the Kirin is your only enchantment'), so it is written on nearby allies.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove effect: Miasma or one condition",
+          "with": "Miasma or one condition"
+        },
+        "inside": "Blessing of the Kirin",
+        "n": 2,
+        "note": "Notes: the enchantment ends when the skill begins activation, so Golden Phoenix Strike fails if Blessing of the Kirin is your only enchantment.",
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "the next time a nearby ally of this Kirin uses a skill"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "monster enchantment spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when the ally begins activating a skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Blessing of the Kirin",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "nearby allies of this Kirin"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by most Kirin in Cantha, including Zunraa."
+      ],
+      "page_disagrees": [
+        "The description reads as an enchantment of this Kirin that acts on its nearby allies; the Notes treat it as an enchantment on the ally who uses the skill."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

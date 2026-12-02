@@ -39,6 +39,65 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "base",
+            "value": "30...150"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe is below 50% Health"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you 'gain 30...150 Health'; the concise description says it 'Heals you for 30...150'."
+      ],
+      "unused_client_amounts": [
+        "duration 0/0"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Health gain",
     "causes": [

@@ -55,6 +55,137 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Kuurong's ashes",
+          "with": "Kuurong's ashes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "15...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Kuurong's ashes",
+        "n": 2,
+        "note": "the number table calls it 'Armor-ignoring damage'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "when you drop his ashes"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "inside": "Kuurong's ashes",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "when you drop his ashes"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "item_spell",
+      "says": "item spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after up to 15...60 seconds"
+          },
+          {
+            "is": "bundle_dropped",
+            "says": "when you drop the ashes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "15...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "item_spell",
+          "says": "held item"
+        },
+        "name": "Kuurong's ashes",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use this spell while in combat. Once active, they will attempt to move near their foe, at which point they will drop the ashes."
+      ],
+      "heroai_disagrees": [
+        "the Hero Usage section says heroes will only use this spell while in combat; HeroAI's record has IsOutOfCombat=true"
+      ],
+      "versions": [
+        "an earlier version: the page says the functionality has changed since its introduction; it does not describe it"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

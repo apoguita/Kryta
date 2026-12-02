@@ -26,6 +26,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "33"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The Notes say this is applied when one walks near a Poison Trap in Bloodstone Caves, Cathedral of Flames, Heart of the Shiverpeaks (level 1) or Vloxen Excavations.",
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "uncertain": "The page does not say \"if it hits\"; the projectile is read as having to reach its target.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_unspecified",
+          "says": "target"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The page gives the effect type as Environment effect, but the description begins \"Spell.\".",
+        "The description calls it a Spell; the Notes (Bug) say it is actually not a spell, since it can bypass skills that prevent spells from targeting you."
+      ],
+      "unused_client_amounts": [
+        "duration 0/0"
+      ],
+      "unusual": "The page states a bug: although described as a spell, it bypasses skills that prevent spells from targeting you."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "counterability",
+          "says": "bypasses skills that prevent spells from targeting you"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

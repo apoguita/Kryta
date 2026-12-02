@@ -39,6 +39,77 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...116"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "all of your undead allies"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "minion healed in this way",
+            "part": "per_each",
+            "value": "2% maximum Health"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "n": 2,
+        "note": "In addition to the 5% sacrifice cost. The Notes say it is possible to kill yourself at full health: with at least 48 minions you sacrifice 101% health.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "5% Health sacrifice"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill when at least two allied minions are below 50% health.",
+        "If your party has multiple minion masters, heroes will kill themselves with this skill if not having access to strong self-healing."
+      ],
+      "page_disagrees": [
+        "The description says 'All of your undead allies' are healed; the Notes say it heals all allied minions, including those in separate parties."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Healing"

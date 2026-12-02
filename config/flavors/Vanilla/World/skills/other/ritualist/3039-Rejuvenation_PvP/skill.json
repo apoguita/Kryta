@@ -50,6 +50,143 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...16"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Rejuvenation",
+          "with": "Spirit of Rejuvenation"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: this skill creates a Spirit of Rejuvenation.",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...10"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "the party member is below full health"
+          }
+        ],
+        "inside": "Spirit of Rejuvenation",
+        "n": 2,
+        "note": "Notes: only heals party members below full health; this healing triggers Scourge Healing; at level 15 it equals 5 pips of Health regeneration for 30 seconds in total, shared among the party members (number table: 4 party members = 7.5...12.8, 8 party members = 3.5...6.4).",
+        "to": {
+          "is": "allies_around_you",
+          "says": "party members within earshot of the spirit"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "party member healed this way",
+            "part": "per_each",
+            "value": "3...10"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Rejuvenation",
+        "n": 3,
+        "to": {
+          "is": "spirits",
+          "says": "the spirit"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Rejuvenation",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

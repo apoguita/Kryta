@@ -46,6 +46,124 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Crystal Hibernation",
+          "with": "Crystal Hibernation"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "equal to the damage"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "non-physical damage"
+        },
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Crystal Hibernation",
+        "n": 2,
+        "note": "instead of taking the damage",
+        "replaces": true,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "would_take_damage",
+          "says": "you would take non-physical damage"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill; monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+7"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Crystal Hibernation",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "It is generally key to interrupt this skill if attempting to successfully defeat Glint, as it can make most attempts to damage her much more difficult, if not futile.",
+        "Glint will only use this skill when below 50% health and above 10% health."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "(monster only) (20 seconds.) You gain +7 Health regeneration.",
     "scale_sentence": "(monster only) (20 seconds.) You gain +7 Health regeneration."

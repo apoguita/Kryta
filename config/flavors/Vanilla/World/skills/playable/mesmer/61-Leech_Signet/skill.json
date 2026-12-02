@@ -43,6 +43,67 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "another_action",
+          "says": "target foe's action"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...15"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "that action was a spell"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say it grants energy even if the interruption is prevented.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "versions": [
+        "The Trivia say the functionality has changed since its introduction (an older version, in its skill history)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

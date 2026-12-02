@@ -36,6 +36,68 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "touched target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: all",
+          "with": "all"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "2...8 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: a skill the target is activating when blacked out fails at the end of its activation time, even with anti-interruption skills such as Glyph of Concentration or Mantra of Concentration.",
+        "to": {
+          "is": "target_foe",
+          "says": "touched target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: all",
+          "with": "all"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Your skills are disabled (5 seconds).",
     "causes": [

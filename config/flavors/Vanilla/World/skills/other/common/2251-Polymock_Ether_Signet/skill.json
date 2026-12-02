@@ -32,6 +32,54 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "energy_level",
+            "says": "you have 0 Energy"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "0 Energy"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The threshold 0 equals both bonus 0/0 and duration 0/0; bonus chosen by order.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet (Polymock)"
+    }
+  },
   "effect": {
     "scale_sentence": "Gain 10 Energy if you have 0 Energy."
   },

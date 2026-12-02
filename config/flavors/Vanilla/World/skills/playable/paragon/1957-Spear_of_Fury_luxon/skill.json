@@ -46,6 +46,97 @@
       "adrenaline"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page says 'This attack deals 30...40 damage' without '+' and without saying whether it adds to or replaces the weapon's damage; read as the attack's damage.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "strikes of adrenaline",
+            "part": "base",
+            "value": "3...6"
+          }
+        ],
+        "do": {
+          "is": "gain_adrenaline",
+          "says": "gain adrenaline"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is suffering from a condition"
+          }
+        ],
+        "n": 2,
+        "note": "The Notes say Anthem of Weariness, Anthem of Flame and \"Find Their Weakness!\" trigger before Spear of Fury.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "spear attack"
+    },
+    "notes": {
+      "versions": [
+        "Spear of Fury (Kurzick): a sibling on the same page with its own icon, not an older version."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "attribute is Allegiance rank"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Luxon",
+      "matched_by": "the row's name says luxon; the page gives the same numbers for the Kurzick and Luxon versions"
+    }
+  },
   "effect": {
     "bonus_scale_means": "Adrenaline gain",
     "causes": [

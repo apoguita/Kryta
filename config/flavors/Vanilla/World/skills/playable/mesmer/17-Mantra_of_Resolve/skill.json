@@ -58,6 +58,150 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mantra of Resolve",
+          "with": "Mantra of Resolve"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...4"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Mantra of Resolve",
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "would_be_interrupted",
+          "says": "you would have been interrupted"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Mantra of Resolve",
+          "with": "Mantra of Resolve"
+        },
+        "if": [
+          {
+            "is": "can_pay_energy",
+            "says": "you cannot lose the Energy"
+          }
+        ],
+        "inside": "Mantra of Resolve",
+        "modifies": 2,
+        "n": 3,
+        "note": "Notes: if the character does not have enough energy, it still prevents one interruption, then ends.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "would_be_interrupted",
+          "says": "you would have been interrupted"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "interruptibility",
+              "says": "can be interrupted"
+            },
+            "note": "Notes: does not work against interrupts that recharge the affected spell, e.g. it does not prevent Power Block."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...90 seconds"
+          },
+          {
+            "is": "cost_unpaid",
+            "says": "when you would have been interrupted and cannot lose the Energy"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Mantra of Resolve",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says you cannot be interrupted; the Notes say it does not work against interrupts that recharge the affected spell, such as Power Block."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) and does not describe it."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Energy Loss"

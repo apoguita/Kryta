@@ -49,6 +49,193 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: meteor shower",
+          "with": "meteor shower"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "120"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds between strikes",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "inside": "meteor shower",
+        "n": 2,
+        "note": "The Notes say the damage equals Meteor Shower cast at Fire Magic rank 16.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to that location"
+        },
+        "uncertain": "The description says every 3 seconds; the concise description says each second. The description's interval is written here.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "seconds between strikes",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "inside": "meteor shower",
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to that location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "240 per interval"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the user is a boss (Argo in Boreas Seabed)"
+          }
+        ],
+        "inside": "meteor shower",
+        "modifies": 2,
+        "n": 4,
+        "note": "From the Notes: the damage is doubled to 240 per interval when Argo is a boss.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to that location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 9 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "meteor shower",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This is a unique skill used by Argo during the missions Boreas Seabed and Gyala Hatchery, and the quest the Norn Fighting Tournament.",
+        "Argo will shout the name of his target when using this skill."
+      ],
+      "page_disagrees": [
+        "The description says foes are struck for 120 fire damage every 3 seconds; the concise description says 120 fire damage each second."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "2.5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the user is a boss (Argo in Boreas Seabed)"
+          }
+        ],
+        "rule": {
+          "is": "activation_timing",
+          "says": "casting time halved to 2.5 seconds"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -57,6 +57,163 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Avatar of Grenth",
+          "with": "Avatar of Grenth"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "cancel_actions",
+          "says": "cancel actions: all",
+          "with": "all"
+        },
+        "inside": "Avatar of Grenth",
+        "n": 2,
+        "note": "from the Notes: skill activations, attacks and movement are cancelled",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this form ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "form",
+      "says": "elite form"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "attack_blockability",
+              "says": "can be blocked"
+            },
+            "if": [
+              {
+                "is": "is_enchanted",
+                "says": "the blocking foe is enchanted"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "cold"
+              }
+            ],
+            "change": {
+              "is": "damage_type",
+              "says": "your attacks' damage type"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "form",
+          "says": "form"
+        },
+        "name": "Avatar of Grenth",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say this form uses male necromancer animations regardless of gender or profession, and cancels all actions when it ends."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "seconds",
+            "part": "base",
+            "value": "120"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "this skill is disabled"
+        }
+      },
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "skills that reduce recharge times do not reduce the disabled duration"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_means": "Duration"
   },

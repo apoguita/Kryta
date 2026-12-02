@@ -58,6 +58,201 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "copy_skill",
+          "says": "copy skill: target foe's elite",
+          "with": "target foe's elite"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...40 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "target foe has an elite skill"
+          }
+        ],
+        "n": 1,
+        "note": "'this skill becomes the Elite of target foe'; Notes: the original is not disabled and the copy is placed as a skill icon in the Effects Monitor",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Symbols of Inspiration",
+          "with": "Symbols of Inspiration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...40 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: applies even if the target has no elite skill to copy",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "elite skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Fast Casting"
+              }
+            ],
+            "change": {
+              "is": "attribute_used",
+              "says": "attribute used by elite skills you cast"
+            },
+            "note": "Notes: all elite spells on your skill bar, however obtained (Arcane Mimicry, Arcane Thievery, Signet of Capture); the Effects Monitor descriptions show normal ranks but Fast Casting is used when cast"
+          },
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills linked to title tracks (Norn Forms)"
+            },
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "0...5+"
+              }
+            ],
+            "change": {
+              "is": "effective_title_rank",
+              "says": "effective Norn rank of title-linked elite skills"
+            },
+            "note": "from the number table and Notes progression table"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6...40 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Symbols of Inspiration",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Unlike other skill-stealing skills it does not disable the original and places the copy in the Effects Monitor, and it makes all elite skills use Fast Casting.",
+      "versions": [
+        "The Notes say the functionality of this skill has changed since its introduction (see its skill history); no details are given."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "no skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges normally"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "seconds",
+            "part": "base",
+            "value": "15"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_was_copied",
+            "says": "a skill was copied"
+          }
+        ],
+        "rule": {
+          "is": "skill_disabled",
+          "says": "disabled after the copy effect ends"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "in_location",
+            "says": "in Codex Arena"
+          }
+        ],
+        "rule": {
+          "is": "codex_restricted",
+          "says": "on the restricted list for Codex Arena"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Skill Copying"

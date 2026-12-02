@@ -45,6 +45,117 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target ally or foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: your target",
+          "with": "your target"
+        },
+        "n": 1,
+        "note": "the Notes say the pet can be shadow stepped to a target ally or to yourself, and this also activates the skill's effect",
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the foe your animal companion attacks"
+        },
+        "uncertain": "Scale and bonus scale both hold 5...15; assigned by the order the page states them. The page does not say 'if it hits'.",
+        "when": {
+          "is": "attacks",
+          "says": "your animal companion's next attack"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...15 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 5...15; assigned by the order the page states them.",
+        "when": {
+          "is": "attack_hits",
+          "says": "the next time you hit with an attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "notes": {
+      "heroai_disagrees": [
+        "The page says it targets an ally or foe within casting range; HeroAI's record targets Self."
+      ],
+      "unused_client_amounts": [
+        "duration 30/30"
+      ],
+      "versions": [
+        "The Trivia say the functionality has changed since its introduction; see its skill revision history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "your animal companion must be alive"
+        }
+      },
+      {
+        "rule": {
+          "is": "range",
+          "says": "you must be within casting range of your target; your pet can be farther away"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "None"

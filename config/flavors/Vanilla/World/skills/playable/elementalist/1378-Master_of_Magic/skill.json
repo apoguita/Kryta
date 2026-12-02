@@ -15,7 +15,8 @@
   },
   "categories": {
     "action_scope": [
-      "spells"
+      "spells",
+      "skills"
     ],
     "aim": [
       "self"
@@ -56,6 +57,145 @@
     ],
     "vitals": [
       "energy_gain"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Master of Magic",
+          "with": "Master of Magic"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...61 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "the spell's base Energy cost",
+            "part": "percent",
+            "value": "30%"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "elemental spells"
+        },
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Master of Magic",
+        "n": 2,
+        "note": "Notes: rounded down (5 Energy spells return 1, 15 return 4, 25 return 7); only the base cost counts, without modifiers such as Glyph of Lesser Energy or Quickening Zephyr; elemental spells means spells of the four elemental attributes, not spells that deal elemental damage.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast an elemental spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "all of your elemental attributes"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "set to 8...14"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "Notes: overrides existing modifiers (skills such as Elemental Lord, runes, Weakness, consumables such as Candy Corn); bonuses applied after it still take effect; renewing it while boosted keeps the higher ranks; renewing it while boosted by Heroic Refrain stops that boost renewing; Journey to the North takes precedence, setting one attribute to 12 and the others to 9."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...61 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...61 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Master of Magic",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this spell while in combat."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes only use it while in combat; HeroAI's record uses it out of combat (IsOutOfCombat=true)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
     ]
   },
   "effect": {

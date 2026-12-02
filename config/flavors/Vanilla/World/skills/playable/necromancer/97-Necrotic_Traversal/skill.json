@@ -51,6 +51,140 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "note": "The description says 'Exploit a random corpse or sacrifice 30...20 health'.",
+        "to": {
+          "is": "corpse",
+          "says": "a random corpse"
+        },
+        "uncertain": "The page does not say which of the two is chosen; read as: a corpse is exploited when one is available.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "30...20"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "if": [
+          {
+            "is": "corpse_available",
+            "says": "no corpse is exploited"
+          }
+        ],
+        "n": 2,
+        "note": "The number falls from 30 at rank 0 to 20 at rank 15.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'or' without saying when the sacrifice is taken instead of the corpse; read as the alternative to clause 1.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target foe's location",
+          "with": "target foe's location"
+        },
+        "n": 3,
+        "note": "The page says 'teleport'; the Notes say it is mechanically the same as a shadow step.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Diseased",
+          "with": "Diseased"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "6 seconds"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 5,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The wiki target says 'untargeted'; the description says it teleports to 'target foe's location'."
+      ],
+      "unusual": "The Notes say it is the only shadow step skill without a recharge time.",
+      "versions": [
+        "An older version: the Trivia says during early alpha it teleported the user to a targeted corpse which was then exploited, with no other effects, was a \"Necromancer Corpse Exploitation Skill\" and cost 15 energy."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

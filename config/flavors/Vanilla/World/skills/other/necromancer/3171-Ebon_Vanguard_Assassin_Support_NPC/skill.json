@@ -41,6 +41,106 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Ebon Vanguard Assassin",
+          "with": "Ebon Vanguard Assassin"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "the assassin has Iron Palm, Fox Fangs and Nine Tail Strike; the Notes say it is named Rigo Bolan and the skill is used by Nola Sheppard",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Scale, bonus and duration all hold 20; by the brief's order rule the level is scale and the lifetime is bonus, though duration also holds 20.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target foe",
+          "with": "target foe"
+        },
+        "inside": "Ebon Vanguard Assassin",
+        "n": 2,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "the summoned assassin"
+        },
+        "when": {
+          "is": "creature_created",
+          "says": "on summon"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "summoned_creature",
+          "says": "summoned creature"
+        },
+        "name": "Ebon Vanguard Assassin",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 20/20"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

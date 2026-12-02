@@ -40,6 +40,115 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "the page does not say"
+          },
+          {
+            "from": "fixed",
+            "of": "energy per second",
+            "part": "cap",
+            "value": "15"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "you are knocked out"
+          }
+        ],
+        "n": 1,
+        "note": "Use this skill repeatedly. Notes: you can get no more than 15 energy per second by using this skill.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knocked_out",
+          "says": "pass out"
+        },
+        "if": [
+          {
+            "is": "energy_level",
+            "says": "you are not at full Energy"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: passing out counts as a death.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "knocked_out_brawling",
+          "says": "10 seconds after being knocked out"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "gain_maximum_energy",
+          "says": "gain maximum energy"
+        },
+        "n": 3,
+        "note": "Notes: STAND UP! becomes harder as every time you recover, your maximum energy increases by 5.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "knocked_out_brawling",
+          "says": "every time you recover"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "notes": {
+      "unusual": "A brawling shout used repeatedly while knocked out to fill Energy against a 10-second deadline; failing passes out and counts as a death."
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "you are knocked out"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "usable only while knocked out"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "None"

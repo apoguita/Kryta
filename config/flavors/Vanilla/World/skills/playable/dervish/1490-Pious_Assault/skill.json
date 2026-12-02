@@ -49,6 +49,122 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one Dervish",
+          "with": "one Dervish"
+        },
+        "n": 2,
+        "note": "Notes: a Dervish enchantment is removed even if this attack fails to hit.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description puts this under 'if it hits'; the Notes say it happens even on a miss, so 'on use' is written.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "a Dervish enchantment was removed"
+          }
+        ],
+        "n": 3,
+        "note": "page: 'adjacent foes take 15...40 damage'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 'If it hits, this attack ... removes 1 Dervish enchantment'; the Notes say a Dervish enchantment is removed even if the attack fails to hit."
+      ],
+      "unused_client_amounts": [
+        "duration 5/20"
+      ],
+      "versions": [
+        "The page has a PvP version (has-pvp)."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "75%"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "a Dervish enchantment was removed"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges 75% faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

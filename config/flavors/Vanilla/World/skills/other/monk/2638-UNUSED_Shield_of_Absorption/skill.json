@@ -39,6 +39,106 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Absorption",
+          "with": "Shield of Absorption"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...6...7 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "of": "hit received while this lasts",
+                "part": "per_each",
+                "value": "-5"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "the Notes say the first hit is reduced by 5, the second by 10, the third by 15 and so on, until the enchantment ends or is recast"
+          }
+        ],
+        "counts": [
+          "hits received while this lasts"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...6...7 seconds"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when it is recast"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...6...7 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Shield of Absorption",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says damage is reduced each time the ally is hit; the concise description says each time the ally takes damage."
+      ],
+      "versions": [
+        "The Trivia say the functionality of this skill has changed since its introduction (see its skill revision history)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

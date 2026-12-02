@@ -55,6 +55,182 @@
       "map_objects"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in a GvG battle, at the 18 minute mark"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Victory or Death",
+          "with": "Victory or Death"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say it has unlimited range and gives everyone +10% damage.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interact_object",
+          "says": "stop working: trebuchets",
+          "with": "trebuchets"
+        },
+        "n": 2,
+        "to": {
+          "is": "object_or_world",
+          "says": "trebuchets"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "after Victory or Death"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "+10%"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "-10%"
+              }
+            ],
+            "change": {
+              "is": "healing_received",
+              "says": "healing received"
+            },
+            "if": [
+              {
+                "is": "healing_property",
+                "says": "whenever you are healed"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "30%"
+              },
+              {
+                "from": "fixed",
+                "of": "minute after Victory or Death",
+                "part": "per_each",
+                "value": "5%"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "if": [
+              {
+                "is": "creature_type",
+                "says": "you are an NPC"
+              }
+            ],
+            "note": "From the Notes: 'NPCs will do 30% more damage, and an additional 5% more damage each minute after Victory or Death.'"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Victory or Death",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "At Victory or Death NPCs (except for the Guild Thief and Guild Lord) advance to the center of the map in three waves, normally to the flag stand. The first wave, containing four archers, leaves the base at 18 minutes. The second wave, containing another four archers, leaves 15 seconds after the first wave. The last wave, containing two knights and the bodyguard, leaves 15 seconds after the second wave. The Guild Lord marches towards the center at the 20 minute mark.",
+        "At the same time \"Victory is Ours!\" also activates giving additional damage to the teams."
+      ],
+      "page_disagrees": [
+        "The description says only you deal 10% more damage and receive 10% less healing; the Notes say it gives everyone +10% damage and that NPCs do 30% more damage, plus 5% more each minute."
+      ],
+      "unused_client_amounts": [
+        "scale 50/50"
+      ],
+      "versions": [
+        "Before the 15 June 2007 game update this skill was a shout.",
+        "Before the 17 January 2008 game update this skill also reduced player health.",
+        "The skill was removed with the 7 August 2008 update."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "unlimited range"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(90 seconds.) You do 10% more damage and are healed for 10% less."
   },

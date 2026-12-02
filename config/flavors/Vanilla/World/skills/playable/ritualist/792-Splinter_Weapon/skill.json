@@ -47,6 +47,130 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Splinter Weapon",
+          "with": "Splinter Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "5...50"
+          },
+          {
+            "from": "fixed",
+            "of": "foes hit",
+            "part": "cap",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Splinter Weapon",
+        "n": 2,
+        "note": "Notes: damage only to foes adjacent to the target, not the target; triggers once for each attack with scythes or multi-attack skills; armor-ignoring physical damage, benefits from Winnowing and triggers Mark of Pain and Barbs, but does not trigger Furious, Vampiric or Zealous weapon mods.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to the struck foe"
+        },
+        "uncertain": "the page does not say whether the attack must hit; read as on each attack, as written.",
+        "when": {
+          "is": "attacks",
+          "says": "on each of target ally's next 1...5 attacks"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...5 attack[s]"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 1...5 attack[s]"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Splinter Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will cast this skill on minions, animal companions and non-attacking allies. They do not cast it on allies that are carrying a bundle, wielding a staff or wand, or those not wielding any weapon.",
+        "Splinter Weapon AI uses a scoring system - iterating through all of your party members (players, heroes, and henchmen only ATM) and giving them a score based on their gear: If melee weapon they get the melee points AND additional points for each adjacent enemy. If caster weapon they get no points. Ranged weapon they get ranged points."
+      ],
+      "page_disagrees": [
+        "the description says damage to 'up to 4 adjacent foes'; the concise description says '3 adjacent foes'"
+      ],
+      "versions": [
+        "a PvP version (field has-pvp: y); the page does not describe it",
+        "an earlier version: the page says the functionality has changed since its introduction; it does not describe it"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

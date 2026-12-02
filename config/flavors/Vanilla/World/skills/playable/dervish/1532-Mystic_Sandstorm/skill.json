@@ -50,6 +50,169 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "location",
+      "says": "no target (your location)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: sandstorm",
+          "with": "sandstorm"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "200%"
+          }
+        ],
+        "do": {
+          "is": "change_duration",
+          "says": "change duration: twice as long",
+          "with": "twice as long"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are enchanted when you cast this spell"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "location",
+          "says": "the sandstorm"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "inside": "sandstorm",
+        "n": 3,
+        "note": "The concise description says it hits foes nearby your initial location.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes nearby the sandstorm's location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "the foe is attacking"
+          }
+        ],
+        "inside": "sandstorm",
+        "modifies": 3,
+        "n": 4,
+        "note": "Described as 'an additional 10...20 damage'; the number table names it 'conditional Earth damage'.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes nearby the sandstorm's location"
+        },
+        "uncertain": "The description does not give the type of the additional damage; the number table calls it Earth damage.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 adrenaline"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_variant",
+            "says": "after 3 seconds (6 seconds if you were enchanted when you cast this spell)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "sandstorm",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will often start casting this spell after their target dies, wasting it."
+      ],
+      "versions": [
+        "an older version: the functionality has changed since its introduction (skill history)"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

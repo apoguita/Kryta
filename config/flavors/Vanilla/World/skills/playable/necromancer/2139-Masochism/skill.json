@@ -52,6 +52,139 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Masochism",
+          "with": "Masochism"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "maximum health",
+            "part": "percent",
+            "value": "5...3"
+          }
+        ],
+        "do": {
+          "is": "sacrifice_health",
+          "says": "sacrifice health"
+        },
+        "inside": "Masochism",
+        "n": 2,
+        "note": "The number table names it 'Sacrifice %'; the amount falls as rank rises.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "you cast a spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+2"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks: Death Magic",
+              "with": "Death Magic"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+2"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks: Soul Reaping",
+              "with": "Soul Reaping"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...40 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Masochism",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes maintain this skill in and out of combat. They recast it when its duration is less than four seconds, thereby making use of its potential to boost its own strength."
+      ],
+      "unusual": "Raising Soul Reaping raises this skill's own attribute, so its strength feeds itself; the Hero Usage section states heroes recast it to use this.",
+      "versions": [
+        "A PvP version exists (has-pvp: y).",
+        "Older versions: the Trivia says the functionality changed since its introduction (PvE and PvP skill histories)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Sacrifice %",
     "causes": [

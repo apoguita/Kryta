@@ -36,6 +36,104 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 1,
+        "note": "the Notes give the order: removes a hex, removes a condition, then heals",
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 2,
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 3,
+        "note": "does not heal spirits (anomaly)",
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill properly, using it to cleanse themselves whether the target or themselves are afflicted.",
+        "AI will just use this spell on allies for its healing aspect."
+      ],
+      "page_disagrees": [
+        "The description lists losing a condition before a hex; the Notes say it removes a hex, then a condition, then heals."
+      ],
+      "unusual": "Anomaly: unlike other healing skills, it can target spirits to remove Burning, but it does not heal them.",
+      "versions": [
+        "The functionality of this skill has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

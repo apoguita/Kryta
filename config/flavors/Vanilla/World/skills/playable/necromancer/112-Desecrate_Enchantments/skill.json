@@ -36,6 +36,77 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "6...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "n": 1,
+        "note": "The page lists it in Category:Armor-ignoring damage.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "enchantment on them",
+            "part": "per_each",
+            "value": "4...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use this on foes with an enchantment."
+      ],
+      "versions": [
+        "The Trivia says this skill may have been called \"Desecration\" in beta."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

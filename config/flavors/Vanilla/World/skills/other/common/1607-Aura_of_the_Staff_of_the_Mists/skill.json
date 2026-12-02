@@ -34,6 +34,115 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during The Cold Touch of the Past quest"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds between heals",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Aura of the Staff of the Mists",
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "you and your allies"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 4 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds between drains",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "drain health"
+        },
+        "inside": "Aura of the Staff of the Mists",
+        "n": 2,
+        "note": "Notes: the damage dealt to enemies is affected by the Lightbringer title of whoever dropped the staff.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 4 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "bundle",
+      "says": "Skill (bundle effect)"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "the Lightbringer title of whoever dropped the staff affects the damage dealt to enemies"
+        ],
+        "granted_by": "dropping the Staff of the Mists during The Cold Touch of the Past quest",
+        "kind": {
+          "is": "aura",
+          "says": "aura"
+        },
+        "name": "Aura of the Staff of the Mists",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "you and your allies"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "nearby foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the aura drains 30 Health from foes; the Notes call it damage dealt to enemies, affected by the Lightbringer title."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "The power of the Staff of the Mists heals you and your allies for 30 Health every 4 seconds and drains 30 Health from all nearby foes every 4 seconds.",
     "scale_sentence": "The power of the Staff of the Mists heals you and your allies for 30 Health every 4 seconds and drains 30 Health from all nearby foes every 4 seconds."

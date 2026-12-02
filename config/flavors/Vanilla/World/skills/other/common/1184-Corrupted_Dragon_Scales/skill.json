@@ -46,6 +46,131 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "creatures",
+            "part": "base",
+            "value": "6"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Corrupted Scale",
+          "with": "Corrupted Scale"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_target",
+          "says": "around target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "50% slower"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foes within their range"
+              }
+            ],
+            "note": "Notes: 'within their range' is 1.56 times the size of the player's aggro radius."
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-10"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "foes within their range"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the creatures die after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "summoned_creature",
+          "says": "summoned creature"
+        },
+        "name": "Corrupted Scale",
+        "on": [
+          {
+            "is": "foes_around_target",
+            "says": "around target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This monster skill is used by Kuunavang during the Unwaking Waters mission."
+      ],
+      "unused_client_amounts": [
+        "scale 80/80"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Foes within their range attack 50% slower and have -10 Health degeneration.",
     "causes": [

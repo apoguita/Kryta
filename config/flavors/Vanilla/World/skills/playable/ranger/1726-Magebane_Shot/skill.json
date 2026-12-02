@@ -49,6 +49,101 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: the interrupted spell",
+          "with": "the interrupted spell"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a spell"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "the Notes: a spell is disabled only if it is interrupted",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "unblockable",
+          "says": "make unblockable"
+        },
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this to interrupt any skill, not just spells."
+      ],
+      "heroai_disagrees": [
+        "HeroAI requires the target to be casting (EnemyCasting, IsCasting=true); the page says heroes use it to interrupt any skill, not just spells."
+      ],
+      "versions": [
+        "The Trivia says the functionality changed since its introduction (an older version in its skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Unblockable",

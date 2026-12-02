@@ -32,6 +32,56 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes near the Resurrection Shrine"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "teleport",
+          "says": "move to: a nearby location",
+          "with": "a nearby location"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes near the Resurrection Shrine"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    }
+  },
   "effect": {
     "scale_sentence": "All foes near the Resurrection Shrine take 5 damage and are moved to a nearby location."
   },

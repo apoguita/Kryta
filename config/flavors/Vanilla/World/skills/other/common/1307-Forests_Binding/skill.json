@@ -37,6 +37,103 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile: impaling spike",
+          "with": "impaling spike"
+        },
+        "n": 1,
+        "note": "Notes: the projectile has spirit range",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Binding Chains",
+          "with": "Binding Chains"
+        },
+        "n": 2,
+        "note": "Notes: Binding Chains is equivalent to 16 Communing in both normal and hard modes",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: the page does not say how many",
+          "with": "the page does not say how many"
+        },
+        "n": 3,
+        "note": "Notes: 'Removes enchantments.'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The Notes do not say when or from whom; read as the target on a hit.",
+        "when": {
+          "is": "unstated",
+          "says": "the page does not say"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Binding Chains",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Urgoz."
+      ],
+      "unused_client_amounts": [
+        "scale 50/50",
+        "bonus scale 20/20",
+        "duration 3/3"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 0.75,

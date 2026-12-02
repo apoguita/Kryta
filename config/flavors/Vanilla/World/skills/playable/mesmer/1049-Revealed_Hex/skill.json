@@ -51,6 +51,125 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "4...10"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "note": "The Notes say the energy gain happens even when the hex is a monster-only one that cannot be stolen.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: this skill",
+          "with": "this skill"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the hex is not monster-only"
+          }
+        ],
+        "n": 3,
+        "note": "Revealed Hex is replaced with the hex that was removed. The Notes say if you are casting the copied hex when the 20 seconds end, the casting fails.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "a hex is removed"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: this skill",
+          "with": "this skill"
+        },
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "the hex is monster-only (for example Crystal Bonds)"
+          }
+        ],
+        "modifies": 3,
+        "n": 4,
+        "note": "From the Notes: Revealed Hex recharges instantly.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "a hex is removed"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "The skill slot is replaced for 20 seconds by the hex it removed; casting the copy as the time ends fails."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "not susceptible to recharge-lengthening skills like Diversion"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Energy Gain",

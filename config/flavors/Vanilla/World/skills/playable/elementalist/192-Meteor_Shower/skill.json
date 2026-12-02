@@ -48,6 +48,138 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Meteor Shower",
+          "with": "Meteor Shower"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "7...112"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "inside": "Meteor Shower",
+        "n": 2,
+        "note": "Notes: the first damage and knock-down event does not occur until 3 seconds after the spell has been cast.",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "of": "interval",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to that location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "inside": "Meteor Shower",
+        "n": 3,
+        "note": "Notes: if knock-down length is increased to 3 seconds (Earthbind or a Stonefist Insignia), foes are knocked down two or three times.",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "of": "interval",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "to": {
+          "is": "foes_at_location",
+          "says": "foes adjacent to that location"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 3 seconds"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy",
+      "10 Overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 9 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Meteor Shower",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Be wary of foes using this skill against your party, especially if it is composed of mostly henchmen and heroes, as they will all stand in approximately the range of the attack (unless you order them to move), devastating your party."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

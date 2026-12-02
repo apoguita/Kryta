@@ -50,6 +50,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot projectile"
+        },
+        "n": 1,
+        "note": "spit",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "400"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The description puts 'if it hits' after the knock-down; read as holding for both damage and knock-down.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "note": "the page does not say how long",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Junundu)"
+    },
+    "notes": {
+      "unusual": "The Notes say this is the only skill apart from Burning Breath that can damage the Horde of Darkness; a Note line is broken ('This skill is initially the .')."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot be used on nearby foes"
+        }
+      },
+      {
+        "rule": {
+          "is": "copyability",
+          "says": "cannot be copied with Arcane Mimicry"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "during_event",
+            "says": "after completing the skill acquisition quest, or after accepting its reward"
+          }
+        ],
+        "rule": {
+          "is": "usage_condition",
+          "says": "available whenever your character is riding a Junundu in the Desolation"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Projectile: deals 400 earth damage and causes knock-down."
   },

@@ -53,6 +53,125 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Soul Bind",
+          "with": "Soul Bind"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "allegiance",
+            "says": "the healer is a foe of the caster"
+          },
+          {
+            "is": "healing_property",
+            "says": "the healing is direct healing from a skill"
+          }
+        ],
+        "inside": "Soul Bind",
+        "n": 2,
+        "note": "Notes: the damage is applied before the healing takes effect; not triggered by Divine Favor healing, life stealing, Vigorous Spirit, the additional healing of Divine Boon, health regeneration and similar effects.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the healer"
+        },
+        "when": {
+          "is": "healed",
+          "says": "every time target foe is healed"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when target is suffering from a Smiting Prayers hex"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Soul Bind",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Trivia: this skill has changed functionality since its introduction (older version)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Every time target foe is healed, the healer takes 20...80 damage.",
     "scale_means": "Damage"

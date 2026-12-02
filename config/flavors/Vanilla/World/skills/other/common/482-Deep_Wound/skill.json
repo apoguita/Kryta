@@ -4,6 +4,9 @@
   "text": {},
   "usage": null,
   "categories": {
+    "action_scope": [
+      "healing"
+    ],
     "footprint": [
       "single"
     ],
@@ -28,6 +31,118 @@
     "vitals": [
       "health_loss"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "maximum health",
+            "part": "percent",
+            "value": "20%"
+          },
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "cap",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Deep Wound",
+        "n": 1,
+        "note": "the health lost is also removed from current health, but only once triggered by gaining or losing health; deep wound can never kill by itself; if triggered by health gain you die only if that gain does not bring health above zero; removed before healing or damage, it does nothing",
+        "to": {
+          "is": "bearer",
+          "says": "the affected character"
+        },
+        "uncertain": "The page states the trigger as 'gaining or losing health (excluding health regeneration)'; the clause is read as happening at that trigger.",
+        "when": {
+          "is": "health_changes",
+          "says": "you gain or lose health (excluding health regeneration)"
+        }
+      }
+    ],
+    "kind": {
+      "is": "condition",
+      "says": "condition"
+    },
+    "lasting": [
+      {
+        "changed_by": [
+          "Cruel weapon upgrade components increase its duration by 33%",
+          "a Rune of Recovery or the inscription \"Strength of Body\" reduces its duration by 20%"
+        ],
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-20%"
+              },
+              {
+                "from": "fixed",
+                "part": "cap",
+                "value": "100"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "note": "never reduces maximum health by more than 100 even above 500 maximum health; the right 20% of the health bar turns gray; a character at full health with a deep wound is still at full health (Edge of Extinction does not trigger); lower-health checks use the reduced amount"
+          },
+          {
+            "applies_to": {
+              "is": "healing",
+              "says": "healing"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-20%"
+              }
+            ],
+            "change": {
+              "is": "healing_received",
+              "says": "benefit from healing"
+            },
+            "note": "does not affect life stealing, health gain and health regeneration skills, or natural regeneration"
+          }
+        ],
+        "granted_by": "other skills (the page lists skills that cause deep wound)",
+        "kind": {
+          "is": "condition",
+          "says": "condition"
+        },
+        "name": "Deep Wound",
+        "on": [
+          {
+            "is": "bearer",
+            "says": "the affected character"
+          }
+        ],
+        "removable": "the page does not say (it links a list of condition removal skills)",
+        "stacking": "healing reduction from multiple sources stacks up to -40%"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 80/80",
+        "duration 20/20"
+      ],
+      "unusual": "Its health loss is deferred: the reduced maximum does not lower current health until the character next gains or loses health, and it has no visual indication on the character."
+    }
   },
   "effect": {},
   "wiki": {

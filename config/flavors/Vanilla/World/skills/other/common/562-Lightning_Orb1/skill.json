@@ -35,6 +35,97 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "send projectile: Lightning Orb",
+          "with": "Lightning Orb"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10...100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile strikes"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "penetrate armor"
+        },
+        "modifies": 2,
+        "n": 3,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 40/40",
+        "bonus scale 1200/1200",
+        "duration 10/10"
+      ],
+      "versions": [
+        "The Trivia says the functionality of this skill has changed since its introduction and points to its skill history; the page gives no details of the older version."
+      ]
+    },
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "scale 40/40 matches nothing on the page (10...100 lightning damage); the record's energy 5, activation 3s and recharge 0s also differ from the page's 10, 2 and 5"
+    }
+  },
   "effect": {
     "area": [
       "none"

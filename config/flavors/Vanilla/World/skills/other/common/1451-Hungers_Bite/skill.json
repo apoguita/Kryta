@@ -35,6 +35,87 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "condition on target foe",
+            "part": "per_each",
+            "value": "30"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if it hits'; written as on use.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "conditions",
+            "part": "base",
+            "value": "two"
+          }
+        ],
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: two at random of Poisoned, Bleeding, Diseased, Deep Wound, Crippled, Weakness, Dazed",
+          "with": "two at random of Poisoned, Bleeding, Diseased, Deep Wound, Crippled, Weakness, Dazed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say whether the conditions are applied before or after the Health is stolen; page order is kept.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "The Hunger uses this skill in the Moddok Crevice mission."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_be_disabled",
+          "says": "cannot be disabled"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "This foe randomly gains two of the following conditions (15 seconds): Poisoned, Bleeding, Diseased, Deep Wound, Crippled, Weakness, or Dazed.",
     "scale_sentence": "Steal 30 Health for each condition on target foe."

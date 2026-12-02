@@ -42,6 +42,72 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 1,
+        "note": "Notes: the condition is removed before any healing, so it heals at full strength when removing Deep Wound.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...75"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target ally is under the effects of an enchantment"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: it always heals enchanted targets, whether a condition is removed or not.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this skill to remove conditions; they will not cast Dismiss Condition on enchanted allies just to heal."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Healing"

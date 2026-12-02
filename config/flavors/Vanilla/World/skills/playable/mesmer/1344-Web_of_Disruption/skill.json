@@ -47,6 +47,122 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "note": "Notes: the spell does not need to interrupt a foe for the hex to be applied.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Web of Disruption",
+          "with": "Web of Disruption"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Web of Disruption",
+        "n": 3,
+        "note": "Notes: if the hex is ended early by any source, the second interrupt is triggered.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this hex ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "ends_early",
+            "says": "when it is ended early by any source"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Web of Disruption",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Be careful giving this skill to heroes, as they treat it as a regular hex and will use it on foes who aren't using any skills."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes treat it as a regular hex and use it on foes who are not using any skills; HeroAI's record uses it only on casting foes (EnemyCasting, IsCasting=true)."
+      ],
+      "versions": [
+        "a PvP version exists (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt"

@@ -55,6 +55,124 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Aura of Holy Might",
+          "with": "Aura of Holy Might"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "45 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "inside": "Aura of Holy Might",
+        "n": 2,
+        "note": "The Notes say this skill triggers itself when it ends.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "adjacent foes"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "whenever you lose a Dervish enchantment"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 45 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "45 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Aura of Holy Might",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The enchantment triggers its own effect when it ends, because it is itself a Dervish enchantment being lost.",
+      "versions": [
+        "Aura of Holy Might (Kurzick): a sibling on the same page with its own icon, not an older version.",
+        "The Trivia says the functionality has changed since its introduction (skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "attribute is Allegiance rank"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Luxon",
+      "matched_by": "the row's name says luxon; the page gives the same numbers for the Kurzick and Luxon versions"
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

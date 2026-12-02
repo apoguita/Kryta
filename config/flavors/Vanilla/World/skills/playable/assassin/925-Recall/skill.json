@@ -58,6 +58,138 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Recall",
+          "with": "Recall"
+        },
+        "n": 1,
+        "note": "Notes: the enchantment is maintained on the caster, not the targeted ally.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: the ally you targeted when you activated this skill",
+          "with": "the ally you targeted when you activated this skill"
+        },
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "the targeted ally is alive"
+          },
+          {
+            "is": "is_alive",
+            "says": "you are alive"
+          }
+        ],
+        "inside": "Recall",
+        "n": 2,
+        "note": "Notes: if you dismiss the enchantment while the target is dead, you do not shadow step and your skills are not disabled; once the target is resurrected the skill resumes its normal function. If you die while maintaining Recall your corpse does not shadow step. You step to the target if the enchantment ends because you and the target move out of compass range of each other.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Recall ends"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: all your skills",
+          "with": "all your skills"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_alive",
+            "says": "the targeted ally is alive"
+          }
+        ],
+        "inside": "Recall",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Recall ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep: -1 Energy regeneration while maintained"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "Enchantment Spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          },
+          {
+            "is": "leaves_area_or_range",
+            "says": "when you and the target move out of compass range of each other"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Recall",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 131072/131072 (code)"
+      ],
+      "unusual": "While maintained the enchantment does nothing; its only effect is the end effect. Trivia: the only compass-range shadow step skill that does not return you to a previous position."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Shadow Step",

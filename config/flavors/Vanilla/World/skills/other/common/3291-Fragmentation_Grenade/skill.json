@@ -38,6 +38,194 @@
       "presentation"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "say_message",
+          "says": "say: \"Grenade!\"",
+          "with": "\"Grenade!\""
+        },
+        "n": 1,
+        "note": "Notes: similar to shouts",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "300"
+          },
+          {
+            "from": "scale",
+            "of": "packet of damage",
+            "part": "per_each",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 2,
+        "note": "Notes: damage is dealt as packets of 100; adjacent foes are hit three times",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "200"
+          },
+          {
+            "from": "scale",
+            "of": "packet of damage",
+            "part": "per_each",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 4,
+        "note": "Notes: nearby foes are hit twice; the description says 'struck for 200 damage', the concise says Piercing",
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 5,
+        "to": {
+          "is": "foes_around_you",
+          "says": "nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal piercing damage",
+          "with": "piercing"
+        },
+        "n": 6,
+        "note": "Notes: foes in the area are hit once",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all other foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 7,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all other foes in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "unusual": "Its damage is dealt as packets of 100: adjacent foes are hit three times, nearby foes twice, and foes in the area once."
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 100 Piercing damage and applies Bleeding (5 seconds) to other foes in the area.",
     "scale_sentence": "Deals 100 Piercing damage and applies Bleeding (5 seconds) to other foes in the area."

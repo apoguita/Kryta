@@ -66,6 +66,139 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "applies_when": [
+      {
+        "is": "pve_only",
+        "says": "PvE only (field pve-only: y)",
+        "with": "y)"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Great Dwarf Weapon",
+          "with": "Great Dwarf Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "chance",
+            "part": "percent",
+            "value": "28...40%"
+          }
+        ],
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "inside": "Great Dwarf Weapon",
+        "n": 2,
+        "note": "Notes: pets also get the effects",
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "uncertain": "The page says the weapon 'has a 28...40% chance to cause knock down' without saying 'if it hits'; read as on each strike.",
+        "when": {
+          "is": "attack_hits",
+          "says": "the ally's weapon strikes"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "weapon strikes"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+15...20"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Great Dwarf Weapon",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says it affects the ally's weapon; the Notes say pets get the effects as well."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Knock down chance %",
     "causes": [

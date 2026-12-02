@@ -43,6 +43,81 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "0...15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe has Cracked Armor"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: Cracked Armor from Sundering Weapon applies first, so the Deep Wound is applied",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "7 adrenaline (160 units)"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "requires exactly 160 units of adrenaline to be fully charged (6 strikes and 10 units)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Deep Wound duration",
     "causes": [

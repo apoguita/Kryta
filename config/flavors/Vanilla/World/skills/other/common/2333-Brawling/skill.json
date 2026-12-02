@@ -49,6 +49,330 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Brawling",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "knocked_out_brawling",
+          "says": "when you knock out a foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "300"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Brawling",
+        "n": 2,
+        "note": "Notes: health gain per enemy defeated is 300 in Hard Mode",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "knocked_out_brawling",
+          "says": "when you knock out a foe"
+        }
+      },
+      {
+        "do": {
+          "is": "knocked_out",
+          "says": "become knocked out"
+        },
+        "inside": "Brawling",
+        "n": 3,
+        "note": "instead of dying",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "when you reach 0 Health"
+        }
+      },
+      {
+        "do": {
+          "is": "knocked_out",
+          "says": "get back on your feet"
+        },
+        "inside": "Brawling",
+        "n": 4,
+        "note": "the concise description says to use STAND UP repeatedly; the Skills section says STAND UP! regains Energy and you must be at full energy after 10 seconds or you pass out",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "knocked_out_brawling",
+          "says": "while knocked out, when you use STAND UP"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "gain_maximum_energy",
+          "says": "gain maximum energy"
+        },
+        "inside": "Brawling",
+        "n": 5,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "knocked_out_brawling",
+          "says": "every time you recover from a knock out"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "500"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "if": [
+              {
+                "is": "game_mode",
+                "says": "in normal mode"
+              }
+            ],
+            "note": "the infobox also shows 500"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "600"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            },
+            "if": [
+              {
+                "is": "game_mode",
+                "says": "in hard mode"
+              }
+            ],
+            "note": "Notes"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can damage foes with skills other than brawling skills"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "15"
+              }
+            ],
+            "change": {
+              "is": "maximum_energy",
+              "says": "maximum energy"
+            },
+            "note": "initially 15; the infobox shows 15"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken from attacks that are not attack skills"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_be_harmed",
+              "says": "dies at 0 Health"
+            },
+            "note": "instead you are knocked out"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "equipment properties, attributes and consumables alter maximum Health, maximum and current Energy and Energy regeneration"
+            },
+            "note": "they otherwise work as expected"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use this effect's attack skills"
+            },
+            "if": [
+              {
+                "is": "wielding_weapon",
+                "says": "neither Brass Knuckles nor Thunderfist's Brass Knuckles are equipped"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "0"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "auto attack damage"
+            },
+            "if": [
+              {
+                "is": "attribute_rank",
+                "says": "0 Dagger Mastery"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "attack damage modified by Dagger Mastery, customization and other weapon properties"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "1. Brawling Block; 2. Brawling Jab; 3. Brawling Straight Right; 4. Brawling Hook; 5. Brawling Uppercut; 6. Variable; 7. Variable; 8. STAND UP!"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "Skills section: for Kilroy's quests 6 is Brawling Headbutt (not during Punch the Clown) and 7 is Brawling Combo Punch (not in Fronis' Lair in normal mode); alongside Falken 6 is Falken's Fire Fist and 7 is Brawling Combo Punch, and you also receive Falken Quick (you move 50% faster); Kilroy uses \"Kilroy Stonekin\""
+          }
+        ],
+        "granted_by": "the page does not say (the page points to the Dwarven brawling minigame)",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Brawling",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Brawling replaces death with a knock-out the player recovers from with STAND UP, and raises maximum Energy by 5 for each recovery. The page states an anomaly: the brawling skills' descriptions say they deal direct damage, while in fact they add the stated damage."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

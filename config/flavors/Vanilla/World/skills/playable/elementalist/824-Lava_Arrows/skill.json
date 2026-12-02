@@ -40,6 +40,74 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "foes",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "launch_projectile",
+          "says": "shoot projectile"
+        },
+        "n": 1,
+        "note": "the concise description says projectiles go to 2 other foes near your target. Notes: the two secondary foes are always the same if none of them moved; flight time is longer than Flare's.",
+        "to": {
+          "is": "foes_around_target",
+          "says": "up to 3 foes near your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "20...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe hit"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says arrows fly toward 'up to 3 foes near your target'; the concise description says the target plus projectiles 'at 2 other foes near your target'."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

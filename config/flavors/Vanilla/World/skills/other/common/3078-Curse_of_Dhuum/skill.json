@@ -38,6 +38,128 @@
       "creature_lifecycle"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "travel_to_map",
+          "says": "travel to: the Forgotten Vale",
+          "with": "the Forgotten Vale"
+        },
+        "inside": "Curse of Dhuum",
+        "n": 1,
+        "to": {
+          "is": "spirits",
+          "says": "your spirit"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "you die"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ghost",
+          "with": "Ghost"
+        },
+        "inside": "Curse of Dhuum",
+        "n": 2,
+        "note": "the Notes say you are disguised as a Ghost",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "you die or reach 60% Death Penalty"
+        }
+      },
+      {
+        "do": {
+          "is": "block_resurrection",
+          "says": "block resurrection: rest of the battle",
+          "with": "rest of the battle"
+        },
+        "inside": "Curse of Dhuum",
+        "n": 3,
+        "note": "the Notes say you die as normal and cannot be resurrected throughout the rest of the battle",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "you are killed in spirit form"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "disabled"
+              }
+            ],
+            "change": {
+              "is": "resurrection",
+              "says": "resurrection"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "can_use_skills",
+              "says": "can use resurrection skills"
+            },
+            "note": "Scrolls of Resurrection and \"By Ural's Hammer!\" still work, as does casting Lively Was Naomei, Unyielding Aura or Restoration before entering the room"
+          }
+        ],
+        "granted_by": "encountering Dhuum",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Curse of Dhuum",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all party members"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says resurrection is disabled; the Notes say Scrolls of Resurrection, \"By Ural's Hammer!\", and Lively Was Naomei, Unyielding Aura or Restoration cast before entering the room still work."
+      ],
+      "unused_client_amounts": [
+        "scale 50/50",
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "Death under this effect sends your spirit to the Forgotten Vale disguised as a Ghost, and a death in spirit form bars resurrection for the rest of the battle."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

@@ -35,6 +35,72 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "foes adjacent to target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "+15"
+          },
+          {
+            "from": "scale",
+            "of": "foes hit",
+            "part": "maximum",
+            "value": "6"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "n": 1,
+        "note": "arrows are shot; Notes: deals fire damage",
+        "to": {
+          "is": "foes_around_target",
+          "says": "up to 6 foes adjacent to target"
+        },
+        "uncertain": "The page says the arrows 'strike for +15' and does not say +15 to what; recorded as written.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "n": 2,
+        "note": "the page gives no duration",
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "an arrow hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Used by Thorn Flowers."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

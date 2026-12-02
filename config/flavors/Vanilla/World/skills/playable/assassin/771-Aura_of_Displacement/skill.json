@@ -48,6 +48,138 @@
       "obtaining"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "shadow step to: target",
+          "with": "target"
+        },
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Aura of Displacement",
+          "with": "Aura of Displacement"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while maintained"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "the page does not say on whom the enchantment is put; 'you' chosen because it is maintained and returns you to your location.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "shadow_step",
+          "says": "return to: your original location",
+          "with": "your original location"
+        },
+        "inside": "Aura of Displacement",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when you stop maintaining this enchantment"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "upkeep: -1 (field upkeep)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "your original location"
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while maintained"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment (maintained)"
+        },
+        "name": "Aura of Displacement",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Unlike other maintained enchantments, heroes will use this skill on their own, but will not dismiss it or recast it once enchanted."
+      ],
+      "unusual": "Ending the maintained enchantment moves you back to where you cast it from."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "profession",
+            "says": "primary PvP-only Assassin"
+          }
+        ],
+        "rule": {
+          "is": "usable_without_unlock",
+          "says": "usable by primary PvP-only Assassins even if not unlocked on the account"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Shadow Step"

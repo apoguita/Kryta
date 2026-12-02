@@ -53,6 +53,146 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Quickening Zephyr",
+          "with": "Spirit of Quickening Zephyr"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...90 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "all skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "twice as fast"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge time"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes: applied at the end of activation; rounded half to even; stacks multiplicatively with Fast Casting in PvE (up to 74% reduction for Mesmer spells); ignores recharge increases such as Energizing Wind if cast first"
+          },
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "all skills"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "+30% of the base Energy"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes: applied at the beginning of activation; rounded half to even (base 1/5/10/15/25 -> total 1/6/13/20/32)"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 15...90 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15...90 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Quickening Zephyr",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "level_or_rank",
+            "says": "rank 10 or higher"
+          }
+        ],
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "can reduce its own recharge if cast while under its own effect"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "large spirit"

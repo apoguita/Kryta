@@ -44,6 +44,119 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Plague Spring",
+          "with": "Plague Spring"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "its location"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Ranger (the user) dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "35...71"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Plague Spring",
+        "n": 2,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "nearby Afflicted"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 2 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "35...71"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Plague Spring",
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 2 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Plague Spring",
+        "on": [
+          {
+            "is": "location",
+            "says": "the dead Afflicted Ranger's location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "When an Afflicted Ranger dies, it creates a Plague Spring at its location (10 seconds)."
   },

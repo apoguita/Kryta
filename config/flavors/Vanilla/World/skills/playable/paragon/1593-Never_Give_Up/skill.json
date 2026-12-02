@@ -39,6 +39,64 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "that ally is below 75% Health"
+          }
+        ],
+        "n": 1,
+        "thresholds": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "75%"
+          }
+        ],
+        "to": {
+          "is": "allies_around_you",
+          "says": "all allies within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "notes": {
+      "ai_usage": [
+        "Notes: \"Heroes use this skill in combat when a party member is below 75% health and roughly below 75% energy.\""
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y); the block does not give its text."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

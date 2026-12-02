@@ -43,6 +43,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...135"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "half"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "halve damage"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target foe has any enchantments"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "5 overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use Vapor Blade as a source of generic damage without contingencies.",
+        "However, heroes seem to prefer using Vapor Blade over their other elemental damage spells when entering combat for the first time."
+      ],
+      "versions": [
+        "The functionality of this skill has changed since its introduction; see its skill history (no version described)."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Cold Damage"

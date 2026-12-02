@@ -54,6 +54,144 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Jaundiced Gaze",
+          "with": "Jaundiced Gaze"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...20 second[s]"
+          }
+        ],
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "an enchantment is removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "your next enchantment spell"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "0...1 second[s] faster"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "activation time"
+            },
+            "note": "Notes: even if reduced to 0 the spell cannot be activated while moving or while activating another skill, and aftercast still occurs; the reduction applies before effects that lengthen it, like Nature's Renewal"
+          },
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "your next enchantment spell"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "-1...10 Energy"
+              }
+            ],
+            "change": {
+              "is": "energy_cost",
+              "says": "energy cost"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "your next enchantment spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...20 second[s]"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after your next enchantment spell"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...20 second[s]"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "effect (the page does not name its kind)"
+        },
+        "name": "Jaundiced Gaze",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Enchantment cost reduction",
     "causes": [

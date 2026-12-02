@@ -60,6 +60,129 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Seed of Life",
+          "with": "Seed of Life"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2...5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "rank in Divine Favor",
+            "part": "per_each",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "Seed of Life",
+        "n": 2,
+        "note": "number table: 0 at rank 0, 30 at rank 15; Notes: it is the target's party members, not the caster's; if on a minion, all allied minions are healed instead; triggers even when the damage is 0",
+        "to": {
+          "is": "allies_around_ally",
+          "says": "the target's party members in compass range of the target"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever target ally takes damage"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 2...5 seconds"
+          },
+          {
+            "is": "leaves_area_or_range",
+            "says": "when the target leaves the caster's compass range"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2...5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Seed of Life",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "an earlier version: the Trivia say the skill has changed since its introduction"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Sunspear rank",
+          "with": "Sunspear rank"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot target self"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

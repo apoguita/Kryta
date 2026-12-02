@@ -34,6 +34,144 @@
       "world_or_player_event"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "announcement",
+            "part": "per_each",
+            "value": "three more minutes"
+          },
+          {
+            "from": "fixed",
+            "of": "minutes of favor",
+            "part": "cap",
+            "value": "34,999 minutes (~24 days)"
+          }
+        ],
+        "do": {
+          "is": "change_duration",
+          "says": "extend duration: Favor of the Gods",
+          "with": "Favor of the Gods"
+        },
+        "inside": "Favor of the Gods",
+        "n": 1,
+        "note": "The cap is the equivalent of 11,667 achievements; maintaining constant favor requires a new achievement every three minutes.",
+        "to": {
+          "is": "object_or_world",
+          "says": "the game world"
+        },
+        "when": {
+          "is": "scripted_event",
+          "says": "a character obtains the maximum rank in a qualifying title while the world has favor"
+        }
+      }
+    ],
+    "kind": {
+      "is": "game_mechanic",
+      "says": "game mechanic"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "scripted_flag",
+              "says": "statues to the gods are animated"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "increased"
+              }
+            ],
+            "change": {
+              "is": "item_rewards",
+              "says": "drop rate of rare items"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "scripted_flag",
+              "says": "Silver Vaettir can spawn"
+            }
+          }
+        ],
+        "counts": [
+          "announcements of a maximum rank in a qualifying title (twenty grant favor)",
+          "minutes of favor remaining, shown by /favor"
+        ],
+        "ends": [
+          {
+            "is": "period_ends",
+            "says": "when the favor time runs out"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "60 minutes"
+          },
+          {
+            "from": "fixed",
+            "part": "cap",
+            "value": "34,999 minutes"
+          }
+        ],
+        "granted_by": "the gods, after twenty announcements of characters obtaining the maximum rank in a qualifying title (announced in Chantry of Secrets, Temple of the Ages, Zin Ku Corridor and the four intercontinental ports)",
+        "kind": {
+          "is": "world_state",
+          "says": "world state"
+        },
+        "name": "Favor of the Gods",
+        "on": [
+          {
+            "is": "object_or_world",
+            "says": "the game world (all players, regardless of where they live)"
+          }
+        ],
+        "removable": "the page does not say",
+        "renews": "each additional announcement while the world has favor extends it by three minutes",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 2/2"
+      ],
+      "unusual": "A world-wide state rather than an effect on a body. Bug: /favor immediately before favor ends may state 71,582,788 minutes remain (suggesting an unsigned 32-bit count of seconds); \"The world no longer has the favor of the gods.\" sometimes appears twice.",
+      "versions": [
+        "Before the August 9, 2007 update, favor was granted per territory, when teams of a single territory defended the Hall of Heroes five consecutive times.",
+        "Before the September 26, 2013 update, favor did not raise the rare drop rate, avatars could be summoned only while the world had favor (excluding The Goddess of Truth), and without favor the Fissure of Woe and the Underworld could be entered only with a Passage Scroll.",
+        "Between the November 13, 2008 and June 11, 2009 updates, the Treasure Hunter and Wisdom titles did not count; before November 13, 2008 the Sunspear and Lightbringer titles counted.",
+        "The Morale Boost offered by avatars is a different article (Blessing#Factions and Nightfall); a sibling, not an older version."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

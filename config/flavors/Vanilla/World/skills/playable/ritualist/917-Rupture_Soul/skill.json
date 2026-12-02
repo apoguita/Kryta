@@ -42,6 +42,89 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target allied spirit"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy spirit: target",
+          "with": "target"
+        },
+        "n": 1,
+        "to": {
+          "is": "spirits",
+          "says": "target allied spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "50...140"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 2,
+        "note": "Notes: nearby is centered on the targeted spirit.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "all enemies nearby the targeted spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blindness",
+          "with": "Blindness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "foes_at_location",
+          "says": "all enemies nearby the targeted spirit"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (older version)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

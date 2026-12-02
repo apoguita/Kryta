@@ -60,6 +60,143 @@
       "health_cost"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Tsungrai's ashes",
+          "with": "Tsungrai's ashes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "15...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "100...280"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Tsungrai's ashes",
+        "n": 2,
+        "note": "Notes: can be used to gain health by recasting early, ending the previous version.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "when you drop his ashes"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "10% Health sacrifice"
+    ],
+    "kind": {
+      "is": "item_spell",
+      "says": "item spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+50...140"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after up to 15...60 seconds"
+          },
+          {
+            "is": "bundle_dropped",
+            "says": "when you drop the ashes"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when you recast it (ends the previous version)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "maximum",
+            "value": "15...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "item_spell",
+          "says": "held item"
+        },
+        "name": "Tsungrai's ashes",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "10%"
+          }
+        ],
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "already under its effect"
+          }
+        ],
+        "rule": {
+          "is": "health_sacrifice_rule",
+          "says": "the sacrifice takes place before you gain the maximum health; casting it while under its effect sacrifices 10% of your increased maximum health"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Health gain",
     "causes": [

@@ -53,6 +53,255 @@
       "self_state"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Fingers of Chaos",
+          "with": "Fingers of Chaos"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: the page does not say how many",
+          "with": "the page does not say how many"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target is a Monk (primary or secondary)"
+          },
+          {
+            "is": "creature_type",
+            "says": "the target is a player character, hero or henchman"
+          }
+        ],
+        "inside": "Fingers of Chaos",
+        "n": 2,
+        "note": "the page says 'remove enchantments'",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say whether the attack must hit; read as on a hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Blind",
+          "with": "Blind"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target is a Warrior (primary or secondary)"
+          },
+          {
+            "is": "creature_type",
+            "says": "the target is a player character, hero or henchman"
+          }
+        ],
+        "inside": "Fingers of Chaos",
+        "n": 3,
+        "note": "the description says 'cause conditions'; the Notes name blind and crippled",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not give the condition durations or say whether the attack must hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target is a Warrior (primary or secondary)"
+          },
+          {
+            "is": "creature_type",
+            "says": "the target is a player character, hero or henchman"
+          }
+        ],
+        "inside": "Fingers of Chaos",
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not give the condition duration.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target is an Elementalist (primary or secondary)"
+          },
+          {
+            "is": "creature_type",
+            "says": "the target is a player character, hero or henchman"
+          }
+        ],
+        "inside": "Fingers of Chaos",
+        "n": 5,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say whether the attack must hit.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target is a Necromancer (primary or secondary)"
+          },
+          {
+            "is": "creature_type",
+            "says": "the target is a player character, hero or henchman"
+          }
+        ],
+        "inside": "Fingers of Chaos",
+        "n": 6,
+        "note": "description: 'lose a hex when attacking necros'; concise: 'remove a hex when attacking Necromancers'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say whose hex is removed; read as the attacker losing one of its own hexes, from 'lose a hex'.",
+        "when": {
+          "is": "attacks",
+          "says": "you attack"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance (monster only)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "attack_blockability",
+              "says": "your attacks can be blocked by skills"
+            },
+            "if": [
+              {
+                "is": "profession",
+                "says": "the target is a Ranger (primary or secondary)"
+              },
+              {
+                "is": "creature_type",
+                "says": "the target is a player character, hero or henchman"
+              }
+            ],
+            "note": "the description says 'cannot miss rangers'; the Notes say the actual effect is ignoring skills that block, and blind or miss-chance skills still work"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Fingers of Chaos",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Infectious Nightmare, Grasp of Insanity, Lesser Grasp, Scythe of Chaos, Torment Claw, Wrathful Storm, The Darkness, The Darkness (boss), The Fury, and The Black Beast of Arrgh.",
+        "This skill was likely introduced to prevent farming by small (1-2 member) parties."
+      ],
+      "page_disagrees": [
+        "The description says the attacks 'cannot miss rangers'; the Notes say the actual effect is only ignoring skills that block, and blind or miss-chance skills still work."
+      ],
+      "unused_client_amounts": [
+        "scale 10/10"
+      ],
+      "unusual": "Each effect of the stance depends on the target's primary or secondary profession, and the Notes say it only applies to player characters, heroes and henchmen."
+    }
+  },
   "effect": {
     "duration_sentence": "(monster only) (5 seconds.) Your attacks cannot miss Rangers, remove enchantments from Monks, cause conditions on Warriors, interrupt Elementalists, and remove a hex when attacking Necromancers."
   },

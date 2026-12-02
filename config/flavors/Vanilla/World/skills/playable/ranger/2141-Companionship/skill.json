@@ -43,6 +43,94 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "you have less Health than your pet"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Scale and bonus both hold 30/120; scale is named for the first heal the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "30...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "your pet has less Health than you"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: if pet and caster have the exact same Health, the pet is healed; the skill has no effect if the pet is dead.",
+        "to": {
+          "is": "animal_companion",
+          "says": "your pet"
+        },
+        "uncertain": "Scale and bonus both hold 30/120; bonus is named for the second heal the page states.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "your pet is dead"
+          }
+        ],
+        "rule": {
+          "is": "nonfunctional",
+          "says": "no effect"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Healing"

@@ -50,6 +50,143 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "during_festival",
+        "says": "during Wintersday events"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Jack Frost",
+          "with": "Jack Frost"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: also used by Industrious Snowmen in the Secret Lair of the Snowmen.",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Jack Frost",
+        "n": 2,
+        "note": "Notes: its attacks are spell-based: spell range, not affected by height, cannot be blocked.",
+        "to": {
+          "is": "target_of_another",
+          "says": "Jack Frost's target"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "Jack Frost throws a snowball"
+        }
+      }
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual (snow fighting)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "yes"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "vulnerable to hexes"
+            },
+            "note": "Notes: unique among binding rituals."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "affected by Spawning Power"
+            },
+            "note": "Notes: because Yuletide sets all primary attributes to 0."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Jack Frost",
+        "on": [
+          {
+            "is": "location",
+            "says": "the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Notes: a binding-ritual spirit that is vulnerable to hexes and attacks with a spell instead of a ranged attack."
+    }
+  },
   "effect": {
     "area": [
       "none"

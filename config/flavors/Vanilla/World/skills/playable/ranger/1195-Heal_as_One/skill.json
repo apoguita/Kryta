@@ -63,6 +63,197 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Heal as One",
+          "with": "Heal as One"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion is alive"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: the life stealing effect is applied first, and therefore has an effect only if your pet is alive at casting.",
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...20"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Heal as One",
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "the foe hit"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "your animal companion hits with an attack"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "20...104"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 3,
+        "note": "Notes: can be activated without a pet; it then acts as a simple self heal.",
+        "to": {
+          "is": "animal_companion",
+          "says": "you and your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion is dead"
+          }
+        ],
+        "n": 4,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "skill effect"
+        },
+        "name": "Heal as One",
+        "on": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill if either they or their pet need healing, or if their pet is dead. While in combat, Heroes will attempt to maintain this skill on their pet, casting it once it has expired."
+      ],
+      "versions": [
+        "a PvP version (the page marks has-pvp)",
+        "older versions: the skill has changed since its introduction (PvE and PvP skill histories)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "this skill is equipped"
+          }
+        ],
+        "rule": {
+          "is": "companion_and_form_persistence",
+          "says": "your animal companion travels with you"
+        }
+      },
+      {
+        "rule": {
+          "is": "usable_despite",
+          "says": "can be activated without having a pet"
+        }
+      },
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "no aftercast delay"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Healing",
     "causes": [

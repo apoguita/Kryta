@@ -42,6 +42,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Dazed",
+          "with": "Dazed"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...5 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target foe is not a boss"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: interrupts targets casting spells, an inherent effect of Dazed; to Daze a boss, cast it on an adjacent foe; boss-like foes such as the Apocrypha or the Undead Lich are Dazed.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "versions": [
+        "The Trivia says its functionality has changed since its introduction; the page gives no details."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

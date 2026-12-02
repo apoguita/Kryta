@@ -49,6 +49,115 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "nearest corpse (untargeted)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "to": {
+          "is": "corpse",
+          "says": "nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...17"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Vampiric Horror",
+          "with": "Vampiric Horror"
+        },
+        "n": 2,
+        "to": {
+          "is": "corpse",
+          "says": "the nearest corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "of": "health",
+            "part": "base",
+            "value": "the same amount"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "inside": "Vampiric Horror",
+        "n": 3,
+        "note": "Notes: damage from Splinter Weapon on the creature also increases the Health you gain.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "deals_damage",
+          "says": "whenever a Vampiric Horror you control deals damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "Vampiric Horror",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "your minions"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "corpse_requirement",
+          "says": "requires a fresh corpse"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

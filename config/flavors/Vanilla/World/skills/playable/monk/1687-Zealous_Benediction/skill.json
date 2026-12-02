@@ -44,6 +44,95 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30...180"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "7"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target was below 50% Health"
+          }
+        ],
+        "n": 2,
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "50%"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page says 'was below 50% Health'; read as the target's Health before the heal.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill without considering the condition for the energy return. As such, they may waste energy by using it on allies with greater than 50% health."
+      ],
+      "versions": [
+        "Trivia: this skill has changed since its introduction (skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "You gain 7 Energy if target ally was below 50% Health.",
     "causes": [

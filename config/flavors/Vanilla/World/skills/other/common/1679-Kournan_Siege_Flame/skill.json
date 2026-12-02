@@ -38,6 +38,124 @@
       "proximity"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Consulate Docks mission"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "if": [
+          {
+            "is": "during_event",
+            "says": "before the Kournan Siege Engineers are killed"
+          }
+        ],
+        "inside": "Kournan Siege Flame",
+        "n": 1,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "those in its path"
+        },
+        "uncertain": "Notes say you also suffer burning and cripple before the effect kills you; they do not say this effect itself applies them or for how long.",
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the burning area"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "if": [
+          {
+            "is": "during_event",
+            "says": "before the Kournan Siege Engineers are killed"
+          }
+        ],
+        "inside": "Kournan Siege Flame",
+        "n": 2,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "those in its path"
+        },
+        "uncertain": "As clause 1.",
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the burning area"
+        }
+      },
+      {
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "if": [
+          {
+            "is": "during_event",
+            "says": "before the Kournan Siege Engineers are killed"
+          }
+        ],
+        "inside": "Kournan Siege Flame",
+        "n": 3,
+        "note": "Deaths by this effect do not cause death penalty.",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "those in its path"
+        },
+        "when": {
+          "is": "in_area",
+          "says": "you walk into the burning area"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "source_creature_dies",
+            "says": "when the Kournan Siege Engineers are killed"
+          }
+        ],
+        "granted_by": "the firespitters in the Consulate Docks mission",
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Kournan Siege Flame",
+        "on": [
+          {
+            "is": "location",
+            "says": "the burning area in front of the firespitters"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 2/2"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "id and name",

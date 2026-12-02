@@ -43,6 +43,128 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Guild Monument Protected",
+          "with": "Guild Monument Protected"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "there are any NPCs in earshot"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "object_or_world",
+          "says": "the Guild Monument"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "66% less"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+5"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+5"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            },
+            "if": [
+              {
+                "is": "has_condition",
+                "says": "while Burning"
+              }
+            ],
+            "note": "additional"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8 seconds"
+          }
+        ],
+        "kind": {
+          "is": "passive_effect",
+          "says": "buff"
+        },
+        "name": "Guild Monument Protected",
+        "on": [
+          {
+            "is": "object_or_world",
+            "says": "the Guild Monument"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Gains extra regeneration while Burning, and works only if NPCs are in earshot."
+    }
+  },
   "effect": {
     "duration_sentence": "Skill (8 seconds).",
     "scale_sentence": "Take 66% less damage and gain +5 health regeneration."

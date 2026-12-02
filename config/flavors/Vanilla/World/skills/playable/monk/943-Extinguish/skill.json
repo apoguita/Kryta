@@ -47,6 +47,70 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...100"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "condition_was_removed",
+            "says": "the party member was relieved of Burning"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "party members relieved of Burning"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Spell"
+    },
+    "notes": {
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction; see its skill revision history."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "party"

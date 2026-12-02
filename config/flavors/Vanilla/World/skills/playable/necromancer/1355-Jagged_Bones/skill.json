@@ -60,6 +60,167 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target undead servant"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Jagged Bones",
+          "with": "Jagged Bones"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target undead servant"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "0...15"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: jagged horror",
+          "with": "jagged horror"
+        },
+        "inside": "Jagged Bones",
+        "n": 2,
+        "note": "Notes: the Jagged Horror is bound to the previous minion's controller, not to the Jagged Bones' user; it triggers that controller's Explosive Growth, Boon of Creation and Spirit's Gift and benefits from the controller's Spawning Power; Flesh Golems still leave an exploitable corpse; Jagged Horrors created this way may be recycled endlessly.",
+        "to": {
+          "is": "location",
+          "says": "in place of the dead servant"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "whenever target undead servant dies"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "25 seconds"
+          }
+        ],
+        "inside": "jagged horror",
+        "n": 3,
+        "note": "Duration from Notes: the bleeding lasts for 25 seconds.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the jagged horror's target"
+        },
+        "uncertain": "The page says 'with each of its attacks', not 'if it hits'; written as each attack.",
+        "when": {
+          "is": "attack_hits",
+          "says": "each of the jagged horror's attacks"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Jagged Bones",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "target undead servant"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      },
+      {
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "jagged horror",
+        "on": [
+          {
+            "is": "location",
+            "says": "where the servant died"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "requires a minion"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "no minion is targeted"
+          }
+        ],
+        "rule": {
+          "is": "target_redirect",
+          "says": "cast on a random minion not already enchanted with Jagged Bones"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

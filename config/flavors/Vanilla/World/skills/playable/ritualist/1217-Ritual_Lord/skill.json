@@ -63,6 +63,190 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ritual Lord",
+          "with": "Ritual Lord"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "applies_to": {
+          "is": "other_skill_types",
+          "says": "Binding Rituals"
+        },
+        "do": {
+          "is": "change_recharge",
+          "says": "reduce recharge: that skill",
+          "with": "that skill"
+        },
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "that skill is a Binding Ritual"
+          }
+        ],
+        "inside": "Ritual Lord",
+        "n": 2,
+        "note": "The description says it 'recharges 10...60 faster'; the Notes say it actually reduces the recharge time by 10...60.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "you use your next skill"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: this skill",
+          "with": "this skill"
+        },
+        "if": [
+          {
+            "is": "skill_or_effect_property",
+            "says": "that skill is a Binding Ritual"
+          }
+        ],
+        "inside": "Ritual Lord",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "you use your next skill"
+        }
+      }
+    ],
+    "costs": [
+      "2% Health sacrifice"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "your next skill"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+2...4"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks: all Ritualist attributes",
+              "with": "all Ritualist attributes"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...35 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after your next skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...35 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "skill effect"
+        },
+        "name": "Ritual Lord",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will use Ritual Lord in combat whenever they have a binding ritual available to cast and will only use binding rituals under the effect. This can result in situations where they stop using skills altogether, as they do not cast a binding ritual if the corresponding spirit is still alive in range.",
+        "Demonstration of AI usage. Note at the 33 second mark the hero stops using skills due to having activated Ritual Lord with a Bloodsong still alive in spirit range."
+      ],
+      "page_disagrees": [
+        "The description says the Binding Ritual 'recharges 10...60 faster' and the number table says '% Faster recharge'; the Notes say Ritual Lord instead reduces the recharge time of the skill by 10...60."
+      ],
+      "unusual": "The Hero Usage section records an AI bug: heroes under Ritual Lord can stop using skills altogether when the matching spirit is still alive in range.",
+      "versions": [
+        "an older version: the functionality has changed since its introduction (skill history)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "usable_despite",
+          "says": "can be used while activating a Binding Ritual, since it has no activation time"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Attribute boost",
     "causes": [

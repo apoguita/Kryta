@@ -52,6 +52,131 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Glyph of Renewal",
+          "with": "Glyph of Renewal"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "instantly"
+          }
+        ],
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skill: that spell",
+          "with": "that spell"
+        },
+        "inside": "Glyph of Renewal",
+        "n": 2,
+        "note": "Notes: the instant recharge overrides the effects of Diversion and Auspicious Incantation, and occurs even if the spell is interrupted.",
+        "to": {
+          "is": "your_skills",
+          "says": "your next spell"
+        },
+        "when": {
+          "is": "casts_spell",
+          "says": "when you use your next spell"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "glyph",
+      "says": "glyph"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 spell"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after your next spell"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "glyph",
+          "says": "glyph"
+        },
+        "name": "Glyph of Renewal",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "NPCs will use skills indiscriminately after invoking a Glyph of Renewal, not prioritizing spells with long cooldowns, nor delay those to invoke the Glyph first."
+      ],
+      "unused_client_amounts": [
+        "scale 0/0",
+        "bonus scale 0/0"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Recharge"

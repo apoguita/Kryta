@@ -48,6 +48,78 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "target foe is Crippled"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: if Crippled is applied with this skill (e.g. through Grenth's Grasp), the knock-down also triggers.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "dual_attack",
+      "says": "dual attack"
+    },
+    "notes": {
+      "versions": [
+        "An older version: the Trivia says the functionality changed since its introduction (skill history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "must_follow_attack",
+          "says": "must follow an off-hand attack"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Knockdown"

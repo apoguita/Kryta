@@ -35,6 +35,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the final level of Slavers' Exile"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage taken",
+            "part": "percent",
+            "value": "100%"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Duncan's Defense",
+        "n": 1,
+        "note": "Notes: the returned damage can be reduced by skills like Protective Spirit.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the source of the damage"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "whenever Duncan the Black takes damage"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "passive (monster skill)"
+    },
+    "lasting": [
+      {
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "passive_effect",
+          "says": "passive effect"
+        },
+        "name": "Duncan's Defense",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "Duncan the Black"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says it deals 100% of the damage back to the source; the Notes say it deals double damage back, because boss-like foes in dungeons deal double damage."
+      ],
+      "unusual": "Every damage Duncan takes is returned in full to its source."
+    }
+  },
   "effect": {
     "scale_sentence": "Whenever Duncan the Black takes damage, Duncan's Defense deals 100% of the damage back to the source."
   },

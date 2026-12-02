@@ -36,6 +36,96 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "25...65"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Monk (the user) dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "base",
+            "value": "50...130"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Afflicted in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Monk (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: one",
+          "with": "one"
+        },
+        "n": 3,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Afflicted in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Monk (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: one",
+          "with": "one"
+        },
+        "n": 4,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "all Afflicted in the area"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Monk (the user) dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    }
+  },
   "effect": {
     "removes": [
       "Condition",

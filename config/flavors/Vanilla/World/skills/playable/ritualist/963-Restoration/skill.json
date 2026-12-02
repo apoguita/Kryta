@@ -51,6 +51,144 @@
       "prerequisites"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "spirit level",
+            "part": "base",
+            "value": "1...14"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Restoration",
+          "with": "Spirit of Restoration"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: this skill creates a Spirit of Restoration.",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "base",
+            "value": "5...50"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "zero"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "allies_dead",
+            "says": "party member in the area is dead"
+          },
+          {
+            "is": "allies_dead",
+            "says": "not the entire party died before the spirit"
+          }
+        ],
+        "inside": "Spirit of Restoration",
+        "n": 2,
+        "note": "Notes: can indirectly resurrect party members and the caster, bypassing Frozen Soil's effect; if your entire party dies before this spirit does, you will not get resurrected.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members in the area"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "when this spirit dies"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "Binding Ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when it dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Restoration",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'resurrected with 5...50 Health'; the number table names the value '% Health'."
+      ],
+      "versions": [
+        "The page has a PvP version (field has-pvp: y)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "cannot be cast in the range of a Frozen Soil spirit"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

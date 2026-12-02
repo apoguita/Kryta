@@ -7,6 +7,9 @@
   },
   "usage": null,
   "categories": {
+    "action_scope": [
+      "progression"
+    ],
     "aim": [
       "nothing"
     ],
@@ -36,6 +39,95 @@
     ],
     "trigger": [
       "world_or_player_event"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Hero's Insight",
+          "with": "Hero's Insight"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 minutes"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: this bonus can only be gained when a party member uses a Scroll of Hero's Insight.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "your party"
+        },
+        "when": {
+          "is": "item_used",
+          "says": "a party member uses a Scroll of Hero's Insight"
+        }
+      }
+    ],
+    "costs": [
+      "a Scroll of Hero's Insight"
+    ],
+    "kind": {
+      "is": "party_bonus",
+      "says": "party bonus"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "combat_xp",
+              "says": "combat XP"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "double"
+              }
+            ],
+            "change": {
+              "is": "experience",
+              "says": "XP gained from combat"
+            },
+            "note": "the page says 'double'; scale is 200"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 minutes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 minutes"
+          }
+        ],
+        "kind": {
+          "is": "party_bonus",
+          "says": "party bonus"
+        },
+        "name": "Hero's Insight",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
     ]
   },
   "effect": {},

@@ -59,6 +59,183 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "note": "The Notes say it exploits all corpses in range regardless of how many minions the caster is allowed to control, and the extra minions die immediately; it does not target a corpse and is unaffected by a Bloodstained Insignia.",
+        "to": {
+          "is": "corpse",
+          "says": "all corpses within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...17"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "creatures",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "corpse exploited in this way",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: bone horror",
+          "with": "bone horror"
+        },
+        "n": 2,
+        "note": "The Notes say this is the only way to raise a minion without any corpses being available.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "Bonus scale 1/1 matches the one base horror, the one per corpse and the +1 Death Magic alike; it is named for each, and the page does not say which it is.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Aura of the Lich",
+          "with": "Aura of the Lich"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...45 seconds"
+          }
+        ],
+        "n": 3,
+        "note": "The Notes say the +1 Death Magic buff activates after any minions are summoned.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "creature_created",
+          "says": "after any minions are summoned"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+1"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks: Death Magic",
+              "with": "Death Magic"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...45 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...45 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Aura of the Lich",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      },
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "immediately, for minions beyond how many the caster is allowed to control (Notes)"
+          }
+        ],
+        "kind": {
+          "is": "minion",
+          "says": "minion"
+        },
+        "name": "bone horror",
+        "on": [
+          {
+            "is": "you",
+            "says": "you (as its master)"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The AI will let Aura of the Lich expire before recasting it, not utilizing it to the fullest."
+      ],
+      "page_disagrees": [
+        "The requires list names Corpse; the Notes say it is the only way to raise a minion without any corpses being available."
+      ],
+      "unusual": "The Notes say it is the only skill that raises a minion without any corpse being available."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

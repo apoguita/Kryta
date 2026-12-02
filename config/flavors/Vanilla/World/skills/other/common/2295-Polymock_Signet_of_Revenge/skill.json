@@ -32,6 +32,52 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_minigame",
+        "says": "in Polymock"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "500"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "glyph target foe has recharging",
+            "part": "per_each",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 500 damage and 200 more damage for each glyph target foe has recharging.",
     "scale_sentence": "Deals 500 damage and 200 more damage for each glyph target foe has recharging."

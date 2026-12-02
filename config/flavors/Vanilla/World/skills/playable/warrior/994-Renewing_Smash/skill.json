@@ -45,6 +45,93 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use this skill on enemies that are knocked down; they may occasionally queue this skill on enemies who are just about to recover from being knocked down, resulting in the skill undergoing full cooldown."
+      ],
+      "versions": [
+        "A PvP version exists (field has-pvp: y)."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "you hit a knocked-down foe"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges instantly"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "You gain 3 Energy and this attack recharges instantly if target foe was knocked down.",
     "causes": [

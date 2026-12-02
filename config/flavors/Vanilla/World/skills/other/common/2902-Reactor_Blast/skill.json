@@ -38,6 +38,99 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "200"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the Notes say that, like other skills used by bosses, it does double the stated damage",
+        "to": {
+          "is": "creatures_any_side",
+          "says": "everything in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "everything in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "everything in the area"
+        },
+        "uncertain": "bonus scale and duration both hold 10; bonus is chosen by the order the page states its numbers",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "under_other_effect",
+            "says": "Reactor Blast Timer is in effect"
+          }
+        ],
+        "rule": {
+          "is": "interruptibility",
+          "says": "cannot be interrupted"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

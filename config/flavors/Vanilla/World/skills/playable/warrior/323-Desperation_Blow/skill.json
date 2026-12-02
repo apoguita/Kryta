@@ -41,6 +41,115 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...40"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "the number table calls it + Damage",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: one at random",
+          "with": "one at random"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "of": "Deep Wound seconds",
+            "part": "base",
+            "value": "20 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "Weakness seconds",
+            "part": "base",
+            "value": "20 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "Bleeding seconds",
+            "part": "base",
+            "value": "25 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "Crippled seconds",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "one of Deep Wound, Weakness, Bleeding or Crippled. Notes: with a scythe hitting several targets, the conditions are applied separately.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "note": "Notes: only knocks you down if it hits; Stonefist Insignia does not prolong it; with a scythe you are knocked down separately for each hit.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The description says 'After making a Desperation Blow, you are knocked down' without 'if it hits'; the Notes say only if it hits, which is the reading taken.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "melee attack"
+    },
+    "notes": {
+      "heroai_disagrees": [
+        "HeroAI records it as Attack / Self / Buff; the page describes an attack on target foe that deals damage and inflicts a condition."
+      ],
+      "page_disagrees": [
+        "The description says that after making a Desperation Blow you are knocked down; the Notes say it only knocks you down if it hits."
+      ],
+      "unused_client_amounts": [
+        "duration 2/2"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Deep Wound",

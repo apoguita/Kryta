@@ -51,6 +51,149 @@
       "limits"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Imperial Sanctum mission"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "banish",
+          "says": "banish to: the mists",
+          "with": "the mists"
+        },
+        "n": 1,
+        "note": "Notes: the target is sent to an island directly north west of the island hosting the main battle against Shiro; its lighting is similar to the Underworld",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Shiro'ken of the target's primary profession",
+          "with": "Shiro'ken of the target's primary profession"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target's primary profession is not Paragon or Dervish"
+          }
+        ],
+        "n": 2,
+        "note": "the description says the target's spirit is bound to Shiro; the Notes say a hostile Shiro'ken is summoned",
+        "to": {
+          "is": "location",
+          "says": "the main battle area"
+        },
+        "uncertain": "The page does not say where the creature appears; read as the main battle area, from 'the bound spirit that replaced them'.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Bound Warrior",
+          "with": "Bound Warrior"
+        },
+        "if": [
+          {
+            "is": "profession",
+            "says": "the target's primary profession is Paragon or Dervish"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "location",
+          "says": "the main battle area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "banish",
+          "says": "free banished character"
+        },
+        "n": 4,
+        "note": "Notes: the banished player returns to the main area upon death, entering the portal at the top of the island, or the party's defeat of the bound spirit",
+        "to": {
+          "is": "referenced_set",
+          "says": "the banished character"
+        },
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "the summoned Shiro'ken (Spirit Binder) is destroyed"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skills: all",
+          "with": "all"
+        },
+        "n": 5,
+        "note": "Notes: 'akin to a Morale Boost'",
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "uncertain": "The page does not say whose skills are recharged.",
+        "when": {
+          "is": "summoned_creature_dies",
+          "says": "the summoned Shiro'ken is destroyed"
+        }
+      }
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used exclusively by Shiro Tagachi in the Imperial Sanctum mission.",
+        "Shiro will use this skill to banish party members with general guidelines: Heroes, pets, and other NPC allies will never be banished. Players will only ever be banished if the party contains more than one player. Henchmen and players are banished in ascending order of lowest-to-highest health.",
+        "Multiple players and henchmen can be banished at any given time, though only one banishment will occur with each usage of this skill."
+      ],
+      "unusual": "Moves the target to a separate island and replaces it with a hostile creature of its profession; killing that creature returns the target."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "use_limit",
+          "says": "only one banishment occurs with each use"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "heroes, pets and other NPC allies are never banished"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "players are only banished if the party contains more than one player"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "campaign": [

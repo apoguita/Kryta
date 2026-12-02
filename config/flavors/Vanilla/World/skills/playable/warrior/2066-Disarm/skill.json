@@ -44,6 +44,70 @@
       "weapon_attack"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not say 'if this attack hits'; the reading is that the interrupt comes from the attack hitting.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "attack_skills",
+          "says": "attack skills"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: attack skills",
+          "with": "attack skills"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "0...3 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "that action was an attack"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "interrupted",
+          "says": "the action is interrupted"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "sword attack"
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

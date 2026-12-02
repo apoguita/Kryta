@@ -7,6 +7,9 @@
   },
   "usage": null,
   "categories": {
+    "action_scope": [
+      "progression"
+    ],
     "aim": [
       "nothing"
     ],
@@ -36,6 +39,83 @@
     ],
     "trigger": [
       "world_or_player_event"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Slayer's Insight",
+          "with": "Slayer's Insight"
+        },
+        "n": 1,
+        "note": "Notes: this bonus can only be gained when a party member uses a Scroll of Slayer's Insight.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "your party"
+        },
+        "when": {
+          "is": "item_used",
+          "says": "a party member uses a Scroll of Slayer's Insight"
+        }
+      }
+    ],
+    "costs": [
+      "a Scroll of Slayer's Insight"
+    ],
+    "kind": {
+      "is": "party_bonus",
+      "says": "party bonus"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "combat_xp",
+              "says": "combat XP"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "250%"
+              }
+            ],
+            "change": {
+              "is": "experience",
+              "says": "XP gained from combat"
+            }
+          }
+        ],
+        "counts": [
+          "time since your party last killed a boss"
+        ],
+        "ends": [
+          {
+            "is": "party_fails_to_kill",
+            "says": "if your party fails to kill a boss for 5 minutes (300 seconds = duration)"
+          }
+        ],
+        "kind": {
+          "is": "party_bonus",
+          "says": "party bonus"
+        },
+        "name": "Slayer's Insight",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
     ]
   },
   "effect": {

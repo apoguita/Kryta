@@ -38,6 +38,117 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "creatures caught in the avalanche"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "creatures are caught in this avalanche"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Avalanche slow",
+          "with": "Avalanche slow"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "creatures caught in the avalanche"
+        },
+        "when": {
+          "is": "effect_strikes_creature",
+          "says": "creatures are caught in this avalanche"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect (spell)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "-50%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "slowed by 50%"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 4 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Avalanche slow",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "creatures caught in the avalanche"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "use_limit",
+          "says": "only triggers once"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

@@ -50,6 +50,139 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Grenth's Grasp",
+          "with": "Grenth's Grasp"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Crippled",
+          "with": "Crippled"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...11 second[s]"
+          }
+        ],
+        "inside": "Grenth's Grasp",
+        "n": 2,
+        "note": "the Notes: applies Cripple before the effects of the attack skill",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "uncertain": "The page does not say whether the attack must hit for the Cripple; written as on use of the attack skill.",
+        "when": {
+          "is": "uses_skill",
+          "says": "you use an attack skill on a foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "conditions",
+            "part": "base",
+            "value": "1...3"
+          }
+        ],
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: 1...3",
+          "with": "1...3"
+        },
+        "inside": "Grenth's Grasp",
+        "n": 3,
+        "note": "from you; the Notes: only after you have successfully hit; Weakness or Blindness still apply to your attack; Wearying Spear's self-inflicted Weakness is applied after the transfer",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "your attack skill hits a foe"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "flash_enchantment_spell",
+      "says": "flash enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Grenth's Grasp",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says your attack skills transfer conditions with no condition on hitting; the Notes say the transfer happens only after you have successfully hit the foe."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Crippled duration",
     "causes": [

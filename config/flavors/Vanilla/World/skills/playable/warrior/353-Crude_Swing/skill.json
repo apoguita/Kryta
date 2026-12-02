@@ -41,6 +41,66 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "hit_additional_targets",
+          "says": "change attack targets: all foes adjacent to you",
+          "with": "all foes adjacent to you"
+        },
+        "n": 1,
+        "note": "Notes: a single attack that can hit multiple foes; the foes hit are adjacent to the user, not the target; it fails to attack kiting opponents, including the target, if they moved away before it connects.",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "note": "the number table calls it + Damage",
+        "to": {
+          "is": "foes_hit",
+          "says": "each foe adjacent to you that is hit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "hammer attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will rarely use this skill."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

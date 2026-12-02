@@ -42,6 +42,105 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Bonds of Torment",
+          "with": "Bonds of Torment"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "The page does not name the target; the client target code 5 and 'all foes hexed' suggest a target foe.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "equal to the damage the caster took"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "inside": "Bonds of Torment",
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes hexed with Bonds of Torment"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "any time the caster takes damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "removed",
+            "says": "when removed"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "when the Greater Darkness is killed"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "no duration"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Bonds of Torment",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "yes; Notes: Inspired Hex and Revealed Hex are particularly effective at removing it",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Notes: 'This skill is used by The Greater Darkness.'"
+      ],
+      "unused_client_amounts": [
+        "duration 30/30"
+      ],
+      "unusual": "Notes: the hex has no duration even though the client record holds a duration of 30."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

@@ -37,6 +37,75 @@
       "energy_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foe who loses an enchantment",
+            "part": "per_each",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "steal_energy",
+          "says": "steal energy"
+        },
+        "if": [
+          {
+            "is": "enchantment_was_removed",
+            "says": "enchantments are removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "referenced_set",
+          "says": "each foe who loses an enchantment"
+        },
+        "uncertain": "Both scale (1/1) and bonus (1 at rank 0) hold 1; scale chosen as the first amount.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Elite Ministry Illusionists."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1/5"
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Steal 1 energy from foes who lose an enchantment."
   },

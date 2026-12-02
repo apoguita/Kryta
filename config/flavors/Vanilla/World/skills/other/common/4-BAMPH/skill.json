@@ -48,6 +48,159 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_any",
+      "says": "target foe or self"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "999"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "it targets a foe"
+          }
+        ],
+        "n": 1,
+        "note": "From the Notes (source given as Izzy talk).",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: BAMPH! (on self)",
+          "with": "BAMPH! (on self)"
+        },
+        "if": [
+          {
+            "is": "skill_target",
+            "says": "it targets self"
+          }
+        ],
+        "n": 2,
+        "note": "From the Notes.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not name the self effect or give its duration; the name here is only a label for the Notes' sentence.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (developer skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "a speed boost"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "amount not stated"
+          },
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "extra health"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "health"
+            },
+            "note": "amount not stated; the page does not say whether this is maximum health"
+          },
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "base",
+                "value": "extra"
+              }
+            ],
+            "change": {
+              "is": "energy_regeneration",
+              "says": "energy regeneration"
+            },
+            "note": "amount not stated"
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "can be slowed"
+            }
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "BAMPH! (on self)",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "A developer test skill not usable on live servers; its description is only 'BAMPH!' and its effects come from the Notes.",
+      "versions": [
+        "Sibling skills: the page says there are several variations of this skill, such as a lite version and a delayed version, and does not describe them."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "nonfunctional",
+          "says": "not a usable skill on the live servers (ArenaNet developer skill used in testing)"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "concise description": "Skill. BAMPH!",

@@ -46,6 +46,157 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal fire damage",
+          "with": "fire"
+        },
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "foe is Burning"
+          }
+        ],
+        "n": 1,
+        "note": "a wave of lava",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all Burning foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Lava Wave",
+          "with": "Lava Wave"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "The Great Destroyer is submerged in lava.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "monster_skill",
+      "says": "monster skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            },
+            "if": [
+              {
+                "is": "standing_on_terrain",
+                "says": "submerged in lava"
+              }
+            ]
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "all damage"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            },
+            "if": [
+              {
+                "is": "standing_on_terrain",
+                "says": "submerged in lava"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12 seconds"
+          },
+          {
+            "is": "source_creature_dies",
+            "says": "if all other Destroyers are destroyed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Lava Wave",
+        "on": [
+          {
+            "is": "named_creature",
+            "says": "The Great Destroyer"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Used only by The Great Destroyer."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 300/300"
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Lava Wave ends after 12 seconds or if all other Destroyers are destroyed.",
     "scale_sentence": "Deals 100 fire damage to all Burning foes."

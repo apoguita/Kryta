@@ -52,6 +52,103 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Strength of Honor",
+          "with": "Strength of Honor"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "melee damage"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+5...25"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "note": "Notes: the additional damage is armor-ignoring, so it is dealt even without the weapon's required attribute rank."
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Strength of Honor",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "more than one Monk can maintain it on a target but the effects do not stack"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will attempt to cast this enchantment on any party member wielding a melee weapon, as long as they have at least 2 pips of energy regeneration. They will attempt to maintain this enchantment as long as they have at least 1 pip of energy regeneration, even on an ally outside the party or on an ally wielding a ranged weapon."
+      ],
+      "versions": [
+        "the page has a PvP version (field has-pvp: y)"
+      ]
+    }
+  },
   "effect": {
     "scale_means": "Armor-ignoring damage"
   },

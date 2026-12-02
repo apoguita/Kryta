@@ -43,6 +43,155 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Wanderlust",
+          "with": "Spirit of Wanderlust"
+        },
+        "n": 1,
+        "note": "the Notes name the spirit: a Spirit of Wanderlust that uses the Wanderlust attack skill",
+        "to": {
+          "is": "spirits",
+          "says": "a new spirit"
+        },
+        "uncertain": "The client scale is 1 at rank 0 and 8 at rank 15; the page gives level 1 at rank 0 and 12 at rank 15, so only rank 0 matches the scale.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "0"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Spirit of Wanderlust",
+        "n": 2,
+        "note": "the Notes say the attack inflicts 0 damage, which counts as damage for skills and effects that trigger when the target takes damage, such as Painful Bond or Spiritleech Aura",
+        "to": {
+          "is": "target_of_another",
+          "says": "the spirit's target"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "this spirit's attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "inside": "Spirit of Wanderlust",
+        "n": 3,
+        "note": "the Notes say combining with Earthbind increases the duration of the knock down",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "this spirit's attack hits a stationary foe"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "70...54...50"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Wanderlust",
+        "n": 4,
+        "note": "the Notes say this health loss can be recovered by Spirit Boon Strike or Blood Bond",
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "this spirit's attack hits a stationary foe"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "elite binding ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...54...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...54...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Wanderlust",
+        "on": [
+          {
+            "is": "spirits",
+            "says": "the spirit created"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "This skill has a PvP-only version: Wanderlust (PvP)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

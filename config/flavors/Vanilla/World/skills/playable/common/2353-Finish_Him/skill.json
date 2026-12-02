@@ -48,6 +48,123 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "44...80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe has less than 50% Health"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: unlike all other skills that inflict Deep Wound, the damage is dealt after Deep Wound is applied, so using it on a near-death target will usually kill it.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe has less than 50% Health"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: Cracked armor covers deep wound.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "health_threshold",
+            "says": "target foe has less than 50% Health"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description lists the damage before Cracked Armor and Deep Wound; the Notes say the damage is dealt after Deep Wound is applied."
+      ],
+      "unusual": "The Notes say the damage is dealt after Deep Wound is applied, unlike all other skills that inflict Deep Wound."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Cracked Armor",

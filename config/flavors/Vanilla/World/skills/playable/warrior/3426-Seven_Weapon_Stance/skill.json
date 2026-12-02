@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "skills"
+    ],
     "aim": [
       "self"
     ],
@@ -52,6 +55,129 @@
     "use_rules": [
       "elite",
       "obtaining"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Seven Weapon Stance",
+          "with": "Seven Weapon Stance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attributes",
+              "says": "weapon attributes: Axe Mastery, Dagger Mastery, Hammer Mastery, Marksmanship, Scythe Mastery, Spear Mastery and Swordsmanship",
+              "with": "Axe Mastery, Dagger Mastery, Hammer Mastery, Marksmanship, Scythe Mastery, Spear Mastery and Swordsmanship"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+1...15"
+              },
+              {
+                "from": "fixed",
+                "of": "attribute rank",
+                "part": "maximum",
+                "value": "rank 20"
+              }
+            ],
+            "change": {
+              "is": "attribute_ranks",
+              "says": "attribute ranks"
+            },
+            "note": "raised regardless of the secondary profession selected, and shown in the attributes list while the effect is active; attributes are still capped at rank 20"
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "33% faster"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 3...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Seven Weapon Stance",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE skill: usable only in PvE",
+          "with": "usable only in PvE"
+        }
+      }
     ]
   },
   "effect": {

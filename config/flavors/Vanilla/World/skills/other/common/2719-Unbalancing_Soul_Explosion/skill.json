@@ -35,6 +35,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "50...90"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal blunt damage",
+          "with": "blunt"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Warrior (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Warrior (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_stance",
+          "says": "remove stance: current",
+          "with": "current"
+        },
+        "n": 3,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Warrior (the user) dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    }
+  },
   "effect": {
     "causes": [
       "Knockdown"

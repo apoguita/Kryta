@@ -30,6 +30,71 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "base",
+            "value": "5...17...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "ignore_armor",
+          "says": "ignore armor"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "the Notes: 'The damage is armor-ignoring.'",
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "ranged attack (spirit monster skill)"
+    },
+    "notes": {
+      "ai_usage": [
+        "The Notes: 'This skill is used by the three spirits summoned by Signet of Spirits.'"
+      ],
+      "unused_client_amounts": [
+        "scale 1/8",
+        "duration 196608/196608 (code)"
+      ]
+    },
+    "variant": {
+      "is": "ambiguous",
+      "matched_by": "Pain attack Signet of Spirits1 (3154) and Signet of Spirits2 (3155) have the same numbers; the page describes one skill used by the three spirits of Signet of Spirits"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

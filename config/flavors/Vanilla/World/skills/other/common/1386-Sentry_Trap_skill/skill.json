@@ -26,6 +26,49 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "trap_state",
+            "says": "it was not disabled"
+          }
+        ],
+        "n": 1,
+        "note": "the description says 'Sentry trap activated. Disable it before it discharges.'; the Notes say the effect appears in your damage monitor after your character has taken damage from the Sentry Trap",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "the page gives no damage amount; the damage is read from the Notes",
+        "when": {
+          "is": "trap_triggered",
+          "says": "the sentry trap discharges"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect (skill)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description presents it as a warning that the trap was activated; the Notes say it appears in the damage monitor only after the character has taken damage from the Sentry Trap."
+      ],
+      "unused_client_amounts": [
+        "scale 100/100"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

@@ -49,6 +49,176 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mind Wrack",
+          "with": "Mind Wrack"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1"
+          }
+        ],
+        "do": {
+          "is": "lose_energy",
+          "says": "lose energy"
+        },
+        "inside": "Mind Wrack",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "whenever this foe is the target of any of your non-hex Mesmer skills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "point of Energy lost",
+            "part": "per_each",
+            "value": "5...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Mind Wrack",
+        "n": 3,
+        "note": "The Notes say Mind Wrack only deals damage for the energy loss it causes, not for energy loss caused by other skills.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "targeted_by_skill",
+          "says": "whenever this foe is the target of any of your non-hex Mesmer skills"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end lasting effect: Mind Wrack",
+          "with": "Mind Wrack"
+        },
+        "inside": "Mind Wrack",
+        "n": 4,
+        "note": "The Notes say Energy lost while having less than 0 Energy does not trigger Mind Wrack.",
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "energy_reaches_zero",
+          "says": "when target foe's Energy drops to 0"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...100"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Mind Wrack",
+        "n": 5,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "energy_reaches_zero",
+          "says": "when target foe's Energy drops to 0"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...40 seconds"
+          },
+          {
+            "is": "energy_reaches_zero",
+            "says": "when target foe's Energy drops to 0"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mind Wrack",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "A PvP version (the page's has-pvp field is set)."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Damage per Energy lost",
     "causes": [

@@ -43,6 +43,111 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Renewing Corruption",
+          "with": "Renewing Corruption"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The client's duration is 10/10, not 20.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "500"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "proximity_to_creature",
+            "says": "Kuunavang is in casting range"
+          }
+        ],
+        "inside": "Renewing Corruption",
+        "n": 2,
+        "note": "The client's scale is 200/200, not 500.",
+        "to": {
+          "is": "named_creature",
+          "says": "Kuunavang"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "this creature dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Renewing Corruption",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This monster skill is used by Kuunavang during the Unwaking Waters mission."
+      ],
+      "unused_client_amounts": [
+        "scale 200/200",
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Healing"

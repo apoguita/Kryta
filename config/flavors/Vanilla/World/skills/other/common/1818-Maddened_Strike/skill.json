@@ -37,6 +37,77 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "700"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "drain health"
+        },
+        "n": 1,
+        "note": "the maddened spirit touches you",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "175"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "set damage"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target is enchanted with Spirit Form"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "From the Notes.",
+        "replaces": true,
+        "to": {
+          "is": "this_skill",
+          "says": "this attack"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "monster touch skill"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says it drains away 700 Health; the Notes call it an attack doing damage."
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "The maddened spirit drains away 700 Health."
   },

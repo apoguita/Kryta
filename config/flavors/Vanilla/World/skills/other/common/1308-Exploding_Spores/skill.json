@@ -29,6 +29,73 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "adjacent foes"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "300"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal elemental damage",
+          "with": "elemental"
+        },
+        "n": 1,
+        "note": "Notes: unknown subtype",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "unstated",
+          "says": "the page does not say"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "when": {
+          "is": "unstated",
+          "says": "the page does not say"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "skill (monster only, passive)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Explosive Growth."
+      ],
+      "unused_client_amounts": [
+        "scale 30/30",
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

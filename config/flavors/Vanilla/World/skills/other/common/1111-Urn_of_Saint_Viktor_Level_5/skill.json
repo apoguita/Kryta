@@ -44,6 +44,139 @@
       "items"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "bundle",
+          "says": "gain charge: Urn of Saint Viktor",
+          "with": "Urn of Saint Viktor"
+        },
+        "inside": "Urn of Saint Viktor",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "the holder"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "the holder takes damage"
+        }
+      },
+      {
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Saint Viktor",
+          "with": "Spirit of Saint Viktor"
+        },
+        "inside": "Urn of Saint Viktor",
+        "n": 2,
+        "to": {
+          "is": "location",
+          "says": "the holder's location"
+        },
+        "uncertain": "The page says the Spirit appears; it does not say where.",
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the bundle is dropped"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Shield of Saint Viktor",
+          "with": "Shield of Saint Viktor"
+        },
+        "inside": "Urn of Saint Viktor",
+        "n": 3,
+        "note": "bestowed by the Spirit of Saint Viktor; it can be dropped for a weaker level of the effect at any time",
+        "to": {
+          "is": "allies_around_you",
+          "says": "certain allies in range"
+        },
+        "when": {
+          "is": "bundle_dropped",
+          "says": "the bundle is dropped"
+        }
+      },
+      {
+        "do": {
+          "is": "bundle",
+          "says": "transform bundle: Supreme Urn of Saint Viktor",
+          "with": "Supreme Urn of Saint Viktor"
+        },
+        "inside": "Urn of Saint Viktor",
+        "n": 4,
+        "note": "releases its most powerful defense",
+        "to": {
+          "is": "object_or_world",
+          "says": "the bundle"
+        },
+        "when": {
+          "is": "bundle_charge_full",
+          "says": "the maximum charge is reached"
+        }
+      }
+    ],
+    "kind": {
+      "is": "bundle",
+      "says": "bundle"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "charge, raised whenever the holder takes damage"
+        ],
+        "ends": [
+          {
+            "is": "bundle_dropped",
+            "says": "when the bundle is dropped"
+          }
+        ],
+        "granted_by": "holding the Urn of Saint Viktor bundle (Echovald Forest, Arborstone, Kaineng City, Sunjiang District)",
+        "kind": {
+          "is": "bundle",
+          "says": "bundle effect"
+        },
+        "name": "Urn of Saint Viktor",
+        "on": [
+          {
+            "is": "you",
+            "says": "the holder"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "scale 235/235"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "use_limit",
+          "says": "single-use"
+        }
+      },
+      {
+        "rule": {
+          "is": "bundle_rule",
+          "says": "a new urn is instantly respawned upon dropping it, so it cannot be lost"
+        }
+      }
+    ],
+    "variant": {
+      "is": "the page does not say",
+      "matched_by": "scale 235 matches nothing on the page; the row's name says Level 5"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

@@ -37,6 +37,86 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (your animal companion attacks)"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "note": "The number table names this '+ Damage'.",
+        "to": {
+          "is": "target_of_another",
+          "says": "the animal companion's target"
+        },
+        "uncertain": "The description says 'attempts ... that deals'; read as when the attack strikes.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "your animal companion's Melandru's Assault hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "that foe has an enchantment"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "Additional damage.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "that foe and all foes adjacent to it"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack strikes a foe"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "pet_attack",
+      "says": "pet attack"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "duration 10/10"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -43,6 +43,78 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "corpse",
+      "says": "one adjacent corpse"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "exploit_corpse",
+          "says": "exploit corpse"
+        },
+        "n": 1,
+        "to": {
+          "is": "corpse",
+          "says": "one adjacent corpse"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "replace_skill",
+          "says": "replace skill: Junundu Feast with Choking Breath, Blinding Breath or Burning Breath",
+          "with": "Junundu Feast with Choking Breath, Blinding Breath or Burning Breath"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say how one of the three Breath skills is chosen.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Junundu)"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says 'one adjacent corpse'; the concise description says it must be an adjacent fresh corpse."
+      ],
+      "unused_client_amounts": [
+        "scale 200/200",
+        "duration 120/120"
+      ],
+      "unusual": "The skill replaces itself on the skill bar with one of three other skills for a time."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "corpse_requirement",
+          "says": "must exploit an adjacent fresh corpse"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 1.5,

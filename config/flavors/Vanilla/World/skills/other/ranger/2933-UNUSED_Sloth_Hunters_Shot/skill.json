@@ -29,6 +29,87 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "+10...22...25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "10...25 matches neither scale 5/20 nor bonus 5/25 at rank 0.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "+10...30...35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_using_skill",
+            "says": "that foe is not using a skill"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "additional damage; if you interrupt with this skill (while target is Dazed, for example) the interrupt occurs first, then the bonus damage is applied, even if the target was using a skill",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "10...35 matches neither scale 5/20 nor bonus 5/25.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "bow attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description gives the additional damage only if the foe is not using a skill; the Notes say that when this skill interrupts, the bonus damage is applied even if the target was using a skill."
+      ],
+      "unused_client_amounts": [
+        "scale 5/20",
+        "bonus scale 5/25"
+      ],
+      "versions": [
+        "A PvP-only version exists: Sloth Hunter's Shot (PvP)."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

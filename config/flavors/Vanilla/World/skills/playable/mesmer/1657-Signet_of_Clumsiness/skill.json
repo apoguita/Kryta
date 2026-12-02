@@ -44,6 +44,103 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: adjacent foes that are attacking are interrupted even if target foe is not attacking.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "15...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: foes take damage only if interrupted; a target under a skill that prevents interruption still takes the damage. Category: armor-ignoring damage.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_attacking",
+            "says": "target foe is attacking"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: a target under a skill that prevents interruption is not knocked down.",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes using attack skills"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "Signet"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes only use this skill on attacking foes. They will use it against single targets and against foes not using an attack skill."
+      ],
+      "page_disagrees": [
+        "The description says the foes are interrupted only if target foe is attacking; the Notes say the description is incorrect and adjacent attacking foes are interrupted even if target foe is not attacking and take damage only if interrupted.",
+        "The Notes say a foe that is not interrupted takes no damage; they also say a target under a skill that prevents interruption still receives the damage."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) but does not describe it."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

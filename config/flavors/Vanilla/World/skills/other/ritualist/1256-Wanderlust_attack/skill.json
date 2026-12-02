@@ -37,6 +37,74 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe is stationary"
+          }
+        ],
+        "n": 1,
+        "note": "Notes: used by the Spirit of Wanderlust summoned by Wanderlust.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "70...50"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "the foe is stationary"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "ranged attack (Spirit monster skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 1/8",
+        "duration 196608/196608 (a code)"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Health lost"
   },

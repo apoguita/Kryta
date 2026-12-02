@@ -34,6 +34,76 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "named_creature",
+      "says": "one corrupted root"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during the Ancestral Anguish quest"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "300"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "one corrupted root"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "fully"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "the caster"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Corrupted Flowers during the Ancestral Anguish quest."
+      ]
+    }
+  },
   "effect": {
     "scale_sentence": "Heal one corrupted root for 300."
   },

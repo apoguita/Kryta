@@ -32,6 +32,83 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "other foes",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and up to 3 foes within earshot"
+        },
+        "uncertain": "The page does not say 'if it hits'.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "other foes",
+            "part": "maximum",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "n": 2,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and up to 3 foes within earshot"
+        },
+        "uncertain": "The page does not say 'if it hits'.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "1 adrenaline (wiki field); 25 adrenaline units (client)"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "spear attack (monster)"
+    },
+    "notes": {
+      "ai_usage": [
+        "Notes: 'This skill is only used by Lord Jadoth.'"
+      ],
+      "page_disagrees": [
+        "The description says foes 'within earshot'; the concise description says 'within the area'."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 60 holy damage and interrupts target and 3 foes within the area.",
     "scale_sentence": "Deals 60 holy damage and interrupts target and 3 foes within the area."

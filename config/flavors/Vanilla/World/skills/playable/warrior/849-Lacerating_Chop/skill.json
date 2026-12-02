@@ -46,6 +46,95 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+5...20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Bleeding",
+          "with": "Bleeding"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_knocked_down",
+            "says": "target foe is knocked down"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 adrenaline (120 units)"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill on recharge on the target even when the target is not knocked down, often wasting the additional effect."
+      ],
+      "heroai_disagrees": [
+        "HeroAI's record uses the skill only when IsKnockedDown=true; the page's Hero Usage says heroes use it on recharge even when the target is not knocked down."
+      ]
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "120 units"
+          }
+        ],
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "requires exactly 120 units of adrenaline to be fully charged (4 strikes and 20 units)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Bleeding",
     "causes": [

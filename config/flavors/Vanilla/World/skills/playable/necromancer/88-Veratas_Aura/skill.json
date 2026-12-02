@@ -56,6 +56,137 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Verata's Aura",
+          "with": "Verata's Aura"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "120...300 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "take_control",
+          "says": "become master"
+        },
+        "n": 2,
+        "note": "The Notes say the minions become bound only at the moment of casting; it does not keep binding minions close to you.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "all hostile animated undead in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "release_bond",
+          "says": "lose bond: all undead bound to you",
+          "with": "all undead bound to you"
+        },
+        "inside": "Verata's Aura",
+        "n": 3,
+        "note": "The concise description says they become masterless minions.",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "undead bound to you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Verata's Aura ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy",
+      "33% Health sacrifice"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 120...300 seconds"
+          },
+          {
+            "is": "removed",
+            "says": "when removed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "120...300 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Verata's Aura",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the Notes advise covering it to avoid its untimely removal",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The Notes say it is the only skill that affects all hostile minions; it takes control of every hostile animated undead in the area at once."
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "attribute_rank",
+            "says": "Death Magic 4 or less"
+          }
+        ],
+        "rule": {
+          "is": "chance_to_fail",
+          "says": "50% chance to fail"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

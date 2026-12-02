@@ -36,6 +36,84 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "take damage"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "you are moving"
+          },
+          {
+            "is": "standing_on_terrain",
+            "says": "walking on spiked coral"
+          }
+        ],
+        "inside": "Spiked Coral",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "-10%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "granted_by": "patches of dry coral reef in the Jade Isle Guild Hall (GvG) and various areas around the Jade Sea",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Spiked Coral",
+        "on": [
+          {
+            "is": "foes_at_location",
+            "says": "characters walking on spiked coral"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "id and name",

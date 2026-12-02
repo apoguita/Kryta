@@ -46,6 +46,112 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "transfer_condition",
+          "says": "transfer condition: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "from target other ally. Notes: Fragility will trigger multiple times.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "condition acquired in this way",
+            "part": "per_each",
+            "value": "0...45"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "condition acquired in this way",
+            "part": "per_each",
+            "value": "2...4"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says you 'gain 0...45 Health'; the number table calls it 'Healing' and the causes list names Healing."
+      ],
+      "versions": [
+        "the page says the functionality has changed since its introduction; it does not describe the older version"
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "condition_was_removed",
+            "says": "you remove Disease from your target"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges twice as fast"
+        }
+      },
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Energy gain",
     "causes": [

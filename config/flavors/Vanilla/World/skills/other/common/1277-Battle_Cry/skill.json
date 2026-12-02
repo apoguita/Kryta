@@ -34,6 +34,101 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "players within range (earshot)"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in Alliance Battles"
+      }
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell (environment)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "25% faster"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "15% faster"
+              }
+            ],
+            "change": {
+              "is": "attack_speed",
+              "says": "attack speed"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "skills",
+              "says": "skills"
+            },
+            "by": [
+              {
+                "from": "duration",
+                "part": "percent",
+                "value": "33% faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "60 seconds"
+          }
+        ],
+        "granted_by": "Attack Points in Alliance Battles",
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Battle Cry",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "players within range (earshot)"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The client's duration amount holds 33, which matches the recharge percentage, while the page's 60 seconds is in no client amount."
+    }
+  },
   "effect": {
     "area": [
       "earshot"

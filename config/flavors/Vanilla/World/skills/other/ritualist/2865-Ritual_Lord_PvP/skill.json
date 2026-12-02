@@ -13,6 +13,9 @@
     "aim": [
       "self"
     ],
+    "condition_tested": [
+      "bearer_action"
+    ],
     "context": [
       "pvp"
     ],
@@ -48,6 +51,124 @@
     ],
     "use_rules": [
       "elite"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ritual Lord",
+          "with": "Ritual Lord"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "other_skill_types",
+              "says": "rituals"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "15...60% faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge"
+            },
+            "if": [
+              {
+                "is": "skill_used_during_effect",
+                "says": "the ritual finishes activating while this skill is active"
+              }
+            ],
+            "note": "If the ritual is interrupted in any way, or Ritual Lord expires during its activation, the reduction does not take place."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "Ritual Lord",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says your Rituals recharge faster; the concise description says your binding rituals."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 2/4",
+        "duration 5/35"
+      ],
+      "unusual": "The page marks this skill as Removed."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
     ]
   },
   "effect": {

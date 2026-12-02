@@ -50,6 +50,130 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "15...100"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "note": "with your current Health; number table: '% Energy'",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Death Pact Signet link",
+          "with": "Death Pact Signet link"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "120 seconds"
+          }
+        ],
+        "n": 2,
+        "note": "the page does not name the effect",
+        "to": {
+          "is": "you_and_target_ally",
+          "says": "you and target party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "die",
+          "says": "die"
+        },
+        "inside": "Death Pact Signet link",
+        "n": 3,
+        "note": "Notes: this death causes no Death Penalty and does not impede Survivor title progress; PvE foes that die from this skill yield no Experience or Loot unless resurrected and killed again normally.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "the next time that ally dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 120 seconds"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when the ally dies (and you die)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "120 seconds"
+          }
+        ],
+        "kind": {
+          "is": "link",
+          "says": "link between two bodies"
+        },
+        "name": "Death Pact Signet link",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          },
+          {
+            "is": "target_ally",
+            "says": "target party member"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the ally is resurrected with 15...100 Energy; the concise description says 15...100 maximum Energy (the number table says '% Energy')."
+      ],
+      "unusual": "The user dies the next time the resurrected ally dies within 120 seconds; that death carries no Death Penalty.",
+      "versions": [
+        "The page has a PvP version (has-pvp) and says the functionality changed; see its PvE and PvP skill histories."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "% Energy",
     "duration_sentence": "For 120 seconds, you die the next time this party member dies."

@@ -43,6 +43,86 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "uncertain": "Scale and bonus scale both hold 10...30; scale is given to the first amount the page states.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "uncertain": "Scale and bonus scale both hold 10...30; bonus is given to the second amount the page states.",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "off_hand_attack",
+      "says": "off-hand attack"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the skill misses if you are not under the effects of an enchantment; the concise description says it fails."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are not under the effects of an enchantment"
+          }
+        ],
+        "rule": {
+          "is": "nonfunctional",
+          "says": "this skill misses"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

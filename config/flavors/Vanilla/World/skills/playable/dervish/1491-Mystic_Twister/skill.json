@@ -37,6 +37,79 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "uncertain": "scale and bonus both hold 10/60; scale chosen because the page states this amount first.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...60"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "you are enchanted"
+          }
+        ],
+        "n": 2,
+        "note": "additional cold damage",
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "uncertain": "scale and bonus both hold 10/60; bonus chosen because the page states this amount second.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Adrenaline"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "unusual": "A spell that costs adrenaline instead of energy; the Trivia says only this, Mystic Sandstorm and Test of Faith do."
+    }
+  },
   "effect": {
     "area": [
       "nearby"

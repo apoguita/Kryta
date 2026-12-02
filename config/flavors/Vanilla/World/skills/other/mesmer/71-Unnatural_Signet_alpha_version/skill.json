@@ -34,6 +34,64 @@
       "plain_act"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "remove nature ritual: most recent",
+          "with": "most recent"
+        },
+        "n": 1,
+        "note": "The Notes say Nature Rituals then did not summon spirits, lasted indefinitely, covered the entire map, and this skill was the only way to end them.",
+        "to": {
+          "is": "spirits",
+          "says": "the most recent Nature Ritual"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: all",
+          "with": "all"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "60...30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "unusual": "It removes the most recent Nature Ritual, which the Notes say was then the only way to end Nature Rituals (they lasted indefinitely over the whole map); its self-disable shortens with rank (60...30 seconds).",
+      "versions": [
+        "The Trivia say this skill was removed before the release of Prophecies, and a skill with the same name was introduced in Factions."
+      ]
+    }
+  },
   "effect": {
     "duration_sentence": "Your skills are disabled (60...30 seconds)."
   },

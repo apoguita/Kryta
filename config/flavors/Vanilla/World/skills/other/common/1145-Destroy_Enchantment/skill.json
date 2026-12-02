@@ -36,6 +36,99 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "duration",
+            "of": "seconds between removals",
+            "part": "base",
+            "value": "10"
+          }
+        ],
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "while in the area"
+          }
+        ],
+        "inside": "Destroy Enchantment",
+        "n": 1,
+        "note": "the description says 'shattered'; the concise description says 'lose an enchantment'",
+        "to": {
+          "is": "foes_around_you",
+          "says": "foes in the area"
+        },
+        "uncertain": "The description says 'foe's enchantments are shattered' (plural); the concise description says one enchantment; one was chosen from the concise description.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every 10 seconds"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantment shattered",
+            "part": "per_each",
+            "value": "50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Destroy Enchantment",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "effect_removed",
+          "says": "an enchantment is shattered on a foe"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Destroy Enchantment",
+        "on": [
+          {
+            "is": "foes_around_you",
+            "says": "foes in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says the foe's enchantments (plural) are shattered every 10 seconds; the concise description says foes lose an enchantment every 10 seconds."
+      ],
+      "unusual": "The page states this effect has been removed or replaced and does not apply to the game as it currently exists."
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "id and name",

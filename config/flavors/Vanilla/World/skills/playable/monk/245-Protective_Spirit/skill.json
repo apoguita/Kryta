@@ -51,6 +51,102 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Protective Spirit",
+          "with": "Protective Spirit"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...23 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "damage"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "cap",
+                "value": "10% max Health"
+              }
+            ],
+            "change": {
+              "is": "damage_taken_cap",
+              "says": "health lost to damage from a single attack or spell"
+            },
+            "note": "Notes: the concise description (all incoming damage) is more accurate; damage from signets and traps is also reduced. Life stealing and health loss are not reduced. It combines with Spirit Bond, which checks the damage before this reduction."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...23 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...23 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Protective Spirit",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes cast Protective Spirit in response to any amount of incoming damage, even if that damage is below the threshold needed for Protective Spirit to reduce it."
+      ],
+      "page_disagrees": [
+        "The description limits it to damage 'from a single attack or spell'; the concise description and the Notes say all incoming damage, including signets and traps, is reduced."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Damage Reduction"

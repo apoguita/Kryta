@@ -54,6 +54,158 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...12"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Shelter",
+          "with": "Spirit of Shelter"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say the spirit is created at the user's location.",
+        "to": {
+          "is": "location",
+          "says": "your location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: spirit",
+          "with": "spirit"
+        },
+        "n": 2,
+        "note": "From the Notes.",
+        "to": {
+          "is": "spirits",
+          "says": "any previous allied Spirit of Shelter"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "75...45"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "inside": "Spirit of Shelter",
+        "n": 3,
+        "note": "The Notes say that if Protective Spirit is applied on a target before Shelter is cast, the spirit does not lose health when the target would have taken high damage.",
+        "to": {
+          "is": "spirits",
+          "says": "this spirit"
+        },
+        "when": {
+          "is": "damage_prevented",
+          "says": "when this spirit prevents damage"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "binding_ritual",
+      "says": "binding ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "cap",
+                "value": "10% maximum Health"
+              }
+            ],
+            "change": {
+              "is": "damage_taken_cap",
+              "says": "maximum health lost from a single attack"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit allies within its range"
+              }
+            ],
+            "note": "The Notes say Shelter and Union apply in the order they are created; for maximum damage reduction cast Shelter before Union."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30...60 seconds"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when a new allied Spirit of Shelter is created"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Shelter",
+        "on": [
+          {
+            "is": "location",
+            "says": "your location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes do not use Shelter in response to other party members taking damage or entering combat. Rather, they use Shelter when the hero itself has entered combat or aggroed an enemy."
+      ],
+      "versions": [
+        "A PvP version exists (field has-pvp: y); the Trivia says its French name differs between PvE ('Refuge') and PvP ('Protection')."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "spirit"

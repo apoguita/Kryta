@@ -45,6 +45,79 @@
       "dagger_chain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "spells",
+          "says": "spells"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: interrupted skill",
+          "with": "interrupted skill"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "3...10 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "interrupted_action_type",
+            "says": "the interrupted action was a spell"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "note": "The Notes say this will not disable spells that are prevented from being interrupted.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "lead_attack",
+      "says": "lead attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "The AI will use this skill to start an attack chain, without regard to its interruption effect."
+      ],
+      "heroai_disagrees": [
+        "HeroAI records this skill as an interrupt aimed at an enemy casting a spell (EnemyCastingSpell / Interrupt / IsCasting=true); the Notes say the AI uses it to start an attack chain, without regard to its interruption effect."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Interrupt",

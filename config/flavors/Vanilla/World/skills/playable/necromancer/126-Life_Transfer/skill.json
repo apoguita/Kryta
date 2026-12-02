@@ -51,6 +51,126 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Life Transfer",
+          "with": "Life Transfer"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...12 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "3...8"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "of": "hexed foe",
+                "part": "per_each",
+                "value": "3...8"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "caster's health regeneration"
+            },
+            "note": "Notes: the caster gains regeneration for each hexed foe; it does not appear in the caster's Effects Monitor and ends for the caster if the hex ends on the target. With 20 Blood Magic this skill alone can cause maximum health degeneration and regeneration."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6...12 seconds"
+          },
+          {
+            "is": "caster_dies",
+            "says": "when the caster dies"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Life Transfer",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "adjacent foes"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The hex on foes gives the caster a regeneration that is not shown in the caster's Effects Monitor and is counted once per hexed foe.",
+      "versions": [
+        "The Trivia says this skill's functionality has changed since its introduction; see its skill history."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

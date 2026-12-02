@@ -50,6 +50,117 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Retribution",
+          "with": "Retribution"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage taken",
+            "part": "percent",
+            "value": "33%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "maximum",
+            "value": "5...20"
+          },
+          {
+            "from": "fixed",
+            "of": "damage",
+            "part": "minimum",
+            "value": "1"
+          }
+        ],
+        "applies_to": {
+          "is": "damage",
+          "says": "attack damage"
+        },
+        "do": {
+          "is": "deal_damage",
+          "says": "deal holy damage",
+          "with": "holy"
+        },
+        "inside": "Retribution",
+        "n": 2,
+        "note": "Notes: the attack damage is not reduced; damage is rounded up to a minimum of 1; it triggers only on damage from attacks, not the indirect damage of Hundred Blades or Vow of Strength; returned damage is calculated after enchantments such as Protective Spirit.",
+        "to": {
+          "is": "source_of_event",
+          "says": "the source of the damage"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "target ally takes attack damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "upkeep -1"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Retribution",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Maximum damage",
     "causes": [

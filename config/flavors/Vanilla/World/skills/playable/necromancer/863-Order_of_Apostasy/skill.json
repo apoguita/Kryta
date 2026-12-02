@@ -55,6 +55,138 @@
       "health_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Order of Apostasy",
+          "with": "Order of Apostasy"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "The concise says it enchants all party members.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "damage",
+          "says": "physical damage"
+        },
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: one",
+          "with": "one"
+        },
+        "inside": "Order of Apostasy",
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "that foe"
+        },
+        "when": {
+          "is": "attack_hits",
+          "says": "a party member hits a foe with physical damage"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "Monk enchantment removed",
+            "part": "per_each",
+            "value": "10...3"
+          }
+        ],
+        "do": {
+          "is": "lose_maximum_health",
+          "says": "lose maximum health"
+        },
+        "inside": "Order of Apostasy",
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The number table calls it '% Health loss'; the description says '10...3 maximum Health' without a unit. The page does not say how long the loss lasts.",
+        "when": {
+          "is": "effect_removed",
+          "says": "an enchantment is removed by clause 2"
+        }
+      }
+    ],
+    "costs": [
+      "25 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Order of Apostasy",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "all party members"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will not use this unless enemies are enchanted."
+      ],
+      "page_disagrees": [
+        "The number table names the amount '% Health loss'; the description says you lose 10...3 maximum Health, as points."
+      ],
+      "unusual": "Its scaled amount decreases with rank (10 at rank 0, 3 at rank 15)."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "party"

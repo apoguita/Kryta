@@ -61,6 +61,149 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mark of Insecurity",
+          "with": "Mark of Insecurity"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...25 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "skills",
+          "says": "your non-Assassin skills"
+        },
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skills: non-Assassin",
+          "with": "non-Assassin"
+        },
+        "for": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "5 equals the duration amount at rank 0 only; it does not scale, so it is written as fixed.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "1...5"
+              }
+            ],
+            "change": {
+              "is": "health_degeneration",
+              "says": "health degeneration"
+            }
+          },
+          {
+            "applies_to": {
+              "is": "enchantments",
+              "says": "enchantments and stances"
+            },
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "20...60% faster expiry"
+              }
+            ],
+            "change": {
+              "is": "duration_of_effects_on_bearer",
+              "says": "duration of enchantments and stances"
+            },
+            "if": [
+              {
+                "is": "skill_or_effect_property",
+                "says": "applied to target foe after the hex is applied"
+              }
+            ],
+            "note": "The Notes say previously applied stances and enchantments are not affected, removing the hex does not restore durations already shortened, and faster expiration here means a decrease in duration. The description writes '20...60 faster'; the number table writes it as a %."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...25 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...25 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mark of Insecurity",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Enchantment and stance reduction %",
     "causes": [

@@ -38,6 +38,88 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "10...85"
+          },
+          {
+            "from": "fixed",
+            "of": "other foes struck",
+            "part": "maximum",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 1,
+        "note": "Notes: the targets struck are roughly in a straight line; the third foe may be farther than nearby from the initial target, and some closer foes may avoid damage.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and up to two other foes near your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "25%"
+          }
+        ],
+        "do": {
+          "is": "armor_penetration",
+          "says": "have armor penetration"
+        },
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "this_skill",
+          "says": "this spell"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy",
+      "5 Overcast"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will target both single and grouped foes."
+      ],
+      "page_disagrees": [
+        "The description says the other foes are near your target; the Notes say the third foe struck is sometimes farther than nearby from the initial target."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -37,6 +37,59 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Diseased",
+          "with": "Diseased"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "10...25 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "target foe is fleshy"
+          }
+        ],
+        "n": 1,
+        "note": "Description: 'slowly losing Health'.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will attempt to use this skill on non-fleshy foes, so remember to enable/disable it according to the type of foe."
+      ],
+      "versions": [
+        "The Trivia says the skill icon was different during beta."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Duration",
     "causes": [

@@ -56,6 +56,131 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Brawling Block",
+          "with": "Brawling Block"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "stance",
+      "says": "stance"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attack_skills",
+              "says": "attack skills"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "the next attack"
+              }
+            ],
+            "change": {
+              "is": "block_chance",
+              "says": "block attacks"
+            },
+            "note": "Notes: Brawling Block blocks attack skills only."
+          }
+        ],
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 2 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it blocks one attack"
+          },
+          {
+            "is": "bearer_event",
+            "says": "if you use an attack skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "kind": {
+          "is": "stance",
+          "says": "stance"
+        },
+        "name": "Brawling Block",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "This skill is used by Courier Falken."
+      ],
+      "heroai_disagrees": [
+        "HeroAI records it as a Signet; the page says it is a Stance."
+      ],
+      "page_disagrees": [
+        "The description says it blocks the next attack; the Notes say it blocks attack skills only."
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "you are Dazed"
+          }
+        ],
+        "rule": {
+          "is": "nonfunctional",
+          "says": "cannot be used"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "(2 seconds.) Block the next attack."
   },

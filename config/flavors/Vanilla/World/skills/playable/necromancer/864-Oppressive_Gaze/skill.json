@@ -42,6 +42,115 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "10...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal shadow damage",
+          "with": "shadow"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poison",
+          "with": "Poison"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the foe is already suffering from a condition"
+          }
+        ],
+        "n": 2,
+        "note": "Notes: using this skill after Signet of Suffering or Glyph of Immolation triggers the poison and weakness.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Weakness",
+          "with": "Weakness"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...12 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "has_condition",
+            "says": "the foe is already suffering from a condition"
+          }
+        ],
+        "n": 3,
+        "note": "Notes: Weakness covers poison.",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and adjacent foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes use this skill on foes without conditions."
+      ],
+      "heroai_disagrees": [
+        "HeroAI's record uses the skill when HasCondition=true; the page's Notes say heroes use it on foes without conditions."
+      ],
+      "versions": [
+        "The functionality of this skill has changed since its introduction; see its skill revision history (no version described)."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -60,6 +60,174 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "target dead party member"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "full"
+          },
+          {
+            "from": "fixed",
+            "of": "energy",
+            "part": "base",
+            "value": "full"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "dead_allies",
+          "says": "target dead party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Vengeance",
+          "with": "Vengeance"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that party member"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "die",
+          "says": "die"
+        },
+        "inside": "Vengeance",
+        "n": 3,
+        "note": "The Notes say an enchantment removal from a foe will cause the party member to die.",
+        "to": {
+          "is": "target_ally",
+          "says": "target party member"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this enchantment ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "damage",
+              "says": "direct damage"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+25%"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "damage dealt"
+            },
+            "note": "The Notes say damage from degeneration and hexes is excluded."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "death_consequences",
+              "says": "deaths incur a death penalty"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "death_consequences",
+              "says": "deaths count as deaths (Kill Count and Alliance Battle points)"
+            },
+            "note": "from the Notes"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 30 seconds"
+          },
+          {
+            "is": "removed",
+            "says": "when the enchantment is removed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Vengeance",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target party member"
+          }
+        ],
+        "removable": "yes - the Notes say a foe's enchantment removal ends it (and the member dies)",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "It resurrects at full Health and Energy, and the target dies when the enchantment ends; deaths under it carry no death penalty and do not count for Kill Count or Alliance Battle points."
+    }
+  },
   "effect": {
     "duration_sentence": "(30 seconds.) Resurrects target party member (full Health, full Energy).",
     "scale_sentence": "This ally deals 25% more damage and does not incur death penalty."

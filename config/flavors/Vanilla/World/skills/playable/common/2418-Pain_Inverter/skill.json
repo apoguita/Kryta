@@ -44,6 +44,113 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Pain Inverter",
+          "with": "Pain Inverter"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage it causes",
+            "part": "percent",
+            "value": "100...140%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "damage",
+            "part": "cap",
+            "value": "80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Pain Inverter",
+        "n": 2,
+        "note": "Game mechanics and Notes: triggers separately for each creature hit, each packet capped at 80; the damage ignores armor; it is calculated before reductions such as Protective Spirit but after Armor of Salvation; it does not apply to life draining skills such as Vampiric Bite, nor to Duncan's Defense or Shield of Fire; it applies to passive damage skills (Empathy, Backfire, Clumsiness), direct-damage traps (Spike Trap) and retaliation damage (Whirling Defense, Retribution, Holy Wrath); damage modifiers such as Frenzy and the Lightbringer title can raise it above 80.",
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed foe"
+        },
+        "when": {
+          "is": "deals_damage",
+          "says": "every time the hexed foe deals damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 6...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "6...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Pain Inverter",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'maximum 80 damage'; the Notes say only the base damage is capped at 80 and there is no limit on total damage, which damage modifiers can push above 80."
+      ],
+      "versions": [
+        "The Trivia says its functionality has changed since its introduction; the page gives no details."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(6...10 seconds.) Deals 100...140% of the damage (maximum 80) back to target foe every time it does damage.",
     "duration_means": "Duration",

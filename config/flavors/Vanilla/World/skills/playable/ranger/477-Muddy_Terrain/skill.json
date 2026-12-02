@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "movement"
+    ],
     "aim": [
       "nothing"
     ],
@@ -46,6 +49,132 @@
     "use_form": [
       "ritual"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Muddy Terrain",
+          "with": "Spirit of Muddy Terrain"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "10% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ]
+          },
+          {
+            "applies_to": {
+              "is": "speed_boosts",
+              "says": "speed boosts"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "modifiers_apply",
+              "says": "speed boosts have effect"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes: cancels the natural movement speed bonus foes receive in Hard mode"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...180 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...180 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Muddy Terrain",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "elite during the Prophecies beta testing (Trivia)"
+      ]
+    }
   },
   "effect": {
     "area": [

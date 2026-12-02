@@ -29,6 +29,88 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "85"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "A Dying Curse",
+        "n": 1,
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to that enemy"
+        },
+        "when": {
+          "is": "self_kills",
+          "says": "when you kill an enemy through direct damage"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Poisoned",
+          "with": "Poisoned"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "inside": "A Dying Curse",
+        "n": 2,
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes adjacent to that enemy"
+        },
+        "when": {
+          "is": "self_kills",
+          "says": "when you kill an enemy through direct damage"
+        }
+      }
+    ],
+    "kind": {
+      "is": "effect",
+      "says": "Effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "skill_effect",
+          "says": "effect"
+        },
+        "name": "A Dying Curse",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Killing an enemy with direct damage deals 85 damage and inflicts Poisoned (15 seconds) on adjacent foes.",
     "scale_sentence": "Killing an enemy with direct damage deals 85 damage and inflicts Poisoned (15 seconds) on adjacent foes."

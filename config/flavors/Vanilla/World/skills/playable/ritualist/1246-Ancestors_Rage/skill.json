@@ -44,6 +44,112 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Ancestors' Rage",
+          "with": "Ancestors' Rage"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1 second"
+          }
+        ],
+        "n": 1,
+        "note": "For 1 second, nothing happens. Notes: can be used on allied spirits.",
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...110"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Ancestors' Rage",
+        "n": 2,
+        "note": "Notes: if a 1/4-second shadow step is in the target's skill queue, the damage comes just after the shadow step; with a longer shadow step the damage comes before the teleport.",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "all foes adjacent to target ally"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this effect ends"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1 second"
+          },
+          {
+            "is": "bearer_dies",
+            "says": "when the target dies (the end effect triggers upon death)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1 second"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Ancestors' Rage",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only use Ancestors' Rage if more than one foe is adjacent to the target."
+      ],
+      "versions": [
+        "The page marks a PvP version (has-pvp: y) but does not describe it."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

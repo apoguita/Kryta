@@ -56,6 +56,147 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Tainted Flesh",
+          "with": "Tainted Flesh"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20...44 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: Disease",
+          "with": "Disease"
+        },
+        "n": 2,
+        "note": "From the Notes: it removes existing Disease when applied, although its description does not state this.",
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in the area"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Diseased",
+          "with": "Diseased"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3...15 seconds"
+          }
+        ],
+        "inside": "Tainted Flesh",
+        "n": 3,
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "when": {
+          "is": "struck_by_attack",
+          "says": "when anyone strikes an enchanted ally in melee"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "elite enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Disease"
+              }
+            ],
+            "change": {
+              "is": "immunity",
+              "says": "immunity"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 20...44 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "20...44 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Tainted Flesh",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "allies in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will maintain this on themselves in combat, but will not recast it to enchant other allies."
+      ],
+      "page_disagrees": [
+        "The description says 'allies in the area' are enchanted; the concise description says 'this ally is immune to Disease'.",
+        "The description does not say it removes Disease; the Notes say it removes existing Disease when applied."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "in the area"

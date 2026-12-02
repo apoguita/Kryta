@@ -43,6 +43,117 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "applies_when": [
+      {
+        "is": "in_form",
+        "says": "while riding a Junundu in the Desolation"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "fire projectile"
+        },
+        "n": 1,
+        "note": "spit",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "400"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal earth damage",
+          "with": "earth"
+        },
+        "n": 2,
+        "note": "the Notes say this is the only skill apart from Burning Breath that can damage the Horde of Darkness",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "n": 3,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "elite skill"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "scale 150/150"
+      ],
+      "unusual": "The Notes say this is the only skill apart from Burning Breath that can damage the Horde of Darkness.",
+      "versions": [
+        "The Notes say this skill is initially the Unknown Junundu Ability."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "cannot be used on nearby foes"
+        }
+      },
+      {
+        "rule": {
+          "is": "usage_condition",
+          "says": "available only after completing the skill acquisition quest, whenever riding a Junundu in the Desolation"
+        }
+      },
+      {
+        "rule": {
+          "is": "copyability",
+          "says": "cannot be copied with Arcane Mimicry"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

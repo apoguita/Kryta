@@ -57,6 +57,131 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spell Shield",
+          "with": "Spell Shield"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: all your skills",
+          "with": "all your skills"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "8...4 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "effect_ending",
+            "says": "it was not renewed before it ended"
+          }
+        ],
+        "inside": "Spell Shield",
+        "n": 2,
+        "note": "Notes: if this enchantment is renewed before it ends, it will not disable your skills (e.g. rank 16 Divine Favor, Glyph of Swiftness and a perfect of Enchanting upgrade; or rank 15 Divine Favor, Blessed Aura and a perfect of Enchanting upgrade).",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Spell Shield ends"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "Enchantment Spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "spells"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "targetability",
+              "says": "can be targeted by foes' spells"
+            },
+            "if": [
+              {
+                "is": "is_using_skill",
+                "says": "you are casting spells"
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Spell Shield",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "renews": "recasting it before it ends renews it, and then it does not disable your skills (Notes)",
+        "stacking": "the page does not say"
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Disable"

@@ -52,6 +52,127 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target non-spirit ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "15...90"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "n": 1,
+        "note": "Notes: the Health gain occurs after damage on skill activation from skills like Spiteful Spirit or environment effects like Dreadful Pain.",
+        "to": {
+          "is": "target_ally",
+          "says": "target non-spirit ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Help Me",
+          "with": "Help Me"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "target non-spirit ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "spells",
+              "says": "other allies' spells targeting that ally"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "50% faster"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "spell activation speed"
+            },
+            "note": "Notes: 'other allies' includes the shout's user when not the recipient; self-targeted, untargeted and party-wide area skills do not interact with it."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 1...10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "1...10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "Help Me",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target non-spirit ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "heroai_disagrees": [
+        "The page says it targets a non-spirit ally (Trivia: the user shouts differently when targeting an ally); HeroAI's record has target Self."
+      ],
+      "unusual": "Trivia: the user shouts \"Help Me!\" when targeting themselves and \"Help Them!\" when targeting an ally.",
+      "versions": [
+        "Trivia: the skill was named \"Help Me!\" until the 21st Anniversary Celebration skill update on April 28, 2026; its skill history has the details, which the block does not give.",
+        "The page has a PvP version (field has-pvp: y); the block does not give its text."
+      ]
+    }
+  },
   "effect": {
     "area": [
       "none"

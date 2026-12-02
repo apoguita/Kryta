@@ -35,6 +35,84 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "5...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "n": 1,
+        "note": "the Notes: normally used with 14 in Channeling Magic",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...3 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "near_spirit",
+            "says": "any spirits are within earshot"
+          }
+        ],
+        "n": 2,
+        "note": "the description says 3 seconds; the number table says 1 at rank 0, 3 at rank 15",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "notes": {
+      "page_disagrees": [
+        "the description says Burning for 3 seconds; the number table says Burning duration 1 at rank 0 to 3 at rank 15.",
+        "the description says 'if any spirits are within earshot'; the concise description says 'if you are within earshot of a spirit'."
+      ],
+      "versions": [
+        "Spirit Burn: the Notes say this version's Burning duration differs from it"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_means": "Burning duration",
     "scale_means": "Lightning damage"

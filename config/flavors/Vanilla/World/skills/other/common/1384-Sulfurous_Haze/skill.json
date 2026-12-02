@@ -36,6 +36,98 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Desolation"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "seconds between applications",
+            "part": "base",
+            "value": "2"
+          }
+        ],
+        "do": {
+          "is": "kill",
+          "says": "kill"
+        },
+        "if": [
+          {
+            "is": "standing_on_terrain",
+            "says": "you are still standing on the sulfur"
+          }
+        ],
+        "inside": "Sulfurous Haze",
+        "n": 1,
+        "note": "the death is not instantaneous, so one can survive slightly less than four seconds on the sulfur; it does not inflict Death Penalty or increase the death count",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "the effect is reapplied (once every 2 seconds)"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "196608"
+          }
+        ],
+        "granted_by": "walking in specific areas of the Desolation, roughly the yellowy sands (the sulfur flats)",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Sulfurous Haze",
+        "on": [
+          {
+            "is": "foes_at_location",
+            "says": "characters, henchmen and heroes walking in specific areas of the Desolation"
+          }
+        ],
+        "removable": "the page does not say",
+        "renews": "reapplied once every 2 seconds while standing on the sulfur",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says no mortal can survive it; the Notes say the death is not instantaneous and one can run back to safe ground."
+      ],
+      "unused_client_amounts": [
+        "scale 50/50"
+      ],
+      "unusual": "It kills outright when reapplied while the character is still on the sulfur, without Death Penalty or a death count."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_restriction",
+          "says": "characters in a Junundu, pets and summoned creatures are immune"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

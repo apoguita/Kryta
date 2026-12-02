@@ -12,6 +12,9 @@
     "TargetAllegiance": "Self"
   },
   "categories": {
+    "action_scope": [
+      "healing"
+    ],
     "aim": [
       "nothing"
     ],
@@ -53,6 +56,146 @@
     "vitals": [
       "healing"
     ]
+  },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Predatory Season",
+          "with": "Spirit of Predatory Season"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "5"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "within_skill_area",
+            "says": "non-spirit creatures within the spirit's range"
+          }
+        ],
+        "inside": "Spirit of Predatory Season",
+        "n": 2,
+        "to": {
+          "is": "source_of_event",
+          "says": "the attacker"
+        },
+        "uncertain": "The description says 'If any of your attacks hit, you gain 5 Health'; the concise description says creatures gain 5 health each time they hit. Read as every creature in range, per the concise description.",
+        "when": {
+          "is": "attack_hits",
+          "says": "whenever an attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "healing",
+              "says": "healing"
+            },
+            "by": [
+              {
+                "from": "fixed",
+                "part": "percent",
+                "value": "20% less"
+              }
+            ],
+            "change": {
+              "is": "healing_received",
+              "says": "healing received"
+            },
+            "if": [
+              {
+                "is": "within_skill_area",
+                "says": "non-spirit creatures within the spirit's range"
+              }
+            ],
+            "note": "the Notes: does not reduce life stealing, health regeneration or health gain"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...240 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Predatory Season",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says 'If any of your attacks hit, you gain 5 Health'; the concise description says creatures (in range) gain 5 health each time they hit with an attack."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 80/80"
+      ]
+    }
   },
   "effect": {
     "area": [

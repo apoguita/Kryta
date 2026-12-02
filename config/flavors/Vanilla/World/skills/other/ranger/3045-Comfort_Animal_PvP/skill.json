@@ -42,6 +42,109 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "animal_companion",
+      "says": "your animal companion"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "40...120"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion is alive"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "uncertain": "The page does not say the heal needs the companion alive; read so because the next sentence covers a dead companion.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "base",
+            "value": "10...58"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "if": [
+          {
+            "is": "animal_companion",
+            "says": "your animal companion is dead"
+          }
+        ],
+        "n": 2,
+        "note": "The number table names this 'Health %'.",
+        "to": {
+          "is": "animal_companion",
+          "says": "your animal companion"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill"
+    },
+    "notes": {
+      "page_disagrees": [
+        "The description says the companion is healed for 40...120 Health; the concise description says it gains 40...120 Health.",
+        "The description says the companion is resurrected with 10...58 Health; the number table names the amount 'Health %'."
+      ],
+      "versions": [
+        "the PvE Comfort Animal, and earlier versions recorded in its PvE and PvP skill histories (Trivia)"
+      ]
+    },
+    "rules": [
+      {
+        "if": [
+          {
+            "is": "skill_bar",
+            "says": "Comfort Animal is equipped"
+          }
+        ],
+        "rule": {
+          "is": "companion_and_form_persistence",
+          "says": "your animal companion travels with you"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Health %",
     "causes": [

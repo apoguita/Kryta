@@ -46,6 +46,72 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_foe",
+      "says": "target touched foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "60...135"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal physical damage",
+          "with": "physical"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all adjacent foes"
+        },
+        "uncertain": "The description says 'all adjacent enemies'; the concise description says foes adjacent to you. Read as adjacent to you.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_hit",
+          "says": "struck foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "touch_skill",
+      "says": "touch skill"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE-only skill"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

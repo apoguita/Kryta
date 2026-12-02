@@ -54,6 +54,133 @@
       "targeting"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_other_ally",
+      "says": "target other ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_hex",
+          "says": "remove hex: all",
+          "with": "all"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_other_ally",
+          "says": "target other ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Convert Hexes",
+          "with": "Convert Hexes"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...20 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "hex_was_removed",
+            "says": "a Necromancer hex was removed"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "target_ally",
+          "says": "that ally"
+        },
+        "uncertain": "The page does not say what kind of effect gives the armor; written as a lasting effect named after the skill.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "of": "Necromancer hex removed",
+                "part": "per_each",
+                "value": "+10"
+              }
+            ],
+            "change": {
+              "is": "armor",
+              "says": "armor"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 8...20 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "8...20 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Convert Hexes",
+        "on": [
+          {
+            "is": "target_other_ally",
+            "says": "target other ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes use Convert Hexes as soon as an ally has been hexed. They will not reserve Convert Hexes for use with Necromancer hexes, nor will they wait for an ally be under the effects of multiple hexes to better take advantage of the skill's ability to remove all hexes."
+      ],
+      "page_disagrees": [
+        "The description says the ally gains +10 armor for each Necromancer hex removed; the Notes say 'if this skill functioned as intended' it could reach the highest armor rating possible, implying it does not function as described."
+      ],
+      "unusual": "The Notes imply the skill does not function as intended: if all Necromancer hexes were used on you, you would gain an additional 430 armor rating.",
+      "versions": [
+        "The Trivia says the functionality of this skill has changed since its introduction (an older version, in its skill revision history)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "cannot_target_self",
+          "says": "cannot self-target"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Increased Armor Rating"

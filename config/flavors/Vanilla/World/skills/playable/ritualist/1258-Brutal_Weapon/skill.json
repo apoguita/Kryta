@@ -52,6 +52,107 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Brutal Weapon",
+          "with": "Brutal Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+5...15"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "attack damage"
+            },
+            "if": [
+              {
+                "is": "is_enchanted",
+                "says": "the bearer is under no enchantments"
+              }
+            ],
+            "note": "Notes: Dervish teardowns trigger before the scythe attack hits, so the bonus is granted."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10...40 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10...40 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Brutal Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will only cast Brutal Weapon on party members who are engaged in combat and are wielding a martial weapon. Heroes will not take the enchantment conditional into consideration, and will not cast Brutal Weapon on an ally outside of their party."
+      ],
+      "heroai_disagrees": [
+        "The Notes say heroes do not take the enchantment condition into consideration; HeroAI's record carries HasEnchantment=true."
+      ],
+      "page_disagrees": [
+        "The description makes the damage depend on the bearer being under no enchantments; the concise description says only 'Attacks deal 5...15 damage'."
+      ]
+    }
+  },
   "effect": {
     "duration_means": "Duration",
     "scale_means": "+ Damage"

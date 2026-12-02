@@ -7,6 +7,9 @@
   },
   "usage": null,
   "categories": {
+    "action_scope": [
+      "progression"
+    ],
     "aim": [
       "given_not_aimed"
     ],
@@ -27,6 +30,72 @@
     ],
     "use_rules": [
       "obtaining"
+    ]
+  },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an item: Scroll of Rampager's Insight",
+      "with": "Scroll of Rampager's Insight"
+    },
+    "kind": {
+      "is": "party_bonus",
+      "says": "party bonus"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "combat_xp",
+              "says": "XP from combat"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "double"
+              }
+            ],
+            "change": {
+              "is": "experience",
+              "says": "experience from combat"
+            },
+            "note": "scale 200 read as double (200%)."
+          }
+        ],
+        "counts": [
+          "time since your party last killed a foe"
+        ],
+        "ends": [
+          {
+            "is": "party_fails_to_kill",
+            "says": "when your party fails to kill a foe for 30 seconds"
+          }
+        ],
+        "granted_by": "a party member using a Scroll of Rampager's Insight",
+        "kind": {
+          "is": "party_bonus",
+          "says": "party bonus"
+        },
+        "name": "Rampager's Insight",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "your party"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "acquisition",
+          "says": "can only be gained when a party member uses a Scroll of Rampager's Insight"
+        }
+      }
     ]
   },
   "effect": {

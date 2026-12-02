@@ -42,6 +42,64 @@
       "timing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "knock_down",
+          "says": "knock down"
+        },
+        "if": [
+          {
+            "is": "is_moving",
+            "says": "foe is moving"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "rules": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "foe knocked down",
+            "part": "per_each",
+            "value": "1...8 second[s]"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds",
+            "part": "maximum",
+            "value": "25 seconds"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges faster"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

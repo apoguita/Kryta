@@ -40,6 +40,100 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "50...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes within spirit range"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Ritualist (the user) dies"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "damage",
+            "part": "base",
+            "value": "double"
+          }
+        ],
+        "do": {
+          "is": "modify_outgoing_damage",
+          "says": "multiply damage"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the foe is a summoned creature"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "summoned creatures within spirit range"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Ritualist (the user) dies"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "4...7 seconds"
+          }
+        ],
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the foe is a summoned creature"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "summoned creatures within spirit range"
+        },
+        "when": {
+          "is": "self_dies",
+          "says": "an Afflicted Ritualist (the user) dies"
+        }
+      }
+    ],
+    "kind": {
+      "is": "passive",
+      "says": "monster skill (passive)"
+    }
+  },
   "effect": {
     "area": [
       "spirit"

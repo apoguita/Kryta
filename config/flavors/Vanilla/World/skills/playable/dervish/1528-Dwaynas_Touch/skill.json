@@ -41,6 +41,60 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_touched_ally",
+      "says": "target touched ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "enchantment on you",
+            "part": "per_each",
+            "value": "60"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "health",
+            "part": "maximum",
+            "value": "60...240"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "n": 1,
+        "note": "Notes give the enchantments needed for maximum healing: Wind Prayers 0 -> 1, 1-5 -> 2, 6-10 -> 3, 11-15 -> 4, 16-20 -> 5.",
+        "to": {
+          "is": "target_ally",
+          "says": "target touched ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "Touch Spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "range",
+          "says": "range: touch",
+          "with": "touch"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Maximum healing",
     "causes": [

@@ -60,6 +60,146 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: There's Nothing to Fear",
+          "with": "There's Nothing to Fear"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "2 ranks in Leadership",
+            "part": "per_each",
+            "value": "1 second"
+          }
+        ],
+        "n": 1,
+        "note": "number table: duration 4 at rank 0, 11.25 at rank 15",
+        "to": {
+          "is": "allies_around_you",
+          "says": "all party members within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "35...60"
+          }
+        ],
+        "do": {
+          "is": "heal",
+          "says": "heal"
+        },
+        "inside": "There's Nothing to Fear",
+        "n": 2,
+        "note": "Notes: if recast while still active, the healing does not happen",
+        "to": {
+          "is": "referenced_set",
+          "says": "affected party members"
+        },
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when this shout ends"
+        }
+      }
+    ],
+    "costs": [
+      "15 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "20...35% less"
+              }
+            ],
+            "change": {
+              "is": "damage_taken",
+              "says": "damage taken"
+            },
+            "note": "Notes: combines with other reductions by multiplying the remaining damage"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after its duration"
+          },
+          {
+            "is": "replaced_or_recast",
+            "says": "when recast while active (the healing does not happen)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "4 seconds"
+          },
+          {
+            "from": "fixed",
+            "of": "2 ranks in Leadership",
+            "part": "per_each",
+            "value": "1 second"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout"
+        },
+        "name": "There's Nothing to Fear",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "party members within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Sunspear rank",
+          "with": "Sunspear rank"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Healing",
     "causes": [

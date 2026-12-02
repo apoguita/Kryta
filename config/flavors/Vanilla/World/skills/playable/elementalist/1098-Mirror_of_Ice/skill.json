@@ -53,6 +53,162 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "damage",
+            "part": "base",
+            "value": "15...70"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal cold damage",
+          "with": "cold"
+        },
+        "n": 1,
+        "note": "The Notes say foes suffer two damage packets if the caster is targeted.",
+        "to": {
+          "is": "foes_around_ally",
+          "says": "all foes near you and near target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Mirror of Ice",
+          "with": "Mirror of Ice"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2...6 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_ally",
+          "says": "all foes near you and near target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "elite hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "66% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 2...6 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "2...6 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Mirror of Ice",
+        "on": [
+          {
+            "is": "foes_around_ally",
+            "says": "foes near you and near target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "As with any doublecast skill, NPCs will use this skill as soon as there is an enemy within the spell's area of effect range of an ally."
+      ],
+      "unusual": "The Trivia says it is the only targeted hex spell that accepts an ally as a target; when the caster is targeted, foes take two damage packets and the second triggers its own faster recharge (Notes).",
+      "versions": [
+        "An older version: the Trivia says the functionality has changed since its introduction."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "percent",
+            "value": "50%"
+          }
+        ],
+        "if": [
+          {
+            "is": "is_hexed",
+            "says": "you strike a foe hexed with Water Magic"
+          }
+        ],
+        "rule": {
+          "is": "recharge_change",
+          "says": "recharges 50% faster"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "is_enchanted",
+            "says": "target ally is enchanted with Holy Veil"
+          }
+        ],
+        "rule": {
+          "is": "activation_timing",
+          "says": "Holy Veil on the target ally doubles this skill's casting time (Notes)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_sentence": "Deals 15...70 cold damage and slows foes by 66% (2...6 seconds).",
     "causes": [

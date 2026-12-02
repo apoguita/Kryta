@@ -49,6 +49,136 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Spirit Rift",
+          "with": "Spirit Rift"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "location",
+          "says": "target foe's location"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "25...125"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal lightning damage",
+          "with": "lightning"
+        },
+        "inside": "Spirit Rift",
+        "n": 2,
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes adjacent to the rift"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "after 3 seconds"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Cracked Armor",
+          "with": "Cracked Armor"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "1...20 second[s]"
+          }
+        ],
+        "inside": "Spirit Rift",
+        "n": 3,
+        "note": "Notes: the Cracked Armor is applied after the damage.",
+        "to": {
+          "is": "foes_at_location",
+          "says": "all foes adjacent to the rift"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "after 3 seconds"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_variant",
+            "says": "after 3 seconds, when it strikes"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "3 seconds"
+          }
+        ],
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Spirit Rift",
+        "on": [
+          {
+            "is": "location",
+            "says": "target foe's initial location"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "Trivia: the functionality of this skill has changed since its introduction (older version)."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "target_death_during_cast",
+          "says": "does not fail if the target dies during casting"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "adjacent"

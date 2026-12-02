@@ -33,6 +33,554 @@
       "morale_and_death_penalty"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "granted_by",
+      "says": "granted by an NPC"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation points",
+            "part": "base",
+            "value": "1...2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Dwarf",
+          "with": "Dwarf"
+        },
+        "inside": "Dwarven Raider Rank 2",
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page writes [1...2] and does not say what the range depends on; this row's scale 2 is read as the rank's additional +2, not as the 2 of the range.",
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "reputation points",
+            "part": "base",
+            "value": "+2"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Dwarf",
+          "with": "Dwarf"
+        },
+        "inside": "Dwarven Raider Rank 2",
+        "n": 2,
+        "note": "Rank 2: 'You earn an additional +2 reputation points per kill.' 'Getting rank 2 triples your reputation gain per kill in NM and doubles it in HM.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "a creature is slain by your party in this area"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_random_bonus",
+          "says": "gain random bonus"
+        },
+        "inside": "Dwarven Raider Rank 2",
+        "n": 3,
+        "note": "Kill bonuses table (Kills | Reputation NM | Reputation HM | Maximum Rank | Boss Bounty | Great Dwarf's Blessing | Hunt Rampage | Hunt Point Bonus NM | HM | Time Attack): 25 | 10, 15, 20 | 20,25,30 | 1; 50 | 30, 35, 40 | 50,60 | 2; 75 | 30, 35, 40 | 50,55 | 3; 100 | 50, 55, 60 | 80 | 4 | | | | | +5; 125 | 50 | 85,90 | 4 | | | | +4 | +5; 150 | ? | 110 | 4 | | | | | +10; 175 | 70 | 110 | 4 | | | | | +10; 200 | ? | 150 | 4; 225 | ? | ? | 4; 250 | 120 | 170 | 4 | | | | +10 | +15.",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "morale",
+            "part": "percent",
+            "value": "7%"
+          }
+        ],
+        "do": {
+          "is": "morale_boost",
+          "says": "gain morale boost"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Dwarven Raider Rank 2",
+        "n": 4,
+        "note": "In addition to the random bonus. 'When your rank is Legendary Delver (10) (or Courageous Delver (8) in normal mode), you will still receive a Morale Boost bonus every 25 kills, even though the popup message does not list it.' 'The morale boost does not recharge your skills.'",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "morale",
+            "part": "percent",
+            "value": "5%"
+          }
+        ],
+        "do": {
+          "is": "morale_boost",
+          "says": "gain morale boost"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Dwarven Raider Rank 2",
+        "n": 5,
+        "note": "In addition to the random bonus. 'The morale boost does not recharge your skills.'",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "morale",
+            "part": "percent",
+            "value": "7%"
+          }
+        ],
+        "do": {
+          "is": "morale_boost",
+          "says": "gain morale boost"
+        },
+        "inside": "Dwarven Raider Rank 2",
+        "n": 6,
+        "note": "'regardless of difficulty mode'",
+        "thresholds": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "25 kills"
+          }
+        ],
+        "to": {
+          "is": "allies_around_you",
+          "says": "heroes and henchmen"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "after every 25 kills"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "50 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "100 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "200 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "250 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "300 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Dwarf",
+          "with": "Dwarf"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Dwarven Raider Rank 2",
+        "n": 7,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 0-49 total kills",
+            "part": "base",
+            "value": "75 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 50-99 total kills",
+            "part": "base",
+            "value": "150 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 100-149 total kills",
+            "part": "base",
+            "value": "225 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 150-199 total kills",
+            "part": "base",
+            "value": "300 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 200-249 total kills",
+            "part": "base",
+            "value": "375 points"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation per boss at 250+ total kills",
+            "part": "base",
+            "value": "450 points"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Dwarf",
+          "with": "Dwarf"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Dwarven Raider Rank 2",
+        "n": 8,
+        "note": "The bonus depends on your total number of kills, 'Including the boss.'",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "party_kills",
+          "says": "your party kills a boss"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "20"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "40"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "100"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 75-99 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 150+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Dwarf",
+          "with": "Dwarf"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in normal mode"
+          }
+        ],
+        "inside": "Dwarven Raider Rank 2",
+        "n": 9,
+        "note": "From the 'Shrine bonuses' table.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "reputation at 25-49 kills",
+            "part": "base",
+            "value": "30"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 50-74 kills",
+            "part": "base",
+            "value": "50, 60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 75-99 kills",
+            "part": "base",
+            "value": "60"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 100-124 kills",
+            "part": "base",
+            "value": "80, 90"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 125-149 kills",
+            "part": "base",
+            "value": "?"
+          },
+          {
+            "from": "fixed",
+            "of": "reputation at 150+ kills",
+            "part": "base",
+            "value": "110, 150"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 25-49 kills",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 50-74 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 75-99 kills",
+            "part": "base",
+            "value": "2"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 100-124 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 125-149 kills",
+            "part": "base",
+            "value": "4"
+          },
+          {
+            "from": "fixed",
+            "of": "maximum rank increase at 150+ kills",
+            "part": "base",
+            "value": "4"
+          }
+        ],
+        "do": {
+          "is": "title_points",
+          "says": "gain reputation points: Dwarf",
+          "with": "Dwarf"
+        },
+        "if": [
+          {
+            "is": "game_mode",
+            "says": "in hard mode"
+          }
+        ],
+        "inside": "Dwarven Raider Rank 2",
+        "n": 10,
+        "note": "From the 'Shrine bonuses' table.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page gives a 'Shrine bonuses' table and does not say what grants a shrine bonus; read as a bonus at a shrine, depending on kills.",
+        "when": {
+          "is": "shrine_bonus",
+          "says": "a shrine bonus is given"
+        }
+      }
+    ],
+    "kind": {
+      "is": "blessing",
+      "says": "Blessing"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "kills by your party in this area"
+        ],
+        "granted_by": "Beacon of Droknar",
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Dwarven Raider Rank 2",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "duration 196608/196608 (a code)"
+      ]
+    },
+    "variant": {
+      "is": "Dwarven Raider Rank 2",
+      "matched_by": "scale 2 = 'You earn an additional +2 reputation points per kill.'"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

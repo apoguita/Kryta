@@ -46,6 +46,113 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Earth Attunement",
+          "with": "Earth Attunement"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "36...60 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "base",
+            "value": "1"
+          },
+          {
+            "from": "scale",
+            "of": "base Energy cost of the skill",
+            "part": "percent",
+            "value": "30%"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Earth Attunement",
+        "n": 2,
+        "note": "Notes: the amount of energy regained is rounded; for example, a 5 energy spell returns 3 energy instead of 2.5, and a 15 energy spell returns 6 instead of 5.5.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "each time you use Earth Magic"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 36...60 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "36...60 seconds"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Earth Attunement",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will maintain this spell both in and out of combat."
+      ],
+      "heroai_disagrees": [
+        "HeroAI's record says IsOutOfCombat=true; the page's Hero Usage says heroes maintain this spell both in and out of combat."
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "(36...60 seconds.) You gain 1 Energy plus 30% of the Energy cost when you use an Earth Magic skill.",
     "causes": [

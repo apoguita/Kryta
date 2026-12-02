@@ -49,6 +49,130 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Wastrel's Demise",
+          "with": "Wastrel's Demise"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...10"
+          },
+          {
+            "from": "scale",
+            "of": "second this spell is in effect",
+            "part": "per_each",
+            "value": "1...10"
+          },
+          {
+            "from": "other",
+            "of": "damage",
+            "part": "maximum",
+            "value": "15...150"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Wastrel's Demise",
+        "n": 2,
+        "note": "Notes: the bonus damage begins to apply after the first damage pulse; the maximum is from the number table",
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all foes adjacent to that foe"
+        },
+        "uncertain": "Both 1...10 amounts match scale; the bonus scale is 1/3 and matches neither.",
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "counts": [
+          "seconds this hex has been in effect"
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5 seconds"
+          },
+          {
+            "is": "bearer_event",
+            "says": "when target foe uses a skill"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Wastrel's Demise",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will preferentially use this on casters."
+      ],
+      "heroai_disagrees": [
+        "The page says heroes preferentially use this on casters; HeroAI's record uses it on a foe that is not casting (IsCasting=false)."
+      ],
+      "unused_client_amounts": [
+        "bonus scale 1/3"
+      ],
+      "unusual": "The Trivia says it is one of only two skills whose damage over time increases over its duration."
+    }
+  },
   "effect": {
     "area": [
       "adjacent"

@@ -41,6 +41,100 @@
       "items"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "launch projectile: firebomb",
+          "with": "firebomb"
+        },
+        "n": 1,
+        "note": "slow-moving",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "bundle",
+          "says": "give bundle: Fire Bomb",
+          "with": "Fire Bomb"
+        },
+        "n": 2,
+        "note": "from the Notes; Ilsundur may also target allies that cannot hold bundles, such as minions or Asura summons",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "projectile_hits",
+          "says": "the projectile hits"
+        }
+      },
+      {
+        "do": {
+          "is": "bundle",
+          "says": "leave bundle on the ground: Fire Bomb",
+          "with": "Fire Bomb"
+        },
+        "n": 3,
+        "note": "from the Notes",
+        "to": {
+          "is": "location",
+          "says": "the place where it hit"
+        },
+        "when": {
+          "is": "skill_attack_fails",
+          "says": "the projectile misses"
+        }
+      },
+      {
+        "do": {
+          "is": "trigger_skill",
+          "says": "cause skill: Firebomb Explosion",
+          "with": "Firebomb Explosion"
+        },
+        "n": 4,
+        "note": "from the Notes; the page does not give the time",
+        "to": {
+          "is": "object_or_world",
+          "says": "the fire bomb"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "after a set amount of time"
+        }
+      }
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (monster skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 800/800"
+      ],
+      "unusual": "It launches a projectile that becomes a bundle on the target or on the ground, which later explodes as another skill."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "recharge_modifier_interaction",
+          "says": "cannot recharge slower than normal"
+        }
+      }
+    ]
+  },
   "effect": {},
   "wiki": {
     "activation": 0.25,

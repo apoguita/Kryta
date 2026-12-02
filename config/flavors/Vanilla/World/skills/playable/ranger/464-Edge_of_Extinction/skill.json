@@ -50,6 +50,127 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "level",
+            "part": "base",
+            "value": "1...10"
+          }
+        ],
+        "do": {
+          "is": "summon_creature",
+          "says": "summon creature: Spirit of Extinction",
+          "with": "Spirit of Extinction"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "14...50"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the creature is of the same type as the one that died"
+          },
+          {
+            "is": "health_threshold",
+            "says": "the creature is below 90% Health"
+          },
+          {
+            "is": "within_skill_area",
+            "says": "the creature is within the spirit's range"
+          }
+        ],
+        "inside": "Spirit of Extinction",
+        "n": 2,
+        "note": "the Notes: creatures with no creature type (most Titans, except in the Domain of Anguish) are not affected; it can hit your party or allied NPCs of the same type; service NPCs and many non-hostile NPCs each have their own species category; if two creatures are in range of different Edge of Extinction spirits, the one in range of the creature that died deals the damage. The page has a Total Potential Damage Table by rank and group size",
+        "thresholds": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "90%"
+          }
+        ],
+        "to": {
+          "is": "creatures_of_a_kind",
+          "says": "creatures of the same type as the one that died"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "when a non-spirit creature within the spirit's range dies"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "nature_ritual",
+      "says": "nature ritual"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "the spirit dies after 30...240 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "30...240 seconds"
+          }
+        ],
+        "kind": {
+          "is": "spirit",
+          "says": "spirit"
+        },
+        "name": "Spirit of Extinction",
+        "on": [
+          {
+            "is": "unstated",
+            "says": "the page does not say"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "being in range of 2 Edge of Extinction spirits does not increase the damage; only the stronger takes effect (Notes, 'as with all nature rituals')"
+      }
+    ]
+  },
   "effect": {
     "area": [
       "large spirit"

@@ -33,6 +33,64 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "+80"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target and adjacent foes"
+        },
+        "uncertain": "the page says 'strikes', not 'if it hits'; read as on hit",
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "4 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "attack (G.O.L.E.M. skill)"
+    },
+    "notes": {
+      "unused_client_amounts": [
+        "bonus scale 0/0",
+        "duration 0/0"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "weapon_requirement",
+          "says": "requires a weapon (any weapon)"
+        }
+      },
+      {
+        "rule": {
+          "is": "range",
+          "says": "hits in melee range even with ranged weapons"
+        }
+      }
+    ]
+  },
   "effect": {
     "scale_sentence": "Deals +80 damage to target and adjacent foes."
   },

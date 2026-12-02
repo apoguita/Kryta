@@ -44,6 +44,94 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "20...30"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 1,
+        "to": {
+          "is": "target_foe_and_area",
+          "says": "target foe and all nearby foes"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "affected foe suffering from a condition or hex",
+            "part": "per_each",
+            "value": "2"
+          },
+          {
+            "from": "duration",
+            "of": "energy",
+            "part": "cap",
+            "value": "12...20"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "signet"
+    },
+    "notes": {
+      "versions": [
+        "Luxon version: the same skill on the same page, with a different icon",
+        "an earlier version: the Trivia say the skill has changed since its introduction"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      },
+      {
+        "rule": {
+          "is": "attribute_rule",
+          "says": "ranks from: Allegiance rank",
+          "with": "Allegiance rank"
+        }
+      }
+    ],
+    "variant": {
+      "is": "Kurzick version",
+      "matched_by": "the row's name; the page gives the same numbers for the Kurzick and Luxon versions"
+    }
+  },
   "effect": {
     "area": [
       "nearby"

@@ -56,6 +56,141 @@
       "life_steal"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target ally"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Nightmare Weapon",
+          "with": "Nightmare Weapon"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_ally",
+          "says": "target ally"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "maximum",
+            "value": "up to 10...50"
+          }
+        ],
+        "do": {
+          "is": "steal_health",
+          "says": "steal health"
+        },
+        "inside": "Nightmare Weapon",
+        "n": 2,
+        "note": "Notes: the amount stolen is not affected by the damage that would have been dealt.",
+        "to": {
+          "is": "foes_hit",
+          "says": "the struck foe"
+        },
+        "uncertain": "the description says 'next 3 attacks'; the Notes say hits are counted and misses are not, so 'hits' is the reading chosen.",
+        "when": {
+          "is": "attack_hits",
+          "says": "target ally's attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "weapon_spell",
+      "says": "weapon spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "applies_to": {
+              "is": "attacks",
+              "says": "attacks"
+            },
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "-10...50"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "attack damage"
+            }
+          }
+        ],
+        "charges": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "3 attacks"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 12 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after 3 attacks (Notes: hits are counted, misses are not)",
+            "with": "hits are counted, misses are not)"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "weapon_spell",
+          "says": "weapon spell"
+        },
+        "name": "Nightmare Weapon",
+        "on": [
+          {
+            "is": "target_ally",
+            "says": "target ally"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Hero AI will only cast this weapon on characters wielding martial weapons."
+      ],
+      "page_disagrees": [
+        "the description says it ends after the next 3 attacks; the Notes say only hits are counted and misses are not"
+      ],
+      "versions": [
+        "an earlier version: the page says the functionality has changed since its introduction; it does not describe it"
+      ]
+    }
+  },
   "effect": {
     "bonus_scale_sentence": "Ends after 3 attacks.",
     "causes": [

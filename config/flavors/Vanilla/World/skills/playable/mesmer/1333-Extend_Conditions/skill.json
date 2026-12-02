@@ -42,6 +42,78 @@
       "elite"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "spread_condition",
+          "says": "spread condition: all",
+          "with": "all"
+        },
+        "n": 1,
+        "note": "from target foe",
+        "to": {
+          "is": "foes_around_target",
+          "says": "foes near your target"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "duration",
+            "part": "percent",
+            "value": "5...100"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "seconds",
+            "part": "cap",
+            "value": "30 seconds"
+          }
+        ],
+        "do": {
+          "is": "change_duration",
+          "says": "extend condition duration"
+        },
+        "modifies": 1,
+        "n": 2,
+        "note": "Notes: does not increase durations on your target; the cap is applied before other extending effects, and upgrade components can go beyond 30 seconds",
+        "to": {
+          "is": "referenced_set",
+          "says": "the spread conditions on foes near your target"
+        },
+        "uncertain": "The description gives 5...100 without a unit; the number table calls it a percentage.",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "nearby"

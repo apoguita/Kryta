@@ -47,6 +47,118 @@
       "call"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target (party members within earshot)"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Anthem of Flame",
+          "with": "Anthem of Flame"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "each party member within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Burning",
+          "with": "Burning"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "1...5 second[s]"
+          }
+        ],
+        "inside": "Anthem of Flame",
+        "n": 2,
+        "to": {
+          "is": "target_of_another",
+          "says": "the target of that party member's attack skill"
+        },
+        "uncertain": "The page does not say whether the attack skill must hit; read as 'used', as written.",
+        "when": {
+          "is": "uses_skill",
+          "says": "the next attack skill used by that party member"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "chant",
+      "says": "Chant"
+    },
+    "lasting": [
+      {
+        "charges": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "1 attack skill"
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          },
+          {
+            "is": "after_triggers",
+            "says": "after it triggers once"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "chant",
+          "says": "chant"
+        },
+        "name": "Anthem of Flame",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "each party member within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes will maintain this skill both in and out of combat to support upkeep of echoes."
+      ],
+      "heroai_disagrees": [
+        "The Hero Usage section says heroes maintain this skill both in and out of combat; HeroAI marks it IsOutOfCombat=false."
+      ]
+    }
+  },
   "effect": {
     "causes": [
       "Burning"

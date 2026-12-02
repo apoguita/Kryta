@@ -31,6 +31,135 @@
       "skill_reaction"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "unstated",
+      "says": "the page does not say"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_enchantment",
+          "says": "remove enchantment: all",
+          "with": "all"
+        },
+        "inside": "Loose Magic",
+        "n": 1,
+        "note": "the Notes: 'The effect also cancels active enchantments, disguises, and The Chalice of Corruption.'",
+        "to": {
+          "is": "bearer",
+          "says": "the character under this effect"
+        },
+        "uncertain": "the page does not say when the cancelling happens; I read it as while the effect lasts",
+        "when": {
+          "is": "while_effect_active",
+          "says": "while under this effect"
+        }
+      },
+      {
+        "do": {
+          "is": "leave_disguise",
+          "says": "remove disguise: all",
+          "with": "all"
+        },
+        "inside": "Loose Magic",
+        "n": 2,
+        "to": {
+          "is": "bearer",
+          "says": "the character under this effect"
+        },
+        "when": {
+          "is": "while_effect_active",
+          "says": "while under this effect"
+        }
+      },
+      {
+        "do": {
+          "is": "remove_effect",
+          "says": "remove effect: The Chalice of Corruption",
+          "with": "The Chalice of Corruption"
+        },
+        "inside": "Loose Magic",
+        "n": 3,
+        "to": {
+          "is": "bearer",
+          "says": "the character under this effect"
+        },
+        "when": {
+          "is": "while_effect_active",
+          "says": "while under this effect"
+        }
+      },
+      {
+        "do": {
+          "is": "end_lasting_effect",
+          "says": "end effect: the stance or tonic used",
+          "with": "the stance or tonic used"
+        },
+        "inside": "Loose Magic",
+        "n": 4,
+        "note": "the Anomaly note: stances and tonics can still be used, although they will end immediately",
+        "to": {
+          "is": "bearer",
+          "says": "the character under this effect"
+        },
+        "when": {
+          "is": "uses_skill",
+          "says": "a stance or tonic is used"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "all"
+              }
+            ],
+            "change": {
+              "is": "skill_failure",
+              "says": "skills fail"
+            },
+            "note": "the Anomaly note: only skills with an activation time are prevented from being used from the skill bar; stances and tonics can still be used; skills of type skill with zero activation time can be activated; shouts remain unaffected"
+          }
+        ],
+        "granted_by": "the page does not say",
+        "kind": {
+          "is": "environment_effect",
+          "says": "environment effect"
+        },
+        "name": "Loose Magic",
+        "on": [
+          {
+            "is": "bearer",
+            "says": "the character under this effect"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says all skills will fail; the Anomaly note says only skills with an activation time are prevented, while stances, tonics, zero-activation skills of type skill, and shouts can still be used."
+      ],
+      "unused_client_amounts": [
+        "duration 196608/196608 (code)"
+      ],
+      "unusual": "An environment effect that makes skills fail and cancels enchantments and disguises; the page states an anomaly that only skills with an activation time are blocked.",
+      "versions": [
+        "before the October 18, 2012 update: the Trivia says this effect was the only method to spam Transmogrifier, Yuletide, and Zaishen Tonics, because it cancelled them an instant after they took effect"
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "id and name",

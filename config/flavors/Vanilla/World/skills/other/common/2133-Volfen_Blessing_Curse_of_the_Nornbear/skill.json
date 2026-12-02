@@ -50,6 +50,168 @@
       "energy_gain"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "applies_when": [
+      {
+        "is": "during_quest",
+        "says": "during Curse of the Nornbear"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Volfen Blessing",
+          "with": "Volfen Blessing"
+        },
+        "n": 1,
+        "note": "You take on the aspect of the wolf.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "to maximum"
+          }
+        ],
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "n": 2,
+        "note": "Your Energy returns to maximum.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "gain_energy",
+          "says": "gain energy"
+        },
+        "inside": "Volfen Blessing",
+        "n": 3,
+        "note": "The page does not say how much. A zealous mod's energy gain when hitting with an attack also applies.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "takes_damage",
+          "says": "you take or deal damage"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "skill",
+      "says": "skill (Curse of the Nornbear skill)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "duration",
+                "part": "base",
+                "value": "-2"
+              }
+            ],
+            "change": {
+              "is": "energy_degeneration",
+              "says": "energy degeneration"
+            },
+            "note": "A zealous mod does not alter it."
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "base",
+                "value": "+90"
+              }
+            ],
+            "change": {
+              "is": "maximum_health",
+              "says": "maximum health"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+3"
+              }
+            ],
+            "change": {
+              "is": "health_regeneration",
+              "says": "health regeneration"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "Volfen Claw, Volfen Pounce, Volfen Bloodlust, Volfen Agility (Curse of the Nornbear), Totem of Man, Blank, Blank, Blank"
+              }
+            ],
+            "change": {
+              "is": "skill_set",
+              "says": "skill bar"
+            },
+            "note": "Wolf attacks replace your skills."
+          }
+        ],
+        "ends": [
+          {
+            "is": "energy_reaches_zero",
+            "says": "when your Energy drops to 0"
+          }
+        ],
+        "kind": {
+          "is": "blessing",
+          "says": "blessing"
+        },
+        "name": "Volfen Blessing",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "versions": [
+        "The Norn rank version of Volfen Blessing; its special temporary skills between rank 4 and 5 equal those of this version, but this skill's own mechanics were not changed along with it."
+      ]
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

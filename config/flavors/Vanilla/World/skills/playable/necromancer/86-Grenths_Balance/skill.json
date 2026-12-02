@@ -45,6 +45,163 @@
       "healing"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "difference between target foe's Health and yours",
+            "part": "percent",
+            "value": "half"
+          },
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "cap",
+            "value": "your maximum Health"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "target foe has more Health than you"
+          }
+        ],
+        "n": 1,
+        "note": "The Notes say effects that cause spell casting to inflict health loss or gain (e.g. Backfire, Vigorous Spirit) trigger before this skill checks the caster's health; if that brings the caster to zero, the target still loses health but the caster dies before gaining any.",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "an amount equal to what you gained"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "target foe has more Health than you"
+          }
+        ],
+        "modifies": 1,
+        "n": 2,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "difference between your Health and target foe's",
+            "part": "percent",
+            "value": "half"
+          }
+        ],
+        "do": {
+          "is": "lose_health",
+          "says": "lose health"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "target foe has less Health than you"
+          }
+        ],
+        "n": 3,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "of": "health",
+            "part": "base",
+            "value": "an amount equal to what you lost"
+          }
+        ],
+        "do": {
+          "is": "gain_health",
+          "says": "gain health"
+        },
+        "if": [
+          {
+            "is": "health_comparison",
+            "says": "target foe has less Health than you"
+          }
+        ],
+        "modifies": 3,
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "elite spell"
+    },
+    "notes": {
+      "ai_usage": [
+        "The AI uses Grenth's Balance properly, prioritizing high health targets."
+      ],
+      "unusual": "Its amounts come from the difference between the caster's and the target's current Health, and can move Health either way.",
+      "versions": [
+        "The Trivia says the skill was named \"Charon's Balance\" during the beta."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      }
+    ]
+  },
   "effect": {
     "causes": [
       "Health Gain",

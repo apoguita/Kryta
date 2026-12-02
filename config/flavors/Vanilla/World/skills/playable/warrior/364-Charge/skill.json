@@ -53,6 +53,133 @@
       "obtaining"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "remove_condition",
+          "says": "remove condition: Crippled",
+          "with": "Crippled"
+        },
+        "n": 1,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: \"Charge!\"",
+          "with": "\"Charge!\""
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...13 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "allies_around_you",
+          "says": "allies in earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "shout",
+      "says": "elite shout"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "+33%"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 5...13 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "5...13 seconds"
+          }
+        ],
+        "kind": {
+          "is": "shout",
+          "says": "shout effect"
+        },
+        "name": "\"Charge!\"",
+        "on": [
+          {
+            "is": "allies_around_you",
+            "says": "allies in earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "Heroes appropriately use \"Charge!\" to boost the party's speed. They will not use \"Charge!\" if all party members are already under the effects of another movement increasing skill, e.g. \"Fall Back!\". They will only use this skill if there are 3 or more party members. Number of allies does not matter, despite the skill's description."
+      ],
+      "page_disagrees": [
+        "The description says allies in earshot; the Hero Usage section says the number of allies does not matter, despite the description, and heroes use it only with 3 or more party members."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "profession",
+            "says": "primary PvP-only warrior"
+          }
+        ],
+        "rule": {
+          "is": "usable_without_unlock",
+          "says": "usable even if not unlocked on the account"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "earshot"

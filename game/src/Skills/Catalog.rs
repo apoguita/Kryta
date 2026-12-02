@@ -12,6 +12,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use super::categories::Categories;
+use super::terms::Terms;
 use super::record::{Skill, SkillError};
 
 /// The name of the file a skill's folder holds.
@@ -22,6 +23,7 @@ pub const SKILL_FILE: &str = "skill.json";
 pub struct Catalog {
     skills: BTreeMap<u32, Skill>,
     categories: Categories,
+    terms: Terms,
 }
 
 /// The id a skill's folder states: the digits before the first `-` of its name.
@@ -46,6 +48,7 @@ impl Catalog {
     /// stop the load.
     pub fn load(root: &Path) -> Result<Self, SkillError> {
         let categories = Categories::load(root)?;
+        let terms = Terms::load(root)?;
         let mut skills = BTreeMap::new();
         let mut homes: BTreeMap<u32, PathBuf> = BTreeMap::new();
         let mut stack = vec![root.to_path_buf()];
@@ -71,6 +74,7 @@ impl Catalog {
                 })?;
                 let skill = Skill::from_json(&text)
                     .and_then(|skill| categories.check(&skill).map(|()| skill))
+                    .and_then(|skill| terms.check(&skill).map(|()| skill))
                     .map_err(|error| SkillError(format!("{}: {error}", path.display())))?;
                 if folder_id(&folder) != Some(skill.id) {
                     return Err(SkillError(format!(
@@ -90,7 +94,7 @@ impl Catalog {
                 skills.insert(skill.id, skill);
             }
         }
-        Ok(Self { skills, categories })
+        Ok(Self { skills, categories, terms })
     }
 
     /// A catalog of the skills given, with no questions, for a test or a tool.
@@ -98,12 +102,18 @@ impl Catalog {
         Self {
             skills: skills.into_iter().map(|skill| (skill.id, skill)).collect(),
             categories: Categories::default(),
+            terms: Terms::default(),
         }
     }
 
     /// The questions the pack's skills are categorised by.
     pub fn categories(&self) -> &Categories {
         &self.categories
+    }
+
+    /// The terms the pack's skills are written in.
+    pub fn terms(&self) -> &Terms {
+        &self.terms
     }
 
     /// The skill with this id.
@@ -161,5 +171,12 @@ mod tests {
         let categorised = catalog.iter().filter(|skill| !skill.categories.is_empty()).count();
         assert!(categorised >= 3000, "the census categorised the skills with a page: {categorised}");
         assert!(flare.categories.get("vitals").is_some_and(|answers| answers.iter().any(|a| a == "damage")));
+        let does = catalog.iter().filter(|skill| skill.does.is_some()).count();
+        assert!(does >= 3000, "the census wrote what the skills with a page do: {does}");
+        let flare_does = flare.does.as_ref().expect("Flare says what it does");
+        let damage = flare_does.clauses.iter().find(|clause| clause.does.is == "deal_damage").expect("Flare deals damage");
+        assert_eq!(damage.does.with.as_deref(), Some("fire"));
+        assert_eq!(damage.amount[0].from, crate::skills::Source::Scale);
+        assert!(catalog.terms().term("do", "deal_damage").is_some());
     }
 }

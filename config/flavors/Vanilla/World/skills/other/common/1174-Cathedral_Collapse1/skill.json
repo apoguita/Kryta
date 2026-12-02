@@ -35,6 +35,100 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "applies_when": [
+      {
+        "is": "in_location",
+        "says": "in the Arborstone mission, after the Urn of Saint Viktor is picked up and its cinematic has finished"
+      }
+    ],
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "35"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "inside": "Cathedral Collapse",
+        "n": 1,
+        "note": "by the falling pieces of rubble",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say how often the damage happens.",
+        "when": {
+          "is": "in_area",
+          "says": "while in the area"
+        }
+      },
+      {
+        "applies_to": {
+          "is": "skills",
+          "says": "skills"
+        },
+        "do": {
+          "is": "interrupt",
+          "says": "interrupt"
+        },
+        "inside": "Cathedral Collapse",
+        "n": 2,
+        "note": "by the falling pieces of rubble",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "uncertain": "The page does not say how often the interruption happens.",
+        "when": {
+          "is": "in_area",
+          "says": "while in the area"
+        }
+      }
+    ],
+    "kind": {
+      "is": "environment_effect",
+      "says": "environment effect"
+    },
+    "lasting": [
+      {
+        "granted_by": "the Arborstone mission, in certain areas of the Cathedral zu Heltzer while it collapses",
+        "kind": {
+          "is": "area",
+          "says": "area"
+        },
+        "name": "Cathedral Collapse",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "players in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unused_client_amounts": [
+        "bonus 3/3",
+        "duration 5/5"
+      ],
+      "unusual": "The client record gives this row 5 energy, 1s activation, 0.75s aftercast, 15s recharge and area radius 1000, none of which the page mentions."
+    },
+    "variant": {
+      "is": "ambiguous",
+      "matched_by": "rows 1103 and 1174 both have scale 35, the page's 35 damage, and the page does not tell them apart"
+    }
+  },
   "effect": {},
   "wiki": {
     "found by": "name",

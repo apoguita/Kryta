@@ -39,6 +39,61 @@
       "costs"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "apply_condition",
+          "says": "apply condition: Deep Wound",
+          "with": "Deep Wound"
+        },
+        "for": [
+          {
+            "from": "bonus_scale",
+            "part": "base",
+            "value": "5...20 seconds"
+          }
+        ],
+        "n": 1,
+        "note": "the description adds that Deep Wound lowers that foe's maximum Health by 20%",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "skill_attack_hits",
+          "says": "the attack hits"
+        }
+      }
+    ],
+    "costs": [
+      "5 Adrenaline"
+    ],
+    "kind": {
+      "is": "attack",
+      "says": "axe attack"
+    },
+    "notes": {
+      "ai_usage": [
+        "Heroes will use this skill whenever it is charged, and the target is not already suffering from Deep Wound."
+      ],
+      "versions": [
+        "earlier versions in its skill revision history (not described on this page)"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "adrenaline_threshold",
+          "says": "fully charged at exactly 120 units of adrenaline (4 strikes and 20 units)"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Deep Wound duration",
     "causes": [

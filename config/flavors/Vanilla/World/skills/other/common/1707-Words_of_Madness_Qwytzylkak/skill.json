@@ -47,6 +47,143 @@
       "damage"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "self",
+      "says": "self"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Words of Madness",
+          "with": "Words of Madness"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "all targets within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "disable_skill",
+          "says": "disable skill: random",
+          "with": "random"
+        },
+        "for": [
+          {
+            "from": "scale",
+            "part": "base",
+            "value": "30 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "each target within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "of": "skill of theirs currently recharging",
+            "part": "per_each",
+            "value": "20"
+          }
+        ],
+        "do": {
+          "is": "deal_damage",
+          "says": "deal damage"
+        },
+        "n": 3,
+        "to": {
+          "is": "creatures_any_side",
+          "says": "each target within earshot"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "recharge_skill",
+          "says": "recharge skills: all",
+          "with": "all"
+        },
+        "inside": "Words of Madness",
+        "n": 4,
+        "to": {
+          "is": "target_foe",
+          "says": "the hexed target"
+        },
+        "uncertain": "The page says 'their skills are recharged'; read as all of their skills.",
+        "when": {
+          "is": "own_effect_ends",
+          "says": "when Words of Madness ends"
+        }
+      }
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster skill)"
+    },
+    "lasting": [
+      {
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 15 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "15 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Words of Madness",
+        "on": [
+          {
+            "is": "creatures_any_side",
+            "says": "all targets within earshot"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says all targets within earshot are hexed; the concise description says foes within earshot."
+      ],
+      "unused_client_amounts": [
+        "duration 8/8"
+      ]
+    }
+  },
   "effect": {
     "area": [
       "earshot"

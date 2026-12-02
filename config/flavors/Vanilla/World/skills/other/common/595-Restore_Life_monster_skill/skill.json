@@ -29,6 +29,51 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_dead_party_member",
+      "says": "dead party member (touch)"
+    },
+    "clauses": [
+      {
+        "amount": [
+          {
+            "from": "scale",
+            "of": "health",
+            "part": "percent",
+            "value": "26...45%"
+          },
+          {
+            "from": "bonus_scale",
+            "of": "energy",
+            "part": "percent",
+            "value": "42...80%"
+          }
+        ],
+        "do": {
+          "is": "resurrect",
+          "says": "resurrect"
+        },
+        "n": 1,
+        "to": {
+          "is": "dead_allies",
+          "says": "target fallen party member"
+        },
+        "uncertain": "The page's 26...45% and 42...80% match scale and bonus at rank 0 (26, 42) but not at rank 15 (50, 90).",
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "spell",
+      "says": "touch spell (monster skill)"
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 1,

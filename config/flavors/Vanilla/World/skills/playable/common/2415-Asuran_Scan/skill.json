@@ -55,6 +55,145 @@
       "morale_and_death_penalty"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Asuran Scan",
+          "with": "Asuran Scan"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9...12 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "bonus_scale",
+            "part": "percent",
+            "value": "5%"
+          }
+        ],
+        "do": {
+          "is": "remove_death_penalty",
+          "says": "remove death penalty"
+        },
+        "inside": "Asuran Scan",
+        "n": 2,
+        "note": "Notes: regardless of who delivered the killing blow; if the foe is a boss, the Death Penalty is lost first and then the morale boost gained.",
+        "to": {
+          "is": "you",
+          "says": "the caster"
+        },
+        "when": {
+          "is": "creature_dies",
+          "says": "when the hexed foe dies"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "miss_chance",
+              "says": "your attacks against this foe can miss"
+            },
+            "note": "Notes: applies to attacks affected by Blindness or skill effects that cause attacks to miss; it does not prevent hits from straying, being obstructed or being dodged, nor failure from unmet requirements."
+          },
+          {
+            "by": [
+              {
+                "from": "fixed",
+                "part": "base",
+                "value": "no"
+              }
+            ],
+            "change": {
+              "is": "attack_blockability",
+              "says": "your attacks against this foe can be blocked"
+            },
+            "note": "From the Notes and the 'prevents: Block' list."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 9...12 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "9...12 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Asuran Scan",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "page_disagrees": [
+        "The description says killing a foe hexed with Asuran Scan removes Death Penalty; the Notes say the caster receives the reduction when the hexed foe dies, regardless of who delivered the killing blow."
+      ],
+      "unusual": "The Trivia says it is the only skill outside the Underworld that removes Death Penalty, and the Notes call it the only hex without a specified activation time.",
+      "versions": [
+        "The Trivia says its functionality has changed since its introduction; the page gives no details."
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "activation_timing",
+          "says": "casts instantly but has an aftercast delay and cannot be used in mid-action"
+        }
+      }
+    ]
+  },
   "effect": {
     "area": [
       "none"

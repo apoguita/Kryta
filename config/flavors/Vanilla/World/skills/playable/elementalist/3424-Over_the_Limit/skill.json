@@ -59,6 +59,147 @@
       "energy_loss"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "no_target",
+      "says": "no target"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Over the Limit",
+          "with": "Over the Limit"
+        },
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "amount": [
+          {
+            "from": "fixed",
+            "part": "base",
+            "value": "3"
+          }
+        ],
+        "do": {
+          "is": "gain_overcast",
+          "says": "gain overcast"
+        },
+        "inside": "Over the Limit",
+        "n": 2,
+        "note": "description: 'you continuously gain Overcast'; the rate 3 per second is from the Notes",
+        "to": {
+          "is": "you",
+          "says": "you"
+        },
+        "when": {
+          "is": "pulse_interval",
+          "says": "every second"
+        }
+      }
+    ],
+    "costs": [
+      "5 Energy",
+      "upkeep",
+      "Overcast: three points per second while maintained (Notes)"
+    ],
+    "kind": {
+      "is": "enchantment_spell",
+      "says": "enchantment spell"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "percent",
+                "value": "20...50 faster"
+              }
+            ],
+            "change": {
+              "is": "activation_time",
+              "says": "activation of spells"
+            }
+          },
+          {
+            "by": [
+              {
+                "from": "bonus_scale",
+                "part": "percent",
+                "value": "40...80 faster"
+              }
+            ],
+            "change": {
+              "is": "recharge",
+              "says": "recharge of spells"
+            },
+            "note": "Notes: the recharge reduction stacks with Fast Casting for Mesmer spells"
+          }
+        ],
+        "ends": [
+          {
+            "is": "maintenance_stopped",
+            "says": "when you stop maintaining it"
+          }
+        ],
+        "for": [
+          {
+            "from": "code",
+            "part": "base",
+            "value": "while you maintain it"
+          }
+        ],
+        "kind": {
+          "is": "enchantment",
+          "says": "enchantment"
+        },
+        "name": "Over the Limit",
+        "note": "Notes: assuming it is recast every time it recharges, it must be dismissed around 2 seconds after casting to avoid building overcast; the overcast it causes will not be negated with [an item the page leaves blank].",
+        "on": [
+          {
+            "is": "you",
+            "says": "you"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "The only maintained skill with a continuous overcast cost on top of its upkeep, per the Trivia."
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "rule": {
+          "is": "pve_only",
+          "says": "PvE only"
+        }
+      }
+    ]
+  },
   "effect": {
     "bonus_scale_means": "Recharge %",
     "causes": [

@@ -50,6 +50,153 @@
       "reliability"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_ally",
+      "says": "target allied summoned creature"
+    },
+    "applies_when": [
+      {
+        "is": "in_pvp",
+        "says": "in PvP"
+      }
+    ],
+    "clauses": [
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Signet of Ghostly Might",
+          "with": "Signet of Ghostly Might"
+        },
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 1,
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target allied summoned creature"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "destroy_creature",
+          "says": "destroy creature: that creature",
+          "with": "that creature"
+        },
+        "inside": "Signet of Ghostly Might",
+        "n": 2,
+        "note": "the Trivia says the death after ten seconds is hardcoded",
+        "to": {
+          "is": "minions_and_summons",
+          "says": "target allied summoned creature"
+        },
+        "when": {
+          "is": "delay_after_use",
+          "says": "after 10 seconds"
+        }
+      }
+    ],
+    "kind": {
+      "is": "signet",
+      "says": "elite signet"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "scale",
+                "part": "base",
+                "value": "+5...35"
+              }
+            ],
+            "change": {
+              "is": "damage_dealt",
+              "says": "attack damage"
+            },
+            "note": "the Notes say the additional damage happens before Anguish's damage-doubling; the Bloodsong (PvP) page says life-stealing spirit attacks do not receive it"
+          }
+        ],
+        "ends": [
+          {
+            "is": "creature_lifetime_elapses",
+            "says": "after 10 seconds, when the creature is destroyed"
+          }
+        ],
+        "for": [
+          {
+            "from": "duration",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "unstated",
+          "says": "the page does not say"
+        },
+        "name": "Signet of Ghostly Might",
+        "on": [
+          {
+            "is": "minions_and_summons",
+            "says": "target allied summoned creature"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "unusual": "Destroys the creature it empowers after 10 seconds. The Trivia says a release bug let it be cast on any target, killing Guild Lords and forcing a Guild ladder reset.",
+      "versions": [
+        "the released version: the Trivia says it was bugged at release and could be cast on any target"
+      ]
+    },
+    "rules": [
+      {
+        "rule": {
+          "is": "elite",
+          "says": "elite"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the target is not a summoned ally"
+          }
+        ],
+        "rule": {
+          "is": "target_redirect",
+          "says": "affects the nearest allied summoned creature within spell range of your target instead"
+        }
+      },
+      {
+        "if": [
+          {
+            "is": "creature_type",
+            "says": "the target is not a summoned ally"
+          },
+          {
+            "is": "proximity_to_creature",
+            "says": "no allied summoned creature is within spell range of the target"
+          }
+        ],
+        "rule": {
+          "is": "failure_behaviour",
+          "says": "fails with the message 'Invalid Spell Target'"
+        }
+      }
+    ]
+  },
   "effect": {
     "duration_sentence": "That creature is destroyed after 10 seconds.",
     "removes": [

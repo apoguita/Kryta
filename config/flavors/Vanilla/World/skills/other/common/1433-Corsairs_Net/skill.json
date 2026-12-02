@@ -47,6 +47,122 @@
       "spell"
     ]
   },
+  "does": {
+    "aim": {
+      "is": "target_foe",
+      "says": "target foe"
+    },
+    "clauses": [
+      {
+        "do": {
+          "is": "launch_projectile",
+          "says": "throw projectile: net",
+          "with": "net"
+        },
+        "n": 1,
+        "note": "The net projectile flies at a quarter of the normal speed; the Notes say it will usually miss moving targets.",
+        "to": {
+          "is": "target_foe",
+          "says": "target foe"
+        },
+        "when": {
+          "is": "on_use",
+          "says": "on use"
+        }
+      },
+      {
+        "do": {
+          "is": "put_lasting_effect",
+          "says": "put lasting effect: Corsair's Net",
+          "with": "Corsair's Net"
+        },
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "n": 2,
+        "to": {
+          "is": "foes_around_you",
+          "says": "all foes in the area"
+        },
+        "uncertain": "The page's 10 seconds matches none of the client amounts; the client duration is 5/5.",
+        "when": {
+          "is": "projectile_hits",
+          "says": "the net impacts"
+        }
+      }
+    ],
+    "costs": [
+      "10 Energy"
+    ],
+    "kind": {
+      "is": "hex_spell",
+      "says": "hex spell (monster)"
+    },
+    "lasting": [
+      {
+        "changes": [
+          {
+            "by": [
+              {
+                "from": "other",
+                "part": "percent",
+                "value": "about 50% slower"
+              }
+            ],
+            "change": {
+              "is": "movement_speed",
+              "says": "movement speed"
+            },
+            "note": "The description says only 'move slower'; the Notes say the slowdown is about 50%."
+          }
+        ],
+        "ends": [
+          {
+            "is": "duration_elapses",
+            "says": "after 10 seconds"
+          }
+        ],
+        "for": [
+          {
+            "from": "other",
+            "part": "base",
+            "value": "10 seconds"
+          }
+        ],
+        "kind": {
+          "is": "hex",
+          "says": "hex"
+        },
+        "name": "Corsair's Net",
+        "on": [
+          {
+            "is": "target_foe",
+            "says": "target foe"
+          },
+          {
+            "is": "foes_around_you",
+            "says": "foes in the area"
+          }
+        ],
+        "removable": "the page does not say",
+        "stacking": "the page does not say"
+      }
+    ],
+    "notes": {
+      "ai_usage": [
+        "The martial professions of the Corsairs that are not in Island of Shehkah nor Chahbek Village and some spellcaster bosses have this skill."
+      ],
+      "unused_client_amounts": [
+        "scale 70/70",
+        "duration 5/5"
+      ],
+      "unusual": "Its projectile flies at a quarter of the normal speed."
+    }
+  },
   "effect": {},
   "wiki": {
     "activation": 2,
