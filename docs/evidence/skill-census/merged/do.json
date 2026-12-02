@@ -1,0 +1,2981 @@
+{
+  "field": "do",
+  "groups": [
+    {
+      "name": "deal_damage",
+      "definition": "the target takes damage from the skill or attack; the damage may be typed",
+      "parameters": [
+        "damage type: cold | fire | lightning | earth | holy | shadow | dark | piercing | slashing | blunt | physical | elemental | unstated"
+      ],
+      "members": [
+        "deal damage",
+        "deal cold damage",
+        "deal fire damage",
+        "deal lightning damage",
+        "deal holy damage",
+        "deal earth damage",
+        "deal piercing damage",
+        "deal shadow damage",
+        "take damage",
+        "deal slashing damage",
+        "deal elemental damage",
+        "deal physical damage",
+        "deal blunt damage",
+        "deal dark damage"
+      ],
+      "skills": 1010,
+      "doubt": "'take damage' is the same event written from the side of the one hit (a spirit or hexed foe takes damage); it is kept here."
+    },
+    {
+      "name": "modify_outgoing_damage",
+      "definition": "changes how much damage an attack or skill deals: more, less, double, half, a set amount or none",
+      "parameters": [
+        "direction: more | less | double | half | multiply | percent of normal | set | none",
+        "damage type, where stated: holy"
+      ],
+      "members": [
+        "double damage",
+        "deal less damage",
+        "deal double damage",
+        "deal no damage",
+        "halve damage",
+        "increase damage",
+        "change damage: percent of normal",
+        "set damage",
+        "deal more damage",
+        "deal more holy damage",
+        "multiply damage"
+      ],
+      "skills": 23,
+      "doubt": "'halve damage' is used both on a spell's own damage and on a foe; 'deal no damage' sets an attack's damage to nothing."
+    },
+    {
+      "name": "reduce_incoming_damage",
+      "definition": "damage the holder would take is reduced, capped or prevented",
+      "parameters": [
+        "how: reduce | negate | prevent | limit"
+      ],
+      "members": [
+        "negate damage",
+        "reduce damage",
+        "reduce damage taken",
+        "prevent damage",
+        "limit damage"
+      ],
+      "skills": 14,
+      "doubt": ""
+    },
+    {
+      "name": "redirect_damage",
+      "definition": "damage meant for one creature is sent to another, or reflected back to its source",
+      "parameters": [
+        "share: all | half",
+        "to: that foe | the attacker | unstated"
+      ],
+      "members": [
+        "redirect damage",
+        "redirect damage: half",
+        "reflect: skills and attacks",
+        "redirect damage: to that foe",
+        "redirect damage: to the attacker",
+        "reflect damage"
+      ],
+      "skills": 7,
+      "doubt": "'reflect: skills and attacks' comes from a page that says only 'skill and attack reflection'; it may be wider than damage."
+    },
+    {
+      "name": "convert_damage_type",
+      "definition": "the damage dealt changes to another damage type",
+      "parameters": [
+        "new type: that elemental type | lightning | holy"
+      ],
+      "members": [
+        "convert damage type: that elemental type",
+        "change damage type: lightning",
+        "change damage type: holy"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "convert_damage_to_healing",
+      "definition": "damage the target would take becomes healing instead",
+      "parameters": [],
+      "members": [
+        "convert damage to healing"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "damage_bonus_stacks",
+      "definition": "a stacking damage bonus gains a stack or is reset",
+      "parameters": [
+        "operation: add | reset"
+      ],
+      "members": [
+        "add stack: damage bonus",
+        "reset stacks: damage bonus"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "cancel_damage_bonuses",
+      "definition": "named damage bonuses do not apply to a part of an attack",
+      "parameters": [
+        "bonuses named"
+      ],
+      "members": [
+        "no effect: damage bonuses from Feral Aggression, \"Together as One!\" and Ebon Battle Standard of Honor"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "ignore_armor",
+      "definition": "the damage ignores the target's armor entirely",
+      "parameters": [],
+      "members": [
+        "ignore armor"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "armor_penetration",
+      "definition": "the attack or damage penetrates a share of the target's armor",
+      "parameters": [
+        "percentage"
+      ],
+      "members": [
+        "have armor penetration",
+        "armor penetration",
+        "set armor penetration",
+        "add armor penetration",
+        "penetrate armor",
+        "gain armor penetration",
+        "give armor penetration"
+      ],
+      "skills": 31,
+      "doubt": ""
+    },
+    {
+      "name": "heal",
+      "definition": "the target is healed: Health restored by a healing effect",
+      "parameters": [],
+      "members": [
+        "heal"
+      ],
+      "skills": 179,
+      "doubt": ""
+    },
+    {
+      "name": "gain_health",
+      "definition": "the target gains Health, or has its Health set or restored to full, without the phrase 'heal'",
+      "parameters": [
+        "amount: number | full"
+      ],
+      "members": [
+        "gain health",
+        "restore health: full",
+        "set health: full"
+      ],
+      "skills": 102,
+      "doubt": "'restore health: full' and 'set health: full' may be healing on their pages; the readers did not say heal."
+    },
+    {
+      "name": "steal_health",
+      "definition": "Health is taken from the target and given to the one who takes it",
+      "parameters": [],
+      "members": [
+        "steal health",
+        "drain health"
+      ],
+      "skills": 67,
+      "doubt": "'drain health' (2) may be read as plain Health loss on its pages; it is kept here as a steal."
+    },
+    {
+      "name": "lose_health",
+      "definition": "the target loses Health directly, not as damage",
+      "parameters": [],
+      "members": [
+        "lose health"
+      ],
+      "skills": 46,
+      "doubt": ""
+    },
+    {
+      "name": "sacrifice_health",
+      "definition": "the user sacrifices a share of its own Health as a cost or effect",
+      "parameters": [],
+      "members": [
+        "sacrifice health"
+      ],
+      "skills": 15,
+      "doubt": ""
+    },
+    {
+      "name": "lose_maximum_health",
+      "definition": "the target's maximum Health is lowered",
+      "parameters": [],
+      "members": [
+        "lose maximum health"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "multiply_effect_amount",
+      "definition": "an amount produced by another clause is multiplied",
+      "parameters": [
+        "what is multiplied: Divine Favor health gain | a clause's amount"
+      ],
+      "members": [
+        "multiply Divine Favor health gain",
+        "multiply amount"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "gain_energy",
+      "definition": "the target gains Energy, or has it set or restored to full",
+      "parameters": [
+        "amount: number | to maximum | full"
+      ],
+      "members": [
+        "gain energy",
+        "set energy: full",
+        "restore energy: full",
+        "gain energy: to maximum"
+      ],
+      "skills": 167,
+      "doubt": ""
+    },
+    {
+      "name": "gain_maximum_energy",
+      "definition": "the target's maximum Energy is raised",
+      "parameters": [],
+      "members": [
+        "gain maximum energy"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "lose_energy",
+      "definition": "the target loses Energy",
+      "parameters": [
+        "amount: number | all"
+      ],
+      "members": [
+        "lose energy",
+        "lose energy: all"
+      ],
+      "skills": 60,
+      "doubt": ""
+    },
+    {
+      "name": "steal_energy",
+      "definition": "Energy is taken from the target and given to the one who takes it",
+      "parameters": [],
+      "members": [
+        "steal energy"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "gain_adrenaline",
+      "definition": "the target gains adrenaline",
+      "parameters": [],
+      "members": [
+        "gain adrenaline"
+      ],
+      "skills": 48,
+      "doubt": ""
+    },
+    {
+      "name": "lose_adrenaline",
+      "definition": "the target loses its adrenaline",
+      "parameters": [
+        "amount: all"
+      ],
+      "members": [
+        "lose adrenaline: all"
+      ],
+      "skills": 14,
+      "doubt": ""
+    },
+    {
+      "name": "gain_overcast",
+      "definition": "the user takes overcast, which lowers its usable maximum Energy",
+      "parameters": [],
+      "members": [
+        "gain overcast",
+        "cause overcast"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "remove_overcast",
+      "definition": "the user's overcast is removed",
+      "parameters": [
+        "amount: all | unstated"
+      ],
+      "members": [
+        "remove overcast: all",
+        "remove overcast"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "knock_down",
+      "definition": "the target is knocked down",
+      "parameters": [],
+      "members": [
+        "knock down",
+        "flip over",
+        "knock aside"
+      ],
+      "skills": 159,
+      "doubt": "'knock aside' (a stance's effect on foes) and 'flip over' (a Siege Turtle) are knocked-down-like states their pages name differently."
+    },
+    {
+      "name": "prevent_knockdown",
+      "definition": "the holder cannot be knocked down, or a knockdown on it is negated",
+      "parameters": [],
+      "members": [
+        "negate knockdown",
+        "negate knock down",
+        "prevent knockdown",
+        "prevent knock-down"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "change_duration",
+      "definition": "the duration of an effect, condition, hex or knockdown is lengthened, shortened or multiplied",
+      "parameters": [
+        "what: effect | condition | hexes | knockdown | Favor of the Gods",
+        "how: double | twice | multiply | lengthen | extend | reduce | at least"
+      ],
+      "members": [
+        "double duration",
+        "lengthen knockdown",
+        "reduce duration: hexes",
+        "extend condition duration",
+        "change duration: twice as long",
+        "lengthen duration",
+        "lengthen knock-down: at least",
+        "multiply duration",
+        "extend duration: Favor of the Gods"
+      ],
+      "skills": 11,
+      "doubt": ""
+    },
+    {
+      "name": "interrupt",
+      "definition": "the target's current action or skill is interrupted",
+      "parameters": [],
+      "members": [
+        "interrupt"
+      ],
+      "skills": 109,
+      "doubt": ""
+    },
+    {
+      "name": "prevent_interruption",
+      "definition": "the user's skill cannot be interrupted",
+      "parameters": [],
+      "members": [
+        "prevent interruption"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "cancel_actions",
+      "definition": "the target's actions are cancelled",
+      "parameters": [
+        "which: all"
+      ],
+      "members": [
+        "cancel actions: all"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "fail_skill",
+      "definition": "a skill being used fails: it takes effect not at all",
+      "parameters": [
+        "which: that spell | that hex | that touch skill"
+      ],
+      "members": [
+        "fail skill: that spell",
+        "make spell fail: that spell",
+        "make fail: that hex",
+        "cause to fail: that spell",
+        "cause spell to fail",
+        "fail skill: that touch skill",
+        "make fail: that spell"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "disable_skill",
+      "definition": "one or more skills become disabled for a time and cannot be used",
+      "parameters": [
+        "which: the interrupted skill | that skill | all | a type, attribute or profession of skills | random"
+      ],
+      "members": [
+        "disable skill: the interrupted skill",
+        "disable skill: all",
+        "disable skill: one random spell",
+        "disable skill: interrupted skill",
+        "disable skills: attack skills",
+        "disable skills: all",
+        "disable skill: that skill",
+        "disable skill: all your skills",
+        "disable skills: Smiting Prayers",
+        "disable skill: all your signets",
+        "disable skill: the interrupted spell",
+        "disable skill: Dhuum's Rest",
+        "disable skill: that skill and all skills of the same attribute",
+        "disable skill: elite",
+        "disable skill: non-Mesmer",
+        "disable skill: that signet",
+        "disable skill: all your non-attack skills",
+        "disable skills: non-Assassin",
+        "disable skills: all your spells",
+        "disable skills: your non-attack skills",
+        "disable skills: your other attack skills",
+        "disable skill: that spell",
+        "disable skill: all your other non-attack skills",
+        "disable skill: all your other skills",
+        "disable skills: other Healing Prayers",
+        "disable skill: your other attack skills",
+        "disable skill: your non-attack skills",
+        "disable skills: non-spear attack skills",
+        "disable skills: non-Assassin skills",
+        "disable skills: non-dagger attack skills",
+        "disable skills: stances and enchantments",
+        "disable skill: random",
+        "disable skill: one",
+        "disable skill: each ended stance",
+        "disable skill: interrupted spell",
+        "disable skills: all glyphs",
+        "disable skill: Smiting Prayers",
+        "disable skill: Ghostly Fury",
+        "disable skill: your non-Mesmer skills except signets",
+        "disable skill: the skill used",
+        "disable skill: your non-Assassin skills"
+      ],
+      "skills": 66,
+      "doubt": ""
+    },
+    {
+      "name": "recharge_skill",
+      "definition": "one or more skills are recharged at once",
+      "parameters": [
+        "which: this skill | that spell | all | a type of skills"
+      ],
+      "members": [
+        "recharge skill: this skill",
+        "recharge skills: all",
+        "recharge skill: that spell",
+        "recharge skill: your signets except Keystone Signet",
+        "recharge skills: your attack skills",
+        "recharge skills: all attack skills",
+        "recharge skills: all except this skill",
+        "recharge skills: all your other attack skills",
+        "recharge skills: all stances",
+        "recharge skill: all",
+        "recharge skill: all your Ritualist hexes",
+        "recharge skill: all your Binding Rituals",
+        "recharge skills: the newly obtained skill bar",
+        "recharge skills: core skills"
+      ],
+      "skills": 22,
+      "doubt": ""
+    },
+    {
+      "name": "change_recharge",
+      "definition": "a skill's recharge time is lengthened, shortened or set",
+      "parameters": [
+        "how: add | reduce | set",
+        "which: that skill | unstated"
+      ],
+      "members": [
+        "add recharge: that skill",
+        "reduce recharge: that skill",
+        "add recharge time",
+        "set recharge: that skill"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "set_skill_cost",
+      "definition": "a skill's cost is set",
+      "parameters": [
+        "which: that skill"
+      ],
+      "members": [
+        "set cost: that skill"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "copy_skill",
+      "definition": "a skill used by another creature is copied for the user's use",
+      "parameters": [
+        "source: an ally's last skill | a foe's elite | the shout or chant used | that spell | a random skill nearby | the next skill used"
+      ],
+      "members": [
+        "copy skill: last skill used by target ally",
+        "copy skill: non-form elite skill of target other ally",
+        "copy skill: the next skill you use",
+        "copy skill: that spell",
+        "copy skill: target foe's elite",
+        "copy skill: a random skill currently in use by a friend or foe within earshot",
+        "copy skill: the shout used",
+        "copy skill: the chant used"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "replace_skill",
+      "definition": "a skill on the bar is replaced by another skill, or the bar is swapped or restored",
+      "parameters": [
+        "replacement: the disabled spell | the chosen skill | the removed enchantment or hex | the interrupted skill | a breath skill | a new skill set"
+      ],
+      "members": [
+        "replace skill: this skill with the disabled spell",
+        "replace skill: this skill",
+        "replace skill: this skill with the chosen skill",
+        "replace skill: this skill with the removed enchantment",
+        "replace skill: this skill with the removed hex",
+        "revert skill: the stolen spell to this skill",
+        "replace skill: this skill with the interrupted skill",
+        "replace skill: Junundu Feast with Choking Breath, Blinding Breath or Burning Breath",
+        "replace skill: Queen Heal with Choking Breath, Blinding Breath, or Burning Breath",
+        "replace skills",
+        "replace this skill with: next skill used",
+        "restore skill bar",
+        "change skill set: the newly attuned element's skill set",
+        "replace skill: the newly captured skill"
+      ],
+      "skills": 18,
+      "doubt": "'revert skill' and 'restore skill bar' undo an earlier replacement; 'change skill set' (attunement) swaps a whole set."
+    },
+    {
+      "name": "capture_skill",
+      "definition": "a skill is chosen from a dead boss, or learned or made available to the character",
+      "parameters": [
+        "source: a nearby dead boss | an Illusion Magic skill | a named skill"
+      ],
+      "members": [
+        "choose skill: one skill of a nearby dead Boss",
+        "choose skill: one skill of a nearby dead boss",
+        "learn skill: an Illusion Magic skill",
+        "make skill available: Spectral Agony (Saul D'Alessio)"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "set_attribute_level",
+      "definition": "the attribute level a skill uses is set",
+      "parameters": [
+        "level: the caster's rank | 0"
+      ],
+      "members": [
+        "set attribute level: the caster's rank in that attribute",
+        "set attribute level: 0"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "trigger_skill",
+      "definition": "another named skill is triggered or caused",
+      "parameters": [
+        "skill name"
+      ],
+      "members": [
+        "trigger skill: Diamondshard Grave",
+        "cause skill: Firebomb Explosion"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "repeat_skill",
+      "definition": "the skill or its effect happens again",
+      "parameters": [
+        "times: twice"
+      ],
+      "members": [
+        "repeat: twice"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "apply_condition",
+      "definition": "a condition is applied to the target",
+      "parameters": [
+        "condition: Bleeding | Burning | Crippled | Weakness | Deep Wound | Dazed | Blinded | Poisoned | Cracked Armor | Disease | that condition | one or two at random"
+      ],
+      "members": [
+        "apply condition: Bleeding",
+        "apply condition: Burning",
+        "apply condition: Crippled",
+        "apply condition: Weakness",
+        "apply condition: Deep Wound",
+        "apply condition: Dazed",
+        "apply condition: Blinded",
+        "apply condition: Poisoned",
+        "apply condition: Cracked Armor",
+        "apply condition: Blindness",
+        "apply condition: Disease",
+        "apply condition: Poison",
+        "apply condition: Blind",
+        "apply condition: Diseased",
+        "apply condition: that condition",
+        "apply condition: one at random",
+        "set on fire",
+        "apply condition: one at random of Deep Wound, Weakness, Bleeding, Crippled",
+        "apply condition: that same condition",
+        "apply condition: two at random of Poisoned, Bleeding, Diseased, Deep Wound, Crippled, Weakness, Dazed",
+        "apply condition: one random",
+        "apply condition: random one",
+        "apply condition: Weakened"
+      ],
+      "skills": 472,
+      "doubt": "readers name the same condition several ways (Blinded / Blindness / Blind; Poisoned / Poison; Disease / Diseased; Weakness / Weakened). 'set on fire' is Burning written as a verb."
+    },
+    {
+      "name": "spread_condition",
+      "definition": "a condition or effect on one creature spreads to others near it",
+      "parameters": [
+        "what: all conditions | Disease | Miasma"
+      ],
+      "members": [
+        "spread condition: all",
+        "spread condition: Disease",
+        "spread lasting effect: Miasma"
+      ],
+      "skills": 5,
+      "doubt": "'spread lasting effect: Miasma' spreads a hex, not a condition; it is the only one."
+    },
+    {
+      "name": "transfer_condition",
+      "definition": "conditions are moved from one creature to another",
+      "parameters": [
+        "count: all | 1...2 | 1...3 | 1...4 | that condition"
+      ],
+      "members": [
+        "transfer condition: all",
+        "transfer condition: 1...3",
+        "transfer condition: that condition",
+        "transfer condition: 1...4",
+        "transfer condition: 1...2",
+        "transfer condition: 1...3...3"
+      ],
+      "skills": 16,
+      "doubt": ""
+    },
+    {
+      "name": "remove_condition",
+      "definition": "conditions are removed from the target",
+      "parameters": [
+        "which or how many: one | two | all | some | a named condition | a range"
+      ],
+      "members": [
+        "remove condition: one",
+        "remove condition: all",
+        "remove condition: Blindness",
+        "remove condition: Crippled",
+        "remove condition: Disease",
+        "remove condition: two",
+        "remove condition: Blinded",
+        "remove conditions and hexes",
+        "remove condition: Poison",
+        "remove condition: 0...2",
+        "remove effect: Miasma or one condition",
+        "remove condition: 1...4",
+        "remove condition: 1...2",
+        "remove condition: some",
+        "remove condition: Burning",
+        "remove condition: 3",
+        "remove condition: several",
+        "remove condition: up to 3",
+        "remove conditions and hexes: alternating"
+      ],
+      "skills": 84,
+      "doubt": "'remove conditions and hexes' (and its alternating form) removes hexes too; 'remove effect: Miasma or one condition' removes either a hex or a condition."
+    },
+    {
+      "name": "remove_hex",
+      "definition": "hexes are removed from the target",
+      "parameters": [
+        "which or how many: one | all | up to N | a profession's hex | the last one | a named hex"
+      ],
+      "members": [
+        "remove hex: one",
+        "remove hex: all",
+        "remove hex: one Mesmer hex",
+        "remove hex: up to 2",
+        "lose hex: one",
+        "remove hex",
+        "remove hex: up to a number",
+        "remove hex: 2",
+        "remove hex: the last one placed on you",
+        "remove hex: several",
+        "remove hex: N.O.X. Phantom"
+      ],
+      "skills": 51,
+      "doubt": "'lose hex: one' is written from the side of the one that has the hex."
+    },
+    {
+      "name": "remove_enchantment",
+      "definition": "enchantments are removed from the target",
+      "parameters": [
+        "which or how many: one | all | several | a range | a Dervish enchantment | the same one | upkeep enchantments"
+      ],
+      "members": [
+        "remove enchantment: one",
+        "remove enchantment: all",
+        "remove enchantment: one Dervish enchantment",
+        "lose enchantment: one Dervish enchantment",
+        "remove enchantment",
+        "remove enchantment: the page does not say how many",
+        "remove enchantment: one Dervish",
+        "lose enchantment: one Dervish",
+        "remove enchantment: several",
+        "remove enchantment: the same enchantment",
+        "remove enchantment: 1...3",
+        "remove stance or enchantment: one",
+        "remove enchantment: all upkeep enchantments you maintain",
+        "remove enchantment: the same one"
+      ],
+      "skills": 98,
+      "doubt": "'lose enchantment' is written from the side of the one that has it. 'remove stance or enchantment: one' removes either; it is kept here."
+    },
+    {
+      "name": "remove_stance",
+      "definition": "the target's stance is removed",
+      "parameters": [
+        "which: current | one | all"
+      ],
+      "members": [
+        "remove stance: current",
+        "remove stance: one",
+        "remove stance: all"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "end_stance",
+      "definition": "the target's stance ends",
+      "parameters": [
+        "which: any | all | one | current | unstated"
+      ],
+      "members": [
+        "end stance: any",
+        "end stance: all",
+        "end stance",
+        "end stance: one",
+        "end stance: current"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "remove_effect",
+      "definition": "effects, bonuses or preparations are removed from the target",
+      "parameters": [
+        "which: all | certain | a named effect | all but increased hunt rank | preparations"
+      ],
+      "members": [
+        "remove bonus: all but increased hunt rank",
+        "remove preparation: all",
+        "remove effect: all",
+        "remove effects: all",
+        "remove effect: Spectral Agony",
+        "remove effects: certain",
+        "remove effect: The Chalice of Corruption",
+        "remove lasting effect: The Boss"
+      ],
+      "skills": 13,
+      "doubt": ""
+    },
+    {
+      "name": "put_lasting_effect",
+      "definition": "a named lasting effect (enchantment, hex, stance, preparation, spirit effect, bonus and the like) is placed on the target, or renewed",
+      "parameters": [
+        "effect name"
+      ],
+      "members": [
+        "put lasting effect: Shield of Saint Viktor",
+        "put lasting effect: Spectral Agony",
+        "put lasting effect: Shared Burden",
+        "put lasting effect: Energy Channel",
+        "put lasting effect: one of Boss Bounty, Great Dwarf's Blessing, Hunt Rampage, Hunt Point Bonus, Time Attack",
+        "put lasting effect: one of Boss Bounty, Strength of the Norn, Hunt Rampage, Hunt Point Bonus, Time Attack",
+        "put lasting effect: Empathy",
+        "put lasting effect: Wastrel's Worry",
+        "put lasting effect: Stolen Speed",
+        "put lasting effect: Spirit Rift",
+        "put lasting effect: Savannah Heat",
+        "put lasting effect: Avatar of Dwayna",
+        "put lasting effect: Avatar of Grenth",
+        "put lasting effect: Pious Fury",
+        "put lasting effect: Sugar Rush",
+        "put lasting effect: HYAHHHHH!",
+        "put lasting effect: Distortion",
+        "put lasting effect: Mantra of Inscriptions",
+        "put lasting effect: Mantra of Resolve",
+        "put lasting effect: Mantra of Signets",
+        "put lasting effect: Fragility",
+        "put lasting effect: Illusionary Weaponry",
+        "put lasting effect: Illusion of Haste",
+        "put lasting effect: Mind Wrack",
+        "put lasting effect: Panic",
+        "put lasting effect: Migraine",
+        "put lasting effect: Crippling Anguish",
+        "put lasting effect: Fevered Dreams",
+        "put lasting effect: Signet of Illusions",
+        "put lasting effect: Insidious Parasite",
+        "put lasting effect: Magnetic Aura",
+        "put lasting effect: Ward Against Melee",
+        "put lasting effect: Aura of Restoration",
+        "put lasting effect: Ether Renewal",
+        "put lasting effect: Mind Freeze",
+        "put lasting effect: Swirling Aura",
+        "put lasting effect: Mist Form",
+        "put lasting effect: Ward Against Harm",
+        "put lasting effect: Strength of Honor",
+        "put lasting effect: Vigorous Spirit",
+        "put lasting effect: Aegis",
+        "put lasting effect: Peace and Harmony",
+        "put lasting effect: Unyielding Aura",
+        "put lasting effect: Vital Blessing",
+        "put lasting effect: Defy Pain",
+        "put lasting effect: Rush",
+        "put lasting effect: For Great Justice",
+        "put lasting effect: Frenzy",
+        "put lasting effect: Watch Yourself",
+        "put lasting effect: Warrior's Endurance",
+        "put lasting effect: Hundred Blades",
+        "put lasting effect: Call of Haste",
+        "put lasting effect: Read the Wind",
+        "put lasting effect: Otyugh's Cry",
+        "put lasting effect: Escape",
+        "put lasting effect: Lightning Reflexes",
+        "put lasting effect: Wail of Doom",
+        "put lasting effect: Splinter Weapon",
+        "put lasting effect: Weapon of Warding",
+        "put lasting effect: Reaper's Mark",
+        "put lasting effect: Shatterstone",
+        "put lasting effect: Protector's Defense",
+        "put lasting effect: Lyssa's Aura",
+        "put lasting effect: Shadow Form",
+        "put lasting effect: Primal Rage",
+        "put lasting effect: Visions of Regret",
+        "put lasting effect: Illusion of Pain",
+        "put lasting effect: Shield Guardian",
+        "put lasting effect: Overload",
+        "put lasting effect: Shadow Shroud",
+        "put lasting effect: Mistrust",
+        "put lasting effect: Tiger Stance",
+        "put lasting effect: Shroud of Distress",
+        "put lasting effect: Unseen Fury",
+        "put lasting effect: Dash",
+        "put lasting effect: Spoil Victor",
+        "put lasting effect: Spirit Bond",
+        "put lasting effect: Predatory Bond",
+        "put lasting effect: Glass Arrows",
+        "put lasting effect: Ritual Lord",
+        "put lasting effect: Kaolai's ashes",
+        "put lasting effect: Armor of Unfeeling",
+        "put lasting effect: Binding Chains",
+        "put lasting effect: Soul Twisting",
+        "put lasting effect: Guided Weapon",
+        "put lasting effect: Meditation of the Reaper",
+        "put lasting effect: Wastrel's Demise",
+        "put lasting effect: Frustration",
+        "put lasting effect: Web of Disruption",
+        "put lasting effect: Enchanter's Conundrum",
+        "put lasting effect: Sandstorm",
+        "put lasting effect: Glyph of Restoration",
+        "put lasting effect: Flame Djinn's Haste",
+        "put lasting effect: Shield of Absorption",
+        "put lasting effect: Reversal of Damage",
+        "put lasting effect: Flail",
+        "put lasting effect: Charging Strike",
+        "put lasting effect: Enraging Charge",
+        "put lasting effect: Junundu Tunnel",
+        "put lasting effect: Aura of Thorns",
+        "put lasting effect: Balthazar's Rage",
+        "put lasting effect: Dust Cloak",
+        "put lasting effect: Mirage Cloak",
+        "put lasting effect: Heart of Holy Flame",
+        "put lasting effect: Lyssa's Haste",
+        "put lasting effect: Guiding Hands",
+        "put lasting effect: Fleeting Stability",
+        "put lasting effect: Mystic Regeneration",
+        "put lasting effect: Avatar of Melandru",
+        "put lasting effect: Intimidating Aura",
+        "put lasting effect: Conviction",
+        "put lasting effect: Whirling Charge",
+        "put lasting effect: Defensive Anthem",
+        "put lasting effect: Anthem of Envy",
+        "put lasting effect: Ballad of Restoration",
+        "put lasting effect: Blazing Finale",
+        "put lasting effect: Finale of Restoration",
+        "put lasting effect: Mending Refrain",
+        "put lasting effect: Bladeturn Refrain",
+        "put lasting effect: Incoming",
+        "put lasting effect: Never Surrender",
+        "put lasting effect: Queen Armor",
+        "put lasting effect: Assassin's Remedy",
+        "put lasting effect: Hidden Caltrops",
+        "put lasting effect: Elemental Flame",
+        "put lasting effect: Soldier's Stance",
+        "put lasting effect: Expert's Dexterity",
+        "put lasting effect: Natural Stride",
+        "put lasting effect: Glaive's ashes",
+        "put lasting effect: Signet of Ghostly Might",
+        "put lasting effect: Onslaught",
+        "put lasting effect: Mystic Corruption",
+        "put lasting effect: Harrier's Grasp",
+        "put lasting effect: Ebon Dust Aura",
+        "put lasting effect: Heart of Fury",
+        "put lasting effect: Song of Restoration",
+        "put lasting effect: Can't Touch This!",
+        "put lasting effect: Find Their Weakness!",
+        "put lasting effect: Shadow Sanctuary",
+        "put lasting effect: Ether Nightmare",
+        "put lasting effect: Elemental Lord",
+        "put lasting effect: Selfless Spirit",
+        "put lasting effect: Save Yourselves",
+        "put lasting effect: Aura of Holy Might",
+        "put lasting effect: Sum of All Fears",
+        "put lasting effect: Anthem of Weariness",
+        "put lasting effect: Anthem of Disruption",
+        "put lasting effect: Calculated Risk",
+        "put lasting effect: Wandering Eye",
+        "put lasting effect: Glyph of Immolation",
+        "put lasting effect: There's Nothing to Fear",
+        "put lasting effect: Masochism",
+        "put lasting effect: Signet of Mystic Speed",
+        "put lasting effect: Order of Unholy Vigor",
+        "put lasting effect: Order of the Lich",
+        "put lasting effect: Ursan Roar",
+        "put lasting effect: Ursan Force",
+        "put lasting effect: Volfen Blessing",
+        "put lasting effect: Volfen Pounce",
+        "put lasting effect: Volfen Bloodlust",
+        "put lasting effect: Volfen Agility",
+        "put lasting effect: Raven Blessing",
+        "put lasting effect: Raven Flight",
+        "put lasting effect: Weight of Dhuum",
+        "put lasting effect: Ill Be Back",
+        "put lasting effect: Phase Shield",
+        "put lasting effect: Sugar Jolt",
+        "put lasting effect: The Boss",
+        "put lasting effect: BAMPH! (on self)",
+        "put lasting effect: Mantra of Earth",
+        "put lasting effect: Mantra of Flame",
+        "put lasting effect: Mantra of Frost",
+        "put lasting effect: Mantra of Lightning",
+        "put lasting effect: Hex Breaker",
+        "put lasting effect: Mantra of Celerity",
+        "put lasting effect: Mantra of Recovery",
+        "put lasting effect: Mantra of Persistence",
+        "put lasting effect: Mantra of Concentration",
+        "put lasting effect: Confusion",
+        "put lasting effect: Backfire",
+        "put lasting effect: Diversion",
+        "put lasting effect: Conjure Phantasm",
+        "put lasting effect: Illusion of Weakness",
+        "put lasting effect: Sympathetic Visage",
+        "put lasting effect: Ignorance",
+        "put lasting effect: Arcane Conundrum",
+        "put lasting effect: Channeling",
+        "put lasting effect: Ether Lord",
+        "put lasting effect: Clumsiness",
+        "put lasting effect: Phantom Pain",
+        "put lasting effect: Ethereal Burden",
+        "put lasting effect: Guilt",
+        "put lasting effect: Ineptitude",
+        "put lasting effect: Spirit of Failure",
+        "put lasting effect: Shame",
+        "put lasting effect: Soothing Images",
+        "put lasting effect: Keystone Signet",
+        "put lasting effect: Spirit Shackles",
+        "put lasting effect: Elemental Resistance",
+        "put lasting effect: Physical Resistance",
+        "put lasting effect: Echo",
+        "put lasting effect: Arcane Echo",
+        "put lasting effect: Imagined Burden",
+        "put lasting effect: Chaos Storm",
+        "put lasting effect: Mantra of Recall",
+        "put lasting effect: Verata's Aura",
+        "put lasting effect: Verata's Sacrifice",
+        "put lasting effect: Well of Power",
+        "put lasting effect: Well of Blood",
+        "put lasting effect: Well of Suffering",
+        "put lasting effect: Well of the Profane",
+        "put lasting effect: Parasitic Bond",
+        "put lasting effect: Soul Barbs",
+        "put lasting effect: Barbs",
+        "put lasting effect: Price of Failure",
+        "put lasting effect: Death Nova",
+        "put lasting effect: Suffering",
+        "put lasting effect: Life Siphon",
+        "put lasting effect: Awaken the Blood",
+        "put lasting effect: Tainted Flesh",
+        "put lasting effect: Aura of the Lich",
+        "put lasting effect: Blood Renewal",
+        "put lasting effect: Dark Aura",
+        "put lasting effect: Blood is Power",
+        "put lasting effect: Spiteful Spirit",
+        "put lasting effect: Malign Intervention",
+        "put lasting effect: Spinal Shivers",
+        "put lasting effect: Wither",
+        "put lasting effect: Life Transfer",
+        "put lasting effect: Mark of Subversion",
+        "put lasting effect: Soul Leech",
+        "put lasting effect: Defile Flesh",
+        "put lasting effect: Demonic Flesh",
+        "put lasting effect: Order of Pain",
+        "put lasting effect: Faintheartedness",
+        "put lasting effect: Shadow of Fear",
+        "put lasting effect: Rigor Mortis",
+        "put lasting effect: Dark Bond",
+        "put lasting effect: Infuse Condition",
+        "put lasting effect: Malaise",
+        "put lasting effect: Lingering Curse",
+        "put lasting effect: Dark Fury",
+        "put lasting effect: Order of the Vampire",
+        "put lasting effect: Mark of Pain",
+        "put lasting effect: Blood Ritual",
+        "put lasting effect: Windborne Speed",
+        "put lasting effect: Lightning Storm",
+        "put lasting effect: Elemental Attunement",
+        "put lasting effect: Armor of Earth",
+        "put lasting effect: Kinetic Armor",
+        "renew lasting effect: Kinetic Armor",
+        "put lasting effect: Eruption",
+        "put lasting effect: Earth Attunement",
+        "put lasting effect: Grasping Earth",
+        "put lasting effect: Ward Against Elements",
+        "put lasting effect: Ward Against Foes",
+        "put lasting effect: Ether Prodigy",
+        "put lasting effect: Incendiary Bonds",
+        "put lasting effect: Conjure Flame",
+        "put lasting effect: Fire Attunement",
+        "put lasting effect: Mark of Rodgort",
+        "put lasting effect: Meteor Shower",
+        "put lasting effect: Lava Font",
+        "put lasting effect: Searing Heat",
+        "put lasting effect: Fire Storm",
+        "put lasting effect: Glyph of Elemental Power",
+        "put lasting effect: Glyph of Energy",
+        "put lasting effect: Glyph of Lesser Energy",
+        "put lasting effect: Glyph of Concentration",
+        "put lasting effect: Glyph of Sacrifice",
+        "put lasting effect: Glyph of Renewal",
+        "put lasting effect: Rust",
+        "put lasting effect: Lightning Surge",
+        "put lasting effect: Armor of Frost",
+        "put lasting effect: Conjure Frost",
+        "put lasting effect: Water Attunement",
+        "put lasting effect: Ice Prison",
+        "put lasting effect: Ice Spikes",
+        "put lasting effect: Frozen Burst",
+        "put lasting effect: Shard Storm",
+        "put lasting effect: Ice Spear",
+        "put lasting effect: Maelstrom",
+        "put lasting effect: Iron Mist",
+        "put lasting effect: Obsidian Flesh",
+        "put lasting effect: Conjure Lightning",
+        "put lasting effect: Lightning Strike",
+        "put lasting effect: Air Attunement",
+        "put lasting effect: Glimmering Mark",
+        "put lasting effect: Deep Freeze",
+        "put lasting effect: Blurred Vision",
+        "put lasting effect: Armor of Mist",
+        "put lasting effect: Life Bond",
+        "put lasting effect: Balthazar's Spirit",
+        "put lasting effect: Life Attunement",
+        "put lasting effect: Protective Spirit",
+        "put lasting effect: Divine Intervention",
+        "put lasting effect: Symbol of Wrath",
+        "put lasting effect: Retribution",
+        "put lasting effect: Holy Wrath",
+        "put lasting effect: Essence Bond",
+        "put lasting effect: Scourge Healing",
+        "put lasting effect: Scourge Sacrifice",
+        "put lasting effect: Watchful Spirit",
+        "put lasting effect: Blessed Aura",
+        "put lasting effect: Guardian",
+        "put lasting effect: Shield of Deflection",
+        "put lasting effect: Aura of Faith",
+        "put lasting effect: Shield of Regeneration",
+        "put lasting effect: Shield of Judgment",
+        "put lasting effect: Protective Bond",
+        "put lasting effect: Pacifism",
+        "put lasting effect: Amity",
+        "put lasting effect: Judge's Insight",
+        "put lasting effect: Mark of Protection",
+        "put lasting effect: Life Barrier",
+        "put lasting effect: Zealot's Fire",
+        "put lasting effect: Balthazar's Aura",
+        "put lasting effect: Spell Breaker",
+        "put lasting effect: Healing Seed",
+        "put lasting effect: Divine Boon",
+        "put lasting effect: Healing Hands",
+        "put lasting effect: Healing Breeze",
+        "put lasting effect: Mending",
+        "put lasting effect: Live Vicariously",
+        "put lasting effect: Shielding Hands",
+        "put lasting effect: Convert Hexes",
+        "put lasting effect: Reversal of Fortune",
+        "put lasting effect: Succor",
+        "put lasting effect: Holy Veil",
+        "put lasting effect: Divine Spirit",
+        "put lasting effect: Vengeance",
+        "put lasting effect: To the Limit",
+        "put lasting effect: Battle Rage",
+        "put lasting effect: I Will Avenge You",
+        "put lasting effect: Flurry",
+        "put lasting effect: Defensive Stance",
+        "put lasting effect: Endure Pain",
+        "put lasting effect: Sprint",
+        "put lasting effect: Dolyak Signet",
+        "put lasting effect: Warrior's Cunning",
+        "put lasting effect: Shield Bash",
+        "put lasting effect: \"Charge!\"",
+        "put lasting effect: \"Fear Me!\"",
+        "put lasting effect: \"Shields Up!\"",
+        "put lasting effect: \"I Will Survive!\"",
+        "put lasting effect: Berserker Stance",
+        "put lasting effect: Balanced Stance",
+        "put lasting effect: Gladiator's Defense",
+        "put lasting effect: Deflect Arrows",
+        "put lasting effect: Dwarven Battle Stance",
+        "put lasting effect: Disciplined Stance",
+        "put lasting effect: Wary Stance",
+        "put lasting effect: Shield Stance",
+        "put lasting effect: Bull's Charge",
+        "put lasting effect: Bonetti's Defense",
+        "put lasting effect: Riposte",
+        "put lasting effect: Deadly Riposte",
+        "put lasting effect: Call of Ferocity",
+        "put lasting effect: Call of Protection",
+        "put lasting effect: Call of Elemental Protection",
+        "put lasting effect: Call of Vitality",
+        "put lasting effect: Call of Healing",
+        "put lasting effect: Call of Feeding",
+        "put lasting effect: Call of the Hunter",
+        "put lasting effect: Call of Brutality",
+        "put lasting effect: Call of Disruption",
+        "put lasting effect: Symbiotic Bond",
+        "put lasting effect: Dodge",
+        "put lasting effect: Melandru's Arrows",
+        "put lasting effect: Marksman's Wager",
+        "put lasting effect: Ignite Arrows",
+        "put lasting effect: Kindle Arrows",
+        "put lasting effect: Choking Gas",
+        "put lasting effect: Apply Poison",
+        "put lasting effect: Troll Unguent",
+        "put lasting effect: Practiced Stance",
+        "put lasting effect: Whirling Defense",
+        "put lasting effect: Melandru's Resilience",
+        "put lasting effect: Dryder's Defenses",
+        "put lasting effect: Tiger's Fury",
+        "put lasting effect: Storm Chaser",
+        "put lasting effect: Serpent's Quickness",
+        "put lasting effect: Dust Trap",
+        "put lasting effect: Barbed Trap",
+        "put lasting effect: Flame Trap",
+        "put lasting effect: Healing Spring",
+        "put lasting effect: Spike Trap",
+        "put lasting effect: Burden Totem",
+        "put lasting effect: Health regeneration",
+        "put lasting effect: Healing Breeze Agnars Rage",
+        "put lasting effect: Crystal Haze",
+        "put lasting effect: Crystal Bonds",
+        "put lasting effect: Jagged Crystal Skin",
+        "put lasting effect: Crystal Hibernation",
+        "put lasting effect: Embrace the Pain",
+        "put lasting effect: Guardian Pacify",
+        "put lasting effect: Spontaneous Combustion",
+        "put lasting effect: Victory or Death",
+        "put lasting effect: Mark of Insecurity",
+        "put lasting effect: Deadly Paradox",
+        "put lasting effect: Stormcaller skill",
+        "put lasting effect: Chimera of Intensity",
+        "put lasting effect: Jaundiced Gaze",
+        "put lasting effect: Hero's Insight",
+        "put lasting effect: Berserker's Insight",
+        "put lasting effect: Slayer's Insight",
+        "put lasting effect: Aura of Displacement",
+        "put lasting effect: Tsungrai's ashes",
+        "put lasting effect: Vorizun's ashes",
+        "put lasting effect: To the Death",
+        "put lasting effect: Mark of Death",
+        "put lasting effect: Resilient Weapon",
+        "put lasting effect: Mingson's ashes",
+        "put lasting effect: Kuurong's ashes",
+        "put lasting effect: Khanhei's ashes",
+        "put lasting effect: Wailing Weapon",
+        "put lasting effect: Nightmare Weapon",
+        "put lasting effect: Enduring Toxin",
+        "put lasting effect: Shroud of Silence",
+        "put lasting effect: Expose Defenses",
+        "put lasting effect: Power Leech",
+        "put lasting effect: Arcane Languor",
+        "put lasting effect: Cultist's Fervor",
+        "put lasting effect: Run as One",
+        "put lasting effect: Xinrae's ashes",
+        "put lasting effect: Shadow Refuge",
+        "put lasting effect: Scorpion Wire",
+        "put lasting effect: Mirrored Stance",
+        "enter stance: the same stance",
+        "put lasting effect: Well of Weariness",
+        "put lasting effect: Vampiric Spirit",
+        "put lasting effect: Depravity",
+        "put lasting effect: Icy Veins",
+        "put lasting effect: Weaken Knees",
+        "put lasting effect: Burning Speed",
+        "put lasting effect: Bed of Coals",
+        "put lasting effect: Siphon Strength",
+        "put lasting effect: Vile Miasma",
+        "put lasting effect: Verata's Promise",
+        "put lasting effect: Ray of Judgment",
+        "put lasting effect: Borrowed Energy",
+        "put lasting effect: Reckless Haste",
+        "put lasting effect: Blood Bond",
+        "put lasting effect: Energy Boon",
+        "put lasting effect: Dwayna's Sorrow",
+        "put lasting effect: Retreat",
+        "put lasting effect: Gust",
+        "put lasting effect: Churning Earth",
+        "put lasting effect: Boon Signet",
+        "put lasting effect: Reverse Hex",
+        "put lasting effect: Snare",
+        "put lasting effect: Kilroy Stonekin",
+        "put lasting effect: Conjure Nightmare",
+        "put lasting effect: Dissipation",
+        "put lasting effect: Order of Apostasy",
+        "put lasting effect: Aim True",
+        "put lasting effect: Vocal Minority",
+        "put lasting effect: Restful Breeze",
+        "put lasting effect: Headshot",
+        "put lasting effect: Seeking Arrows",
+        "put lasting effect: Images of Remorse",
+        "put lasting effect: Soul Bind",
+        "put lasting effect: Tanasen's ashes",
+        "put lasting effect: Lamentation",
+        "put lasting effect: Recall",
+        "put lasting effect: Sharpen Daggers",
+        "put lasting effect: Shameful Fear",
+        "put lasting effect: Shadow of Haste",
+        "put lasting effect: Auspicious Incantation",
+        "put lasting effect: Rising Bile",
+        "put lasting effect: Ward of Stability",
+        "put lasting effect: Icy Shackles",
+        "put lasting effect: Signet of Strength",
+        "put lasting effect: REMOVE With Haste",
+        "put lasting effect: Trapper's Focus",
+        "put lasting effect: Way of the Fox",
+        "put lasting effect: Shadowy Burden",
+        "put lasting effect: Siphon Speed",
+        "put lasting effect: Power Flux",
+        "put lasting effect: Energy Font",
+        "put lasting effect: Spell Shield",
+        "put lasting effect: Vengeful Weapon",
+        "put lasting effect: meteor shower",
+        "put lasting effect: Way of the Lotus",
+        "put lasting effect: Mark of Instability",
+        "put lasting effect: Weapon of Shadow",
+        "put lasting effect: Way of the Empty Palm",
+        "put lasting effect: Ice Skates",
+        "put lasting effect: Ice Fort",
+        "put lasting effect: Yellow Snow",
+        "put lasting effect: Hidden Rock",
+        "put lasting effect: Snow Down the Shirt",
+        "put lasting effect: Holiday Blues",
+        "put lasting effect: Icicles",
+        "put lasting effect: Ice Breaker",
+        "put lasting effect: Lets Get Em",
+        "put lasting effect: Critical Eye",
+        "put lasting effect: Critical Defenses",
+        "put lasting effect: Way of Perfection",
+        "put lasting effect: Dark Apostasy",
+        "put lasting effect: Locusts Fury",
+        "put lasting effect: Seeping Wound",
+        "put lasting effect: Assassins Promise",
+        "put lasting effect: Dark Escape",
+        "put lasting effect: Star Strike",
+        "put lasting effect: Flashing Blades",
+        "put lasting effect: Dark Prison",
+        "put lasting effect: Empathy Koro",
+        "put lasting effect: Ancestor's Visage",
+        "put lasting effect: Recurring Insecurity",
+        "put lasting effect: Kitah's Burden",
+        "put lasting effect: Celestial Haste",
+        "put lasting effect: Shivers of Dread",
+        "put lasting effect: Unsteady Ground",
+        "put lasting effect: Sliver Armor",
+        "put lasting effect: Ash Blast",
+        "put lasting effect: Smoldering Embers",
+        "put lasting effect: Double Dragon",
+        "put lasting effect: Teinai's Heat",
+        "put lasting effect: Breath of Fire",
+        "put lasting effect: Glyph of Essence",
+        "put lasting effect: Teinai's Prison",
+        "put lasting effect: Mirror of Ice",
+        "put lasting effect: celestial storm",
+        "put lasting effect: Kirin's Wrath",
+        "put lasting effect: Air of Enchantment",
+        "put lasting effect: Life Sheath",
+        "put lasting effect: Storm of Swords",
+        "put lasting effect: Auspicious Parry",
+        "put lasting effect: Song of the Mists",
+        "put lasting effect: Demonic Agility",
+        "put lasting effect: Blessing of the Kirin",
+        "put lasting effect: Aura of the Juggernaut",
+        "put lasting effect: Star Shards",
+        "put lasting effect: Corrupted Breath",
+        "put lasting effect: Renewing Corruption",
+        "put lasting effect: Heal as One",
+        "put lasting effect: Zojun's Haste",
+        "put lasting effect: Archer's Signet",
+        "put lasting effect: Celestial Stance",
+        "put lasting effect: Bestial Fury",
+        "put lasting effect: Viper's Nest",
+        "put lasting effect: Daoshen's ashes",
+        "put lasting effect: Songkai's ashes",
+        "put lasting effect: Xiko's ashes",
+        "put lasting effect: Naomei's ashes",
+        "put lasting effect: Lingwah's ashes",
+        "put lasting effect: Explosive Growth",
+        "put lasting effect: Boon of Creation",
+        "put lasting effect: Spirit Channeling",
+        "put lasting effect: Dulled Weapon",
+        "put lasting effect: Painful Bond",
+        "put lasting effect: Ghostly Haste",
+        "put lasting effect: Ancestors' Rage",
+        "put lasting effect: Spirit Light Weapon",
+        "put lasting effect: Brutal Weapon",
+        "put lasting effect: Meekness",
+        "put lasting effect: Frigid Armor",
+        "put lasting effect: Vital Weapon",
+        "put lasting effect: Weapon of Quickening",
+        "put lasting effect: Fingers of Chaos",
+        "put lasting effect: Suicidal Impulse",
+        "put lasting effect: Impossible Odds",
+        "put lasting effect: Battle Scars",
+        "put lasting effect: Riposting Shadows",
+        "renew lasting effect: Riposting Shadows",
+        "put lasting effect: Shielding Urn damage reduction",
+        "put lasting effect: Nightmare Refuge",
+        "put lasting effect: Trade Winds",
+        "put lasting effect: Twisted Spikes",
+        "put lasting effect: Marble Trap",
+        "put lasting effect: Shadow Tripwire",
+        "put lasting effect: Persistence of Memory",
+        "put lasting effect: Symbols of Inspiration",
+        "put lasting effect: Symbolic Celerity",
+        "put lasting effect: Ether Phantom",
+        "put lasting effect: Order of Undeath",
+        "put lasting effect: Jagged Bones",
+        "put lasting effect: Contagion",
+        "put lasting effect: Bloodletting",
+        "put lasting effect: Ulcerous Lungs",
+        "put lasting effect: Mark of Fury",
+        "put lasting effect: Recurring Scourge",
+        "put lasting effect: Corrupt Enchantment",
+        "put lasting effect: Signet of Suffering",
+        "put lasting effect: Well of Darkness",
+        "put lasting effect: Chilling Winds",
+        "put lasting effect: Storm Djinn's Haste",
+        "put lasting effect: Stone Striker",
+        "put lasting effect: Stone Sheath",
+        "put lasting effect: Stoneflesh Aura",
+        "put lasting effect: Ether Prism",
+        "put lasting effect: Master of Magic",
+        "put lasting effect: Freezing Gust",
+        "put lasting effect: Judge's Intervention",
+        "put lasting effect: Supportive Spirit",
+        "put lasting effect: Watchful Healing",
+        "put lasting effect: Healer's Boon",
+        "put lasting effect: Healer's Covenant",
+        "put lasting effect: Balthazar's Pendulum",
+        "put lasting effect: Scourge Enchantment",
+        "put lasting effect: Rage of the Ntouka",
+        "put lasting effect: Signet of Stamina",
+        "put lasting effect: Burst of Aggression",
+        "put lasting effect: Vial of Purified Water",
+        "put lasting effect: Corsair's Net",
+        "put lasting effect: Corrupted Strength",
+        "put lasting effect: Last Rites of Torment",
+        "put lasting effect: Abaddon's Conspiracy",
+        "put lasting effect: Call to the Torment",
+        "put lasting effect: Command of Torment",
+        "put lasting effect: Abaddon's Chosen",
+        "put lasting effect: Enchantment Collapse",
+        "put lasting effect: Call of Sacrifice",
+        "put lasting effect: Earth Vortex",
+        "put lasting effect: Frost Vortex",
+        "put lasting effect: Rough Current",
+        "put lasting effect: Turbulent Flow",
+        "put lasting effect: Barbed Arrows",
+        "put lasting effect: Scavenger's Focus",
+        "put lasting effect: Storm's Embrace",
+        "put lasting effect: Trapper's Speed",
+        "put lasting effect: Tripwire",
+        "put lasting effect: Renewing Surge",
+        "put lasting effect: Spirit's Gift",
+        "put lasting effect: Death Pact Signet link",
+        "put lasting effect: Grenth's Fingers",
+        "put lasting effect: Staggering Force",
+        "put lasting effect: Pious Renewal",
+        "put lasting effect: Arcane Zeal",
+        "put lasting effect: Mystic Vigor",
+        "put lasting effect: Watchful Intervention",
+        "put lasting effect: Vow of Piety",
+        "put lasting effect: Vital Boon",
+        "put lasting effect: Extend Enchantments",
+        "put lasting effect: Faithful Intervention",
+        "put lasting effect: Sand Shards",
+        "put lasting effect: Armor of Sanctity",
+        "put lasting effect: Vow of Silence",
+        "put lasting effect: Avatar of Balthazar",
+        "put lasting effect: Avatar of Lyssa",
+        "put lasting effect: Meditation",
+        "put lasting effect: Eremites Zeal",
+        "put lasting effect: sandstorm",
+        "put lasting effect: Enchanted Haste",
+        "put lasting effect: Pious Concentration",
+        "put lasting effect: Pious Haste",
+        "put lasting effect: Anthem of Fury",
+        "put lasting effect: Crippling Anthem",
+        "put lasting effect: Godspeed",
+        "put lasting effect: Anthem of Flame",
+        "put lasting effect: Go for the Eyes",
+        "put lasting effect: Song of Power",
+        "put lasting effect: Zealous Anthem",
+        "put lasting effect: Aria of Zeal",
+        "put lasting effect: Lyric of Zeal",
+        "put lasting effect: Chorus of Restoration",
+        "put lasting effect: Aria of Restoration",
+        "put lasting effect: Song of Concentration",
+        "put lasting effect: Anthem of Guidance",
+        "put lasting effect: Energizing Chorus",
+        "put lasting effect: Song of Purification",
+        "put lasting effect: Hexbreaker Aria",
+        "put lasting effect: Brace Yourself",
+        "put lasting effect: Enduring Harmony",
+        "put lasting effect: Burning Refrain",
+        "put lasting effect: Purifying Finale",
+        "put lasting effect: REMOVE Leadership skill",
+        "put lasting effect: Angelic Protection",
+        "put lasting effect: Angelic Bond",
+        "put lasting effect: Stand Your Ground",
+        "put lasting effect: Lead the Way",
+        "put lasting effect: Make Haste",
+        "put lasting effect: Help Me",
+        "put lasting effect: Fall Back",
+        "put lasting effect: Theyre on Fire",
+        "put lasting effect: Its Just a Flesh Wound",
+        "put lasting effect: Deadly Haste",
+        "put lasting effect: Fox's Promise",
+        "put lasting effect: Feigned Neutrality",
+        "put lasting effect: Augury of Death",
+        "put lasting effect: Way of the Assassin",
+        "put lasting effect: Shadow Walk",
+        "put lasting effect: Shadow Prison",
+        "put lasting effect: Shadow Meld",
+        "put lasting effect: Price of Pride",
+        "put lasting effect: Air of Disenchantment",
+        "put lasting effect: Symbolic Posture",
+        "put lasting effect: Well of Silence",
+        "put lasting effect: Pensive Guardian",
+        "put lasting effect: Scribe's Insight",
+        "put lasting effect: Holy Haste",
+        "put lasting effect: Defender's Zeal",
+        "put lasting effect: Soldier's Defense",
+        "put lasting effect: Frenzied Defense",
+        "put lasting effect: Steady Stance",
+        "put lasting effect: Words of Madness",
+        "put lasting effect: Presence of the Skale Lord",
+        "put lasting effect: Rampage as One",
+        "put lasting effect: Disrupting Accuracy",
+        "put lasting effect: Heket's Rampage",
+        "put lasting effect: Smoke Trap",
+        "put lasting effect: Vocal Was Sogolon",
+        "put lasting effect: Spirit's Strength",
+        "put lasting effect: Wielder's Zeal",
+        "put lasting effect: Sight Beyond Sight",
+        "put lasting effect: Renewing Memories",
+        "put lasting effect: Wielder's Remedy",
+        "put lasting effect: Weapon of Fury",
+        "put lasting effect: Xinrae's Weapon",
+        "put lasting effect: Warmonger's Weapon",
+        "put lasting effect: Weapon of Remedy",
+        "put lasting effect: Grenth's Grasp",
+        "put lasting effect: Veil of Thorns",
+        "put lasting effect: Vow of Strength",
+        "put lasting effect: Zealous Vow",
+        "put lasting effect: Zealous Renewal",
+        "put lasting effect: Attacker's Insight",
+        "put lasting effect: Rending Aura",
+        "put lasting effect: Featherfoot Grace",
+        "put lasting effect: Harrier's Haste",
+        "put lasting effect: Focused Anger",
+        "put lasting effect: Natural Temper",
+        "put lasting effect: Lyric of Purification",
+        "put lasting effect: Soldier's Fury",
+        "put lasting effect: Aggressive Refrain",
+        "put lasting effect: Energizing Finale",
+        "put lasting effect: The Power Is Yours!",
+        "put lasting effect: Nature's Speed",
+        "put lasting effect: Weapon of Mastery",
+        "put lasting effect: Accelerated Growth",
+        "put lasting effect: Forge the Way!",
+        "put lasting effect: Anthem of Aggression",
+        "put lasting effect: siege fire",
+        "put lasting effect: Lose your Head",
+        "put lasting effect: Bonds of Torment",
+        "put lasting effect: Touch of Aaaaarrrrrrggghhh",
+        "put lasting effect: Steady Aim",
+        "put lasting effect: Harden Shell",
+        "put lasting effect: Rollerbeetle Dash",
+        "put lasting effect: Super Rollerbeetle",
+        "put lasting effect: Rollerbeetle Echo",
+        "put lasting effect: Infernal Rage",
+        "put lasting effect: Shroud of Ash",
+        "put lasting effect: Torturers Inferno",
+        "put lasting effect: Signet of Recall",
+        "put lasting effect: Withering Aura",
+        "put lasting effect: Cacophony",
+        "put lasting effect: Winters Embrace",
+        "put lasting effect: Earthen Shackles",
+        "put lasting effect: Ward of Weakness",
+        "put lasting effect: Glyph of Swiftness",
+        "put lasting effect: Smiters Boon",
+        "put lasting effect: Purifying Veil",
+        "put lasting effect: Grenths Aura",
+        "put lasting effect: Lee Sa's ashes",
+        "put lasting effect: Shadow Fang",
+        "put lasting effect: Shrinking Armor",
+        "put lasting effect: Putrid Bile",
+        "put lasting effect: Patient Spirit",
+        "put lasting effect: Aura of Stability",
+        "put lasting effect: Spotless Mind",
+        "put lasting effect: Spotless Soul",
+        "put lasting effect: Rapid Fire",
+        "put lasting effect: Li Ming's ashes",
+        "put lasting effect: Weapon of Aggression",
+        "put lasting effect: Hasty Refrain",
+        "put lasting effect: Berserk",
+        "put lasting effect: Snaring Web",
+        "put lasting effect: Wurm Bile",
+        "put lasting effect: Critical Agility",
+        "put lasting effect: Cry of Pain degeneration",
+        "put lasting effect: Intensity",
+        "put lasting effect: Seed of Life",
+        "put lasting effect: Never Rampage Alone",
+        "put lasting effect: Eternal Aura",
+        "put lasting effect: Shield of Fire",
+        "put lasting effect: Spirit World Retreat",
+        "put lasting effect: Spirit Senses",
+        "put lasting effect: Charging Spirit",
+        "put lasting effect: Smoke Powder Defense",
+        "put lasting effect: Confusing Images",
+        "put lasting effect: Hexer's Vigor",
+        "put lasting effect: Piercing Trap",
+        "put lasting effect: Feral Aggression",
+        "put lasting effect: Expert Focus",
+        "put lasting effect: Sundering Weapon",
+        "put lasting effect: Weapon of Renewal",
+        "put lasting effect: Diamondshard Mist",
+        "put lasting effect: Way of the Master",
+        "put lasting effect: Defile Defenses",
+        "put lasting effect: Magnetic Surge",
+        "put lasting effect: Soldier's Speed",
+        "put lasting effect: Poison Tip Signet",
+        "put lasting effect: Shield of Force",
+        "put lasting effect: Spiritleech Aura",
+        "put lasting effect: Ghostly Weapon",
+        "put lasting effect: Burning Shield",
+        "put lasting effect: Don't Trip!",
+        "put lasting effect: By Ural's Hammer!",
+        "put lasting effect: Drunken Master",
+        "put lasting effect: Great Dwarf Weapon",
+        "put lasting effect: Great Dwarf Armor",
+        "put lasting effect: Snow Storm",
+        "put lasting effect: Black Powder Mine",
+        "put lasting effect: Tryptophan Signet",
+        "put lasting effect: Ebon Battle Standard of Courage",
+        "put lasting effect: Ebon Battle Standard of Wisdom",
+        "put lasting effect: Ebon Battle Standard of Honor",
+        "put lasting effect: Well of Ruin",
+        "put lasting effect: Atrophy",
+        "put lasting effect: Gelatinous Absorption",
+        "put lasting effect: Unstable Aura",
+        "put lasting effect: Unstable Pulse",
+        "put lasting effect: Polymock Block",
+        "put lasting effect: Polymock Glyph of Concentration",
+        "put lasting effect: Polymock Glyph of Power",
+        "put lasting effect: Polymock Glyph Destabilization",
+        "put lasting effect: Polymock Mind Wreck",
+        "put lasting effect: Master of Necromancy",
+        "put lasting effect: Polymock Rising Bile",
+        "put lasting effect: Polymock Lightning Djinns Haste",
+        "put lasting effect: Polymock Frozen Armor",
+        "put lasting effect: Polymock Glyph Freeze",
+        "put lasting effect: Polymock Calculated Risk",
+        "put lasting effect: Polymock Recurring Insecurity",
+        "put lasting effect: Polymock Backfire",
+        "put lasting effect: Polymock Guilt",
+        "put lasting effect: Polymock Painful Bond",
+        "put lasting effect: Polymock Migraine",
+        "put lasting effect: Polymock Diversion",
+        "put lasting effect: Polymock Icy Bonds",
+        "put lasting effect: Crystal Shield",
+        "put lasting effect: Crystal Snare",
+        "put lasting effect: Paranoid Indignation",
+        "put lasting effect: Kraks Charge",
+        "put lasting effect: Brawling Block",
+        "put lasting effect: lava",
+        "put lasting effect: Lava Wave",
+        "put lasting effect: Spirit Shield",
+        "put lasting effect: Summoning Lord",
+        "put lasting effect: Dodge This",
+        "put lasting effect: I Am the Strongest",
+        "put lasting effect: I Am Unstoppable",
+        "put lasting effect: A Touch of Guile",
+        "put lasting effect: Feel No Pain",
+        "put lasting effect: Ursan Blessing",
+        "put lasting effect: Ursan Aura",
+        "put lasting effect: Destroy the Humans",
+        "put lasting effect: Mindbender",
+        "put lasting effect: Radiation Field",
+        "put lasting effect: Asuran Scan",
+        "put lasting effect: Air of Superiority",
+        "put lasting effect: Mental Block",
+        "put lasting effect: Pain Inverter",
+        "put lasting effect: Weakness Trap",
+        "put lasting effect: Dwarven Stability",
+        "put lasting effect: Inner Fire",
+        "put lasting effect: Elemental Shift",
+        "put lasting effect: Blood Rage",
+        "put lasting effect: Parasitic Bite (degeneration)",
+        "put lasting effect: Parasitic Bite (regeneration)",
+        "put lasting effect: Bear Form",
+        "put lasting effect: Dormant Husk",
+        "put lasting effect: Tengu's Gaze",
+        "put lasting effect: Tongue Lash",
+        "put lasting effect: HYAHHHHH",
+        "put lasting effect: HYAHHHHH (22% version)",
+        "put lasting effect: HYAHHHHH (11% version)",
+        "put lasting effect: The Master's Mark",
+        "put lasting effect: Siege Devourer",
+        "put lasting effect: Rand's Attack",
+        "put lasting effect: Saidra's Ashes",
+        "put lasting effect: Golem Boosters",
+        "put lasting effect: Tongue Whip",
+        "put lasting effect: Dragon Empire Rage",
+        "put lasting effect: Hide",
+        "put lasting effect: Feign Death",
+        "put lasting effect: Flee",
+        "put lasting effect: Form Up and Advance",
+        "put lasting effect: Banner of the Unseen",
+        "put lasting effect: For Elona",
+        "put lasting effect: Plague Spring",
+        "put lasting effect: Shadowy Soul Explosion speed",
+        "put lasting effect: Purifying Flame",
+        "put lasting effect: Strength of Purity",
+        "put lasting effect: Spring of Purity",
+        "put lasting effect: Way of the Pure",
+        "put lasting effect: Purify Soul regeneration",
+        "put lasting effect: Aura of Purity",
+        "put lasting effect: Rain of Terror",
+        "put lasting effect: Cry of Madness",
+        "put lasting effect: Motivating Insults",
+        "put lasting effect: It's Good to Be King speed",
+        "put lasting effect: Improvised Fire Trap",
+        "put lasting effect: vortex of phantoms",
+        "put lasting effect: Ancestors Rage",
+        "put lasting effect: Death Pact Signet",
+        "put lasting effect: Smiter's Boon",
+        "put lasting effect: Reactor Blast Timer",
+        "put lasting effect: Target Acquisition",
+        "put lasting effect: N.O.X. Field Dash",
+        "put lasting effect: Countdown",
+        "put lasting effect: Bit Golem Rectifier",
+        "put lasting effect: N.O.X. Rectifier",
+        "put lasting effect: N.O.X. Phantom",
+        "put lasting effect: N.O.X. Lock On",
+        "put lasting effect: Signet of Creation",
+        "put lasting effect: Go for the Eyes!",
+        "put lasting effect: Brace Yourself!",
+        "put lasting effect: Stand Your Ground!",
+        "put lasting effect: We Shall Return!",
+        "put lasting effect: Help Me!",
+        "put lasting effect: Fall Back!",
+        "put lasting effect: Sticky Ground",
+        "put lasting effect: The Mad King's Influence",
+        "put lasting effect: There's not enough time!",
+        "put lasting effect: Drunken Stumbling",
+        "put lasting effect: Ebon Battle Standard of Power",
+        "put lasting effect: Guild Monument Protected",
+        "put lasting effect: Isaiah's Balance",
+        "put lasting effect: Toriimo's Burning Fury",
+        "put lasting effect: Entourage",
+        "put lasting effect: Barbed Signet",
+        "put lasting effect: Nature's Blessing",
+        "put lasting effect: Find Their Weakness",
+        "put lasting effect: Promise of Death",
+        "put lasting effect: Survivors Will",
+        "put lasting effect: Blizzard",
+        "put lasting effect: Smoke Screen",
+        "put lasting effect: Land Mine",
+        "put lasting effect: Riot Shield",
+        "put lasting effect: Tango Down",
+        "put lasting effect: Sky Net",
+        "put lasting effect: Death's Succor damage bonus",
+        "put lasting effect: Time Ward",
+        "put lasting effect: Soul Taker",
+        "put lasting effect: Over the Limit",
+        "put lasting effect: Seven Weapon Stance",
+        "put lasting effect: Together as one",
+        "put lasting effect: Shadow Theft (foe)",
+        "put lasting effect: Shadow Theft (you)",
+        "put lasting effect: a random Weapon Spell",
+        "put lasting effect: Vow of Revolution",
+        "put lasting effect: Heroic Refrain",
+        "put lasting effect: Soul Ignition",
+        "put lasting effect: Mursaat Tower",
+        "put lasting effect: purple floating bubbles",
+        "put lasting effect: Junundu",
+        "put lasting effect: REMOVE",
+        "put lasting effect: Boon of the Gods",
+        "put lasting effect: Madness Dart",
+        "put lasting effect: Avatar of Sweetness",
+        "put lasting effect: Avatar of Holiday Cheer",
+        "put lasting effect: Lunar Blessing",
+        "put lasting effect: Lucky Aura",
+        "put lasting effect: Spiritual Possession",
+        "put lasting effect: Beetle Metamorphosis",
+        "put lasting effect: Golden Egg",
+        "put lasting effect: Birthday Cupcake",
+        "put lasting effect: Avalanche slow",
+        "put lasting effect: Alkar's Concoction",
+        "put lasting effect: HYAHHHHH! (11% version)",
+        "put lasting effect: HYAHHHHH! (22% version)",
+        "put lasting effect: Armor of Salvation",
+        "put lasting effect: Grail of Might",
+        "put lasting effect: Essence of Celerity",
+        "put lasting effect: Great Dwarf's Blessing",
+        "put lasting effect: Vanguard Commendation",
+        "put lasting effect: Strength of the Norn",
+        "put lasting effect: one of Boss Bounty, Hunt Rampage, Hunt Point Bonus, Time Attack, Vanguard Commendation",
+        "put lasting effect: Ghost"
+      ],
+      "skills": 1166,
+      "doubt": "the names include odd entries a reader carried from the page ('REMOVE', 'REMOVE With Haste', 'REMOVE Leadership skill', 'lava', 'a random Weapon Spell'). 'renew lasting effect' reapplies one already there; 'enter stance: the same stance' puts a stance on the target."
+    },
+    {
+      "name": "end_lasting_effect",
+      "definition": "a named lasting effect ends",
+      "parameters": [
+        "effect name | the stance or tonic used"
+      ],
+      "members": [
+        "end lasting effect: Hunt Rampage",
+        "end lasting effect: Mantra of Resolve",
+        "end lasting effect: Mind Wrack",
+        "end lasting effect: Shield Guardian",
+        "end lasting effect: Whirling Charge",
+        "end lasting effect: Distortion",
+        "end lasting effect: Mantra of Celerity",
+        "end lasting effect: Illusion of Weakness",
+        "end lasting effect: Spinal Shivers",
+        "end lasting effect: Wither",
+        "end lasting effect: Malaise",
+        "end lasting effect: Protective Bond",
+        "end lasting effect: Life Barrier",
+        "end lasting effect: Dark Apostasy",
+        "end lasting effect: Shivers of Dread",
+        "end lasting effect: Pious Concentration",
+        "end lasting effect: Angelic Bond",
+        "end lasting effect: Unstable Pulse",
+        "end lasting effect: Intimidating Aura",
+        "end effect: the stance or tonic used"
+      ],
+      "skills": 26,
+      "doubt": ""
+    },
+    {
+      "name": "unblockable",
+      "definition": "the attack cannot be blocked",
+      "parameters": [],
+      "members": [
+        "make unblockable",
+        "make attack unblockable",
+        "set attack: cannot be blocked",
+        "change attack: unblockable",
+        "cannot be blocked",
+        "be unblockable",
+        "change attack: cannot be blocked",
+        "make unblockable: this attack",
+        "set attack property: unblockable"
+      ],
+      "skills": 43,
+      "doubt": ""
+    },
+    {
+      "name": "cannot_miss",
+      "definition": "the attack cannot miss",
+      "parameters": [],
+      "members": [
+        "set attack: cannot miss"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "critical_hit",
+      "definition": "the attack is, or always is, a critical hit",
+      "parameters": [
+        "always: yes | no"
+      ],
+      "members": [
+        "make critical hit",
+        "result in critical hit",
+        "make always critical",
+        "always critical hit"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "block_attack",
+      "definition": "the holder blocks an attack",
+      "parameters": [
+        "which: this attack | unstated"
+      ],
+      "members": [
+        "block: this attack",
+        "block attack",
+        "block"
+      ],
+      "skills": 6,
+      "doubt": ""
+    },
+    {
+      "name": "attack_twice",
+      "definition": "the user strikes or attacks twice",
+      "parameters": [],
+      "members": [
+        "strike twice",
+        "attack twice"
+      ],
+      "skills": 6,
+      "doubt": ""
+    },
+    {
+      "name": "hit_additional_targets",
+      "definition": "the attack also hits foes beyond the target",
+      "parameters": [
+        "who: adjacent foes | foes near the target | one additional foe | foes between you and your target"
+      ],
+      "members": [
+        "hit additional foes",
+        "change attack targets: all foes adjacent to you",
+        "add target: one additional foe",
+        "change area: adjacent foes as well",
+        "strike additional targets: adjacent foes",
+        "attack: all adjacent foes",
+        "strike: all adjacent foes",
+        "strike all foes between you and your target",
+        "strike additional foes",
+        "also strike: adjacent foes",
+        "strike additional targets",
+        "strike each foe only once",
+        "strike also: adjacent foes"
+      ],
+      "skills": 19,
+      "doubt": "'strike each foe only once' limits such an attack rather than adding targets."
+    },
+    {
+      "name": "perform_attack",
+      "definition": "the creature performs an attack",
+      "parameters": [
+        "target: that foe | unstated"
+      ],
+      "members": [
+        "perform attack",
+        "attack: that foe",
+        "attack"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "pet_attack",
+      "definition": "the animal companion attempts a named pet attack",
+      "parameters": [
+        "pet attack name"
+      ],
+      "members": [
+        "make pet attack: Bestial Pounce",
+        "make pet attack: Maiming Strike",
+        "make pet attack: Feral Lunge",
+        "make pet attack: Scavenger Strike",
+        "pet attempts attack: Melandru's Assault",
+        "pet attempts attack: Ferocious Strike",
+        "pet attempts attack: Predator's Pounce",
+        "pet attempts attack: Brutal Strike",
+        "pet attempts attack: Disrupting Lunge"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "count_as_lead_attack",
+      "definition": "the attack counts as a lead attack",
+      "parameters": [],
+      "members": [
+        "count as: lead attack"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "end_attack",
+      "definition": "the current attack ends",
+      "parameters": [],
+      "members": [
+        "end this attack"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "set_hit_chance",
+      "definition": "the chance of a clause is set by another clause",
+      "parameters": [
+        "clause"
+      ],
+      "members": [
+        "set chance: clause 3"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "change_range",
+      "definition": "the range or area of an attack or skill changes",
+      "parameters": [
+        "range: half normal | melee | nearby instead of adjacent | unstated"
+      ],
+      "members": [
+        "change area: nearby instead of adjacent",
+        "change attack: range",
+        "set range: half the normal range",
+        "change range: melee"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "launch_projectile",
+      "definition": "a projectile, arrows or a thrown object is fired toward the target",
+      "parameters": [
+        "projectile: unstated | snowball | named spell projectile | arrows (count) | net | firebomb | ..."
+      ],
+      "members": [
+        "fire projectile",
+        "launch projectile",
+        "launch projectile: slow moving snowball",
+        "send projectile: Lightning Orb",
+        "shoot arrows",
+        "send projectile: large stone",
+        "send projectile: Stone Dagger",
+        "send projectile: ball of fire",
+        "send projectile: Ice Spear",
+        "shoot projectile",
+        "send projectile: snowball",
+        "launch projectile: plasma",
+        "send projectile: Phoenix",
+        "send projectile: flare",
+        "send projectile: ice shard",
+        "send projectile: Lightning Javelin",
+        "send projectile: Water Trident",
+        "send projectile: Disrupting Dagger",
+        "launch projectiles: Dancing Daggers",
+        "launch projectile: slow-moving snowball",
+        "launch projectile: very slow-moving snowball",
+        "send projectile: Crippling Dagger",
+        "launch projectile: impaling spike",
+        "launch projectile: the page does not say",
+        "throw projectile: net",
+        "send projectile",
+        "shoot arrows: two",
+        "shoot arrows: one",
+        "shoot arrows: 3 simultaneously",
+        "launch projectile: firebomb",
+        "launch projectile: Alkar's Alchemical Acid",
+        "send projectile: Flare",
+        "send projectile: Frozen Trident",
+        "send projectile: Shock Arrow",
+        "send projectile: Piercing Light Spear",
+        "launch projectile: two, at target foe's location",
+        "throw projectile: Improvised Fire Bomb",
+        "throw projectile: lightning Orb",
+        "launch projectile: net",
+        "fire projectile: snowball"
+      ],
+      "skills": 67,
+      "doubt": ""
+    },
+    {
+      "name": "change_projectile_speed",
+      "definition": "the speed of an attack's projectile changes",
+      "parameters": [
+        "direction: faster | slower | three times faster | unstated"
+      ],
+      "members": [
+        "change projectile speed",
+        "change attack: arrow speed",
+        "change projectile speed: faster",
+        "change projectile speed: slower",
+        "change attack: projectile slower",
+        "change projectile speed: three times faster"
+      ],
+      "skills": 10,
+      "doubt": ""
+    },
+    {
+      "name": "slow_movement",
+      "definition": "the target moves more slowly",
+      "parameters": [],
+      "members": [
+        "slow movement"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "move_faster",
+      "definition": "the target moves faster",
+      "parameters": [
+        "amount"
+      ],
+      "members": [
+        "increase movement speed: additional 11%",
+        "move faster"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "shadow_step",
+      "definition": "the creature shadow steps to a location, or returns to where it stepped from",
+      "parameters": [
+        "destination: target foe | target ally | your location | a corpse | a trap | a random location | away from target | original location"
+      ],
+      "members": [
+        "shadow step to: target foe",
+        "shadow step to: target",
+        "shadow step to: your location",
+        "shadow step to: your original location",
+        "shadow step to: a nearby location directly away from your target",
+        "shadow step to: that foe",
+        "shadow step to: target foe's location",
+        "shadow step to: the exploited corpse's location",
+        "shadow step to: a random location within earshot",
+        "shadow step to: target other ally's location",
+        "return to: your original location",
+        "shadow step to: the ally you targeted when you activated this skill",
+        "shadow step to: target spirit",
+        "shadow step to: the trap's location",
+        "shadow step to: your target",
+        "shadow step to: target ally",
+        "shadow step to: target summoned creature's location",
+        "shadow step to: target other ally",
+        "shadow step to: random direction",
+        "shadow step to: adjacent to the caster",
+        "shadow step to: random location in the area",
+        "return to: original location",
+        "shadow step to: directly away from target foe"
+      ],
+      "skills": 45,
+      "doubt": "'return to' is the return half of a shadow step; the readers did not write 'shadow step' for it."
+    },
+    {
+      "name": "teleport",
+      "definition": "a creature is teleported or moved to a location by the skill, not by its own shadow step",
+      "parameters": [
+        "destination: your location | caster's location | the lava | a random nearby location | nearest foe | away | a nearby location | target foe"
+      ],
+      "members": [
+        "teleport to: your location",
+        "teleport to: the lava",
+        "move to: your location",
+        "teleport to: caster's location",
+        "teleport away",
+        "swap positions with: another random foe",
+        "teleport to: random nearby location",
+        "place at: next to the Siege Devourer's corpse",
+        "creature moves to: target foe",
+        "move to: a nearby location",
+        "teleport to: nearest foe"
+      ],
+      "skills": 14,
+      "doubt": "'move to', 'creature moves to' and 'swap positions with' may be ordinary movement on their pages."
+    },
+    {
+      "name": "travel_to_map",
+      "definition": "the creature is sent to another place in the world",
+      "parameters": [
+        "destination: the Forgotten Vale | Realm of Torment | the lava"
+      ],
+      "members": [
+        "throw into lava",
+        "transport to: Realm of Torment",
+        "travel to: the Forgotten Vale"
+      ],
+      "skills": 3,
+      "doubt": "'throw into lava' throws a foe into lava; it may be death rather than travel."
+    },
+    {
+      "name": "banish",
+      "definition": "a character is banished to the Mists, or freed from banishment",
+      "parameters": [
+        "direction: banish | free"
+      ],
+      "members": [
+        "banish to: the mists",
+        "free banished character"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "become_untargetable",
+      "definition": "the creature disappears, hides or cannot be targeted",
+      "parameters": [],
+      "members": [
+        "disappear",
+        "hide in: the Spirit World",
+        "vanish",
+        "become untargetable"
+      ],
+      "skills": 4,
+      "doubt": "'vanish' (a krait's metamorphosis) counts as death on its page."
+    },
+    {
+      "name": "resurrect",
+      "definition": "a dead creature is brought back to life, with stated Health or Energy",
+      "parameters": [
+        "added: Health | Energy"
+      ],
+      "members": [
+        "resurrect",
+        "add to resurrection: Health",
+        "add to resurrection: Energy"
+      ],
+      "skills": 44,
+      "doubt": ""
+    },
+    {
+      "name": "block_resurrection",
+      "definition": "the target cannot be resurrected",
+      "parameters": [
+        "for: rest of the battle"
+      ],
+      "members": [
+        "block resurrection: rest of the battle"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "kill",
+      "definition": "the target dies at once",
+      "parameters": [
+        "target: minions | spirits | creatures named"
+      ],
+      "members": [
+        "kill",
+        "kill instantly",
+        "kill: the shadow-stepped spirit",
+        "kill creature: all corrupted flowers",
+        "kill: all your spirits"
+      ],
+      "skills": 18,
+      "doubt": ""
+    },
+    {
+      "name": "die",
+      "definition": "the creature itself dies or destroys itself",
+      "parameters": [],
+      "members": [
+        "die",
+        "explode",
+        "destroy self",
+        "self destruct"
+      ],
+      "skills": 7,
+      "doubt": "'explode' is a target exploding on Spontaneous Combustion's page; the page does not say what the explosion does."
+    },
+    {
+      "name": "knocked_out",
+      "definition": "a character is knocked out, passes out or gets back up (a festival rule)",
+      "parameters": [
+        "direction: down | up"
+      ],
+      "members": [
+        "pass out",
+        "become knocked out",
+        "get back on your feet"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "destroy_creature",
+      "definition": "a spirit, minion, image or other summoned creature is destroyed or removed",
+      "parameters": [
+        "which: target spirit | minion | illusory image | all but nearest | named creature | most recent nature ritual"
+      ],
+      "members": [
+        "destroy spirit: target",
+        "destroy creature: spirit",
+        "destroy minion: target",
+        "destroy creature",
+        "remove nature ritual: most recent",
+        "sacrifice creature",
+        "destroy creature: all but the nearest of the same type",
+        "remove creature: the Siege Devourer",
+        "destroy: target minion",
+        "remove creature: all previous images",
+        "destroy creature: that creature",
+        "destroy creature: all masterless minions",
+        "destroy creature: those spirits and creatures",
+        "destroy creature: previous allied Spirit of Shelter",
+        "destroy creature: target allied spirit",
+        "destroy: target illusory image"
+      ],
+      "skills": 21,
+      "doubt": "'sacrifice creature' and 'remove nature ritual' are kept here as the creature ceasing to exist."
+    },
+    {
+      "name": "summon_creature",
+      "definition": "a creature (spirit, minion, ally) is created",
+      "parameters": [
+        "creature name"
+      ],
+      "members": [
+        "summon creature: the page does not say its name",
+        "summon creature: Spirit of Saint Viktor",
+        "summon creature: Spirit of Disenchantment",
+        "summon creature: Spirit of Pain",
+        "summon creature: Servant of Murakai",
+        "summon creature: bone horror",
+        "summon creature: masterless bone horror",
+        "summon creature: Spirit of High Winds",
+        "summon creature: Spirit of Nature's Renewal",
+        "summon creature: Spirit of Shadowsong",
+        "summon creature: Spirit of Union",
+        "summon creature: Spirit of Destruction",
+        "summon creature: Spirit of Dissonance",
+        "summon creature: Spirit of Shelter",
+        "summon creature: Spirit of Tranquility",
+        "summon creature: Spirit of Displacement",
+        "summon creature: Spirit of Preservation",
+        "summon creature: Spirit of Life",
+        "summon creature: Spirit of Earthbind",
+        "summon creature: Spirit of Blood Song",
+        "summon creature: Spirit of Wanderlust",
+        "summon creature: Spirit of Soothing",
+        "summon creature: jagged horror",
+        "summon creature: Spirit of Infuriating Heat",
+        "summon creature: Spirit of Fury",
+        "summon creature: Spirit of Anguish",
+        "summon creature: Spirit of Empowerment",
+        "summon creature: Spirit of Recovery",
+        "summon creature: Spirit of Rejuvenation",
+        "summon creature: Spirit of Agony",
+        "summon creature: Ebon Vanguard Assassin",
+        "summon creature: unstable ooze",
+        "summon creature: Krait Devouss, Necross, Hypnoss or Arcanoss",
+        "summon creature: bone fiend",
+        "summon creature: bone minion",
+        "summon creature: Spirit of Winter",
+        "summon creature: Spirit of Winnowing",
+        "summon creature: Spirit of Extinction",
+        "summon creature: Spirit of Greater Conflagration",
+        "summon creature: Spirit of Conflagration",
+        "summon creature: Spirit of Fertile Season",
+        "summon creature: Spirit of Symbiosis",
+        "summon creature: Spirit of Primal Echoes",
+        "summon creature: Spirit of Predatory Season",
+        "summon creature: Spirit of Frozen Soil",
+        "summon creature: Spirit of Favorable Winds",
+        "summon creature: Spirit of Energizing Wind",
+        "summon creature: Spirit of Quickening Zephyr",
+        "summon creature: Spirit of Muddy Terrain",
+        "summon creature: Vampiric Horror",
+        "summon creature: Flesh Golem",
+        "summon creature: Spirit of Pestilence",
+        "summon creature: Spirit of Brambles",
+        "summon creature: Spirit of Laceration",
+        "summon creature: Spirit of Restoration",
+        "summon creature: Spirit of Recuperation",
+        "summon creature: Spirit of Famine",
+        "summon creature: celestial attacker",
+        "summon creature: celestial horror",
+        "summon creature: Corrupted Spore",
+        "summon creature: Corrupted Scale",
+        "summon creature: Spirit of Equinox",
+        "summon creature: spirit",
+        "summon creature: Archemorous and Saint Viktor",
+        "summon creature: Shiro'ken of the target's primary profession",
+        "summon creature: Bound Warrior",
+        "summon creature: shambling horror",
+        "summon creature: a duplicate of the creature",
+        "summon creature: random torment creatures",
+        "summon creature: Spirit of Toxicity",
+        "summon creature: Spirit of Quicksand",
+        "summon creature: Undead Soldier",
+        "summon creature: Spirit of Roaring Winds",
+        "summon creature: Awakened Head",
+        "summon creature: Jack Frost",
+        "summon creature: level 15 pet Elder White Tiger",
+        "summon creature: Charr Hunter Beast",
+        "summon creature: Spirit of Vampirism",
+        "summon creature: Mursaat",
+        "summon creature: Ruby Djinn",
+        "summon creature: Ice Imp",
+        "summon creature: Naga Shaman",
+        "summon creature: Destroyers",
+        "summon creature: Destroyer Spawn",
+        "summon creature: Destroyer hatchling",
+        "summon creature: Destroyer of Bones, Destroyer of Flesh, Destroyer of Thoughts",
+        "summon creature: a duplicate of this ooze",
+        "summon creature: fungal spore",
+        "summon creature: Spirit of Anger, Spirit of Hate and Spirit of Suffering",
+        "summon creature: Candy Golem",
+        "summon creature: Invisible Pony",
+        "summon creature: illusory images of the caster",
+        "summon creature: Champion of Dhuum",
+        "summon creature: Minions of Dhuum",
+        "summon creature: pet Drake"
+      ],
+      "skills": 137,
+      "doubt": ""
+    },
+    {
+      "name": "replace_creature",
+      "definition": "a creature is replaced by or merges into another creature",
+      "parameters": [
+        "creature: Parasitic Growth | Nettle Seedling | target ooze"
+      ],
+      "members": [
+        "replace creature with: Parasitic Growth",
+        "combine with: target ooze",
+        "replace creature with: Nettle Seedling"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "spread_seeds",
+      "definition": "a plant creature spreads seeds that grow new creatures",
+      "parameters": [
+        "what: new fungus | new plants"
+      ],
+      "members": [
+        "spread seeds: new fungus",
+        "spread seeds: new plants"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "take_control",
+      "definition": "the user becomes master of a creature or takes control of it",
+      "parameters": [],
+      "members": [
+        "become master",
+        "take control: target spirit"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "release_bond",
+      "definition": "the bond between a master and its creature is broken",
+      "parameters": [
+        "which: master | all undead bound to you"
+      ],
+      "members": [
+        "break bond: master",
+        "lose bond: all undead bound to you"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "exploit_corpse",
+      "definition": "a corpse is exploited and used up",
+      "parameters": [
+        "which: nearest | target touched | one adjacent | unstated"
+      ],
+      "members": [
+        "exploit corpse",
+        "exploit corpse: nearest",
+        "exploit corpse: target touched",
+        "exploit corpse: one adjacent corpse"
+      ],
+      "skills": 24,
+      "doubt": ""
+    },
+    {
+      "name": "leave_corpse",
+      "definition": "the creature leaves, or does not leave, an exploitable corpse",
+      "parameters": [],
+      "members": [
+        "leave corpses",
+        "leave corpse: exploitable"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "consume_soul",
+      "definition": "a soul is consumed",
+      "parameters": [],
+      "members": [
+        "consume soul: a soul"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "charm_animal",
+      "definition": "an animal is charmed and made the user's companion",
+      "parameters": [],
+      "members": [
+        "charm animal",
+        "make companion: target animal"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "bring_companion",
+      "definition": "the animal companion travels with the user",
+      "parameters": [],
+      "members": [
+        "bring companion",
+        "travel with you as animal companion",
+        "bring companion: your animal companion",
+        "bring along: animal companion"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "become_hostile",
+      "definition": "a creature turns hostile",
+      "parameters": [],
+      "members": [
+        "become hostile",
+        "make hostile"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "give_priority_target",
+      "definition": "allies are told to focus a target (an AI behaviour)",
+      "parameters": [],
+      "members": [
+        "give priority target: target enemy"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "call_for_help",
+      "definition": "the creature calls other allies to it",
+      "parameters": [],
+      "members": [
+        "call for help"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "render_harmless",
+      "definition": "the target is made harmless",
+      "parameters": [],
+      "members": [
+        "render harmless"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "make_damageable",
+      "definition": "a creature that could not be damaged becomes damageable",
+      "parameters": [],
+      "members": [
+        "make damageable: Harbinger"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "boost_stats",
+      "definition": "all stats of the creature are raised",
+      "parameters": [],
+      "members": [
+        "boost stats: all"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "be_targeted_by_spells",
+      "definition": "the character is targeted by spells while in an area",
+      "parameters": [],
+      "members": [
+        "be targeted by spells: one or more"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "transform",
+      "definition": "the creature changes form, profession, equipment or appearance, or returns to normal",
+      "parameters": [
+        "into: a named form | adult krait | random shell color | normal aspect"
+      ],
+      "members": [
+        "change form",
+        "change profession",
+        "change equipment",
+        "return aspect to normal",
+        "transform into: adult krait",
+        "set appearance: random shell color"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "leave_mount",
+      "definition": "the creature dismounts or is released from a ridden creature",
+      "parameters": [
+        "mount: siege devourer | junundu"
+      ],
+      "members": [
+        "release from junundu",
+        "dismount: the siege devourer"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "leave_disguise",
+      "definition": "a disguise ends or is removed",
+      "parameters": [
+        "which: all | current"
+      ],
+      "members": [
+        "leave disguise",
+        "remove disguise: all"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "morale_boost",
+      "definition": "the target gains a morale boost",
+      "parameters": [],
+      "members": [
+        "gain morale boost",
+        "give morale boost"
+      ],
+      "skills": 27,
+      "doubt": ""
+    },
+    {
+      "name": "deny_morale_boost",
+      "definition": "a morale boost is not given",
+      "parameters": [],
+      "members": [
+        "deny morale boost"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "death_penalty",
+      "definition": "the target takes death penalty, or death penalty resumes",
+      "parameters": [],
+      "members": [
+        "gain death penalty",
+        "resume death penalty",
+        "apply death penalty"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "remove_death_penalty",
+      "definition": "the target's death penalty is removed",
+      "parameters": [],
+      "members": [
+        "remove death penalty"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "title_points",
+      "definition": "the character gains points on a title track: promotion, reputation or title points",
+      "parameters": [
+        "title: Sunspear | Lightbringer | Dwarf | Norn | Vanguard | Asura | Skill Hunter | Gamer | Wisdom | unstated"
+      ],
+      "members": [
+        "gain promotion points: Sunspear",
+        "gain promotion points: Lightbringer",
+        "gain reputation points: Dwarf",
+        "gain reputation points: Norn",
+        "gain reputation points: Vanguard",
+        "gain reputation points: Asura",
+        "gain reputation points",
+        "gain title progress: Skill Hunter",
+        "gain title points: Gamer",
+        "gain title points: Wisdom"
+      ],
+      "skills": 386,
+      "doubt": "promotion points, reputation points and title points are named differently by the game; all count toward a title."
+    },
+    {
+      "name": "gain_faction",
+      "definition": "the character gains faction with an allegiance",
+      "parameters": [
+        "allegiance: Kurzick | Luxon"
+      ],
+      "members": [
+        "gain faction: Kurzick",
+        "gain faction: Luxon"
+      ],
+      "skills": 12,
+      "doubt": ""
+    },
+    {
+      "name": "gain_experience",
+      "definition": "the character gains experience",
+      "parameters": [
+        "amount: normal | double"
+      ],
+      "members": [
+        "gain experience",
+        "gain experience: double"
+      ],
+      "skills": 3,
+      "doubt": ""
+    },
+    {
+      "name": "no_drops_or_experience",
+      "definition": "the creature gives no drops or experience when killed",
+      "parameters": [],
+      "members": [
+        "give no drops or experience"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "hunt_rank",
+      "definition": "the hunt rank or its maximum is raised, or the rank is lowered",
+      "parameters": [
+        "direction: raise | raise maximum | lower to 1"
+      ],
+      "members": [
+        "raise maximum hunt rank",
+        "raise hunt rank",
+        "lower hunt rank to: 1"
+      ],
+      "skills": 28,
+      "doubt": ""
+    },
+    {
+      "name": "gain_random_bonus",
+      "definition": "the character gains a random bonus",
+      "parameters": [],
+      "members": [
+        "gain random bonus"
+      ],
+      "skills": 25,
+      "doubt": ""
+    },
+    {
+      "name": "bundle",
+      "definition": "a bundle (an item carried in the hands) is created, changed, given, dropped, charged or destroyed",
+      "parameters": [
+        "bundle: Urn of Saint Viktor | Light of Seborhin | Rock | Fire Bomb | Gift of Battle | Naomei's ashes",
+        "operation: create | transform | charge | give | drop | destroy"
+      ],
+      "members": [
+        "gain charge: Urn of Saint Viktor",
+        "transform bundle: Supreme Urn of Saint Viktor",
+        "drop item: Naomei's ashes",
+        "destroy bundle item",
+        "create bundle: Light of Seborhin",
+        "give bundle: Fire Bomb",
+        "leave bundle on the ground: Fire Bomb",
+        "create bundle: Rock",
+        "drop bundle: Gift of Battle"
+      ],
+      "skills": 17,
+      "doubt": "'drop item: Naomei's ashes' names the ashes as an item; ashes are carried as bundles."
+    },
+    {
+      "name": "inventory_item",
+      "definition": "an inventory item is gained, used up, hatched or has an inscription extracted",
+      "parameters": [
+        "item: Trick-or-Treat Bag | cell key | Black Moa Chick | inscription"
+      ],
+      "members": [
+        "hatch item: Black Moa Chick",
+        "consume item: cell key",
+        "extract inscription",
+        "gain item: Trick-or-Treat Bag"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "open_door",
+      "definition": "a door, barrier or passage is opened or passage through it allowed",
+      "parameters": [
+        "what: door | doors | exit door | holding cell | doorway | barriers | passage into a place"
+      ],
+      "members": [
+        "open: door",
+        "open: doors",
+        "open: exit door",
+        "open barriers: zu Heltzer",
+        "allow passage: through the defenses of the emperor's palace",
+        "allow passage: into the interior of Tahnnakai Temple",
+        "open: holding cell",
+        "open doorway"
+      ],
+      "skills": 17,
+      "doubt": ""
+    },
+    {
+      "name": "unlock",
+      "definition": "a lock is unlocked",
+      "parameters": [
+        "count: lock | locks"
+      ],
+      "members": [
+        "unlock: lock",
+        "unlock: locks"
+      ],
+      "skills": 11,
+      "doubt": ""
+    },
+    {
+      "name": "interact_object",
+      "definition": "a map object is acted on: knocked down, destroyed, shut off, detonated, disarmed or fired",
+      "parameters": [
+        "object: pillar | spider webs and egg sacs | pump | powder keg | sentry trap | siege engine | trebuchets | signal flare"
+      ],
+      "members": [
+        "stop working: trebuchets",
+        "disarm trap: activated sentry trap",
+        "shut off: pump",
+        "knock down object: pillar",
+        "fire signal flare",
+        "fire siege engine",
+        "detonate item: powder keg",
+        "destroy object: spider webs and egg sacs"
+      ],
+      "skills": 8,
+      "doubt": "'stop working: trebuchets' is the trebuchets stopping, not the user acting."
+    },
+    {
+      "name": "reveal_hidden",
+      "definition": "hidden objects are revealed or shown on the compass",
+      "parameters": [],
+      "members": [
+        "ping on compass: hidden objects",
+        "reveal: hidden objects"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "objective_progress",
+      "definition": "a mission objective advances: a point, altar or capture is scored, or a channel toward it runs",
+      "parameters": [
+        "objective: capture point | altar | point | Skeleton of Dhuum | putting Dhuum to Rest"
+      ],
+      "members": [
+        "advance capture point",
+        "capture altar",
+        "gain point",
+        "attempt capture: Skeleton of Dhuum",
+        "channel: putting Dhuum to Rest",
+        "channel energy: putting Dhuum to Rest"
+      ],
+      "skills": 6,
+      "doubt": ""
+    },
+    {
+      "name": "change_meter",
+      "definition": "a scenario meter or progress bar is filled or lowered",
+      "parameters": [
+        "meter: Murakai's Power | flame | Toma's hunger | torment"
+      ],
+      "members": [
+        "make more tormented",
+        "fill power meter: Murakai's Power meter",
+        "decrease progress bar: flame",
+        "lower meter: Toma's hunger level",
+        "lower hunger meter: Toma"
+      ],
+      "skills": 5,
+      "doubt": "'make more tormented' raises the torment of rifts and altars; it is read as a meter."
+    },
+    {
+      "name": "say_message",
+      "definition": "a message, quote or signal is shown or spoken",
+      "parameters": [
+        "text"
+      ],
+      "members": [
+        "shout: I am disguised as a Disguised",
+        "sound signal: intruders have entered the temple",
+        "show chat message: one of several quotes",
+        "say: '...'",
+        "say: 'PUNCH!'",
+        "say: one random quote",
+        "say: 'NOM NOM NOM!'",
+        "speak quote",
+        "say: \"Stun grenade out!\"",
+        "say: \"Grenade!\"",
+        "say: \"Gas out!\"",
+        "show message: No valid skills were found. You can only capture skills that correspond to your profession.",
+        "say: one of the listed quotes",
+        "say: \"This is PvP!\"",
+        "say: a piratical non sequitur",
+        "shout: I'm the boss!"
+      ],
+      "skills": 19,
+      "doubt": ""
+    },
+    {
+      "name": "play_animation",
+      "definition": "an animation or visual effect is shown, with no game effect",
+      "parameters": [
+        "animation"
+      ],
+      "members": [
+        "create: purple floating bubbles",
+        "play visual effect",
+        "show casting animation",
+        "cause effect: huge rocks fall from above",
+        "play animation: knockdown and burning",
+        "play animation: plop onto the ground with a thump sound",
+        "play animation: Yeti's death animation",
+        "play animation: death animation (the snowman drops into pieces on the ground)",
+        "play animation: moonwalk",
+        "play animation: the sinister golem collapses for a moment",
+        "play animation: collapse, in place of the regular idle animations",
+        "play animation: float off the ground",
+        "play animation: wiggle",
+        "play animation: the /sit /stand combo",
+        "play animation: fall backwards"
+      ],
+      "skills": 15,
+      "doubt": "'cause effect: huge rocks fall from above' may carry damage on its page."
+    },
+    {
+      "name": "ban_account",
+      "definition": "the account is banned",
+      "parameters": [],
+      "members": [
+        "ban account"
+      ],
+      "skills": 1,
+      "doubt": ""
+    },
+    {
+      "name": "unstated",
+      "definition": "the page does not say what happens",
+      "parameters": [],
+      "members": [
+        "the page does not say"
+      ],
+      "skills": 1,
+      "doubt": ""
+    }
+  ],
+  "kept_apart": [
+    "heal / gain_health: the game distinguishes healing from Health gain; readers wrote 'heal' and 'gain health' for different skills",
+    "deal_damage / lose_health: Health loss is not damage and ignores armor",
+    "lose_health / sacrifice_health: sacrifice is the game's own term for Health given up by the user, with its own rules",
+    "steal_health / heal: stealing takes from a foe; healing does not",
+    "ignore_armor / armor_penetration: ignoring armor removes it entirely; penetration discounts a share of it",
+    "interrupt / fail_skill: an interrupt stops a skill being used; a failing skill completes with no effect",
+    "interrupt / cancel_actions: cancelling actions is not named an interrupt on its pages",
+    "remove_stance / end_stance: removing is not ending; readers kept both verbs",
+    "remove_effect / end_lasting_effect: removing an effect is not the effect ending",
+    "remove_condition / remove_hex / remove_enchantment: a condition, a hex and an enchantment are different kinds of effect",
+    "apply_condition / put_lasting_effect: a condition is not a hex or other lasting effect",
+    "transfer_condition / spread_condition: transfer moves conditions off the holder; spread copies them to others",
+    "kill / destroy_creature: spirits, minions and images are destroyed on their pages; kill is used for living creatures and, by two readers, for spirits",
+    "kill / die: kill acts on a target; die is the creature itself dying",
+    "shadow_step / teleport: shadow step is the user's own named movement; teleport moves another creature or is named otherwise",
+    "knock_down / interact_object: 'knock down object: pillar' acts on a map object, not a creature",
+    "recharge_skill / change_recharge: recharging ends the recharge now; change_recharge alters the recharge time",
+    "copy_skill / replace_skill / capture_skill: copying takes another creature's skill; replacing swaps the bar; capture learns a boss's skill",
+    "gain_energy / gain_maximum_energy: Energy is not maximum Energy",
+    "gain_overcast / lose_energy: overcast lowers usable maximum Energy, not current Energy",
+    "title_points / gain_faction / gain_experience: faction and experience are separate currencies from title points",
+    "morale_boost / deny_morale_boost: opposite outcomes",
+    "open_door / unlock: some skills both unlock a lock and open a door, as two clauses",
+    "modify_outgoing_damage / reduce_incoming_damage: one changes the damage dealt, the other the damage taken",
+    "unblockable / cannot_miss: blocking and missing are separate checks"
+  ]
+}

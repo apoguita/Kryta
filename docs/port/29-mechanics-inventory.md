@@ -272,6 +272,6 @@ client holds 30 and 80, so a skill changed since. And the page that defines the 
 
 ## What comes next
 
-The census of what each skill does (`docs/port/30-skill-census.md`), then the design of the mechanics
-model, with the owner, tested against this inventory and the census: a design is
+The census of what each skill does is done (`docs/port/30-skill-census.md`). Next is the design of
+the mechanics model, with the owner, tested against this inventory and the census: a design is
 right when every entry can be said in it. That is issue 64, and it is not started.

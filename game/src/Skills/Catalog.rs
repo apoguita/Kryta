@@ -11,15 +11,17 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use super::categories::Categories;
 use super::record::{Skill, SkillError};
 
 /// The name of the file a skill's folder holds.
 pub const SKILL_FILE: &str = "skill.json";
 
-/// Every skill of a world, by id.
+/// Every skill of a world, by id, and the questions they are categorised by.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Catalog {
     skills: BTreeMap<u32, Skill>,
+    categories: Categories,
 }
 
 /// The id a skill's folder states: the digits before the first `-` of its name.
@@ -38,9 +40,12 @@ pub fn folder_name(id: u32, name: &str) -> String {
 }
 
 impl Catalog {
-    /// Reads every `skill.json` under `root`. A file that does not read, a folder whose name
-    /// states another id than its file, and an id stated twice each stop the load.
+    /// Reads the pack's `categories.json` and every `skill.json` under `root`. A missing or broken
+    /// `categories.json`, a file that does not read, a folder whose name states another id than its
+    /// file, an id stated twice, and a skill naming a question or answer the pack does not have each
+    /// stop the load.
     pub fn load(root: &Path) -> Result<Self, SkillError> {
+        let categories = Categories::load(root)?;
         let mut skills = BTreeMap::new();
         let mut homes: BTreeMap<u32, PathBuf> = BTreeMap::new();
         let mut stack = vec![root.to_path_buf()];
@@ -65,6 +70,7 @@ impl Catalog {
                     SkillError(format!("{} does not read: {error}", path.display()))
                 })?;
                 let skill = Skill::from_json(&text)
+                    .and_then(|skill| categories.check(&skill).map(|()| skill))
                     .map_err(|error| SkillError(format!("{}: {error}", path.display())))?;
                 if folder_id(&folder) != Some(skill.id) {
                     return Err(SkillError(format!(
@@ -84,12 +90,20 @@ impl Catalog {
                 skills.insert(skill.id, skill);
             }
         }
-        Ok(Self { skills })
+        Ok(Self { skills, categories })
     }
 
-    /// A catalog of the skills given, for a test or a tool.
+    /// A catalog of the skills given, with no questions, for a test or a tool.
     pub fn of(skills: impl IntoIterator<Item = Skill>) -> Self {
-        Self { skills: skills.into_iter().map(|skill| (skill.id, skill)).collect() }
+        Self {
+            skills: skills.into_iter().map(|skill| (skill.id, skill)).collect(),
+            categories: Categories::default(),
+        }
+    }
+
+    /// The questions the pack's skills are categorised by.
+    pub fn categories(&self) -> &Categories {
+        &self.categories
     }
 
     /// The skill with this id.
@@ -144,5 +158,8 @@ mod tests {
         for skill in catalog.iter() {
             assert_eq!(skill.client.skill_id, skill.id);
         }
+        let categorised = catalog.iter().filter(|skill| !skill.categories.is_empty()).count();
+        assert!(categorised >= 3000, "the census categorised the skills with a page: {categorised}");
+        assert!(flare.categories.get("vitals").is_some_and(|answers| answers.iter().any(|a| a == "damage")));
     }
 }

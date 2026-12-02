@@ -126,7 +126,7 @@ directory of their own and not an agent's (owner, 2026-11-29); the session chose
 | the operations separated by noun, items in `game/src/Items/` | agreed (owner, 2026-11-29) and done |
 | agents no player owns | piping only (owner, 2026-11-29), done; the file a map states them in is not designed |
 | the order | the ledger next; further code after it |
-| the mechanics model | not designed (owner, 2026-12-01); nothing a body holds beyond its position and its walk exists |
+| the mechanics model | not designed (owner, 2026-12-01); nothing a body holds beyond its position and its walk exists. What it is to be designed against is gathered (`docs/port/25-world-simulation.md`, "The whole picture") |
 
 Still the owner's to decide:
 

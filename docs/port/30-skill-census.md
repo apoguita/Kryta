@@ -224,6 +224,110 @@ the first pass, no second reader checked a block, and each reader coined verbs f
 one idea can carry several verbs; merging them is the first step of building categories from this
 data.
 
+## The categories the data holds
+
+Built in two steps from the census, then written into the skill files (below, "In the skill
+files"). An axis is a question every skill can be asked; its values are the answers.
+
+**1. The phrases merged.** The clause readers wrote 6,128 distinct phrases over twelve fields. Five
+readers merged them by meaning (`BRIEF-merge.md`), keeping apart what the game distinguishes
+(healing and Health gain, damage and Health loss, interrupt and failure, hex and condition). Checked
+afterwards: every phrase is in exactly one group.
+
+| field | phrases | groups |
+|---|---|---|
+| do | 1,690 | 122 |
+| when | 787 | 66 |
+| to | 632 | 34 |
+| if | 628 | 50 |
+| ends | 551 | 24 |
+| change (a standing change while a lasting thing lasts) | 470 | 68 |
+| self rule | 337 | 43 |
+| kind | 310 | 41 |
+| applies to | 225 | 10 |
+| applies when | 207 | 13 |
+| targets | 150 | 18 |
+| lasting kind | 63 | 37 |
+
+Every skill was then rewritten in these groups (`skills-normalized.json`; `group-counts.json`
+counts the skills in each group).
+
+**2. The axes.** Three readers, each alone, looked for the independent questions every skill can be
+asked, each value defined by a rule over the groups (`BRIEF-categories.md`); a fourth combined
+the three, deciding each disagreement by counting the data and recording it. The rules were then
+applied to all 3,051 skills apart from the readers (`categories/skills-categorised.json`). Every
+group is reached by some value except the seven that only record that a page said nothing.
+
+22 axes, 193 values:
+
+| axis | the question |
+|---|---|
+| origin | what puts the entry into play: a bar, a monster, a shrine or NPC, an item, a disguise, the map, a Flux, a title, or is the entry itself an effect? |
+| use_form | for a skill that is used, what kind of act is using it (spell, weapon attack, dagger chain, call, self state, ritual, ...)? |
+| aim | what does the user choose when using it? |
+| reach | on whom or what do its clauses act? |
+| footprint | how many bodies does a clause reach, and around what point? |
+| action_scope | which class of action or effect does a modifier or reaction concern? |
+| vitals | what does a clause change at once about Health, Energy or adrenaline? |
+| offence | how does a clause shape an attack, a projectile or its damage? |
+| defence | how does a clause protect from harm or disruption? |
+| control | does a clause stop a creature acting (knock-down, interrupt or failure, disabling)? |
+| movement | does a clause change speed or move a creature? |
+| skill_economy | does a clause act on skills as objects, or on another clause? |
+| effect_traffic | what does a clause do to lasting effects on creatures? |
+| creatures | does a clause create, end, raise, consume, transform or command a creature? |
+| world_and_progression | does a clause act outside the fight: titles, morale, items, map objects, objectives, presentation? |
+| trigger | what starts a clause? |
+| condition_tested | what must be true for a clause to apply? |
+| lasting_thing | what lasting thing does the skill leave, by the class the game removes or counts it as? |
+| lasting_change | what about its bearer does a lasting effect change while it lasts? |
+| ending | what ends the lasting thing? |
+| context | where or when does the entry, or this version of it, hold? |
+| use_rules | what rules govern using the skill, apart from what it does? |
+
+The values, their rules, examples and doubts are `categories/categories.json`; the three proposals
+are beside it.
+
+**Against HeroAI's record.** HeroAI has a record for 1,362 bar skills; blessings, disguises,
+environment effects, Fluxes, items and titles have none, which `origin` places. SkillType is covered
+by `use_form` with `origin`. TargetAllegiance puts three questions into one value - whom the user
+picks, whom the effect reaches, and what state the target must be in - which here are `aim`,
+`reach` with `footprint`, and `condition_tested`: of 956 skills aimed at a foe, 244 also reach foes
+in an area and 190 reach the user. Nature gives one value, which is also a priority; here a skill
+holds several effects at once across the what-it-does axes, and a lasting effect is described by
+what it is, what it changes and how it ends. What the axes do not give is HeroAI's Buff against
+Offensive: whether a change helps or hurts is a parameter of a group, not a group.
+
+**Two additions.**
+- *Monster skills.* A skill page does not always say it is a monster skill; the wiki's "List of
+  monster skills" does. Its 391 linked pages give 420 rows of the client's table, which take
+  `origin: monster_or_npc` in place of `bar_skill`; 441 skills answer `monster_or_npc` in all, and no
+  skill under `playable/` does.
+- *Whom a lasting effect is good or bad for* (`for_its_carrier`), HeroAI's Buff against Offensive
+  for every skill. Five readers judged each of the 2,305 standing changes from its own words
+  (`BRIEF-direction.md`, `direction.tsv`): 1,081 help their carrier, 453 hurt, 12 are mixed, 565 are
+  neither (appearance, a skill set, a flag), and 194 are unclear from the words. The sign of a number
+  alone does not say it: "-20 armor" hurts and "-20% damage taken" helps.
+
+**In the skill files.** `kryta-skill-categorise` (`tools/skill-seed/src/categorise.rs`) applies the
+rules to the census and writes, on 2026-12-02:
+
+- `config/flavors/Vanilla/World/skills/categories.json`: the 23 questions (22 axes and
+  `for_its_carrier`), each answer with its definition;
+- a `categories` section in 3,050 `skill.json` files, each question the skill has an answer to with
+  its answers.
+
+The world reads `categories.json` with the skills, and a skill naming a question or an answer it
+does not have stops the load (`game/src/Skills/Categories.rs`). A pack can add its own questions and
+answers there.
+
+**What is left open.**
+- `defence` (35 skills), `movement` (63) and `skill_economy` (56) are small, because their standing
+  changes are in `lasting_change`.
+- 21 entries have no clause and no lasting thing; they take no what-it-does value.
+- 194 standing changes are unclear about whom they help.
+- The groups carry the clause readers' unchecked readings, as above.
+
 ## How the run went
 
 The census ran twice. The first run stopped at 16 of the 58 blocks on a usage limit; the second was

@@ -1,0 +1,3467 @@
+{
+ "axes": [
+  {
+   "name": "origin",
+   "question": "where does the entry come from: a skill a character puts on its bar, or something the world, an NPC, an item or a mode gives?",
+   "values": [
+    {
+     "name": "bar_skill",
+     "definition": "a skill of one of the game's activated types, used from a skill bar",
+     "when_any": {
+      "kind": [
+       "spell",
+       "attack",
+       "enchantment_spell",
+       "hex_spell",
+       "skill",
+       "stance",
+       "shout",
+       "signet",
+       "binding_ritual",
+       "touch_skill",
+       "flash_enchantment_spell",
+       "chant",
+       "nature_ritual",
+       "weapon_spell",
+       "form",
+       "item_spell",
+       "preparation",
+       "trap",
+       "off_hand_attack",
+       "ward_spell",
+       "pet_attack",
+       "echo",
+       "glyph",
+       "dual_attack",
+       "lead_attack",
+       "well_spell",
+       "ebon_vanguard_ritual"
+      ]
+     },
+     "skills": 2285,
+     "examples": [
+      "Healing Signet",
+      "Enraged Smash",
+      "Whirlwind Attack"
+     ],
+     "doubt": "monster_skill entries are bar skills of monsters whose type the reader did not know; they are under monster_or_npc and may be any type."
+    },
+    {
+     "name": "monster_or_npc",
+     "definition": "used only by monsters or named NPCs, or always on for them",
+     "when_any": {
+      "kind": [
+       "monster_skill",
+       "passive"
+      ],
+      "applies_when": [
+       "npc_only"
+      ],
+      "self_rules": [
+       "user_restriction"
+      ]
+     },
+     "skills": 149,
+     "examples": [
+      "Breaking Charm",
+      "Kournan Siege",
+      "Forgewights Blessing"
+     ],
+     "doubt": "kind passive holds only monster or effect entries (merge doubt), so it is read as a monster rule."
+    },
+    {
+     "name": "npc_or_shrine_grant",
+     "definition": "a blessing, bounty or shrine bonus given by an NPC, shrine or faction",
+     "when_any": {
+      "kind": [
+       "blessing"
+      ],
+      "lasting_kind": [
+       "blessing",
+       "bounty"
+      ],
+      "when": [
+       "shrine_bonus",
+       "blessing_bonus_or_rank"
+      ],
+      "self_rules": [
+       "availability"
+      ]
+     },
+     "skills": 184,
+     "examples": [
+      "Cleansed",
+      "Dervish of the Mystic",
+      "Titan Hunt"
+     ],
+     "doubt": "bounties and blessings were merged in kind; lasting_kind keeps them apart."
+    },
+    {
+     "name": "item_or_bundle",
+     "definition": "comes from a consumable, a carried bundle or an item",
+     "when_any": {
+      "kind": [
+       "consumable",
+       "bundle"
+      ],
+      "lasting_kind": [
+       "consumable_effect",
+       "bundle"
+      ],
+      "self_rules": [
+       "bundle_rule"
+      ],
+      "applies_when": [
+       "holding_item"
+      ]
+     },
+     "skills": 50,
+     "examples": [
+      "Scepter of Orrs Aura",
+      "Stun Bomb",
+      "Golden Egg skill"
+     ],
+     "doubt": "item_spell (Ritualist ashes) is a bar skill that makes a held item; it is not here."
+    },
+    {
+     "name": "disguise_or_minigame",
+     "definition": "a disguise, costume, mount or minigame piece that replaces the character",
+     "when_any": {
+      "kind": [
+       "disguise"
+      ],
+      "lasting_kind": [
+       "disguise"
+      ],
+      "applies_when": [
+       "in_minigame",
+       "in_form"
+      ]
+     },
+     "skills": 296,
+     "examples": [
+      "Trade Winds",
+      "Dolyak Rider Form",
+      "Henchman Form Vincent Evan"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "world_rule",
+     "definition": "placed by the map, a monthly Flux or the game itself, not by a creature",
+     "when_any": {
+      "kind": [
+       "environment_effect",
+       "flux_effect",
+       "effect",
+       "condition",
+       "game_mechanic"
+      ],
+      "lasting_kind": [
+       "environment_effect",
+       "flux_effect",
+       "world_state"
+      ],
+      "applies_when": [
+       "during_flux"
+      ]
+     },
+     "skills": 164,
+     "examples": [
+      "Eruption environment",
+      "Sheer Exhaustion",
+      "Shroud of Darkness"
+     ],
+     "doubt": "kind effect and condition are entries the wiki files as states, not skills; they are read as world rules."
+    },
+    {
+     "name": "title_or_account",
+     "definition": "given by a title track, an insight scroll or the account",
+     "when_any": {
+      "kind": [
+       "title",
+       "party_bonus"
+      ],
+      "lasting_kind": [
+       "title_effect",
+       "party_bonus"
+      ],
+      "targets": [
+       "account"
+      ],
+      "to": [
+       "account"
+      ]
+     },
+     "skills": 18,
+     "examples": [
+      "Heros Insight",
+      "Star Strike",
+      "Rebel Yell"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Splits the entries into bar skills and the granted things (blessings, disguises, environment and Flux effects, consumables, titles) that no other axis isolates: they share aims, effects and endings with bar skills but are never chosen by a body.",
+   "skills_with_a_value": 3048
+  },
+  {
+   "name": "skill_family",
+   "question": "for a bar skill, how is it used: cast as a spell, struck with a weapon, used as a non-spell skill, or raised as a ritual?",
+   "values": [
+    {
+     "name": "spell",
+     "definition": "a spell of any sub-type",
+     "when_any": {
+      "kind": [
+       "spell",
+       "enchantment_spell",
+       "hex_spell",
+       "flash_enchantment_spell",
+       "weapon_spell",
+       "ward_spell",
+       "well_spell",
+       "item_spell"
+      ]
+     },
+     "skills": 1147,
+     "examples": [
+      "Power Block",
+      "Shield Guardian",
+      "Shrinking Armor"
+     ],
+     "doubt": "kind spell holds some environment effects the wiki files as spells (merge doubt)."
+    },
+    {
+     "name": "weapon_attack",
+     "definition": "an attack skill made with a weapon, including the dagger chain",
+     "when_any": {
+      "kind": [
+       "attack",
+       "lead_attack",
+       "off_hand_attack",
+       "dual_attack"
+      ],
+      "self_rules": [
+       "must_follow_attack",
+       "adrenaline_threshold"
+      ]
+     },
+     "skills": 321,
+     "examples": [
+      "Hamstring",
+      "Golden Phoenix Strike",
+      "Pulverizing Smash"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "dagger_chain",
+     "definition": "an attack that begins, continues or ends the Assassin dagger chain",
+     "when_any": {
+      "kind": [
+       "lead_attack",
+       "off_hand_attack",
+       "dual_attack"
+      ],
+      "self_rules": [
+       "must_follow_attack"
+      ],
+      "do": [
+       "count_as_lead_attack"
+      ]
+     },
+     "skills": 45,
+     "examples": [
+      "Death Blossom",
+      "Temple Strike",
+      "Assault Enchantments"
+     ],
+     "doubt": "a sub-value of weapon_attack, kept because the chain is a rule of its own (HeroAI orders the bar by chain step)."
+    },
+    {
+     "name": "companion_attack",
+     "definition": "an attack performed by the animal companion",
+     "when_any": {
+      "kind": [
+       "pet_attack"
+      ],
+      "do": [
+       "pet_attack"
+      ]
+     },
+     "skills": 16,
+     "examples": [
+      "Bestial Pounce",
+      "Ferocious Strike",
+      "Enraged Lunge"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "non_spell_skill",
+     "definition": "an activated skill that is neither spell nor attack: signet, stance, shout, chant, echo, preparation, glyph, touch skill, form, trap or plain skill",
+     "when_any": {
+      "kind": [
+       "skill",
+       "signet",
+       "stance",
+       "shout",
+       "chant",
+       "echo",
+       "preparation",
+       "glyph",
+       "touch_skill",
+       "form",
+       "trap"
+      ]
+     },
+     "skills": 728,
+     "examples": [
+      "Healing Signet",
+      "Trade Winds",
+      "Gelatinous Mutation"
+     ],
+     "doubt": "plain skill holds monster and quest entries with a second label (merge doubt)."
+    },
+    {
+     "name": "ritual",
+     "definition": "a ritual that raises a spirit",
+     "when_any": {
+      "kind": [
+       "binding_ritual",
+       "nature_ritual",
+       "ebon_vanguard_ritual"
+      ]
+     },
+     "skills": 81,
+     "examples": [
+      "Winter",
+      "Shelter",
+      "Disenchantment Togo"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "always_on",
+     "definition": "never activated: in effect while held or equipped",
+     "when_any": {
+      "kind": [
+       "passive"
+      ],
+      "self_rules": [
+       "passive"
+      ],
+      "when": [
+       "while_equipped"
+      ]
+     },
+     "skills": 74,
+     "examples": [
+      "Charm Animal",
+      "Skin of Stone",
+      "Create Spore"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Coarser than HeroAI's 29 SkillType values: it groups the types by how their use is gated (spell casting, weapon and chain rules, rituals that raise a spirit). Entries that are not bar skills take no value here.",
+   "skills_with_a_value": 2356
+  },
+  {
+   "name": "aim",
+   "question": "what does the user pick when it uses the skill?",
+   "values": [
+    {
+     "name": "foe",
+     "definition": "one foe",
+     "when_any": {
+      "targets": [
+       "target_foe",
+       "target_touched_foe"
+      ]
+     },
+     "skills": 956,
+     "examples": [
+      "Power Block",
+      "Siphon Speed",
+      "Unseen Aggression"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "ally",
+     "definition": "one ally, which may be the user",
+     "when_any": {
+      "targets": [
+       "target_ally",
+       "target_touched_ally"
+      ]
+     },
+     "skills": 179,
+     "examples": [
+      "Inspired Hex",
+      "Resurrect monster skill",
+      "Lead the Way"
+     ],
+     "doubt": "target spirit and target summoned creature are merged here without saying allied (merge doubt)."
+    },
+    {
+     "name": "other_ally",
+     "definition": "one ally that cannot be the user",
+     "when_any": {
+      "targets": [
+       "target_other_ally"
+      ],
+      "self_rules": [
+       "cannot_target_self"
+      ]
+     },
+     "skills": 54,
+     "examples": [
+      "Arcane Mimicry",
+      "Healing Whisper",
+      "Aura of Stability"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "self",
+     "definition": "the user only",
+     "when_any": {
+      "targets": [
+       "self"
+      ]
+     },
+     "skills": 597,
+     "examples": [
+      "Healing Signet",
+      "Ghostly Haste",
+      "Ursan Force"
+     ],
+     "doubt": "self includes tonic-granted effects (merge doubt)."
+    },
+    {
+     "name": "nothing",
+     "definition": "no target is picked",
+     "when_any": {
+      "targets": [
+       "no_target"
+      ]
+     },
+     "skills": 486,
+     "examples": [
+      "Unnatural Signet alpha version",
+      "Balthazars Rage",
+      "For Elona"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "touch",
+     "definition": "the target must be touched",
+     "when_any": {
+      "targets": [
+       "target_touched_foe",
+       "target_touched_ally"
+      ],
+      "kind": [
+       "touch_skill"
+      ]
+     },
+     "skills": 63,
+     "examples": [
+      "Blackout",
+      "Vampiric Bite",
+      "Twisting Jaws"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "ground",
+     "definition": "a place, not a creature",
+     "when_any": {
+      "targets": [
+       "location"
+      ]
+     },
+     "skills": 18,
+     "examples": [
+      "Ward Against Harm",
+      "Mystic Sandstorm",
+      "Improvised Fire Bomb"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "dead_or_corpse",
+     "definition": "a dead party member or a corpse",
+     "when_any": {
+      "targets": [
+       "corpse",
+       "target_dead_party_member"
+      ],
+      "self_rules": [
+       "corpse_requirement"
+      ]
+     },
+     "skills": 42,
+     "examples": [
+      "Resurrection Signet",
+      "Vengeance",
+      "Queen Heal"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "any",
+     "definition": "ally, foe, object or self",
+     "when_any": {
+      "targets": [
+       "target_any"
+      ]
+     },
+     "skills": 12,
+     "examples": [
+      "BAMPH!",
+      "Ride the Lightning",
+      "Powder Keg Explosion"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "animal",
+     "definition": "a wild animal to charm, or the user's companion",
+     "when_any": {
+      "targets": [
+       "target_animal",
+       "animal_companion"
+      ]
+     },
+     "skills": 17,
+     "examples": [
+      "Charm Animal",
+      "Brutal Strike",
+      "Charm Animal"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "object",
+     "definition": "a map object",
+     "when_any": {
+      "targets": [
+       "object"
+      ]
+     },
+     "skills": 7,
+     "examples": [
+      "Unlock Cell"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "given_not_aimed",
+     "definition": "not aimed: given to the character by a source, or acting on one named creature",
+     "when_any": {
+      "targets": [
+       "granted_by",
+       "named_creature"
+      ]
+     },
+     "skills": 233,
+     "examples": [
+      "Adventurers Insight",
+      "Mursaat Elementalist Form",
+      "Crystal Spider Form"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "target_rules",
+     "definition": "the page states extra rules on what may be aimed at, at what range, or what happens if it dies",
+     "when_any": {
+      "self_rules": [
+       "target_restriction",
+       "target_redirect",
+       "target_death_during_cast",
+       "range"
+      ]
+     },
+     "skills": 74,
+     "examples": [
+      "Plague Sending",
+      "Resurrection Chant",
+      "Black Spider Strike"
+     ],
+     "doubt": "some target_restriction members say who is affected rather than who may be targeted (merge doubt)."
+    }
+   ],
+   "why_an_axis": "The selection at use time, which differs from whom the clauses reach: hex and area spells pick one foe and reach an area; skills that pick nothing still reach foes or allies.",
+   "skills_with_a_value": 2593
+  },
+  {
+   "name": "reach",
+   "question": "whom or what do the skill's clauses act on?",
+   "values": [
+    {
+     "name": "user",
+     "definition": "the user",
+     "when_any": {
+      "to": [
+       "you",
+       "you_and_target_ally"
+      ]
+     },
+     "skills": 1046,
+     "examples": [
+      "Healing Signet",
+      "Archers Signet",
+      "Dodge This"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "single_foe",
+     "definition": "the one targeted foe, or the bearer of this hex",
+     "when_any": {
+      "to": [
+       "target_foe"
+      ]
+     },
+     "skills": 832,
+     "examples": [
+      "BAMPH!",
+      "Mega Snowball",
+      "Trampling Ox"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "single_ally",
+     "definition": "one targeted ally",
+     "when_any": {
+      "to": [
+       "target_ally",
+       "target_other_ally",
+       "you_and_target_ally"
+      ]
+     },
+     "skills": 241,
+     "examples": [
+      "Resurrection Signet",
+      "Union",
+      "Signet of Removal"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "foes_in_area",
+     "definition": "foes in an area around the user, the target, an ally or a place",
+     "when_any": {
+      "to": [
+       "foes_around_you",
+       "target_foe_and_area",
+       "foes_around_target",
+       "foes_at_location",
+       "foes_around_ally"
+      ]
+     },
+     "skills": 518,
+     "examples": [
+      "Fragility",
+      "Psychic Instability",
+      "Light of Deldrimor"
+     ],
+     "doubt": "some foes_around_you members do not say the area is centred on the user (merge doubt)."
+    },
+    {
+     "name": "allies_in_area",
+     "definition": "allies or the party in an area",
+     "when_any": {
+      "to": [
+       "allies_around_you",
+       "allies_around_ally"
+      ]
+     },
+     "skills": 188,
+     "examples": [
+      "Tainted Flesh",
+      "Shielding Urn skill",
+      "Murakais Storm of Souls"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "everyone_in_area",
+     "definition": "every creature in an area, either side",
+     "when_any": {
+      "to": [
+       "creatures_any_side"
+      ]
+     },
+     "skills": 33,
+     "examples": [
+      "Heal Area",
+      "Kareis Healing Circle",
+      "Theres not enough time"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "struck",
+     "definition": "each creature an attack or spell actually hits",
+     "when_any": {
+      "to": [
+       "foes_hit"
+      ]
+     },
+     "skills": 89,
+     "examples": [
+      "Order of Pain",
+      "Nightmare Weapon",
+      "Long Claws"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "event_party",
+     "definition": "a creature named by the triggering event or an earlier clause: its source, the target of another's action, the bearer",
+     "when_any": {
+      "to": [
+       "source_of_event",
+       "target_of_another",
+       "bearer",
+       "referenced_set"
+      ]
+     },
+     "skills": 86,
+     "examples": [
+      "Hex Breaker",
+      "Flashing Blades",
+      "Spirit Roar"
+     ],
+     "doubt": "referenced_set differs per skill (merge doubt)."
+    },
+    {
+     "name": "own_creatures",
+     "definition": "the user's companion, minions, summons or spirits",
+     "when_any": {
+      "to": [
+       "animal_companion",
+       "minions_and_summons",
+       "spirits"
+      ]
+     },
+     "skills": 115,
+     "examples": [
+      "Unnatural Signet alpha version",
+      "Union",
+      "Rejuvenation"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "dead",
+     "definition": "corpses or dead allies",
+     "when_any": {
+      "to": [
+       "corpse",
+       "dead_allies"
+      ]
+     },
+     "skills": 34,
+     "examples": [
+      "Animate Bone Horror",
+      "Aura of the Lich",
+      "Junundu Feast"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "named_or_kind",
+     "definition": "one named creature, or creatures of a species or faction",
+     "when_any": {
+      "to": [
+       "named_creature",
+       "creatures_of_a_kind"
+      ]
+     },
+     "skills": 64,
+     "examples": [
+      "Edge of Extinction",
+      "Turbulent Flow",
+      "Thommiss Attack"
+     ],
+     "doubt": "several named creatures are the skill's own user (merge doubt)."
+    },
+    {
+     "name": "place_or_object",
+     "definition": "a place, a map object or the interface",
+     "when_any": {
+      "to": [
+       "location",
+       "object_or_world"
+      ]
+     },
+     "skills": 143,
+     "examples": [
+      "Chaos Storm",
+      "Passage to Tahnnakai",
+      "Polymock Savannah Heat"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "skills_and_actions",
+     "definition": "a skill, action or clause rather than a creature",
+     "when_any": {
+      "to": [
+       "this_skill",
+       "your_skills",
+       "another_action",
+       "clause_reference"
+      ]
+     },
+     "skills": 172,
+     "examples": [
+      "Power Block",
+      "Lightning Hammer",
+      "Shell Shock"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "The set affected, read over all clauses; area values and event-defined values occur under every aim, so reach is not a function of aim.",
+   "skills_with_a_value": 2507
+  },
+  {
+   "name": "vitals",
+   "question": "what does the skill change about Health, Energy or adrenaline?",
+   "values": [
+    {
+     "name": "damage",
+     "definition": "deals damage",
+     "when_any": {
+      "do": [
+       "deal_damage"
+      ]
+     },
+     "skills": 877,
+     "examples": [
+      "BAMPH!",
+      "Unsteady Ground",
+      "Polymock Backfire"
+     ],
+     "doubt": "'take damage' is merged here (merge doubt)."
+    },
+    {
+     "name": "health_loss",
+     "definition": "Health lost not as damage, or maximum Health lowered",
+     "when_any": {
+      "do": [
+       "lose_health",
+       "lose_maximum_health"
+      ]
+     },
+     "skills": 44,
+     "examples": [
+      "Illusion of Weakness",
+      "Wanderlust",
+      "Shadow Form PvP"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "health_gain",
+     "definition": "healed or given Health",
+     "when_any": {
+      "do": [
+       "heal",
+       "gain_health",
+       "convert_damage_to_healing"
+      ]
+     },
+     "skills": 255,
+     "examples": [
+      "Healing Signet",
+      "Heavens Delight",
+      "Chomp"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "life_steal",
+     "definition": "Health taken and given to the taker",
+     "when_any": {
+      "do": [
+       "steal_health"
+      ],
+      "change": [
+       "attack_life_stealing"
+      ]
+     },
+     "skills": 64,
+     "examples": [
+      "Shadow Strike",
+      "Vampiric Swarm",
+      "Vampirism attack"
+     ],
+     "doubt": "'drain health' is kept as a steal (merge doubt)."
+    },
+    {
+     "name": "health_cost",
+     "definition": "the user sacrifices Health",
+     "when_any": {
+      "do": [
+       "sacrifice_health"
+      ],
+      "self_rules": [
+       "health_sacrifice_rule"
+      ],
+      "change": [
+       "health_sacrifice"
+      ]
+     },
+     "skills": 22,
+     "examples": [
+      "Well of Power",
+      "Blood of the Master",
+      "Contagion"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "energy_gain",
+     "definition": "Energy gained, maximum raised or overcast removed",
+     "when_any": {
+      "do": [
+       "gain_energy",
+       "gain_maximum_energy",
+       "remove_overcast"
+      ]
+     },
+     "skills": 163,
+     "examples": [
+      "Mantra of Earth",
+      "Revealed Hex",
+      "Waste Not Want Not"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "energy_loss",
+     "definition": "Energy lost or overcast taken",
+     "when_any": {
+      "do": [
+       "lose_energy",
+       "gain_overcast"
+      ]
+     },
+     "skills": 67,
+     "examples": [
+      "Distortion",
+      "Succor",
+      "Quicksand"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "energy_steal",
+     "definition": "Energy taken and given to the taker",
+     "when_any": {
+      "do": [
+       "steal_energy"
+      ]
+     },
+     "skills": 8,
+     "examples": [
+      "Guilt",
+      "Power Leech",
+      "Tease"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "adrenaline",
+     "definition": "adrenaline gained, lost or its gain changed",
+     "when_any": {
+      "do": [
+       "gain_adrenaline",
+       "lose_adrenaline"
+      ],
+      "change": [
+       "adrenaline_gain"
+      ],
+      "self_rules": [
+       "adrenaline_gain"
+      ]
+     },
+     "skills": 83,
+     "examples": [
+      "Illusionary Weaponry",
+      "Yeti Smash",
+      "Signet of Aggression"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "regeneration_rate",
+     "definition": "Health or Energy regeneration or degeneration changed while an effect lasts",
+     "when_any": {
+      "change": [
+       "health_regeneration",
+       "energy_regeneration",
+       "health_degeneration",
+       "energy_degeneration"
+      ]
+     },
+     "skills": 214,
+     "examples": [
+      "BAMPH!",
+      "Energy Font",
+      "Spectral Agony Saul DAlessio"
+     ],
+     "doubt": "the sign is a parameter; the readers kept regeneration and degeneration as separate groups."
+    },
+    {
+     "name": "pool_size",
+     "definition": "maximum Health or Energy changed while an effect lasts",
+     "when_any": {
+      "change": [
+       "maximum_health",
+       "maximum_energy"
+      ],
+      "do": [
+       "lose_maximum_health",
+       "gain_maximum_energy"
+      ]
+     },
+     "skills": 132,
+     "examples": [
+      "BAMPH!",
+      "Western Health Shrine Bonus",
+      "Hayda Costume Brawl disguise"
+     ],
+     "doubt": "some maximum_health members do not say maximum (merge doubt)."
+    },
+    {
+     "name": "healing_modified",
+     "definition": "healing received or given is changed",
+     "when_any": {
+      "change": [
+       "healing_received",
+       "healing_done"
+      ]
+     },
+     "skills": 23,
+     "examples": [
+      "Malign Intervention",
+      "Victory or Death",
+      "Weight of Dhuum hex"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "The resource layer: damage, healing, Energy and adrenaline split skills that share family, aim and trigger.",
+   "skills_with_a_value": 1672
+  },
+  {
+   "name": "offence",
+   "question": "how does the skill shape the damage or attacks a creature makes?",
+   "values": [
+    {
+     "name": "damage_amount",
+     "definition": "outgoing damage raised, lowered, set, capped or stacked",
+     "when_any": {
+      "do": [
+       "modify_outgoing_damage",
+       "damage_bonus_stacks",
+       "cancel_damage_bonuses",
+       "multiply_effect_amount"
+      ],
+      "change": [
+       "damage_dealt",
+       "damage_dealt_cap"
+      ],
+      "self_rules": [
+       "damage_rule"
+      ]
+     },
+     "skills": 104,
+     "examples": [
+      "Empathy",
+      "Spirits Strength",
+      "Aura of Purity"
+     ],
+     "doubt": "multiply_effect_amount multiplies an amount another clause produces; it is placed here."
+    },
+    {
+     "name": "damage_type",
+     "definition": "the damage type changes",
+     "when_any": {
+      "do": [
+       "convert_damage_type"
+      ],
+      "change": [
+       "damage_type"
+      ]
+     },
+     "skills": 32,
+     "examples": [
+      "Judge's Insight",
+      "Avatar of Balthazar",
+      "Unstable Pulse"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "armor_bypass",
+     "definition": "armor is penetrated or ignored",
+     "when_any": {
+      "do": [
+       "armor_penetration",
+       "ignore_armor"
+      ],
+      "change": [
+       "armor_penetration"
+      ]
+     },
+     "skills": 51,
+     "examples": [
+      "Lightning Surge",
+      "Call of Brutality",
+      "Candy Corn Strike"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "hit_certainty",
+     "definition": "the attack cannot be blocked or missed, or is critical",
+     "when_any": {
+      "do": [
+       "unblockable",
+       "cannot_miss",
+       "critical_hit",
+       "set_hit_chance"
+      ],
+      "change": [
+       "attack_blockability",
+       "critical_hits"
+      ]
+     },
+     "skills": 77,
+     "examples": [
+      "Illusionary Weaponry",
+      "Critical Strike",
+      "Magebane Shot"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "extra_strikes",
+     "definition": "more strikes, more targets, or a repeat",
+     "when_any": {
+      "do": [
+       "attack_twice",
+       "hit_additional_targets",
+       "perform_attack",
+       "repeat_skill"
+      ],
+      "change": [
+       "double_strike",
+       "attack_area",
+       "attack_targets",
+       "attack_side_effects"
+      ]
+     },
+     "skills": 37,
+     "examples": [
+      "Confusion",
+      "Demonic Agility",
+      "Brawling Combo Punch"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "projectile",
+     "definition": "a projectile is fired or its flight changed",
+     "when_any": {
+      "do": [
+       "launch_projectile",
+       "change_projectile_speed"
+      ],
+      "change": [
+       "projectile_flight"
+      ]
+     },
+     "skills": 81,
+     "examples": [
+      "Stoning",
+      "Crippling Dagger",
+      "Polymock Frozen Trident"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "attack_speed",
+     "definition": "attack speed changed",
+     "when_any": {
+      "change": [
+       "attack_speed"
+      ]
+     },
+     "skills": 97,
+     "examples": [
+      "Crippling Anguish",
+      "Signet of Ghostly Might",
+      "Weight of Dhuum hex"
+     ],
+     "doubt": "both directions."
+    },
+    {
+     "name": "range",
+     "definition": "attack or skill range or area changed",
+     "when_any": {
+      "do": [
+       "change_range"
+      ],
+      "change": [
+       "attack_range"
+      ]
+     },
+     "skills": 11,
+     "examples": [
+      "Animate Bone Horror",
+      "Lava Font",
+      "Spear Swipe"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Modifiers to dealing damage, apart from whether the skill deals damage itself: many enchantments, weapon spells and stances deal none but change attacks.",
+   "skills_with_a_value": 439
+  },
+  {
+   "name": "defence",
+   "question": "how does the skill protect a creature from harm, or take protection away?",
+   "values": [
+    {
+     "name": "damage_reduction",
+     "definition": "incoming damage reduced, capped, absorbed or redirected, or armor changed",
+     "when_any": {
+      "do": [
+       "reduce_incoming_damage",
+       "redirect_damage"
+      ],
+      "change": [
+       "damage_taken",
+       "damage_taken_cap",
+       "damage_absorption",
+       "armor"
+      ]
+     },
+     "skills": 193,
+     "examples": [
+      "Mantra of Earth",
+      "Shelter",
+      "Selvetarms Blessing"
+     ],
+     "doubt": "armor and damage_taken change both ways (hexes lower armor)."
+    },
+    {
+     "name": "block_or_evade",
+     "definition": "attacks blocked, evaded or missed",
+     "when_any": {
+      "do": [
+       "block_attack"
+      ],
+      "change": [
+       "block_chance",
+       "miss_chance"
+      ]
+     },
+     "skills": 86,
+     "examples": [
+      "Distortion",
+      "Weapon of Warding",
+      "Brawling Block"
+     ],
+     "doubt": "miss_chance covers attacks by the bearer as well."
+    },
+    {
+     "name": "immunity",
+     "definition": "effects cannot land, or harm cannot be done",
+     "when_any": {
+      "do": [
+       "prevent_knockdown",
+       "prevent_interruption"
+      ],
+      "change": [
+       "immunity",
+       "can_be_harmed"
+      ]
+     },
+     "skills": 57,
+     "examples": [
+      "BAMPH!",
+      "From Hell",
+      "Temporal Sheen"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "untargetable",
+     "definition": "cannot be targeted or seen",
+     "when_any": {
+      "do": [
+       "become_untargetable"
+      ],
+      "change": [
+       "targetability",
+       "visibility"
+      ]
+     },
+     "skills": 25,
+     "examples": [
+      "Disappear",
+      "Shadow Form",
+      "Fix Monster Attributes"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Protective effects (armor, block, immunity, untargetability), apart from healing, which vitals holds.",
+   "skills_with_a_value": 337
+  },
+  {
+   "name": "control",
+   "question": "what does the skill stop a creature from doing?",
+   "values": [
+    {
+     "name": "knockdown",
+     "definition": "knocked down",
+     "when_any": {
+      "do": [
+       "knock_down"
+      ]
+     },
+     "skills": 154,
+     "examples": [
+      "Gale",
+      "Psychic Instability",
+      "Great Dwarf Weapon"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "interrupt",
+     "definition": "the current action is interrupted, cancelled or ended",
+     "when_any": {
+      "do": [
+       "interrupt",
+       "cancel_actions",
+       "end_attack"
+      ]
+     },
+     "skills": 109,
+     "examples": [
+      "Power Block",
+      "Complicate",
+      "Power Lock"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "skill_disable",
+     "definition": "skills disabled, or kinds of skill forbidden",
+     "when_any": {
+      "do": [
+       "disable_skill"
+      ],
+      "change": [
+       "can_use_skills"
+      ]
+     },
+     "skills": 83,
+     "examples": [
+      "Power Block",
+      "Disrupting Stab",
+      "Polymock Icy Prison"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "skill_failure",
+     "definition": "a skill being used fails",
+     "when_any": {
+      "do": [
+       "fail_skill"
+      ],
+      "change": [
+       "skill_failure"
+      ]
+     },
+     "skills": 15,
+     "examples": [
+      "Hex Breaker",
+      "Nightmare Refuge",
+      "Cant Touch This PvP"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "cannot_attack",
+     "definition": "the creature cannot attack",
+     "when_any": {
+      "change": [
+       "can_attack"
+      ]
+     },
+     "skills": 12,
+     "examples": [
+      "Obsidian Flesh",
+      "Meditation of the Reaper",
+      "A Touch of Guile"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "cannot_move",
+     "definition": "the creature cannot move",
+     "when_any": {
+      "change": [
+       "can_move"
+      ]
+     },
+     "skills": 4,
+     "examples": [
+      "Animate Bone Fiend",
+      "Meditation of the Reaper",
+      "Siege Devourer"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "interruptibility",
+     "definition": "how easily skills are interrupted",
+     "when_any": {
+      "change": [
+       "interruptibility"
+      ],
+      "self_rules": [
+       "interruptibility"
+      ]
+     },
+     "skills": 45,
+     "examples": [
+      "Mantra of Resolve",
+      "Impossible Odds",
+      "Piercing Trap"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Disruption: knock-downs, interrupts, disables and bans on attacking or moving.",
+   "skills_with_a_value": 379
+  },
+  {
+   "name": "movement",
+   "question": "does the skill change speed or move a creature?",
+   "values": [
+    {
+     "name": "speed",
+     "definition": "movement speed changed",
+     "when_any": {
+      "do": [
+       "slow_movement",
+       "move_faster"
+      ],
+      "change": [
+       "movement_speed"
+      ]
+     },
+     "skills": 193,
+     "examples": [
+      "BAMPH!",
+      "Flail",
+      "NOX Field Dash"
+     ],
+     "doubt": "both directions."
+    },
+    {
+     "name": "relocation",
+     "definition": "a creature is moved: shadow step, teleport, sent elsewhere or banished",
+     "when_any": {
+      "do": [
+       "shadow_step",
+       "teleport",
+       "travel_to_map",
+       "banish"
+      ]
+     },
+     "skills": 57,
+     "examples": [
+      "Necrotic Traversal",
+      "Carrier Defense",
+      "Summon Spirits luxon"
+     ],
+     "doubt": "'move to' and 'swap positions' may be ordinary movement (merge doubt)."
+    }
+   ],
+   "why_an_axis": "Position is its own layer: shadow steps and teleports share little else with speed changes, but both move bodies.",
+   "skills_with_a_value": 245
+  },
+  {
+   "name": "skill_economy",
+   "question": "does the skill change how skills are paid, recharged, timed or replaced?",
+   "values": [
+    {
+     "name": "recharge",
+     "definition": "recharge time changed or skills recharged",
+     "when_any": {
+      "do": [
+       "recharge_skill",
+       "change_recharge"
+      ],
+      "change": [
+       "recharge"
+      ]
+     },
+     "skills": 64,
+     "examples": [
+      "Mantra of Recovery",
+      "Assassins Promise",
+      "Symbolic Posture"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "cost",
+     "definition": "Energy cost or upkeep changed",
+     "when_any": {
+      "do": [
+       "set_skill_cost"
+      ],
+      "change": [
+       "energy_cost",
+       "upkeep"
+      ]
+     },
+     "skills": 32,
+     "examples": [
+      "Glyph of Energy",
+      "Kilroy Stonekin",
+      "Selfless Spirit luxon"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "activation",
+     "definition": "activation time changed",
+     "when_any": {
+      "change": [
+       "activation_time"
+      ]
+     },
+     "skills": 63,
+     "examples": [
+      "Arcane Conundrum",
+      "Holy Haste",
+      "Theres not enough time"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "bar_change",
+     "definition": "skills replaced, copied, captured or the bar swapped",
+     "when_any": {
+      "do": [
+       "replace_skill",
+       "copy_skill",
+       "capture_skill"
+      ],
+      "change": [
+       "skill_set"
+      ]
+     },
+     "skills": 124,
+     "examples": [
+      "Signet of Capture",
+      "Fire Imp Form",
+      "Hayda Costume Brawl disguise"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "attributes",
+     "definition": "attribute ranks or the attribute used changed",
+     "when_any": {
+      "do": [
+       "set_attribute_level"
+      ],
+      "change": [
+       "attribute_ranks",
+       "attribute_used"
+      ]
+     },
+     "skills": 129,
+     "examples": [
+      "Mantra of Celerity",
+      "Necromancer of Grenth",
+      "Xandra Costume Brawl disguise"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "triggers_skill",
+     "definition": "another skill is triggered",
+     "when_any": {
+      "do": [
+       "trigger_skill"
+      ]
+     },
+     "skills": 3,
+     "examples": [
+      "Firebomb",
+      "Diamondshard Mist",
+      "Diamondshard Mist environment effect"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Effects on skills as objects (cost, recharge, activation, attributes, the bar), which no vitals or control value describes.",
+   "skills_with_a_value": 317
+  },
+  {
+   "name": "effect_traffic",
+   "question": "what does the skill do to lasting effects on creatures?",
+   "values": [
+    {
+     "name": "places_effect",
+     "definition": "a named lasting effect is placed or renewed",
+     "when_any": {
+      "do": [
+       "put_lasting_effect"
+      ]
+     },
+     "skills": 1151,
+     "examples": [
+      "BAMPH!",
+      "Weapon of Shadow",
+      "Critical Agility"
+     ],
+     "doubt": "put_lasting_effect names odd entries a reader carried from the page (merge doubt)."
+    },
+    {
+     "name": "inflicts_condition",
+     "definition": "a condition is applied",
+     "when_any": {
+      "do": [
+       "apply_condition"
+      ]
+     },
+     "skills": 385,
+     "examples": [
+      "Illusion of Haste",
+      "Teinais Crystals",
+      "Black Powder Mine"
+     ],
+     "doubt": "which condition is a parameter, not a group."
+    },
+    {
+     "name": "moves_effect",
+     "definition": "conditions or effects transferred or spread",
+     "when_any": {
+      "do": [
+       "transfer_condition",
+       "spread_condition"
+      ]
+     },
+     "skills": 21,
+     "examples": [
+      "Epidemic",
+      "Draw Conditions",
+      "Grenths Fingers"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "removes_condition",
+     "definition": "conditions removed",
+     "when_any": {
+      "do": [
+       "remove_condition"
+      ]
+     },
+     "skills": 79,
+     "examples": [
+      "Illusion of Haste",
+      "Guiding Hands",
+      "Mending Grip"
+     ],
+     "doubt": "'remove conditions and hexes' is merged here (merge doubt)."
+    },
+    {
+     "name": "removes_hex",
+     "definition": "hexes removed",
+     "when_any": {
+      "do": [
+       "remove_hex"
+      ]
+     },
+     "skills": 49,
+     "examples": [
+      "Inspired Hex",
+      "Revealed Hex",
+      "Shattered Spirit"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "removes_enchantment",
+     "definition": "enchantments removed",
+     "when_any": {
+      "do": [
+       "remove_enchantment"
+      ]
+     },
+     "skills": 91,
+     "examples": [
+      "Inspired Enchantment",
+      "Forests Binding",
+      "Signet of Pious Restraint"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "removes_stance",
+     "definition": "a stance removed or ended",
+     "when_any": {
+      "do": [
+       "remove_stance",
+       "end_stance"
+      ]
+     },
+     "skills": 13,
+     "examples": [
+      "Wild Blow",
+      "Shove",
+      "Grapple"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "removes_other",
+     "definition": "other effects, bonuses, preparations, a disguise or a mount removed or ended",
+     "when_any": {
+      "do": [
+       "remove_effect",
+       "end_lasting_effect",
+       "leave_disguise",
+       "leave_mount"
+      ]
+     },
+     "skills": 40,
+     "examples": [
+      "Distortion",
+      "Shield Guardian",
+      "Raven Blessing"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "duration",
+     "definition": "durations of effects lengthened or shortened",
+     "when_any": {
+      "do": [
+       "change_duration"
+      ],
+      "change": [
+       "duration_of_effects_on_bearer",
+       "duration_of_effects_applied"
+      ]
+     },
+     "skills": 42,
+     "examples": [
+      "Mantra of Persistence",
+      "Chilling Winds",
+      "Thommiss Blessing"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Placing, removing, moving and stretching effects; removal is split by the class removed, because the game removes by class.",
+   "skills_with_a_value": 1564
+  },
+  {
+   "name": "lasting_carrier",
+   "question": "what lasting thing does the skill leave, by the class the game removes or counts it as?",
+   "values": [
+    {
+     "name": "enchantment",
+     "definition": "an enchantment",
+     "when_any": {
+      "lasting_kind": [
+       "enchantment"
+      ]
+     },
+     "skills": 300,
+     "examples": [
+      "Illusion of Weakness",
+      "Reverse Hex",
+      "Harriers Grasp"
+     ],
+     "doubt": "flash enchantments are kept here."
+    },
+    {
+     "name": "hex",
+     "definition": "a hex",
+     "when_any": {
+      "lasting_kind": [
+       "hex"
+      ]
+     },
+     "skills": 248,
+     "examples": [
+      "Fragility",
+      "Mirrored Stance",
+      "Shadow Fang"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "condition",
+     "definition": "a condition entry",
+     "when_any": {
+      "lasting_kind": [
+       "condition"
+      ]
+     },
+     "skills": 10,
+     "examples": [
+      "Bleeding",
+      "Crippled",
+      "Poison"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "stance",
+     "definition": "a stance",
+     "when_any": {
+      "lasting_kind": [
+       "stance"
+      ]
+     },
+     "skills": 140,
+     "examples": [
+      "Mantra of Earth",
+      "Primal Rage",
+      "Soldiers Speed"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "shout_or_chant",
+     "definition": "the effect a shout or chant leaves",
+     "when_any": {
+      "lasting_kind": [
+       "shout",
+       "chant"
+      ]
+     },
+     "skills": 108,
+     "examples": [
+      "To the Limit",
+      "Zealous Anthem",
+      "Dont Trip"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "weapon_spell",
+     "definition": "a weapon spell",
+     "when_any": {
+      "lasting_kind": [
+       "weapon_spell"
+      ]
+     },
+     "skills": 26,
+     "examples": [
+      "Resilient Weapon",
+      "Brutal Weapon",
+      "Weapon of Mastery"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "other_typed_effect",
+     "definition": "a preparation, glyph, echo, form or aura",
+     "when_any": {
+      "lasting_kind": [
+       "preparation",
+       "glyph",
+       "echo",
+       "form",
+       "aura"
+      ]
+     },
+     "skills": 77,
+     "examples": [
+      "Glyph of Elemental Power",
+      "Avatar of Grenth",
+      "Raven Blessing"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "untyped_effect",
+     "definition": "an effect named only as an effect of a skill, a passive buff, a link, a shield or a kneel",
+     "when_any": {
+      "lasting_kind": [
+       "skill_effect",
+       "passive_effect",
+       "link",
+       "shield",
+       "kneel"
+      ]
+     },
+     "skills": 133,
+     "examples": [
+      "Verata's Sacrifice",
+      "Call to the Torment",
+      "UNUSED Amulet of Protection"
+     ],
+     "doubt": "passive_effect may be two ideas (merge doubt)."
+    },
+    {
+     "name": "ground_area",
+     "definition": "an area on the ground: ward, well, trap or other area",
+     "when_any": {
+      "lasting_kind": [
+       "ward",
+       "well",
+       "area",
+       "trap"
+      ]
+     },
+     "skills": 99,
+     "examples": [
+      "Chaos Storm",
+      "Ward of Stability",
+      "Ebon Battle Standard of Honor"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "creature",
+     "definition": "a spirit, minion, summon or pet",
+     "when_any": {
+      "lasting_kind": [
+       "spirit",
+       "minion",
+       "summoned_creature",
+       "pet"
+      ]
+     },
+     "skills": 107,
+     "examples": [
+      "Animate Bone Horror",
+      "Star Strike",
+      "Winds"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "held_item",
+     "definition": "an item or bundle held, or a consumable's effect",
+     "when_any": {
+      "lasting_kind": [
+       "item_spell",
+       "bundle",
+       "consumable_effect"
+      ]
+     },
+     "skills": 48,
+     "examples": [
+      "Scepter of Orrs Aura",
+      "Resilient Was Xiko",
+      "Spiritual Possession"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "granted_state",
+     "definition": "a blessing, bounty, title effect or party bonus",
+     "when_any": {
+      "lasting_kind": [
+       "blessing",
+       "bounty",
+       "title_effect",
+       "party_bonus"
+      ]
+     },
+     "skills": 199,
+     "examples": [
+      "Heros Insight",
+      "Aura of Light",
+      "Kournan Bounty"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "world_state",
+     "definition": "an environment, Flux or world-wide state",
+     "when_any": {
+      "lasting_kind": [
+       "environment_effect",
+       "flux_effect",
+       "world_state"
+      ]
+     },
+     "skills": 93,
+     "examples": [
+      "Acute Weakness",
+      "Aspect of Failure",
+      "The Way of Duty"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "disguise",
+     "definition": "a disguise",
+     "when_any": {
+      "lasting_kind": [
+       "disguise"
+      ]
+     },
+     "skills": 237,
+     "examples": [
+      "Wandering Mind",
+      "Combat Costume Elementalist",
+      "Henchman Form Ghavin"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "The carrier decides what can end or remove an effect (enchantment, hex, stance, spirit), apart from what the effect changes. About a third of the entries leave nothing lasting.",
+   "skills_with_a_value": 1821
+  },
+  {
+   "name": "creatures",
+   "question": "does the skill create, end, raise, control or exploit creatures?",
+   "values": [
+    {
+     "name": "summon",
+     "definition": "a creature is created or replaced",
+     "when_any": {
+      "do": [
+       "summon_creature",
+       "replace_creature",
+       "spread_seeds"
+      ],
+      "self_rules": [
+       "summon_limit"
+      ],
+      "when": [
+       "creature_created"
+      ]
+     },
+     "skills": 140,
+     "examples": [
+      "Animate Bone Horror",
+      "Signet of Spirits",
+      "Spawn Hatchling"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "destroy_or_kill",
+     "definition": "a creature is destroyed, killed or dies",
+     "when_any": {
+      "do": [
+       "destroy_creature",
+       "kill",
+       "die"
+      ]
+     },
+     "skills": 45,
+     "examples": [
+      "Unnatural Signet alpha version",
+      "Reclaim Essence",
+      "Bit Golem Crash"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "resurrect",
+     "definition": "a dead creature is raised, or cannot be",
+     "when_any": {
+      "do": [
+       "resurrect",
+       "block_resurrection"
+      ],
+      "change": [
+       "resurrection"
+      ]
+     },
+     "skills": 44,
+     "examples": [
+      "Resurrection Signet",
+      "Restoration",
+      "False Death"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "corpse_use",
+     "definition": "a corpse or soul is used",
+     "when_any": {
+      "do": [
+       "exploit_corpse",
+       "leave_corpse",
+       "consume_soul"
+      ],
+      "self_rules": [
+       "corpse_requirement"
+      ]
+     },
+     "skills": 27,
+     "examples": [
+      "Animate Bone Horror",
+      "Necrotic Traversal",
+      "Queen Heal"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "companion",
+     "definition": "an animal or creature is charmed, controlled, released or brought along",
+     "when_any": {
+      "do": [
+       "charm_animal",
+       "bring_companion",
+       "take_control",
+       "release_bond"
+      ],
+      "change": [
+       "companion"
+      ],
+      "self_rules": [
+       "companion_and_form_persistence"
+      ]
+     },
+     "skills": 20,
+     "examples": [
+      "Verata's Gaze",
+      "Star Strike",
+      "Siege Devourer"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "allegiance_and_ai",
+     "definition": "a creature's side, AI, strength or targeting by others is changed",
+     "when_any": {
+      "do": [
+       "become_hostile",
+       "give_priority_target",
+       "call_for_help",
+       "render_harmless",
+       "make_damageable",
+       "boost_stats",
+       "be_targeted_by_spells"
+      ],
+      "change": [
+       "allegiance",
+       "ai_behaviour"
+      ]
+     },
+     "skills": 18,
+     "examples": [
+      "Domain of Elements",
+      "Light of Seborhin",
+      "Feign Death"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Creature life cycle and allegiance: summons, kills, resurrections, corpses, companions and AI changes, which the vitals axis does not reach.",
+   "skills_with_a_value": 261
+  },
+  {
+   "name": "world_and_progression",
+   "question": "does the skill act on the game outside combat: titles, rewards, morale, objects, objectives, presentation?",
+   "values": [
+    {
+     "name": "title_and_reward",
+     "definition": "title, rank, faction, experience, drops or a random bonus",
+     "when_any": {
+      "do": [
+       "title_points",
+       "hunt_rank",
+       "gain_faction",
+       "gain_experience",
+       "no_drops_or_experience",
+       "gain_random_bonus"
+      ],
+      "change": [
+       "experience",
+       "title_points",
+       "effective_title_rank",
+       "level",
+       "item_rewards"
+      ]
+     },
+     "skills": 158,
+     "examples": [
+      "Signet of Capture",
+      "Mad Kings Fan",
+      "Kournan Bounty"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "morale_and_death_penalty",
+     "definition": "morale boost or death penalty",
+     "when_any": {
+      "do": [
+       "morale_boost",
+       "deny_morale_boost",
+       "death_penalty",
+       "remove_death_penalty"
+      ],
+      "change": [
+       "death_consequences"
+      ]
+     },
+     "skills": 20,
+     "examples": [
+      "Vengeance",
+      "Jade Brotherhood Bomb",
+      "Adoration"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "map_objects",
+     "definition": "doors, locks, map objects, hidden things or quest flags",
+     "when_any": {
+      "do": [
+       "open_door",
+       "unlock",
+       "interact_object",
+       "reveal_hidden"
+      ],
+      "change": [
+       "scripted_flag"
+      ]
+     },
+     "skills": 49,
+     "examples": [
+      "Claim Resource",
+      "Light of Deldrimor",
+      "Spectral Infusion"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "scenario",
+     "definition": "a mission objective, a meter or a minigame knock-out",
+     "when_any": {
+      "do": [
+       "objective_progress",
+       "change_meter",
+       "knocked_out"
+      ]
+     },
+     "skills": 11,
+     "examples": [
+      "Summon Torment",
+      "Murakais Consumption",
+      "Everlasting Mobstopper skill"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "items",
+     "definition": "bundles or inventory items made, used or allowed",
+     "when_any": {
+      "do": [
+       "bundle",
+       "inventory_item"
+      ],
+      "change": [
+       "item_use"
+      ]
+     },
+     "skills": 19,
+     "examples": [
+      "Sorrows Flame",
+      "Unlock Cell",
+      "Mad Kings Fan"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "presentation",
+     "definition": "messages, animations, appearance, form or visual state",
+     "when_any": {
+      "do": [
+       "say_message",
+       "play_animation",
+       "transform"
+      ],
+      "change": [
+       "appearance",
+       "emotes_and_animations",
+       "visual_effects",
+       "effect_display",
+       "named_state"
+      ]
+     },
+     "skills": 264,
+     "examples": [
+      "Guardian Pacify",
+      "Stone Dwarf Transformation",
+      "Henchman Form Lora Lanaya"
+     ],
+     "doubt": "transform also changes profession or equipment on some pages."
+    },
+    {
+     "name": "account",
+     "definition": "the account is acted on",
+     "when_any": {
+      "do": [
+       "ban_account"
+      ]
+     },
+     "skills": 1,
+     "examples": [
+      "Impending Dhuum"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "rule_suspension",
+     "definition": "whether equipment, runes, consumables, morale or other effects still apply",
+     "when_any": {
+      "change": [
+       "modifiers_apply"
+      ]
+     },
+     "skills": 48,
+     "examples": [
+      "Muddy Terrain",
+      "Melonni Form",
+      "Xandra Form"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Holds the non-combat half of the data (title points alone reach 129 skills) that no combat axis takes.",
+   "skills_with_a_value": 511
+  },
+  {
+   "name": "trigger",
+   "question": "what starts each clause?",
+   "values": [
+    {
+     "name": "on_use",
+     "definition": "when the skill is used or its effect lands",
+     "when_any": {
+      "when": [
+       "on_use",
+       "effect_applied",
+       "delay_after_use",
+       "step_within_skill"
+      ]
+     },
+     "skills": 2050,
+     "examples": [
+      "Healing Signet",
+      "Ice Breaker",
+      "Volley"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "own_hit",
+     "definition": "when this skill's attack or projectile hits or fails",
+     "when_any": {
+      "when": [
+       "skill_attack_hits",
+       "projectile_hits",
+       "skill_attack_fails"
+      ]
+     },
+     "skills": 370,
+     "examples": [
+      "Stoning",
+      "Triple Chop",
+      "Sloth Hunters Shot"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "periodic",
+     "definition": "on a pulse, or continuously while the effect lasts, the bearer moves or the skill is equipped",
+     "when_any": {
+      "when": [
+       "pulse_interval",
+       "while_effect_active",
+       "while_moving",
+       "while_equipped"
+      ]
+     },
+     "skills": 115,
+     "examples": [
+      "Chaos Storm",
+      "Wastrels Demise",
+      "NOX Field Dash"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "proximity",
+     "definition": "when a creature is in or enters an area, sets off a trap, is struck by an area effect or is too far",
+     "when_any": {
+      "when": [
+       "in_area",
+       "trap_triggered",
+       "effect_strikes_creature",
+       "distance_exceeded",
+       "object_explodes"
+      ]
+     },
+     "skills": 54,
+     "examples": [
+      "Well of the Profane",
+      "Unsteady Ground",
+      "Unstable Ooze Explosion"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "reacts_to_attack",
+     "definition": "when some attack is made, hits, misses, is blocked or crits",
+     "when_any": {
+      "when": [
+       "attack_hits",
+       "attacks",
+       "attacked",
+       "struck_by_attack",
+       "attack_blocked",
+       "attack_misses",
+       "critical_hit"
+      ]
+     },
+     "skills": 168,
+     "examples": [
+      "Distortion",
+      "Dark Apostasy",
+      "Smoke Powder Defense"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "reacts_to_skill",
+     "definition": "when a skill or spell is used, targeted or interrupted",
+     "when_any": {
+      "when": [
+       "uses_skill",
+       "casts_spell",
+       "targeted_by_skill",
+       "interrupted",
+       "would_be_interrupted"
+      ]
+     },
+     "skills": 157,
+     "examples": [
+      "Hex Breaker",
+      "Sliver Armor",
+      "Masochism"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "reacts_to_harm",
+     "definition": "when damage, Health, Energy, a condition or a knock-down befalls a creature",
+     "when_any": {
+      "when": [
+       "takes_damage",
+       "would_take_damage",
+       "would_take_fatal_damage",
+       "deals_damage",
+       "damage_prevented",
+       "health_drops_below",
+       "health_changes",
+       "healed",
+       "sacrifices_health",
+       "energy_reaches_zero",
+       "condition_gained",
+       "would_be_knocked_down",
+       "knocked_down"
+      ]
+     },
+     "skills": 106,
+     "examples": [
+      "Mantra of Earth",
+      "Jagged Crystal Skin",
+      "Intensity"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "replaces_event",
+     "definition": "in place of an event that would happen: fatal damage, damage, a knock-down, an interruption",
+     "when_any": {
+      "when": [
+       "would_take_fatal_damage",
+       "would_be_knocked_down",
+       "would_be_interrupted",
+       "would_take_damage"
+      ]
+     },
+     "skills": 22,
+     "examples": [
+      "Mantra of Concentration",
+      "Life Sheath",
+      "Steady Stance"
+     ],
+     "doubt": "a sub-value cutting across reacts_to_harm and reacts_to_skill: the clause replaces the event rather than following it."
+    },
+    {
+     "name": "death",
+     "definition": "on a kill, a death or a failure to kill",
+     "when_any": {
+      "when": [
+       "self_kills",
+       "party_kills",
+       "self_dies",
+       "creature_dies",
+       "summoned_creature_dies",
+       "party_fails_to_kill"
+      ]
+     },
+     "skills": 198,
+     "examples": [
+      "Arcane Thievery",
+      "Rebel Yell",
+      "Demon Hunt"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "effect_end",
+     "definition": "when this or another effect ends, expires or is removed",
+     "when_any": {
+      "when": [
+       "own_effect_ends",
+       "own_effect_expires",
+       "own_effect_ends_early",
+       "effect_removed",
+       "other_effect_ends"
+      ]
+     },
+     "skills": 143,
+     "examples": [
+      "Illusion of Weakness",
+      "Watchful Healing",
+      "Wurm Bile"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "player_or_world_event",
+     "definition": "on a player act or a scripted, item, bundle, charm, capture or blessing event",
+     "when_any": {
+      "when": [
+       "scripted_event",
+       "shrine_bonus",
+       "blessing_bonus_or_rank",
+       "bundle_dropped",
+       "bundle_charge_full",
+       "emote",
+       "player_action_in_disguise",
+       "effect_called",
+       "item_used",
+       "skill_captured",
+       "charm",
+       "knocked_out_brawling",
+       "creature_created"
+      ]
+     },
+     "skills": 106,
+     "examples": [
+      "Signet of Capture",
+      "Spirits Gift",
+      "Favor of the Gods"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "When a clause fires is apart from what it does: the same heal or damage fires on use, on a hit, on a pulse, on a death or on an effect's end.",
+   "skills_with_a_value": 2563
+  },
+  {
+   "name": "ending",
+   "question": "what ends the lasting thing the skill leaves?",
+   "values": [
+    {
+     "name": "timed",
+     "definition": "a duration or lifetime runs out",
+     "when_any": {
+      "ends": [
+       "duration_elapses",
+       "duration_variant",
+       "creature_lifetime_elapses",
+       "period_ends"
+      ]
+     },
+     "skills": 1366,
+     "examples": [
+      "Mantra of Earth",
+      "Protective Was Kaolai",
+      "Spectral Agony Saul DAlessio"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "charges",
+     "definition": "after it acts a number of times",
+     "when_any": {
+      "ends": [
+       "after_triggers"
+      ]
+     },
+     "skills": 152,
+     "examples": [
+      "Hex Breaker",
+      "Signet of Suffering",
+      "Smoke Powder Defense"
+     ],
+     "doubt": "the line to bearer_event follows the wording (merge doubt)."
+    },
+    {
+     "name": "bearer_act",
+     "definition": "when the bearer acts, moves away, mounts, zones, drops a bundle or falls to a threshold",
+     "when_any": {
+      "ends": [
+       "bearer_event",
+       "leaves_area_or_range",
+       "mount_or_transform",
+       "zoning",
+       "bundle_dropped",
+       "health_threshold",
+       "energy_reaches_zero"
+      ]
+     },
+     "skills": 130,
+     "examples": [
+      "Diversion",
+      "Acute Weakness",
+      "Courageous Was Saidra"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "maintained",
+     "definition": "while maintained and paid for",
+     "when_any": {
+      "ends": [
+       "maintenance_stopped",
+       "cost_unpaid"
+      ],
+      "change": [
+       "upkeep"
+      ]
+     },
+     "skills": 39,
+     "examples": [
+      "Distortion",
+      "Unyielding Aura",
+      "Shivers of Dread"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "tied_to_creature",
+     "definition": "when its source, caster or bearer dies",
+     "when_any": {
+      "ends": [
+       "source_creature_dies",
+       "caster_dies",
+       "bearer_dies"
+      ]
+     },
+     "skills": 84,
+     "examples": [
+      "Ethereal Burden",
+      "Lacerate",
+      "Aspect of Exposure"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "removed_or_replaced",
+     "definition": "when removed, recast or replaced",
+     "when_any": {
+      "ends": [
+       "removed",
+       "replaced_or_recast",
+       "ends_early"
+      ]
+     },
+     "skills": 43,
+     "examples": [
+      "Diversion",
+      "The Chalice of Corruption",
+      "Crystal Snare"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "scripted",
+     "definition": "on a quest or world event, or a failure to kill",
+     "when_any": {
+      "ends": [
+       "scripted_event",
+       "party_fails_to_kill"
+      ]
+     },
+     "skills": 21,
+     "examples": [
+      "Berserkers Insight",
+      "The Chalice of Corruption",
+      "The Elixir of Strength"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "persists",
+     "definition": "the page states what does not end it",
+     "when_any": {
+      "ends": [
+       "does_not_end"
+      ]
+     },
+     "skills": 7,
+     "examples": [
+      "Run as One",
+      "Summoning Sickness",
+      "Armor of Salvation item effect"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Ending is apart from carrier: an enchantment can end on time, after charges, when maintenance stops or when its bearer acts.",
+   "skills_with_a_value": 1499
+  },
+  {
+   "name": "condition_tested",
+   "question": "what must be true for a clause to apply?",
+   "values": [
+    {
+     "name": "creature_effects",
+     "definition": "the creature carries a condition, hex, enchantment, other effect, or is overcast",
+     "when_any": {
+      "if": [
+       "has_condition",
+       "is_enchanted",
+       "is_hexed",
+       "under_other_effect",
+       "overcast"
+      ]
+     },
+     "skills": 156,
+     "examples": [
+      "Illusion of Weakness",
+      "Smoldering Embers",
+      "Necrosis"
+     ],
+     "doubt": "disjunctions ('hex or condition') are kept under their first test (merge doubt)."
+    },
+    {
+     "name": "creature_action",
+     "definition": "the creature is attacking, using a skill, moving or knocked down",
+     "when_any": {
+      "if": [
+       "is_using_skill",
+       "is_attacking",
+       "is_moving",
+       "is_knocked_down"
+      ]
+     },
+     "skills": 150,
+     "examples": [
+      "Power Block",
+      "Complicate",
+      "Pulverizing Smash"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "vitals",
+     "definition": "Health or Energy above, below or compared, or Energy can be paid",
+     "when_any": {
+      "if": [
+       "health_threshold",
+       "health_comparison",
+       "energy_comparison",
+       "energy_level",
+       "can_pay_energy"
+      ]
+     },
+     "skills": 72,
+     "examples": [
+      "Distortion",
+      "Deaths Charge",
+      "Companionship"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "identity",
+     "definition": "the creature's type, profession, side, master, companion, level, rank or whether it lives",
+     "when_any": {
+      "if": [
+       "creature_type",
+       "profession",
+       "allegiance",
+       "has_master",
+       "animal_companion",
+       "level_or_rank",
+       "attribute_rank",
+       "is_alive"
+      ]
+     },
+     "skills": 72,
+     "examples": [
+      "Verata's Gaze",
+      "Of Royal Blood",
+      "Signet of the Unseen"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "surroundings",
+     "definition": "near a creature, spirit or corpse, inside the skill's area, on terrain or in a place",
+     "when_any": {
+      "if": [
+       "proximity_to_creature",
+       "near_spirit",
+       "within_skill_area",
+       "corpse_available",
+       "standing_on_terrain",
+       "in_location"
+      ]
+     },
+     "skills": 58,
+     "examples": [
+      "Well of Power",
+      "Clamor of Souls",
+      "Junundu Wail"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "earlier_clause",
+     "definition": "an earlier clause or event removed an effect, interrupted, hit or killed",
+     "when_any": {
+      "if": [
+       "enchantment_was_removed",
+       "hex_was_removed",
+       "condition_was_removed",
+       "interruption_succeeded",
+       "attack_hit",
+       "creature_died",
+       "interrupted_action_type",
+       "effect_ending",
+       "allies_dead"
+      ]
+     },
+     "skills": 93,
+     "examples": [
+      "Inspired Enchantment",
+      "Feedback",
+      "Patient Spirit"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "equipment_and_bar",
+     "definition": "a weapon, an item or a skill on the bar",
+     "when_any": {
+      "if": [
+       "wielding_weapon",
+       "holding_item",
+       "skill_bar"
+      ]
+     },
+     "skills": 20,
+     "examples": [
+      "Arcane Mimicry",
+      "Deadly Riposte",
+      "Symbols of Inspiration"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "property_of_thing",
+     "definition": "a property of the skill, damage, healing, target, item or trap concerned",
+     "when_any": {
+      "if": [
+       "skill_or_effect_property",
+       "damage_property",
+       "healing_property",
+       "skill_target",
+       "identification",
+       "trap_state",
+       "capture_eligibility"
+      ]
+     },
+     "skills": 29,
+     "examples": [
+      "Signet of Capture",
+      "Amulet of Protection",
+      "Monkey See Monkey Do"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "mode_or_chance",
+     "definition": "game mode, a mission event or chance",
+     "when_any": {
+      "if": [
+       "game_mode",
+       "during_event",
+       "chance"
+      ]
+     },
+     "skills": 83,
+     "examples": [
+      "Wandering Mind",
+      "Insect Hunt",
+      "Monolith Hunt"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "The game's own conditions, which split skills with identical effects (a bonus if hexed, if moving, if knocked down).",
+   "skills_with_a_value": 687
+  },
+  {
+   "name": "usage_rules",
+   "question": "what rules govern using the skill itself?",
+   "values": [
+    {
+     "name": "elite",
+     "definition": "elite",
+     "when_any": {
+      "self_rules": [
+       "elite"
+      ]
+     },
+     "skills": 399,
+     "examples": [
+      "Power Block",
+      "Soul Bind",
+      "Divert Hexes"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "requirement",
+     "definition": "needs a state, weapon, corpse, previous attack, adrenaline, bundle or target kind",
+     "when_any": {
+      "self_rules": [
+       "usage_condition",
+       "weapon_requirement",
+       "corpse_requirement",
+       "must_follow_attack",
+       "adrenaline_threshold",
+       "target_restriction",
+       "cannot_target_self",
+       "bundle_rule"
+      ]
+     },
+     "skills": 216,
+     "examples": [
+      "Arcane Mimicry",
+      "Wild Strike",
+      "Ghostly Weapon"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "recharge_rule",
+     "definition": "recharges differently, on an event, or disables the user's skills",
+     "when_any": {
+      "self_rules": [
+       "recharge_change",
+       "recharge_source",
+       "recharge_modifier_interaction",
+       "skill_disabled"
+      ]
+     },
+     "skills": 81,
+     "examples": [
+      "Resurrection Signet",
+      "Word of Censure",
+      "Signet of Pious Restraint"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "activation_rule",
+     "definition": "its activation, interruption, disabling or behaviour when the target dies differs",
+     "when_any": {
+      "self_rules": [
+       "activation_timing",
+       "interruptibility",
+       "target_death_during_cast",
+       "cannot_be_disabled",
+       "usable_despite"
+      ]
+     },
+     "skills": 74,
+     "examples": [
+      "Verata's Sacrifice",
+      "Argos Cry",
+      "Kournan Siege"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "cost_rule",
+     "definition": "its Energy, Health or adrenaline cost, or an armor penalty",
+     "when_any": {
+      "self_rules": [
+       "energy_cost_rule",
+       "health_sacrifice_rule",
+       "adrenaline_gain",
+       "armor_penalty"
+      ]
+     },
+     "skills": 19,
+     "examples": [
+      "Healing Signet",
+      "Barbed Arrows",
+      "Winds"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "failure",
+     "definition": "may fail, does nothing, or a stated failure",
+     "when_any": {
+      "self_rules": [
+       "chance_to_fail",
+       "failure_behaviour",
+       "nonfunctional"
+      ]
+     },
+     "skills": 35,
+     "examples": [
+      "BAMPH!",
+      "Charm Animal",
+      "Unknown Junundu Ability"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "limit",
+     "definition": "use count, summon count, skill bar placement or what persists in a form",
+     "when_any": {
+      "self_rules": [
+       "use_limit",
+       "summon_limit",
+       "skill_bar_rule",
+       "companion_and_form_persistence"
+      ]
+     },
+     "skills": 42,
+     "examples": [
+      "Signet of Capture",
+      "Summon Naga Shaman",
+      "Sticky Ground"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "classification",
+     "definition": "counts as a type, can be countered or copied, scales by an attribute, its damage, range or target rule, or is passive",
+     "when_any": {
+      "self_rules": [
+       "type_classification",
+       "counterability",
+       "copyability",
+       "attribute_rule",
+       "damage_rule",
+       "target_redirect",
+       "range",
+       "passive"
+      ]
+     },
+     "skills": 109,
+     "examples": [
+      "Plague Touch",
+      "Siege Turtle Attack Gyala Hatchery",
+      "Aura of Holy Might kurzick"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "availability",
+     "definition": "how it is acquired or unlocked, or which players and modes may use it",
+     "when_any": {
+      "self_rules": [
+       "acquisition",
+       "usable_without_unlock",
+       "availability",
+       "pve_only",
+       "codex_restricted",
+       "user_restriction"
+      ]
+     },
+     "skills": 121,
+     "examples": [
+      "Signet of Capture",
+      "Signet of Corruption luxon",
+      "I Am the Strongest"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Rules on the skill as used (elite, chain, requirements, recharge, failure, limits), which the clauses do not carry.",
+   "skills_with_a_value": 887
+  },
+  {
+   "name": "modifier_scope",
+   "question": "when a lasting effect modifies other actions, which kind does it reach?",
+   "values": [
+    {
+     "name": "attacks",
+     "definition": "attacks or attack skills",
+     "when_any": {
+      "applies_to": [
+       "attacks",
+       "attack_skills"
+      ]
+     },
+     "skills": 27,
+     "examples": [
+      "Order of the Vampire",
+      "Determined Shot",
+      "Anthem of Weariness"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "spells",
+     "definition": "spells, enchantments or hexes",
+     "when_any": {
+      "applies_to": [
+       "spells",
+       "enchantments",
+       "hexes"
+      ]
+     },
+     "skills": 41,
+     "examples": [
+      "Arcane Thievery",
+      "Auspicious Incantation",
+      "Polymock Meteor"
+     ],
+     "doubt": "enchantments and hexes do not say whether the spell or its effect is meant (merge doubt)."
+    },
+    {
+     "name": "skills",
+     "definition": "skills of any or another named type, or one named skill",
+     "when_any": {
+      "applies_to": [
+       "skills",
+       "other_skill_types",
+       "named_skill"
+      ]
+     },
+     "skills": 24,
+     "examples": [
+      "Rust",
+      "Gift of Health",
+      "Cant Touch This PvP"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "damage",
+     "definition": "damage",
+     "when_any": {
+      "applies_to": [
+       "damage"
+      ]
+     },
+     "skills": 14,
+     "examples": [
+      "Life Bond",
+      "Reversal of Fortune",
+      "Union"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "conditions",
+     "definition": "conditions",
+     "when_any": {
+      "applies_to": [
+       "conditions"
+      ]
+     },
+     "skills": 8,
+     "examples": [
+      "Plague Signet",
+      "Plague Touch",
+      "Restore Condition"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "Filters the clauses that name what they apply to: an effect on spells and one on attacks may otherwise share every value.",
+   "skills_with_a_value": 113
+  },
+  {
+   "name": "context",
+   "question": "where or when does the skill, or a variant of it, hold?",
+   "values": [
+    {
+     "name": "pvp",
+     "definition": "in PvP or a PvP format",
+     "when_any": {
+      "applies_when": [
+       "in_pvp"
+      ]
+     },
+     "skills": 214,
+     "examples": [
+      "Victory or Death",
+      "Dissonance PvP",
+      "Defy Pain PvP"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "pve_only",
+     "definition": "PvE only",
+     "when_any": {
+      "applies_when": [
+       "pve_only"
+      ],
+      "self_rules": [
+       "pve_only"
+      ]
+     },
+     "skills": 97,
+     "examples": [
+      "Signet of Capture",
+      "Critical Agility",
+      "Ebon Battle Standard of Courage"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "place_or_quest",
+     "definition": "a named place, mission or quest",
+     "when_any": {
+      "applies_when": [
+       "in_location",
+       "during_quest"
+      ]
+     },
+     "skills": 245,
+     "examples": [
+      "Eruption environment",
+      "Rain of Terror spell",
+      "Cower in Fear"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "minigame",
+     "definition": "a minigame",
+     "when_any": {
+      "applies_when": [
+       "in_minigame"
+      ]
+     },
+     "skills": 121,
+     "examples": [
+      "Trade Winds",
+      "Polymock Sandstorm",
+      "Morgahn Costume Brawl disguise"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "festival",
+     "definition": "a festival",
+     "when_any": {
+      "applies_when": [
+       "during_festival"
+      ]
+     },
+     "skills": 43,
+     "examples": [
+      "Blinding Snow",
+      "Flurry of Ice",
+      "Pig Form"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "flux",
+     "definition": "a Flux",
+     "when_any": {
+      "applies_when": [
+       "during_flux"
+      ]
+     },
+     "skills": 20,
+     "examples": [
+      "Gift of Battle",
+      "Xinraes Revenge",
+      "Chain Combo"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "game_mode",
+     "definition": "normal or hard mode",
+     "when_any": {
+      "applies_when": [
+       "game_mode"
+      ]
+     },
+     "skills": 62,
+     "examples": [
+      "Hard Mode NPC Buff",
+      "Demon Hunt",
+      "Boss Bounty"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "form_or_item",
+     "definition": "while transformed, riding or holding an item",
+     "when_any": {
+      "applies_when": [
+       "in_form",
+       "holding_item"
+      ]
+     },
+     "skills": 17,
+     "examples": [
+      "Scepter of Ether",
+      "Rollerbeetle Echo",
+      "Improvised Fire Trap"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "npc_only",
+     "definition": "used only by NPCs",
+     "when_any": {
+      "applies_when": [
+       "npc_only"
+      ]
+     },
+     "skills": 9,
+     "examples": [
+      "Grand Illusion",
+      "Titan Form",
+      "Dwarven Arcanist Form"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "title_rank",
+     "definition": "at a title rank",
+     "when_any": {
+      "applies_when": [
+       "title_rank"
+      ]
+     },
+     "skills": 8,
+     "examples": [
+      "Veteran Asuran Bodyguard",
+      "Veteran Dwarven Raider",
+      "Veteran Vanguard Patrol"
+     ],
+     "doubt": ""
+    },
+    {
+     "name": "removed",
+     "definition": "removed from the game",
+     "when_any": {
+      "applies_when": [
+       "removed_from_game"
+      ]
+     },
+     "skills": 1,
+     "examples": [
+      "Reindeer Form"
+     ],
+     "doubt": ""
+    }
+   ],
+   "why_an_axis": "The same skill name exists in PvP, mode, quest, festival and minigame variants; context separates those variants from everything else.",
+   "skills_with_a_value": 798
+  }
+ ],
+ "heroai_comparison": {
+  "SkillType": {
+   "covered_by": [
+    "skill_family",
+    "origin"
+   ],
+   "separates": "SkillType is the client's 29 types typed again. skill_family groups them by how use is gated (spell, weapon attack and dagger chain, companion attack, non-spell skill, ritual, always on), and origin separates what SkillType has no record for: about 760 entries that are never on a bar (184 blessings and bounties, 296 disguises and minigame pieces, 164 world rules such as environment and Flux effects, 50 item and bundle effects, 18 title and party bonuses, 149 monster and NPC skills). lasting_carrier then says what the skill leaves (an enchantment, hex, stance, spirit, ground area, held item), which a type implies only for some types."
+  },
+  "TargetAllegiance": {
+   "covered_by": [
+    "aim",
+    "reach",
+    "condition_tested"
+   ],
+   "separates": "TargetAllegiance mixes three questions in one value: whom the user picks (aim), whom the clauses reach (reach), and what state the target must be in (EnemyCasting, EnemyAttacking, AllyMartial, ExploitableCorpse map to condition_tested creature_action, identity and surroundings). The axes separate picking one foe from reaching foes in an area (518 skills reach an area), touch range, ground aim, and reach defined by an event (event_party: the attacker, the source, the bearer) or by a skill or action rather than a creature (skills_and_actions)."
+  },
+  "Nature": {
+   "covered_by": [
+    "vitals",
+    "control",
+    "effect_traffic",
+    "defence",
+    "offence",
+    "creatures",
+    "skill_economy",
+    "movement",
+    "world_and_progression"
+   ],
+   "separates": "Nature is one value per record and doubles as a priority. The data gives a skill several effects at once (reach has 931 multi-value skills, vitals 261, effect_traffic 271), so Nature's Offensive, Buff and Healing split into damage, health loss, life steal, Energy, adrenaline, regeneration, offence and defence modifiers; its Interrupt, Enchantment removal, Hex removal, Condition removal and Resurrection are single values here (control.interrupt, effect_traffic.removes_*, creatures.resurrect). What Nature has no place for at all: trigger (when a clause fires: on hit, on pulse, on death, on an effect's end, in place of an event), ending (time, charges, bearer action, maintenance, death of a source), condition_tested (the game's own if-clauses), usage_rules, modifier_scope and context (PvP, mode, quest, festival variants). Nature's Buff versus Offensive sign is the one thing the axes do not reproduce, because signs are parameters of the groups (see notes)."
+  }
+ },
+ "notes": [
+  "Field names: when_any uses the normalized skill's field names; 'self_rules' is the field whose groups group-counts.json lists under 'self_rule'. 'lasting_kind', 'change' and 'ends' are read from each entry of 'lasting'; 'applies_to' from the clauses that carry it.",
+  "Left out, because the group records only that the page said nothing: kind 'unstated' (3), targets 'unstated' (459), do 'unstated' (1), when 'unstated' (10), to 'unstated' (105), lasting_kind 'unstated' (110), ends 'unstated' (15). A skill with targets 'unstated' simply takes no value on aim.",
+  "Left out: to 'target_unspecified' (22 skills). The clause names a target without its side; putting it under single_foe or single_ally would invent the side. Its skills still take reach values from their other clauses where they have them.",
+  "Left out: change 'effect_own_behaviour' (8 skills). Its merge doubt says these phrases describe the effect itself (whom it affects, when it ends, which mode was chosen) and may be 'ends' or 'applies_to' written as a change; they change nothing about a bearer, so no value of any axis fits them without reading each page.",
+  "21 entries have no clause and no lasting effect at all (Charr Buff, Dozen Shot, Vanish, Way of the Mantis, Quest Skill, Henchman, ...): their pages hold nothing the readers could write. They take only origin and skill_family values.",
+  "Groups the merged files define but group-counts.json does not list (no skill uses them in skills-normalized.json) are not used: applies_to attributes, combat_xp, projectiles, healing, items, creatures, health_sacrifice, bounties_and_blessings, adrenaline_gain, speed_boosts; if drunk, skill_used_during_effect, character_sex, gains_adrenaline.",
+  "Hierarchy by construction: origin.bar_skill is exactly the union of the kind groups skill_family splits; skill_family.dagger_chain is a sub-value of weapon_attack; trigger.replaces_event cuts across reacts_to_harm and reacts_to_skill. They are kept because each names a rule the game applies on its own.",
+  "Some groups are deliberately reachable from two axes because they answer both questions: cannot_target_self (aim and usage_rules), corpse_requirement (aim, creatures, usage_rules), pve_only (context and usage_rules), user_restriction (origin and usage_rules), interruptibility (control and usage_rules), upkeep (skill_economy and ending), miss_chance (defence; it also covers the bearer's own attacks missing).",
+  "Independence check (conditional entropy of one axis's value-set given another's, as a share of its own entropy, over all 3,051 entries): the most determined pairs are origin given lasting_carrier 0.35, origin given skill_family 0.45, world_and_progression given lasting_carrier 0.50, aim given reach 0.50, skill_family given lasting_carrier 0.50; every other pair leaves more than half of one axis unexplained by the other. No axis is a function of another.",
+  "Shape: the 3,051 entries fall into 2,356 distinct combinations of value-sets across the 20 axes. The commonest family-aim-trigger shapes are spell/foe/on_use 272, non_spell_skill/self/on_use 169, weapon_attack/foe/own_hit 154, granted not-aimed entries with no trigger 154, entries with no family, aim or trigger 142 (granted effects and empty pages), spell/self/on_use 101, and entries that fire only on a death 92 (mostly title tracks and hunts).",
+  "Value counts ('skills') and 'skills_with_a_value' were computed by applying each when_any over skills-normalized.json; a skill counts once per value however many clauses match.",
+  "Signs are parameters, not groups: movement_speed, attack_speed, armor, damage_taken, regeneration and maximum pools change both ways, so 'buff' versus 'debuff' cannot be told from the groups alone. That split, which HeroAI's Nature makes (Buff versus Offensive), would need the parameters of the clauses."
+ ]
+}

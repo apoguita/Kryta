@@ -727,6 +727,7 @@ against it.
 | 5. what the record lacks | not begun; it is the mechanics model's to say what a skill needs beyond its record |
 | 6. the skill factory | built as far as it was asked for: a skill is defined in JSON, read and checked at start-up, its amounts at a rank and its kind of cast are worked out from the record, and HeroAI's record is typed: its 29 types, 44 targets and 28 natures as values, its 58 conditions as fields with HeroAI's defaults (`game/src/Skills/`). What a skill does is defined against the mechanics model, which is designed first (owner, 2026-12-01; issue 64); the wiki data it will be filled from is whole in each file. Nothing in the game uses a skill yet. Health and energy, the skill bar, casting, combat and interrupts are not designed and not built; an attempt at them on 2026-12-01 was taken back out at the owner's word |
 | 7. the client's side | not begun |
+| 8. categories | done (2026-12-02): HeroAI's three fields were judged not enough by the owner, so the skill census found the questions the data holds (`docs/port/30-skill-census.md`). 23 questions, from what puts a skill into play to whether its lasting effect helps or hurts its carrier, are stated in the pack's `categories.json` and answered in the `categories` section of 3,050 skill files by `kryta-skill-categorise`; a skill naming a question or answer the pack lacks stops the load (`game/src/Skills/Categories.rs`). HeroAI's record stays beside them in `usage` |
 
 
 ## What the owner has not decided

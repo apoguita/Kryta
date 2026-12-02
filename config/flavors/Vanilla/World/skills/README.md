@@ -9,7 +9,11 @@ skills/
   other/<profession>/<id>-<name>/skill.json      monster skills, PvP versions, item and environment effects
 ```
 
-The world reads every `skill.json` under this folder at start-up and stops if one does not read. A
+`categories.json`, beside the two folders, states the questions skills are categorised by and the
+answers each question allows.
+
+The world reads `categories.json` and every `skill.json` under this folder at start-up, and stops
+if one does not read or a skill names a question or answer `categories.json` does not have. A
 folder's name starts with its skill's id; the folders above it are for people and are not read, so a
 skill of your own is one more folder, anywhere here, with an id no other skill states.
 
@@ -20,6 +24,7 @@ skill of your own is one more folder, anywhere here, with an id no other skill s
 | `id`, `name` | the skill's id and its name | the client's table; Py4GW's name list, then the wiki |
 | `text` | the full and the concise description | the Guild Wars Wiki |
 | `usage` | when a body uses the skill: HeroAI's record, with HeroAI's own field names - `SkillType`, `TargetAllegiance`, `Nature`, `Conditions`, and its four coordination flags. `null` where HeroAI has no record | HeroAI (Py4GW Reforged) |
+| `categories` | for each question of `categories.json` the skill has an answer to, its answers: what puts it into play, what it is aimed at, whom it reaches, what it does to Health, Energy and effects, what starts it, what it leaves behind and how that ends, whether that helps or hurts its carrier, and so on - 23 questions. A question with no answer is left out | the skill census (`docs/port/30-skill-census.md`), written by `kryta-skill-categorise` |
 | `effect` | what the skill does: `scale_means`, `bonus_scale_means` and `duration_means` name each of the client record's amounts, from the row of the wiki's number table with the same two ends; where no row names an amount, `scale_sentence`, `bonus_scale_sentence` and `duration_sentence` hold the one sentence of the description that states it, which is weaker; `causes`, `removes`, `requires`, `prevents` and `area` are lists of words | the wiki's number table, its description, and its `causes`, `removes`, `requires`, `prevents` and `aoe` fields |
 | `wiki` | what the Guild Wars Wiki states about the skill, as the wiki writes it: type, target, range, costs, flags, and every row of its number table. Empty where the wiki has no page | the wiki |
 | `client` | the client's own record, all 48 fields: type, target, costs, timings, amounts, visuals, icons, text ids | the skill table inside `Gw.exe` |
@@ -47,5 +52,14 @@ the 3,103 wiki pages saved on 2026-11-30, read whole from their raw text.
 - The wiki and the client state a different cost or time for 25 skills, 32 values in all; the
   import's report lists each, and the file keeps both.
 
-Running the import again overwrites these files with what the sources say; a change made here by
-hand is lost unless the import is not run over it.
+On 2026-12-01 the import was run again with the scrape of the whole wiki: 731 skills the saved pages
+did not reach carry their page from it as `wiki."rendered page"`, whole.
+
+On 2026-12-02 `kryta-skill-categorise` wrote `categories.json` and the `categories` of 3,050 skills,
+from the skill census in `docs/evidence/skill-census/`. 441 skills answer `origin: monster_or_npc`;
+420 of them because the wiki's "List of monster skills" links their page. The 449 skills with no
+categories are those the census did not read: rows whose page this tree has not matched, and the
+blank rows of the client's table.
+
+Running the import again overwrites these files with what the sources say, except `categories`,
+which it keeps; a change made here by hand is lost unless the import is not run over it.

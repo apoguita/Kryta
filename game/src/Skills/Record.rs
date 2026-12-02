@@ -13,6 +13,8 @@
 //! The file describes; it does not say how the server carries the skill out. That is the factory
 //! (`Factory.rs`).
 
+use std::collections::BTreeMap;
+
 use serde_json::{json, Map, Value};
 
 use crate::data_stores::skill_table::SkillRecord;
@@ -431,6 +433,10 @@ pub struct Skill {
     pub effect: Effect,
     /// When a body uses it, where HeroAI has a record for it.
     pub usage: Option<Usage>,
+    /// Its categories: for each question of the pack's `categories.json` the skill has an answer to,
+    /// its answers (`Categories.rs`). Which questions and answers exist is the pack's file; a skill
+    /// file only names them.
+    pub categories: BTreeMap<String, Vec<String>>,
     /// What the Guild Wars Wiki states about the skill, field for field as the wiki writes it: its
     /// type, target, range, costs, and every row of its number table. Empty for a skill the wiki has
     /// no page for, and for a skill a user makes.
@@ -764,6 +770,7 @@ impl Skill {
             ("name", json!(self.name)),
             ("text", Value::Object(text)),
             ("usage", usage),
+            ("categories", json!(self.categories)),
             ("effect", Value::Object(effect)),
             ("wiki", Value::Object(self.wiki.clone())),
             ("client", client_to_json(&self.client)?),
@@ -787,7 +794,9 @@ impl Skill {
             return refuse("the file is not an object");
         };
         for key in object.keys() {
-            if !["id", "name", "text", "usage", "effect", "wiki", "client"].contains(&key.as_str()) {
+            if !["id", "name", "text", "usage", "categories", "effect", "wiki", "client"]
+                .contains(&key.as_str())
+            {
                 return refuse(format!("the file has no section named `{key}`"));
             }
         }
@@ -888,9 +897,24 @@ impl Skill {
             },
         };
 
+        // Only the shape is checked here; whether a question and its answers exist is the pack's
+        // `categories.json`, checked when the catalog loads.
+        let mut categories = BTreeMap::new();
+        if let Some(stated) = section(object, "categories")? {
+            for question in stated.keys() {
+                let answers = word_list(stated, question).map_err(|_| {
+                    SkillError(format!("`categories.{question}` is not a list of words"))
+                })?;
+                if answers.is_empty() {
+                    return refuse(format!("`categories.{question}` is empty; leave it out"));
+                }
+                categories.insert(question.clone(), answers);
+            }
+        }
+
         let wiki = section(object, "wiki")?.cloned().unwrap_or_default();
 
-        Ok(Self { id, name: name.to_owned(), client, effect, usage, text, wiki })
+        Ok(Self { id, name: name.to_owned(), client, effect, usage, categories, text, wiki })
     }
 }
 
@@ -930,6 +954,10 @@ mod tests {
                 stated_coordination: Map::new(),
             }),
             text: Text { description: Some("Spell. Fire.".to_owned()), concise: None },
+            categories: BTreeMap::from([
+                ("aim".to_owned(), vec!["a_foe".to_owned()]),
+                ("vitals".to_owned(), vec!["damage".to_owned()]),
+            ]),
             wiki: Map::new(),
         }
     }

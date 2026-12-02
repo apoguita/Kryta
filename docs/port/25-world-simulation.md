@@ -36,6 +36,41 @@ Where a section below speaks of skills, combat, effects, regeneration or death, 
 work would run or what it would cost. It does not say what those mechanics are, and nothing in it
 is a design of them.
 
+## The whole picture (2026-12-02)
+
+The world simulation is six parts. Each has its page; this table is where they meet.
+
+| part | what it is | state | where it is written |
+|---|---|---|---|
+| the container | a running copy of a map: its bodies, its clock, movement, and every rule a connection used to decide | built and tested; not yet judged by a client | this page, "What runs today"; `docs/decisions/0018-a-running-copy-and-its-clock.md` |
+| the contract | what the component owns, who may call it, its eight rules | agreed (owner, 2026-11-29) | `docs/port/26-simulation-contract.md` |
+| scheduling | many copies stepped by a pool, each when it is due; enemies ticked around players | recommended; issues 47, 48, 51 open | this page, "The design (recommended)" |
+| map content | where agents stand, what they do, where they walk: configuration of the map | the piping that holds and walks a body no player owns is built; the map file is not designed; telling a client needs a source (issue 58) | `docs/port/26-simulation-contract.md`, "Where a map's content plugs in" |
+| the enemy AI | HeroAI, ported as the decider | read and planned; issues 52 to 55 open; nothing built | this page, "The enemy AI: HeroAI" |
+| **the mechanics model** | what a body holds - Health, Energy, attributes, effects - and how the mechanics change it and each other | **not designed** (issue 64). Its inputs are gathered; below | `docs/port/20-open-issues.md`, issue 64 |
+
+**What the mechanics model is to be designed against.** The design is right when every entry of
+these can be said in it:
+
+| input | what it holds | page |
+|---|---|---|
+| the inventory of the game's mechanics | the general rules from the wiki's mechanics pages: what each reads, changes and acts on; attributes and how amounts scale (0, 12 and 15 points) | `docs/port/29-mechanics-inventory.md` |
+| the skill census, as clauses | 3,051 skills, every one with a wiki page, each written as what happens, when, if, to whom, how much and how long, and the lasting effects it leaves with their standing changes and endings: 5,350 clauses, 1,940 lasting effects, 2,305 standing changes | `docs/port/30-skill-census.md`, "The second pass" |
+| the census merged | every phrase merged by meaning: 122 kinds of thing that happens, 66 kinds of start, 50 of condition, 68 of standing change, 24 of ending, 37 kinds of lasting thing | `docs/port/30-skill-census.md`, "The categories the data holds" |
+| the categories | 23 questions every skill is answered by, written into each `skill.json`, and whether each standing change helps or hurts its carrier | the same; `config/flavors/Vanilla/World/skills/categories.json` |
+| the skill record | the client's record of each skill, what the wiki states, HeroAI's record | `docs/port/28-skill-system.md` |
+| the owner's rules | how the game works, by subject: death and morale, aggro, combat numbers | `docs/game-rules.md` |
+
+**What is not known yet.** What the client must be sent as a body's state changes - Health, Energy,
+effects, a cast - comes from sources and recordings, and the recordings of skills, combat and
+enemies do not exist (issue 62; `docs/port/28-skill-system.md`, "Recordings this subject needs").
+449 rows of the client's skill table are not in the census, because this tree has not matched their
+pages. The census is each reader's reading, not checked by a second.
+
+**The next step** is the design of the mechanics model, with the owner (issue 64). Nothing in the
+other parts waits on it except what a body holds; the enemy AI decides with skills, so it needs the
+model before it can act.
+
 ## What the owner has said
 
 | statement | when |

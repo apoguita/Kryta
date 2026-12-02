@@ -1,0 +1,934 @@
+{
+  "questions": [
+    {
+      "answers": [
+        {
+          "definition": "a skill of one of the game's activated types, used from a skill bar",
+          "name": "bar_skill"
+        },
+        {
+          "definition": "used only by monsters or named NPCs, or a passive always on for them",
+          "name": "monster_or_npc"
+        },
+        {
+          "definition": "a blessing or bounty given by an NPC, a shrine or a faction",
+          "name": "npc_or_shrine_grant"
+        },
+        {
+          "definition": "comes from an item: a consumable, an insight scroll (party bonus), or a bundle carried in the hands",
+          "name": "item_or_consumable"
+        },
+        {
+          "definition": "a disguise, costume or quest form that replaces the character's look and often its bar",
+          "name": "disguise"
+        },
+        {
+          "definition": "placed by the map or area on those in it",
+          "name": "map_environment"
+        },
+        {
+          "definition": "a game-wide rule in force for a period: a monthly PvP Flux, or a world-wide state such as Favor of the Gods",
+          "name": "flux_or_world_rule"
+        },
+        {
+          "definition": "an effect of a title track, or one that acts on the account",
+          "name": "title_or_account"
+        },
+        {
+          "definition": "the page is itself an effect or a condition, not a thing anyone uses",
+          "name": "entry_is_an_effect"
+        }
+      ],
+      "name": "origin",
+      "question": "what puts the entry into play: a character's bar, a monster, a shrine or NPC, an item, a disguise, the map, a Flux, a title, or is the entry itself an effect?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "an attack skill made with the user's weapon, the dagger chain included",
+          "name": "weapon_attack"
+        },
+        {
+          "definition": "an attack that begins, follows or counts in the Assassin dagger chain; a sub-value of weapon_attack",
+          "name": "dagger_chain"
+        },
+        {
+          "definition": "an attack the animal companion performs",
+          "name": "companion_attack"
+        },
+        {
+          "definition": "a spell of any sub-type: plain, enchantment, flash enchantment, hex, weapon, ward, well, item",
+          "name": "spell"
+        },
+        {
+          "definition": "a ritual that raises a spirit",
+          "name": "ritual"
+        },
+        {
+          "definition": "a shout, chant or echo: used at once, reaches allies or foes in earshot or one ally",
+          "name": "call"
+        },
+        {
+          "definition": "the user enters a state that lasts and shapes its next actions: stance, preparation, form, glyph",
+          "name": "self_state"
+        },
+        {
+          "definition": "a signet, touch skill, trap or plain skill: used without being a spell, an attack or a call",
+          "name": "plain_act"
+        },
+        {
+          "definition": "never activated: in effect always or while equipped",
+          "name": "always_on"
+        }
+      ],
+      "name": "use_form",
+      "question": "for a skill that is used, what kind of act is using it?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "one foe is chosen",
+          "name": "a_foe"
+        },
+        {
+          "definition": "one ally is chosen, the user included or not",
+          "name": "an_ally"
+        },
+        {
+          "definition": "the chosen ally may not be the user",
+          "name": "not_self"
+        },
+        {
+          "definition": "the user is the target",
+          "name": "self"
+        },
+        {
+          "definition": "no target is chosen; the skill acts around the user, on the party or on an area",
+          "name": "nothing"
+        },
+        {
+          "definition": "a place on the ground is chosen",
+          "name": "a_place"
+        },
+        {
+          "definition": "a corpse or a dead party member is chosen",
+          "name": "the_dead"
+        },
+        {
+          "definition": "a target of any side, an object or the user",
+          "name": "anyone"
+        },
+        {
+          "definition": "a wild animal to charm, or the user's companion",
+          "name": "an_animal"
+        },
+        {
+          "definition": "a map object or one named creature the user does not pick freely",
+          "name": "object_or_named_one"
+        },
+        {
+          "definition": "the chosen target must be touched",
+          "name": "touch_range"
+        },
+        {
+          "definition": "the target must be of a kind or state, or the skill acts on another than the one chosen, or the page says what happens if it dies during the cast",
+          "name": "restricted_target"
+        },
+        {
+          "definition": "not aimed: the entry is given to the character by a source",
+          "name": "given_not_aimed"
+        }
+      ],
+      "name": "aim",
+      "question": "what does the user choose when it uses the skill?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "the user, or the user with its targeted ally",
+          "name": "the_user"
+        },
+        {
+          "definition": "the targeted foe",
+          "name": "one_foe"
+        },
+        {
+          "definition": "the targeted ally",
+          "name": "one_ally"
+        },
+        {
+          "definition": "foes in an area around the user, the target, an ally or a place",
+          "name": "foes_in_area"
+        },
+        {
+          "definition": "each foe an attack or spell actually hits",
+          "name": "foes_struck"
+        },
+        {
+          "definition": "allies or the party around the user or another ally",
+          "name": "allies_in_area"
+        },
+        {
+          "definition": "every creature in an area, ally or foe",
+          "name": "both_sides"
+        },
+        {
+          "definition": "a creature named by the triggering event or an earlier clause: its source, the target of another's action, the bearer of this effect, a set made earlier",
+          "name": "event_party"
+        },
+        {
+          "definition": "the user's companion, minions, summons or spirits",
+          "name": "own_creatures"
+        },
+        {
+          "definition": "one named creature, or creatures of a species or faction",
+          "name": "named_or_kind"
+        },
+        {
+          "definition": "a target whose side the page does not give",
+          "name": "side_unstated"
+        },
+        {
+          "definition": "corpses or dead allies",
+          "name": "the_dead"
+        },
+        {
+          "definition": "a place, a map object, the interface or the account",
+          "name": "place_or_world"
+        },
+        {
+          "definition": "a skill, action or clause rather than a creature: this skill, the user's skills, another creature's action",
+          "name": "skills_and_actions"
+        }
+      ],
+      "name": "reach",
+      "question": "on whom or what do the skill's clauses act?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "one body",
+          "name": "single"
+        },
+        {
+          "definition": "the user and one targeted ally together",
+          "name": "pair"
+        },
+        {
+          "definition": "an area centred on the user",
+          "name": "area_around_user"
+        },
+        {
+          "definition": "an area centred on a target body, the target included or not",
+          "name": "area_around_target"
+        },
+        {
+          "definition": "an area at a place, or inside the area of the skill's own spirit, ward, well or trap",
+          "name": "area_at_place"
+        },
+        {
+          "definition": "each body the attack or projectile actually strikes",
+          "name": "whatever_is_hit"
+        },
+        {
+          "definition": "every body of a class: spirits, minions, a species, all in range, the dead, a set named earlier",
+          "name": "class_of_bodies"
+        }
+      ],
+      "name": "footprint",
+      "question": "how many bodies does a clause reach, and around what point?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "attacks or attack skills",
+          "name": "attacks"
+        },
+        {
+          "definition": "spells",
+          "name": "spells"
+        },
+        {
+          "definition": "skills of any type, of another named type, or one named skill",
+          "name": "skills"
+        },
+        {
+          "definition": "damage",
+          "name": "damage"
+        },
+        {
+          "definition": "conditions, hexes or enchantments",
+          "name": "effects"
+        }
+      ],
+      "name": "action_scope",
+      "question": "which class of game action or effect does a modifier or reaction concern?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "damage is dealt",
+          "name": "damage"
+        },
+        {
+          "definition": "Health is lost not as damage, or maximum Health lowered",
+          "name": "health_loss"
+        },
+        {
+          "definition": "Health is taken from the target and given to the taker",
+          "name": "life_steal"
+        },
+        {
+          "definition": "Health is healed or gained",
+          "name": "healing"
+        },
+        {
+          "definition": "the user sacrifices its own Health",
+          "name": "health_cost"
+        },
+        {
+          "definition": "Energy or maximum Energy gained, or Overcast removed",
+          "name": "energy_gain"
+        },
+        {
+          "definition": "Energy lost, or Overcast taken",
+          "name": "energy_loss"
+        },
+        {
+          "definition": "Energy is taken from the target and given to the taker",
+          "name": "energy_steal"
+        },
+        {
+          "definition": "adrenaline is gained or lost",
+          "name": "adrenaline"
+        }
+      ],
+      "name": "vitals",
+      "question": "what does a clause change at once about Health, Energy or adrenaline?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "outgoing damage raised, lowered, stacked or its bonuses cancelled",
+          "name": "damage_amount"
+        },
+        {
+          "definition": "the damage type is changed",
+          "name": "damage_type"
+        },
+        {
+          "definition": "armor is penetrated or ignored",
+          "name": "armor_bypass"
+        },
+        {
+          "definition": "the attack cannot be blocked, cannot miss, or is a critical hit",
+          "name": "hit_certainty"
+        },
+        {
+          "definition": "the attack strikes twice, hits more foes, or another attack is made",
+          "name": "extra_strikes"
+        },
+        {
+          "definition": "a projectile is fired or its speed changed",
+          "name": "projectile"
+        },
+        {
+          "definition": "the range or area of an attack or skill is changed",
+          "name": "range"
+        }
+      ],
+      "name": "offence",
+      "question": "how does a clause shape an attack, a projectile or the damage it deals?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "incoming damage is reduced, capped, prevented or redirected",
+          "name": "damage_reduction"
+        },
+        {
+          "definition": "an attack is blocked",
+          "name": "block"
+        },
+        {
+          "definition": "the holder cannot be knocked down or interrupted",
+          "name": "control_immunity"
+        },
+        {
+          "definition": "the body disappears or cannot be targeted",
+          "name": "untargetable"
+        }
+      ],
+      "name": "defence",
+      "question": "how does a clause protect a creature from harm or disruption?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "the target is knocked down",
+          "name": "knock_down"
+        },
+        {
+          "definition": "the target's action is interrupted, cancelled, ended or made to fail",
+          "name": "interrupt_or_fail"
+        },
+        {
+          "definition": "skills are disabled for a time",
+          "name": "skill_disable"
+        }
+      ],
+      "name": "control",
+      "question": "does a clause stop a creature from acting?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "the target moves faster or slower at once",
+          "name": "speed"
+        },
+        {
+          "definition": "a body shadow steps, is teleported, sent to another map or banished",
+          "name": "relocation"
+        }
+      ],
+      "name": "movement",
+      "question": "does a clause change a creature's speed or move it?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "skills are recharged or their recharge changed",
+          "name": "recharge"
+        },
+        {
+          "definition": "a skill's cost is set",
+          "name": "cost"
+        },
+        {
+          "definition": "a skill is copied, captured or replaced",
+          "name": "bar_change"
+        },
+        {
+          "definition": "the attribute level a skill uses is set",
+          "name": "attribute_level"
+        },
+        {
+          "definition": "another skill is triggered, or this one repeats",
+          "name": "triggers_skill"
+        },
+        {
+          "definition": "an amount or chance another clause produces is changed",
+          "name": "modifies_clause"
+        }
+      ],
+      "name": "skill_economy",
+      "question": "does a clause act on skills as objects: their recharge, cost, place on the bar, attribute, or on another clause?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "a named lasting effect is placed or renewed",
+          "name": "places_effect"
+        },
+        {
+          "definition": "a condition is applied, or spreads to creatures nearby",
+          "name": "applies_condition"
+        },
+        {
+          "definition": "conditions are moved from one creature to another",
+          "name": "moves_condition"
+        },
+        {
+          "definition": "conditions are removed",
+          "name": "removes_condition"
+        },
+        {
+          "definition": "hexes are removed",
+          "name": "removes_hex"
+        },
+        {
+          "definition": "enchantments are removed",
+          "name": "removes_enchantment"
+        },
+        {
+          "definition": "a stance is removed or ended",
+          "name": "removes_stance"
+        },
+        {
+          "definition": "another effect, preparation, bonus or a disguise is removed or ended",
+          "name": "removes_other"
+        },
+        {
+          "definition": "the duration of an effect is lengthened or shortened",
+          "name": "duration"
+        }
+      ],
+      "name": "effect_traffic",
+      "question": "what does a clause do to lasting effects on creatures?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "a creature is created, replaced or grown",
+          "name": "creates"
+        },
+        {
+          "definition": "a creature is destroyed, killed, dies or is knocked out",
+          "name": "ends"
+        },
+        {
+          "definition": "a dead creature is raised, or resurrection is blocked",
+          "name": "resurrects"
+        },
+        {
+          "definition": "a corpse or soul is used up, or a corpse is or is not left",
+          "name": "uses_corpse"
+        },
+        {
+          "definition": "an animal is charmed or brought along, control of a creature is taken or released",
+          "name": "companion"
+        },
+        {
+          "definition": "a creature's side, damageability, strength, harmlessness or how others target it is changed",
+          "name": "allegiance_and_ai"
+        },
+        {
+          "definition": "a creature changes form, profession or appearance, or leaves a mount",
+          "name": "transforms"
+        }
+      ],
+      "name": "creatures",
+      "question": "does a clause create, end, raise, consume, transform or command a creature?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "title points, faction, hunt rank, experience, drops or a random bonus",
+          "name": "title_and_reward"
+        },
+        {
+          "definition": "morale boost or death penalty given, denied or removed",
+          "name": "morale_and_death_penalty"
+        },
+        {
+          "definition": "a bundle or inventory item is made, changed, used or dropped",
+          "name": "items"
+        },
+        {
+          "definition": "a door, lock or map object is acted on, or hidden things are revealed",
+          "name": "map_objects"
+        },
+        {
+          "definition": "a mission objective or scenario meter advances",
+          "name": "scenario"
+        },
+        {
+          "definition": "a message is said or an animation played, with no game effect",
+          "name": "presentation"
+        },
+        {
+          "definition": "the account is banned",
+          "name": "account_sanction"
+        }
+      ],
+      "name": "world_and_progression",
+      "question": "does a clause act outside the fight: titles, rewards, morale, items, map objects, objectives, presentation, the account?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "when the skill is used, a set time or step after, or when its own effect lands",
+          "name": "on_use"
+        },
+        {
+          "definition": "when this skill's own attack, projectile or area strikes or fails",
+          "name": "own_strike"
+        },
+        {
+          "definition": "repeating on an interval, or holding while an effect lasts, while moving or while equipped",
+          "name": "continuous"
+        },
+        {
+          "definition": "when a creature is in or enters an area, sets off a trap, or moves too far from another",
+          "name": "proximity"
+        },
+        {
+          "definition": "when a creature attacks, is attacked, hits, is struck, blocks, misses or scores a critical hit",
+          "name": "attack_reaction"
+        },
+        {
+          "definition": "when a creature uses a skill, casts a spell, is targeted by a skill, or is or would be interrupted",
+          "name": "skill_reaction"
+        },
+        {
+          "definition": "when a creature takes, would take, deals or is spared damage, is healed, sacrifices Health, crosses a Health threshold or runs out of Energy",
+          "name": "harm_reaction"
+        },
+        {
+          "definition": "when a creature is or would be knocked down, or gains a condition",
+          "name": "state_reaction"
+        },
+        {
+          "definition": "in place of an event that would happen: fatal damage, damage, a knock-down, an interruption",
+          "name": "replaces_event"
+        },
+        {
+          "definition": "when the user or party kills, a creature or summon dies, the party fails to kill, or a creature is created",
+          "name": "creature_lifecycle"
+        },
+        {
+          "definition": "when this skill's effect, or another effect, ends, expires or is removed",
+          "name": "effect_ends"
+        },
+        {
+          "definition": "on a shrine bonus, a scripted event, a bundle dropped or charged, an object exploding, an item used, an emote, a player action in disguise, a called effect, a charm, a capture, a brawling knock-out",
+          "name": "world_or_player_event"
+        }
+      ],
+      "name": "trigger",
+      "question": "what starts a clause?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "the creature carries a condition, enchantment, hex, other effect, or is Overcast",
+          "name": "bearer_effects"
+        },
+        {
+          "definition": "the creature is using a skill, attacking, moving or knocked down",
+          "name": "bearer_action"
+        },
+        {
+          "definition": "Health or Energy against a threshold or another creature, or whether an Energy loss can be paid",
+          "name": "numbers"
+        },
+        {
+          "definition": "who the creature is: type, profession, side, master, companion, alive, level, rank, attribute, what the skill targets",
+          "name": "identity"
+        },
+        {
+          "definition": "what an earlier clause did: an enchantment, hex or condition removed, an interruption that worked and of what, an attack that hit, a creature that died, an effect ending",
+          "name": "earlier_clause"
+        },
+        {
+          "definition": "where the creature is and what is near: a creature, a spirit, the skill's area, terrain, a corpse, a place, dead allies",
+          "name": "surroundings"
+        },
+        {
+          "definition": "what the creature wields, holds or has on its bar",
+          "name": "loadout"
+        },
+        {
+          "definition": "a property of the skill, effect, damage, healing, trap or item concerned",
+          "name": "property_of_thing"
+        },
+        {
+          "definition": "the game mode, or an event in progress",
+          "name": "mode_or_event"
+        },
+        {
+          "definition": "a random chance",
+          "name": "chance"
+        }
+      ],
+      "name": "condition_tested",
+      "question": "what must be true for a clause to apply?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "an enchantment (flash enchantments included)",
+          "name": "enchantment"
+        },
+        {
+          "definition": "a hex",
+          "name": "hex"
+        },
+        {
+          "definition": "a condition entry",
+          "name": "condition"
+        },
+        {
+          "definition": "a stance",
+          "name": "stance"
+        },
+        {
+          "definition": "a form, preparation, glyph or kneel",
+          "name": "other_self_state"
+        },
+        {
+          "definition": "the effect a shout, chant or echo leaves",
+          "name": "call_effect"
+        },
+        {
+          "definition": "a weapon spell",
+          "name": "weapon_spell"
+        },
+        {
+          "definition": "an effect named only as an effect of a skill, a passive buff, an aura, a link or a shield",
+          "name": "untyped_effect"
+        },
+        {
+          "definition": "a spirit, minion, summoned creature or pet",
+          "name": "creature"
+        },
+        {
+          "definition": "an area on the ground: plain area, ward, well, trap",
+          "name": "ground"
+        },
+        {
+          "definition": "an item or bundle held in the hands",
+          "name": "held_item"
+        },
+        {
+          "definition": "a blessing, bounty, party bonus, consumable effect or title effect",
+          "name": "granted_bonus"
+        },
+        {
+          "definition": "a disguise",
+          "name": "disguise"
+        },
+        {
+          "definition": "an environment effect, a Flux or a world-wide state",
+          "name": "world_modifier"
+        }
+      ],
+      "name": "lasting_thing",
+      "question": "what lasting thing does the skill leave, by the class the game removes or counts it as?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "damage dealt, its cap, type, armor penetration or life stealing on attacks",
+          "name": "attack_damage"
+        },
+        {
+          "definition": "attack speed, faster or slower",
+          "name": "attack_speed"
+        },
+        {
+          "definition": "double strikes, attack area, targets or range, blockability, criticals, side effects, projectile flight",
+          "name": "attack_form"
+        },
+        {
+          "definition": "armor, damage taken, its cap, damage absorbed",
+          "name": "damage_taken"
+        },
+        {
+          "definition": "block chance or miss chance",
+          "name": "block_and_miss"
+        },
+        {
+          "definition": "immunities, or whether the bearer can be harmed",
+          "name": "immunity"
+        },
+        {
+          "definition": "maximum Health, Health regeneration or degeneration, healing received or done, Health sacrifice",
+          "name": "health"
+        },
+        {
+          "definition": "maximum Energy, Energy regeneration or degeneration, adrenaline gain, upkeep",
+          "name": "energy_and_adrenaline"
+        },
+        {
+          "definition": "movement speed, or whether the bearer can move",
+          "name": "movement"
+        },
+        {
+          "definition": "activation time, recharge, Energy cost, interruptibility, skill failure",
+          "name": "skill_timing_and_cost"
+        },
+        {
+          "definition": "the skill set or the attributes the bearer uses",
+          "name": "bar_and_attributes"
+        },
+        {
+          "definition": "whether the bearer can use skills, attack or use an item",
+          "name": "permissions"
+        },
+        {
+          "definition": "how long effects on or from the bearer last, whether modifiers apply, how the effect itself behaves",
+          "name": "effect_rules"
+        },
+        {
+          "definition": "targetability, visibility, allegiance, AI, a named state, a companion following",
+          "name": "standing"
+        },
+        {
+          "definition": "appearance, emotes, animations, visual effects, how the effect is shown",
+          "name": "presentation"
+        },
+        {
+          "definition": "experience, title points, title rank, level, item rewards, death consequences, resurrection",
+          "name": "progression_and_death"
+        },
+        {
+          "definition": "a quest, area or event flag the bearer carries",
+          "name": "scenario_flag"
+        }
+      ],
+      "name": "lasting_change",
+      "question": "what about its bearer does a lasting effect change while it lasts?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "after a duration, a conditional duration, or a calendar period",
+          "name": "timed"
+        },
+        {
+          "definition": "after it has triggered a number of times",
+          "name": "charges"
+        },
+        {
+          "definition": "when its maintenance stops or its cost is not paid",
+          "name": "upkeep"
+        },
+        {
+          "definition": "when the bearer, the caster or the source creature dies, or a created creature's lifetime runs out",
+          "name": "tied_to_a_creature"
+        },
+        {
+          "definition": "when the bearer does or suffers a named thing, leaves an area, mounts or transforms, zones, drops the bundle, falls below a Health threshold or runs out of Energy",
+          "name": "bearer_act_or_state"
+        },
+        {
+          "definition": "when removed, replaced, recast or ended early",
+          "name": "removed_or_recast"
+        },
+        {
+          "definition": "by a scripted event, or when the party fails to kill in time",
+          "name": "scripted"
+        },
+        {
+          "definition": "the page says it does not end",
+          "name": "does_not_end"
+        }
+      ],
+      "name": "ending",
+      "question": "what ends the lasting thing?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "the PvP version",
+          "name": "pvp"
+        },
+        {
+          "definition": "PvE only",
+          "name": "pve_only"
+        },
+        {
+          "definition": "in a named place, mission or area",
+          "name": "named_place"
+        },
+        {
+          "definition": "during a quest",
+          "name": "quest"
+        },
+        {
+          "definition": "in a minigame",
+          "name": "minigame"
+        },
+        {
+          "definition": "during a festival",
+          "name": "festival"
+        },
+        {
+          "definition": "while a monthly PvP Flux is in effect",
+          "name": "flux"
+        },
+        {
+          "definition": "in a game mode",
+          "name": "game_mode"
+        },
+        {
+          "definition": "while transformed, riding, or holding a named item",
+          "name": "form_or_item"
+        },
+        {
+          "definition": "only when an NPC uses it",
+          "name": "npc_only"
+        },
+        {
+          "definition": "at a named rank of a title track",
+          "name": "title_rank"
+        },
+        {
+          "definition": "removed from the game",
+          "name": "removed"
+        }
+      ],
+      "name": "context",
+      "question": "where or when does the entry, or this version of it, hold?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "the skill is elite",
+          "name": "elite"
+        },
+        {
+          "definition": "how and where the skill can be had: acquisition, availability, unlock, Codex list, PvE only",
+          "name": "obtaining"
+        },
+        {
+          "definition": "how the skill is paid: Energy cost rule, Health sacrifice, adrenaline threshold or gain, armor penalty",
+          "name": "costs"
+        },
+        {
+          "definition": "recharge rules, activation timing, the user's skills disabled as a cost",
+          "name": "timing"
+        },
+        {
+          "definition": "what may be targeted and at what range",
+          "name": "targeting"
+        },
+        {
+          "definition": "what must hold before use: a state, a weapon, a preceding attack, a bundle",
+          "name": "prerequisites"
+        },
+        {
+          "definition": "whether the skill can fail, be interrupted, disabled, countered or copied",
+          "name": "reliability"
+        },
+        {
+          "definition": "how many may be used or kept: use limit, summon limit, companion or form persistence, place on the bar",
+          "name": "limits"
+        },
+        {
+          "definition": "what the skill counts as: type, attribute, damage rule, passive, user",
+          "name": "classification"
+        }
+      ],
+      "name": "use_rules",
+      "question": "what rules govern using the skill itself, apart from what it does?"
+    },
+    {
+      "answers": [
+        {
+          "definition": "at least one standing change leaves its carrier better off",
+          "name": "helps"
+        },
+        {
+          "definition": "at least one standing change leaves its carrier worse off",
+          "name": "hurts"
+        },
+        {
+          "definition": "a standing change states both, or depends on a stated condition",
+          "name": "mixed"
+        },
+        {
+          "definition": "a standing change states no better or worse: appearance, a skill set, a flag",
+          "name": "neither"
+        },
+        {
+          "definition": "the words of a standing change do not say which way it goes",
+          "name": "unclear"
+        }
+      ],
+      "name": "for_its_carrier",
+      "question": "what do the standing changes of its lasting effects do for whoever carries them?"
+    }
+  ]
+}

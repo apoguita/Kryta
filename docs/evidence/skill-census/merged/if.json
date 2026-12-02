@@ -1,0 +1,1276 @@
+{
+  "field": "if",
+  "groups": [
+    {
+      "name": "game_mode",
+      "definition": "the clause holds only in one game mode: normal mode, hard mode, or PvE as a whole",
+      "parameters": [
+        "mode: normal | hard | PvE"
+      ],
+      "members": [
+        "in normal mode",
+        "in hard mode",
+        "in PvE"
+      ],
+      "skills": 321,
+      "doubt": "'in PvE' (Yuletide) is the PvE/PvP axis, not the normal/hard axis"
+    },
+    {
+      "name": "within_skill_area",
+      "definition": "the creature is inside the area of the skill's own spirit, ward, well, aura, trap or shield, which selects who the effect reaches",
+      "parameters": [
+        "who: allies | foes | creatures | non-spirit ...",
+        "area: spirit's range | its range | ward | well | aura | shield | this area | smaller range"
+      ],
+      "members": [
+        "non-spirit creatures within the spirit's range",
+        "non-spirit allies in this area",
+        "non-spirit allies within its range",
+        "foes within their range",
+        "foe is within the well",
+        "while in this area",
+        "non-spirit ally in this area",
+        "while you are in this area",
+        "while in the area",
+        "allies within its range",
+        "you are within the smaller range",
+        "ally within the area of the well",
+        "foe in the area of the well",
+        "foe is within the ward",
+        "non-spirit foes in this area",
+        "creatures within the spirit's range",
+        "the creature is within the spirit's range",
+        "the foe stands in the area of a Slow Totem",
+        "enemies within the well",
+        "non-spirit allies in the ward",
+        "non-spirit creature within its range",
+        "foes within the area",
+        "ally is within the Kurzick Juggernaut's aura",
+        "the ally is a non-spirit ally within the spirit's range",
+        "the foe is a non-spirit foe within the spirit's range",
+        "the foe is within the spirit's range",
+        "while in the area of the worker golem",
+        "the damage dealer remains standing in the ward",
+        "foes within its range",
+        "living creatures standing within the shield",
+        "all foes within its range",
+        "the foe is inside the Smoke Screen",
+        "you are within the ward-like area (about 33% larger than cast range)",
+        "within a certain radius of the Blasphemy upon its death",
+        "ally in the area of the well",
+        "the enchantment was cast by a non-spirit creature within its range"
+      ],
+      "skills": 96,
+      "doubt": "'while in this area' / 'while you are in this area' (55, 69) partly name environment-effect map areas, not a skill's area; 'within a certain radius of the Blasphemy upon its death' is a death radius"
+    },
+    {
+      "name": "has_condition",
+      "definition": "the named creature is suffering from a condition, any or a named one, or from a count of them",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "condition: any | Weakness | Deep Wound | Bleeding | Burning | Crippled | Cracked Armor | Blinded | Poison | Disease | ...",
+        "count: one | two or more",
+        "polarity: is | is not | was | already"
+      ],
+      "members": [
+        "target foe is suffering from a condition",
+        "target foe is suffering from Weakness",
+        "target foe is suffering from a Deep Wound",
+        "target foe is Bleeding",
+        "target foe is Burning",
+        "target foe has Cracked Armor",
+        "target foe was already suffering from a condition",
+        "the struck foe is Burning",
+        "target foe is Crippled",
+        "that ally is suffering from a hex or condition",
+        "target foe was suffering from Weakness",
+        "the foe is already suffering from a condition",
+        "that foe is suffering from a condition",
+        "the foe is suffering from a condition",
+        "the foe has Cracked Armor",
+        "target foe is suffering from one or more conditions",
+        "target foe is on fire",
+        "target foe has two or more conditions",
+        "the foe is suffering a condition",
+        "that foe is suffering from a hex or condition",
+        "the receiving creature is already suffering from a condition",
+        "target foe was Blinded",
+        "foe is already on fire when this skill is cast",
+        "foe is not already on fire",
+        "creature within its range is Bleeding",
+        "target foe was Crippled",
+        "the foe is suffering from Cracked Armor",
+        "foe is Weakened",
+        "that foe has Cracked Armor",
+        "you are Bleeding",
+        "that foe is Bleeding",
+        "that foe is on Fire (Burning)",
+        "target ally is suffering from a condition",
+        "the creature is Poisoned or Diseased",
+        "the foe is Crippled",
+        "from foes suffering from a condition",
+        "you have a condition",
+        "target foe is suffering from Poison",
+        "target foe is Weakened",
+        "target foe is suffering from a condition or hex",
+        "you are suffering from a condition",
+        "target foe is not Burning",
+        "foe is Burning",
+        "the foe is Burning",
+        "the Skeleton of Dhuum is weakened",
+        "while Burning",
+        "target foe has a Deep Wound",
+        "you are Poisoned or Bleeding",
+        "the foe is already on fire when this skill is cast",
+        "the foe is not already on fire",
+        "by Blinded foes"
+      ],
+      "skills": 92,
+      "doubt": "'hex or condition' and 'condition or hex' (109, 270, 450) are two tests; 'the Skeleton of Dhuum is weakened' may name a state, not the condition; 'creature within its range is Bleeding' (Lacerate) also carries an area test"
+    },
+    {
+      "name": "is_using_skill",
+      "definition": "the named creature is in the middle of activating a skill, of any type or of a named type (spell, chant, signet, glyph, attack skill, Binding Ritual)",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "skill type: any | spell | spell or chant | spell or glyph | signet | glyph | attack skill | Binding Ritual",
+        "polarity: is | is not | was"
+      ],
+      "members": [
+        "target foe is casting a spell or chant",
+        "target foe is using a skill",
+        "target foe is casting a spell",
+        "that foe was activating a skill",
+        "the foe is casting a spell",
+        "that foe is casting a signet",
+        "the struck foe is using a skill",
+        "target foe is using a skill when this hex is cast",
+        "target foe is not using a skill",
+        "that foe was casting a spell",
+        "that foe is not using a skill",
+        "target foe is casting a spell or glyph",
+        "that foe is casting a spell",
+        "the foe is activating an attack skill",
+        "target foe was casting a spell",
+        "the foe is attempting to cast a spell",
+        "you are casting spells",
+        "the foe is using a skill when struck",
+        "target foe is not casting a spell",
+        "target foe is using a glyph",
+        "while casting Binding Rituals",
+        "the foe is using an attack skill",
+        "target foe was not using a skill",
+        "the affected character is casting a spell",
+        "you don't use a skill"
+      ],
+      "skills": 84,
+      "doubt": "'you are casting spells' (Spell Shield) and 'while casting Binding Rituals' are about the caster's own use rather than a foe's; 'you don't use a skill' (Aspect of Torment) is the negation on self"
+    },
+    {
+      "name": "creature_type",
+      "definition": "the creature is of a named type, race, kind or identity (summoned, spirit, fleshy, undead, boss, Charr, a named NPC, player character, ...)",
+      "parameters": [
+        "subject: target | foe | you | user | creature",
+        "type: summoned | spirit | fleshy | undead | boss | Charr | Destroyer | demonic servant of Abaddon | player character | NPC | charmable animal | Siege Turtle | named creature | same type | ...",
+        "polarity: is | is not"
+      ],
+      "members": [
+        "the target is a player character, hero or henchman",
+        "the enemy is Zhu Hanuku",
+        "target is a summoned creature",
+        "the foe is a summoned creature",
+        "the affected creature is fleshy",
+        "the foe is an opposing party member (the Anomaly line)",
+        "the creature is not a spirit",
+        "against Abaddon and his demonic servants",
+        "target is a demonic servant of Abaddon",
+        "the foe is a Destroyer",
+        "you are the boss",
+        "target foe is fleshy",
+        "the ally is not a spirit",
+        "target foe is a summoned creature",
+        "the target is a charmable animal",
+        "the creature is of the same type as the one that died",
+        "the user is a Jade construct",
+        "you are an NPC",
+        "the receiving creature is not a spirit",
+        "creature is not a spirit",
+        "the user is a boss (Argo in Boreas Seabed)",
+        "target is a Siege Turtle",
+        "the creature is a boss",
+        "those of royal blood",
+        "the target is a Harbinger",
+        "against Charr",
+        "target foe is a Charr",
+        "target foe is non-human",
+        "target foe is not a boss",
+        "the foe is a Charr",
+        "you hit a Charr",
+        "the target is Mad King Thorn",
+        "Juggernauts, Siege Turtles, Carrier Juggernauts and Hauler Turtles",
+        "it strikes Sarah",
+        "the other creature is of the same creature type",
+        "the character is a player character",
+        "the creature is not undead",
+        "target is not a spirit",
+        "no one is the boss",
+        "you are a player character",
+        "the creature is an Ancestral Sprout in the area",
+        "used by Charr Seekers and Sentries"
+      ],
+      "skills": 65,
+      "doubt": "'you are the boss' and 'no one is the boss' (Like a Boss) name a flux role, maybe not the boss creature type; 'the foe is an opposing party member' is an allegiance test too"
+    },
+    {
+      "name": "is_moving",
+      "definition": "the named creature is moving, or is stationary, at the time the skill checks",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "polarity: moving | not moving | stationary | moving faster than normal | speed beyond a bonus"
+      ],
+      "members": [
+        "target foe is moving",
+        "the foe is moving",
+        "the foe is stationary",
+        "target foe is moving or knocked down",
+        "you are moving",
+        "that foe is moving",
+        "not moving",
+        "that ally is moving",
+        "the ally is moving",
+        "while you are moving",
+        "that foe is moving or knocked down",
+        "the foe hit is moving",
+        "against stationary foes",
+        "the foe is moving faster than normal",
+        "foe is moving",
+        "the hexed foe is moving",
+        "the foe is moving when struck",
+        "the target is not moving",
+        "against moving foes",
+        "while moving",
+        "the foe is Blind or moving",
+        "target foe is Blind or moving",
+        "your speed is increased beyond the 15% this effect gives"
+      ],
+      "skills": 60,
+      "doubt": "disjunctions kept here by their first test: 'moving or knocked down' (46, 199), 'Blind or moving' (459, 549); 'your speed is increased beyond the 15%' (Quickening Terrain) is a speed test rather than moving"
+    },
+    {
+      "name": "is_enchanted",
+      "definition": "the named creature is under an enchantment, any, of a kind (Dervish, Necromancer) or a named one, or compares counts of enchantments",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "enchantment: any | Dervish | Necromancer | named (Abaddon's Chosen, Spirit Form)",
+        "polarity: is | is not | was | at activation"
+      ],
+      "members": [
+        "you are under the effects of an enchantment",
+        "you are enchanted",
+        "target ally is under the effects of an enchantment",
+        "target ally is enchanted with Abaddon's Chosen",
+        "the party member is enchanted",
+        "your target is under the effects of an enchantment",
+        "you are enchanted when you activate this skill",
+        "target foe is under the effects of an enchantment",
+        "target foe is enchanted",
+        "target foe is not under the effects of an enchantment",
+        "target foe is not under the effects of an enchantment when this hex is applied",
+        "that party member is not under the effects of another Necromancer enchantment",
+        "the target is under an enchantment",
+        "target foe has any enchantments",
+        "target ally has an enchantment",
+        "you do not have more enchantments than target foe",
+        "that foe is under the effects of an enchantment",
+        "the bearer is under no enchantments",
+        "you are enchanted when you cast this spell",
+        "you have a Dervish enchantment",
+        "you have no Dervish enchantment",
+        "that foe was not enchanted",
+        "the ally is under the effects of an enchantment",
+        "you are not under the effects of an enchantment",
+        "the attacking foe is enchanted",
+        "you are under the effects of an enchantment or hex",
+        "not under the effects of an enchantment",
+        "target is enchanted with Spirit Form",
+        "the foe has an enchantment on it",
+        "the blocking foe is enchanted",
+        "that foe has an enchantment",
+        "you are not enchanted"
+      ],
+      "skills": 52,
+      "doubt": "'enchantment or hex' (Forked Arrow) is two tests; 'you do not have more enchantments than target foe' is a count comparison"
+    },
+    {
+      "name": "enchantment_was_removed",
+      "definition": "an earlier clause of this skill removed (or lost) an enchantment, from a foe or from yourself",
+      "parameters": [
+        "enchantment: any | Dervish",
+        "by: this skill | clause N",
+        "polarity: was | was not",
+        "from: target | you"
+      ],
+      "members": [
+        "an enchantment was removed",
+        "an enchantment is removed",
+        "an enchantment is lost in this way",
+        "you lose an enchantment in this way",
+        "an enchantment was removed by clause 2",
+        "a Dervish enchantment was removed",
+        "a Dervish enchantment was removed by clause 1",
+        "an enchantment was removed by clause 1",
+        "no enchantment was removed by clause 1",
+        "an enchantment is removed in this way",
+        "an enchantment was lost by clause 1",
+        "an enchantment is removed by clause 1",
+        "an enchantment was removed by clause 3",
+        "an enchantment was lost",
+        "enchantments are removed"
+      ],
+      "skills": 49,
+      "doubt": ""
+    },
+    {
+      "name": "health_threshold",
+      "definition": "the named creature's Health is above or below a fixed percentage (or a range by rank)",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "comparison: below | above | at | not above | below full",
+        "percent: 20 | 30 | 50 | 70 | 75 | 80 | 90 | 50...80 | ..."
+      ],
+      "members": [
+        "target foe is below 50% Health",
+        "target foe has less than 50% Health",
+        "target foe's Health is above 50%",
+        "you are below 50% Health",
+        "your Health is below 50%",
+        "target foe was below 50% Health",
+        "the foe has more than 50% Health",
+        "the enemy is at 20% Health",
+        "while your Health is below 20%",
+        "that ally is below 50% Health",
+        "the struck foe's Health is below 50%",
+        "the creature is below 90% Health",
+        "target foe has more than 50% Health",
+        "struck foe's Health is below 50%",
+        "target was above 90% Health",
+        "you have less than 50...80 Health",
+        "that creature has less than 90% Health",
+        "your Health is above 90%",
+        "target foe is below 90% Health",
+        "the foe is below 50% Health",
+        "that ally is below 75% Health",
+        "that party member is below 75% Health",
+        "target was below 50% Health",
+        "this creature's Health is below 70%",
+        "this creature's Health is below 30%",
+        "you were below 50% Health when the glyph activated",
+        "that foe is above 50% Health",
+        "the ally is not above 80% Health",
+        "the party member is below 75% Health",
+        "ally is below 75% Health",
+        "the party member is below full health",
+        "you or your animal companion are below 75% Health"
+      ],
+      "skills": 48,
+      "doubt": "'you have less than 50...80 Health' may be an absolute Health value rather than a percentage"
+    },
+    {
+      "name": "is_hexed",
+      "definition": "the named creature is under a hex, any, of a named kind (Mesmer, Water Magic) or a named one, or a count of them",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "hex: any | Mesmer | Water Magic | named (The Master's Mark, Tengu's Gaze, this skill)",
+        "count: one | two or more | no other",
+        "polarity: is | is not | still"
+      ],
+      "members": [
+        "target foe is under the effects of a hex or enchantment",
+        "target foe is under The Master's Mark",
+        "target foe is suffering from a hex",
+        "target foe is hexed",
+        "that foe is not under the effects of another Mesmer hex",
+        "target foe is suffering from 2 or more hexes",
+        "target foe has a Water Magic hex",
+        "the foe is hexed",
+        "that foe was suffering from a Mesmer hex",
+        "the target is under Tengu's Gaze",
+        "this hex is still active",
+        "the target is already hexed with this skill",
+        "the struck foe is suffering from a hex",
+        "target foe is hexed or enchanted",
+        "that foe has a Water Magic hex",
+        "that foe has no other hexes",
+        "foe is hexed",
+        "target foe is under the effect of a Water Magic hex",
+        "target foe is not under the effect of a Water Magic hex",
+        "target foe is under the effects of a Water Magic hex",
+        "that foe is under the effects of a hex or enchantment",
+        "while still hexed",
+        "target foe is under the effects of a hex or an enchantment",
+        "target foe is Marked",
+        "that foe is under the effects of a Water Magic hex"
+      ],
+      "skills": 39,
+      "doubt": "'hex or enchantment' / 'hexed or enchanted' (71, 275, 505, 513) are two tests; 'target foe is Marked' (Keiran's Sniper Shot) is taken as a hex without confirmation"
+    },
+    {
+      "name": "is_attacking",
+      "definition": "the named creature is attacking (or is not) when the skill checks or strikes",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "polarity: is | is not | was",
+        "with: alone | or casting a spell | or moving"
+      ],
+      "members": [
+        "target foe is attacking",
+        "the foe is attacking",
+        "that foe was attacking",
+        "you are attacking",
+        "target foe is attacking or casting a spell",
+        "the spell strikes an attacking foe",
+        "target foe was attacking",
+        "that foe is attacking",
+        "the foe is attacking or moving",
+        "target ally is casting a spell or attacking",
+        "the foe hit is attacking",
+        "that foe is not attacking",
+        "while attacking",
+        "target foe is not attacking",
+        "the foe has not attacked Shiro"
+      ],
+      "skills": 36,
+      "doubt": "'attacking or casting a spell' (112, 294) and 'attacking or moving' (280) are two tests at once"
+    },
+    {
+      "name": "wielding_weapon",
+      "definition": "you (or an attacker) wield a weapon of a named type or element, or not one",
+      "parameters": [
+        "weapon: shield | sword | axe | hammer | bow | daggers | scythe | spear | staff | wand | fire | cold | lightning | earth | Brass Knuckles",
+        "polarity: is | is not"
+      ],
+      "members": [
+        "you are wielding a shield",
+        "you have a sword equipped",
+        "you are wielding a hammer",
+        "you are wielding a bow",
+        "while wielding daggers",
+        "wielding a scythe",
+        "you are wielding a fire weapon",
+        "you are wielding a cold weapon",
+        "you are wielding a lightning weapon",
+        "you are wielding daggers",
+        "wielding an earth weapon",
+        "while holding a non-dagger weapon",
+        "wielding a sword, axe or hammer",
+        "wielding a dagger",
+        "wielding a bow, staff or wand",
+        "wielding a spear",
+        "attacking with a sword",
+        "neither Brass Knuckles nor Thunderfist's Brass Knuckles are equipped",
+        "you are wielding an earth weapon"
+      ],
+      "skills": 33,
+      "doubt": "'attacking with a sword' also tests an attack"
+    },
+    {
+      "name": "is_knocked_down",
+      "definition": "the named creature is (or is not, or was) knocked down",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "polarity: is | is not | was (at activation or strike)",
+        "count: one | any adjacent foe"
+      ],
+      "members": [
+        "target foe is knocked down",
+        "the foe is knocked down",
+        "that foe is knocked down",
+        "any adjacent foe is knocked down",
+        "your target is knocked down",
+        "the foe hit is knocked down",
+        "target foe was knocked down",
+        "the foe was not knocked down by that attack skill",
+        "you are knocked down"
+      ],
+      "skills": 32,
+      "doubt": ""
+    },
+    {
+      "name": "under_other_effect",
+      "definition": "the named creature is under an effect that is neither enchantment, hex nor condition: a shout or chant, a weapon spell, a preparation, a stance, or a named effect",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "effect: shout or chant | weapon spell | preparation | stance | named (Journey to the North, Sugar Rush, HYAHHHHH, turtled, Death Penalty, the curse)",
+        "polarity: is | is not"
+      ],
+      "members": [
+        "you are under the effects of a shout or chant",
+        "you are under the effects of a chant or shout",
+        "under the effects of a chant or a shout",
+        "you are under the effects of a weapon spell",
+        "that ally is under the effects of a weapon spell",
+        "target ally is under the effects of a weapon spell",
+        "you are under the effects of a preparation",
+        "you are not using a stance",
+        "target is using a stance",
+        "you are in a stance",
+        "you are not in a stance",
+        "with Journey to the North",
+        "you have a Sugar Rush",
+        "HYAHHHHH is already active, up to 3 uses",
+        "this creature is turtled",
+        "that foe has 60% Death Penalty",
+        "on you",
+        "Illusion of Weakness from an earlier casting is not on you"
+      ],
+      "skills": 26,
+      "doubt": "a stance is used rather than worn; 'turtled' and '60% Death Penalty' are states, not skill effects; 'on you' (Volfen Bloodlust) is too short to confirm; 'Illusion of Weakness from an earlier casting is not on you' tests this skill's own earlier effect"
+    },
+    {
+      "name": "proximity_to_creature",
+      "definition": "a creature is (or is not) adjacent, near, in earshot or in range of another creature",
+      "parameters": [
+        "range: adjacent | nearby | earshot | casting range | area",
+        "who: ally | foe | NPC | named creature",
+        "polarity: is | is not | none"
+      ],
+      "members": [
+        "target foe isn't near an ally",
+        "you are within the area of a demonic servant of Abaddon",
+        "you are adjacent to an ally",
+        "nearby heroes or henchmen",
+        "you are not within Earshot of an ally",
+        "the party member is within casting range",
+        "struck foe is not adjacent to any allies",
+        "the ally is adjacent to you",
+        "Kuunavang is in casting range",
+        "a Harbinger is next to it",
+        "target foe is near any of your allies",
+        "any foes are within earshot",
+        "target foe is within earshot",
+        "there are no enemies within earshot",
+        "the foe is not adjacent to this creature",
+        "the character stays in adjacent range of the Siege Devourer until the skill activates",
+        "any of Selvetarm's allies are nearby",
+        "no eligible targets are within the area of the last strike",
+        "there are any NPCs in earshot",
+        "the other creature is adjacent"
+      ],
+      "skills": 25,
+      "doubt": "'nearby heroes or henchmen' (Charm Animal) selects who is affected rather than testing"
+    },
+    {
+      "name": "level_or_rank",
+      "definition": "a level or a title rank has reached a value",
+      "parameters": [
+        "what: title rank (Asura, Deldrimor, Ebon Vanguard, Norn, Wisdom) | skill level | foe level",
+        "value: 2 | 3 | 4 | 5 | 6 | 8 | 10 | 20 | Tier 7"
+      ],
+      "members": [
+        "the spear is level 2 or above",
+        "at level 20 (rank 5)",
+        "Veteran Asuran Bodyguard: Asura rank 8 or higher in normal mode, or Asura rank 10 in hard mode",
+        "against foes level 6 and higher",
+        "at Dwarven Raider Rank 2",
+        "at Norn Hunting Party Rank 2",
+        "at level 20 (rank 5 or above)",
+        "after reaching Tier 7 (Source of Wisdom)",
+        "Asuran Bodyguard Rank 2",
+        "Asuran Bodyguard Rank 3",
+        "Asuran Bodyguard Rank 4",
+        "at Vanguard Patrol Rank 2"
+      ],
+      "skills": 24,
+      "doubt": "may be two ideas: title ranks of the character, and levels of a skill or of a foe"
+    },
+    {
+      "name": "is_alive",
+      "definition": "the named creature is alive (or is dead, or did not die)",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "polarity: alive | not dead | knocked out | did not die"
+      ],
+      "members": [
+        "you are alive",
+        "you are not dead when the blessing is bestowed",
+        "while the Bodyguard is alive",
+        "the targeted ally is alive",
+        "the creature is still alive",
+        "you are knocked out",
+        "the target did not die (the target's death does not trigger it)"
+      ],
+      "skills": 23,
+      "doubt": ""
+    },
+    {
+      "name": "health_comparison",
+      "definition": "one creature's Health is more or less than another's",
+      "parameters": [
+        "first: target foe | that foe | foe hit | you | pet | that creature",
+        "comparison: more | less",
+        "second: you | target foe | that ally | pet"
+      ],
+      "members": [
+        "target foe has more Health than you",
+        "target foe has less Health than you",
+        "you have more Health than target foe",
+        "that foe has more Health than you",
+        "that creature has less Health than target foe",
+        "the foe hit has less Health than you",
+        "that foe has less Health than you",
+        "the affected foe had more Health than you",
+        "the damage is from a foe with less Health than you",
+        "that foe has more Health than that ally",
+        "you have less Health than that ally",
+        "you have less Health than your pet",
+        "your pet has less Health than you",
+        "you targeted a foe who had less Health than you"
+      ],
+      "skills": 21,
+      "doubt": "'the damage is from a foe with less Health than you' (Intimidating Aura) is also a damage-source test"
+    },
+    {
+      "name": "profession",
+      "definition": "a creature's primary or secondary profession is a named one, or matches yours",
+      "parameters": [
+        "subject: target | you | foe | owner",
+        "profession: Warrior | Ranger | Monk | Necromancer | Mesmer | Elementalist | Assassin | Ritualist | Paragon | Dervish | yours",
+        "slot: primary | secondary | either"
+      ],
+      "members": [
+        "the target is a Warrior (primary or secondary)",
+        "the target is a Monk (primary or secondary)",
+        "the target is an Elementalist (primary or secondary)",
+        "the target is a Necromancer (primary or secondary)",
+        "the target is a Ranger (primary or secondary)",
+        "the target's primary profession is not Paragon or Dervish",
+        "the target's primary profession is Paragon or Dervish",
+        "you are a Monk, Necromancer, Ritualist, Mesmer or Elementalist",
+        "you are a Ranger, Dervish or Assassin",
+        "you are a Warrior or Paragon",
+        "the foe has the same primary profession as you",
+        "you are a primary Warrior and the target is some animal companions or a Bone Minion",
+        "you are a primary Ranger and the target is most animal companions, spirits (including Ritualist spirits) or a Bone Fiend",
+        "you are a primary Necromancer and the target is a Bone Horror, Flesh Golem, Jagged Horror, Shambling Horror or Vampiric Horror",
+        "the foe's primary profession is your secondary profession",
+        "against some animal companions, including those owned by a character whose primary profession is not Warrior",
+        "against most animal companions, including those owned by a character whose primary profession is not Ranger, and spirits, including Ritualist spirits and spirits created by a character whose primary profession is not Ranger",
+        "against Bone Horrors, Flesh Golems, Jagged Horrors, Shambling Horrors and Vampiric Horrors, regardless of the creator's or current master's primary profession",
+        "against Bone Minions, regardless of the creator's or current master's primary profession",
+        "against Bone Fiends, regardless of the creator's or current master's primary profession"
+      ],
+      "skills": 21,
+      "doubt": "the Amateur Hour and There Can Be Only One phrases name creature kinds (animal companions, Bone Minions, spirits) counted as a profession"
+    },
+    {
+      "name": "near_spirit",
+      "definition": "a spirit is within a range of you (earshot, casting, compass, spirit range), or a count of spirits is",
+      "parameters": [
+        "range: earshot | casting range | compass range | spirit range | the area",
+        "spirit: any | allied | same type | same name | nearest",
+        "or: corpse | bundle item"
+      ],
+      "members": [
+        "any spirits are within earshot",
+        "you are within earshot of a spirit",
+        "the spirit nearest you is within casting range",
+        "more than one spirit of the same type is within compass range",
+        "you are within earshot of a spirit or corpse",
+        "you are within earshot of a spirit or holding a bundle item",
+        "another allied spirit of the same name is within spirit range",
+        "you cast the spell while within earshot of a spirit",
+        "that ally is within earshot of a spirit",
+        "for each spirit you control in compass range",
+        "the spirit is within compass range",
+        "any friendly spirit is in the area"
+      ],
+      "skills": 20,
+      "doubt": "'within earshot of a spirit or corpse' and 'of a spirit or holding a bundle item' are two tests at once"
+    },
+    {
+      "name": "holding_item",
+      "definition": "the creature holds or carries an item or bundle",
+      "parameters": [
+        "subject: target foe | foe | struck foe | you | ally | party member | creature | ...",
+        "item: any | bundle | powder keg | completed Incubator Kit | this bundle"
+      ],
+      "members": [
+        "you are holding an item",
+        "the ally is holding an item",
+        "holding an item",
+        "carrying a completed Incubator Kit",
+        "the foe is holding an item",
+        "the player is carrying a bundle item",
+        "target holds a powder keg",
+        "while holding this bundle",
+        "while carrying a bundle item",
+        "while carrying the bundle"
+      ],
+      "skills": 18,
+      "doubt": ""
+    },
+    {
+      "name": "creature_died",
+      "definition": "a creature died, a count of foes were killed, or XP was received from a death",
+      "parameters": [
+        "what: spirit | foes (count 13) | mantid | piece | XP received"
+      ],
+      "members": [
+        "you receive at least 1 XP from the foe death",
+        "at least 13 foes have been killed, including the boss",
+        "fewer than 13 foes have been killed",
+        "a Spirit died in this way",
+        "your piece dies during its duration",
+        "the piece died during the duration",
+        "the mantid has already been killed once"
+      ],
+      "skills": 18,
+      "doubt": ""
+    },
+    {
+      "name": "hex_was_removed",
+      "definition": "an earlier clause of this skill removed a hex",
+      "parameters": [
+        "hex: any | Necromancer",
+        "by: this skill | clause N"
+      ],
+      "members": [
+        "a hex was removed",
+        "a hex is removed",
+        "a hex was removed in this way",
+        "a hex is removed by clause 1",
+        "a Necromancer hex was removed",
+        "a hex was removed by clause 1"
+      ],
+      "skills": 15,
+      "doubt": ""
+    },
+    {
+      "name": "overcast",
+      "definition": "you are Overcast, at the time the skill checks or is cast",
+      "parameters": [],
+      "members": [
+        "you are Overcast",
+        "you are Overcast when you cast this spell"
+      ],
+      "skills": 15,
+      "doubt": ""
+    },
+    {
+      "name": "energy_comparison",
+      "definition": "one creature's Energy is more or less than another's",
+      "parameters": [
+        "comparison: more | less"
+      ],
+      "members": [
+        "you have more Energy than target foe",
+        "you have less Energy than target foe"
+      ],
+      "skills": 14,
+      "doubt": ""
+    },
+    {
+      "name": "skill_bar",
+      "definition": "a skill bar contains (or lacks) a named skill, an elite, or skills of one attribute",
+      "parameters": [
+        "subject: you | target ally | target foe",
+        "contains: named skill | elite | non-form elite | same attribute"
+      ],
+      "members": [
+        "you have Charm Animal equipped",
+        "you do not have an elite skill equipped",
+        "all the skills on your bar use the same attribute",
+        "target ally has a non-form elite skill",
+        "target foe has an elite skill",
+        "you begin with Heal as One, Charm or Comfort Animal equipped"
+      ],
+      "skills": 14,
+      "doubt": ""
+    },
+    {
+      "name": "skill_target",
+      "definition": "what the skill (or a spell, hex, resurrection skill) targets: self, another, a foe, an ally",
+      "parameters": [
+        "target: self | not self | foe | ally of the hexed foe | foe of the hexed foe | another ally | you"
+      ],
+      "members": [
+        "the spell targets a foe of the hexed foe (one of your allies)",
+        "the spell targets an ally of the hexed foe",
+        "your target is a foe",
+        "it targets a foe",
+        "it targets self",
+        "you target something other than yourself",
+        "you target yourself",
+        "the hex targets you",
+        "the spell targets another ally",
+        "the spell is not self-targeted",
+        "the resurrection skill targets an ally upon activation"
+      ],
+      "skills": 14,
+      "doubt": ""
+    },
+    {
+      "name": "skill_or_effect_property",
+      "definition": "the skill or effect concerned has a property: monster-only, elite, Binding Ritual, Mesmer hex, PvE-only, already copied, not this skill, sets its own arc",
+      "parameters": [
+        "property: monster-only | elite | Binding Ritual | Mesmer hex | PvE-only | already copied | not Meditation | own arc | applied after the hex"
+      ],
+      "members": [
+        "the enchantment is not monster-only",
+        "the hex is not monster-only",
+        "that skill is a Binding Ritual",
+        "applied to target foe after the hex is applied",
+        "the enchantment is monster-only (for example Demonic Agility)",
+        "the hex is monster-only (for example Crystal Bonds)",
+        "the enchantment that ends is not Meditation itself",
+        "the copied skill was itself already copied by Monkey See, Monkey Do",
+        "the bow attack skill does not set its own arc (Broad Head Arrow, Needling Shot, Quick Shot and similar ignore it; Arcing Shot's arc is reduced)",
+        "the hex is a Mesmer hex",
+        "it cannot be a PvE-only Weapon Spell"
+      ],
+      "skills": 14,
+      "doubt": "'applied to target foe after the hex is applied' (Mark of Insecurity) is an order, not a property"
+    },
+    {
+      "name": "interrupted_action_type",
+      "definition": "the action this skill interrupted was of a named kind (a skill, a spell, an attack)",
+      "parameters": [
+        "action: skill | spell | attack"
+      ],
+      "members": [
+        "the interrupted action was a skill",
+        "the interrupted action was a spell",
+        "that action was a spell",
+        "the action was a spell",
+        "the interrupted action was casting a spell",
+        "that action was an attack"
+      ],
+      "skills": 13,
+      "doubt": ""
+    },
+    {
+      "name": "in_location",
+      "definition": "the creature is in or near a named place, mission, territory, shrine or objective",
+      "parameters": [
+        "place: Sorrow's Furnace | Asura territory | Norn territory | Gate of Desolation | outpost | shrine | furnace | pillars | altar"
+      ],
+      "members": [
+        "within capture range of the Morale Shrine",
+        "in range of their own Resurrection Shrine",
+        "standing near the furnace",
+        "in Sorrow's Furnace",
+        "not inside an outpost",
+        "near certain pillars in the Desolation",
+        "in Asura territory",
+        "in Norn territory",
+        "not in the Gate of Desolation mission",
+        "in the Gate of Desolation mission",
+        "your team controls the altar"
+      ],
+      "skills": 13,
+      "doubt": ""
+    },
+    {
+      "name": "effect_ending",
+      "definition": "how or whether the skill's effect ended: early, by renewal, by recasting, by death, or within a first span",
+      "parameters": [
+        "ending: ended early | renewed | recast | caster's death | first 10 seconds",
+        "polarity: did | did not"
+      ],
+      "members": [
+        "it did not end early",
+        "the hex did not end early",
+        "the enchantment was not renewed before it ended",
+        "it was not renewed before it ended",
+        "the enchantment did not end because of your death",
+        "the enchantment was not ended by recasting this skill",
+        "it did not end by being recast",
+        "the enchantment did not end prematurely",
+        "it was ended by the caster's death",
+        "for the first 10 seconds"
+      ],
+      "skills": 13,
+      "doubt": ""
+    },
+    {
+      "name": "standing_on_terrain",
+      "definition": "you stand in or on a terrain: lava, water, sulfur, coral, mud, a corrupted area",
+      "parameters": [
+        "terrain: lava | defiled water | Haiju Lagoon water | corrupted water | water | spiked coral | sulfur | Muddy Terrain | corrupted area"
+      ],
+      "members": [
+        "submerged in lava",
+        "foe is standing in lava",
+        "standing in the defiled water",
+        "standing in Haiju Lagoon water",
+        "walking on spiked coral",
+        "you are still standing on the sulfur",
+        "within the corrupted area",
+        "in water",
+        "you are standing in Corrupted Haiju Lagoon Water",
+        "under Muddy Terrain"
+      ],
+      "skills": 12,
+      "doubt": ""
+    },
+    {
+      "name": "corpse_available",
+      "definition": "a corpse is near, is exploited, or the target leaves an exploitable one",
+      "parameters": [
+        "polarity: near | no corpse exploited | leaves one"
+      ],
+      "members": [
+        "no corpse is exploited",
+        "a corpse is near",
+        "target foe leaves an exploitable corpse"
+      ],
+      "skills": 11,
+      "doubt": ""
+    },
+    {
+      "name": "damage_property",
+      "definition": "the damage concerned has a property: its source, its amount, whether it kills, or its kind (damage versus degeneration or Health loss)",
+      "parameters": [
+        "property: does not kill | no source | from a foe | from hexed foes | amount in one second | damage not degeneration | beyond the limit"
+      ],
+      "members": [
+        "the damage does not kill you",
+        "the Guild Lord lost health beyond the limit, including from damage-over-time effects or other direct loss of health",
+        "the damage has no source, such as the Madness Dart in Jokanur Diggings",
+        "unless kneeling or hit with a siege weapon",
+        "that ally takes more than 250...80 damage in that second",
+        "the damage is from foes under the effects of Water Magic hexes",
+        "the Guild Lord lost health to damage-over-time effects or other direct loss of health beyond the limit",
+        "there is a foe dealing the damage",
+        "the player died from damage, not from health degeneration, health loss, Life Draining or life stealing",
+        "you died from damage, not from health degeneration, health loss, Life Draining or life stealing"
+      ],
+      "skills": 10,
+      "doubt": "'unless kneeling or hit with a siege weapon' (From Hell) is only loosely a damage property"
+    },
+    {
+      "name": "can_pay_energy",
+      "definition": "you can (or cannot) lose the Energy a clause asks for",
+      "parameters": [
+        "amount: 2 | 3 | 8...3 | the Energy",
+        "polarity: can | cannot | enough | not enough"
+      ],
+      "members": [
+        "you cannot lose 2 Energy",
+        "you cannot lose 3 Energy",
+        "you cannot lose the Energy",
+        "you do not lose 8...3 Energy",
+        "you cannot lose the energy",
+        "you do not lose the energy",
+        "you do not lose the Energy",
+        "you have enough Energy",
+        "you do not have enough Energy"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "during_event",
+      "definition": "the clause holds during a named event or phase of a mission",
+      "parameters": [
+        "event: Snowball Dominance | before the Siege Engineers die | named quests | festival finale"
+      ],
+      "members": [
+        "during Snowball Dominance",
+        "before the Kournan Siege Engineers are killed",
+        "during The Dawn of Rebellion and Warband of Brothers",
+        "the player approaches either Avatar during the Wintersday finale, from 2008 onward",
+        "the player approaches Mad King Thorn during the Halloween finale, from 2009 onward"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "capture_eligibility",
+      "definition": "the rules of capturing an elite with a signet: a dead boss nearby, the skill elite, new, unlocked for the account",
+      "parameters": [],
+      "members": [
+        "a dead Boss of your profession is nearby",
+        "that skill was elite",
+        "that skill is an elite new to the character",
+        "a dead boss of your primary or current secondary profession is within range",
+        "the skill is not already known",
+        "the skill's campaign is linked to the account",
+        "the captured skill was elite",
+        "the character learns a new elite",
+        "no valid skills for your professions"
+      ],
+      "skills": 9,
+      "doubt": ""
+    },
+    {
+      "name": "interruption_succeeded",
+      "definition": "an interruption by this skill took place and was not prevented",
+      "parameters": [
+        "polarity: succeeded | was not interrupted, failed or canceled"
+      ],
+      "members": [
+        "the interruption is not prevented",
+        "the interruption was not prevented",
+        "a skill is interrupted",
+        "a skill was interrupted",
+        "the skill was not interrupted, failed or canceled"
+      ],
+      "skills": 8,
+      "doubt": "'the skill was not interrupted, failed or canceled' (Dreadful Pain) is the skill's own completion, not an interrupt by this skill"
+    },
+    {
+      "name": "animal_companion",
+      "definition": "your animal companion exists, is alive, is dead, or the animal has been charmed",
+      "parameters": [
+        "state: alive | dead | none | charmed"
+      ],
+      "members": [
+        "your animal companion is dead",
+        "your animal companion is alive",
+        "you do not have an animal companion",
+        "your companion is dead",
+        "the animal has been charmed"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "chance",
+      "definition": "the clause happens by chance or random choice",
+      "parameters": [
+        "chance: 25% | random | possibly"
+      ],
+      "members": [
+        "chosen at random",
+        "possibly",
+        "25% chance",
+        "the Weapon Spell is chosen randomly for each ally"
+      ],
+      "skills": 8,
+      "doubt": ""
+    },
+    {
+      "name": "has_master",
+      "definition": "a creature has (or has no) master or summoner, or you control a minion",
+      "parameters": [
+        "polarity: has | has no"
+      ],
+      "members": [
+        "target has no master",
+        "target has a master",
+        "you have a minion under your control",
+        "the minion has a summoner",
+        "the shambling horror has a master",
+        "your minions"
+      ],
+      "skills": 7,
+      "doubt": "'your minions' names who is affected rather than testing a master"
+    },
+    {
+      "name": "attribute_rank",
+      "definition": "an attribute's rank is zero, non-zero, or within a range",
+      "parameters": [
+        "attribute: any | Strength | Dagger Mastery | all lines",
+        "rank: 0 | >0 | 8 or higher | 8-11"
+      ],
+      "members": [
+        "all your attribute lines are between 8-11 ranks, not counting buffs",
+        "you have 8 Strength or higher",
+        "the attribute is non-zero",
+        "the attribute is above rank 0",
+        "0 Dagger Mastery"
+      ],
+      "skills": 7,
+      "doubt": ""
+    },
+    {
+      "name": "attack_hit",
+      "definition": "an attack or projectile hits, or the hit is melee or critical",
+      "parameters": [
+        "hit: melee | critical | arrow | each Stone Dagger"
+      ],
+      "members": [
+        "you hit with a melee attack",
+        "you land a critical hit",
+        "it was a melee attack",
+        "for each Stone Dagger that hits",
+        "the arrow hits"
+      ],
+      "skills": 7,
+      "doubt": ""
+    },
+    {
+      "name": "allies_dead",
+      "definition": "one or more allies or party members are dead, or not all of the party died",
+      "parameters": [
+        "where: any | within earshot | in the area",
+        "count: at least one | not entire party"
+      ],
+      "members": [
+        "there is at least one dead ally",
+        "there are dead allies within earshot",
+        "any party members are dead",
+        "party member in the area is dead",
+        "not the entire party died before the spirit",
+        "not every party member has died before the spirit (Notes)"
+      ],
+      "skills": 6,
+      "doubt": ""
+    },
+    {
+      "name": "drunk",
+      "definition": "you were (or were not) drunk when the skill was activated",
+      "parameters": [
+        "polarity: drunk | not drunk"
+      ],
+      "members": [
+        "you were not drunk while activating this skill",
+        "you were drunk while activating this skill",
+        "you were drunk when activating this skill",
+        "you activated this skill while drunk"
+      ],
+      "skills": 6,
+      "doubt": ""
+    },
+    {
+      "name": "condition_was_removed",
+      "definition": "an earlier clause of this skill removed a condition",
+      "parameters": [
+        "condition: any | Burning",
+        "by: this skill | clause N"
+      ],
+      "members": [
+        "a condition was removed",
+        "a condition is removed",
+        "the party member was relieved of Burning",
+        "a condition was removed by clause 1"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "energy_level",
+      "definition": "the named creature's Energy (or a special bar) is at, below or above a value",
+      "parameters": [
+        "value: 0 | less than 5...10 | not full | at least 1 before dropping to 0",
+        "bar: Energy | purple bar"
+      ],
+      "members": [
+        "you have less than 5...10 Energy",
+        "the creature's Energy was at least 1 before dropping to 0",
+        "you have 0 Energy",
+        "you are not at full Energy",
+        "the purple bar is not depleted"
+      ],
+      "skills": 5,
+      "doubt": "'the purple bar is not depleted' (Grand Illusion) is a special bar, maybe not Energy"
+    },
+    {
+      "name": "allegiance",
+      "definition": "the creature is a foe, not an enemy, non-hostile or on your side",
+      "parameters": [
+        "allegiance: foe | not an enemy | non-hostile | your side"
+      ],
+      "members": [
+        "the healer is a foe of the caster",
+        "the target is non-hostile (e.g. a charmable animal)",
+        "while on your side",
+        "used by a foe",
+        "you are not an enemy"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "skill_used_during_effect",
+      "definition": "a skill of a named type is used while this effect lasts (signets in this stance, a ritual finishing, the next spell)",
+      "parameters": [
+        "skill: signet | ritual | spell | next spell"
+      ],
+      "members": [
+        "the signet is successfully activated while in this stance",
+        "spells they cast",
+        "your next spell",
+        "the ritual finishes activating while this skill is active",
+        "signets you successfully activate while in this stance"
+      ],
+      "skills": 5,
+      "doubt": ""
+    },
+    {
+      "name": "character_sex",
+      "definition": "the character is male or female",
+      "parameters": [
+        "sex: male | female"
+      ],
+      "members": [
+        "you are male",
+        "you are female",
+        "male character",
+        "female character"
+      ],
+      "skills": 4,
+      "doubt": ""
+    },
+    {
+      "name": "trap_state",
+      "definition": "a trap is activated, discharged or disabled",
+      "parameters": [],
+      "members": [
+        "the sentry trap is activated and has not discharged",
+        "it was not disabled"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "healing_property",
+      "definition": "you are healed, or the healing is direct healing from a skill",
+      "parameters": [],
+      "members": [
+        "whenever you are healed",
+        "the healing is direct healing from a skill"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "identification",
+      "definition": "an identified item counts toward the Wisdom title",
+      "parameters": [],
+      "members": [
+        "the item may be in storage",
+        "not a superior rune salvaged from an identified item (identifying it again adds no title point)"
+      ],
+      "skills": 2,
+      "doubt": ""
+    },
+    {
+      "name": "gains_adrenaline",
+      "definition": "you gain adrenaline",
+      "parameters": [],
+      "members": [
+        "whenever you gain adrenaline"
+      ],
+      "skills": 1,
+      "doubt": ""
+    }
+  ],
+  "kept_apart": [
+    "is_using_skill / is_attacking: the wiki distinguishes attacking (including auto-attacks) from using a skill; an attack skill in use stays in is_using_skill",
+    "is_using_skill / interrupted_action_type: one tests what a creature is doing, the other what an interrupt stopped",
+    "interrupted_action_type / interruption_succeeded: the kind of action stopped versus whether the interrupt happened at all",
+    "has_condition / is_hexed / is_enchanted: a hex is not a condition, nor an enchantment",
+    "enchantment_was_removed / hex_was_removed / condition_was_removed: different effect kinds",
+    "is_enchanted / under_other_effect: shouts, chants, weapon spells, preparations and stances are not enchantments",
+    "health_threshold / health_comparison: a fixed percentage versus another creature's Health",
+    "energy_level / can_pay_energy: a level of Energy versus being able to lose the Energy a clause asks",
+    "within_skill_area / proximity_to_creature / near_spirit: the skill's own area versus distance to a creature versus distance to a spirit",
+    "standing_on_terrain / in_location: a terrain under the creature versus a named place",
+    "creature_type / profession / allegiance: what a creature is versus its profession versus whose side it is on",
+    "is_alive / allies_dead / creature_died: a creature's state versus a count of dead allies versus a death that happened",
+    "skill_target / skill_or_effect_property: what the skill targets versus what kind of skill or effect it is",
+    "game_mode / in_location: a mode of play versus a place"
+  ]
+}
