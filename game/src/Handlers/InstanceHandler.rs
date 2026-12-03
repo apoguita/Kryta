@@ -193,17 +193,20 @@ impl WorldSession {
             map_id: map.id,
             district: state.district(),
         };
-        // The player enters the running copy of the map it loaded (`Map::AddPlayerToMap`): it is
-        // answered with everyone already inside, which is who it has to be told about, and from here
-        // its movement is handled by that copy's update.
+        // The player enters the running copy of the map it loaded with its body (`Map::AddPlayerToMap`):
+        // it is answered with everyone already inside, which is who it has to be told about, and from
+        // here the copy holds its body and its movement is handled by that copy's update.
         let others = match self.my_copy(state) {
             Some(copy) => match copy.lock() {
-                Ok(mut copy) => copy.join(me.clone(), std::sync::Arc::clone(&self.queues)),
+                Ok(mut copy) => {
+                    let body = state.take_agent();
+                    state.in_world = true;
+                    copy.join(me.clone(), std::sync::Arc::clone(&self.queues), body)
+                }
                 Err(_) => Vec::new(),
             },
             None => Vec::new(),
         };
-        state.in_world = true;
         let mut frames = Vec::with_capacity(40);
         for peer in &others {
             frames.extend(crate::districts::introduction(

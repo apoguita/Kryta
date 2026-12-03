@@ -1,10 +1,15 @@
-//! One running copy of a map: the players inside it and its own clock.
+//! One running copy of a map: the players inside it, their bodies, and its own clock.
 //!
 //! The reference's `Map` (`src/server/game/Maps/Map.h`): a map owns the players in it
 //! (`Map::AddPlayerToMap`, `Map::RemovePlayerFromMap`, `Maps/Map.cpp`) and is advanced by the time
 //! the world hands it (`Map::Update(const uint32 t_diff)`), from the world's own update
 //! (`MapMgr::Update`, `Maps/MapMgr.cpp:251`). Guild Wars instances every map, so a copy here is one
 //! outpost district or one party's explorable (R3, R4), opened and disposed by `Districts`.
+//!
+//! The copy holds each player's body from the moment the player enters it to the moment it leaves, as
+//! the reference's map holds its players in its grid (`Map::AddPlayerToMap`, `Map.cpp:258-285`;
+//! `Map::RemovePlayerFromMap`, `Map.cpp:719-737`): before it enters, the body is its session's, as a
+//! `Player` is its session's between `HandlePlayerLogin` and `AddPlayerToMap`.
 //!
 //! The players and their messages are what the world-wide registry held before
 //! (`ASURA/crates/asura-world/src/instance.rs:249-276`: `others`, `standing`, `broadcast`), now held by
@@ -16,12 +21,27 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use super::peers::{PeerView, Standing};
+use crate::agents::Agent;
 use crate::server::world_socket::SessionQueues;
 
-/// One player inside the copy: the view others are told, and its session's outgoing queue.
+/// One player inside the copy: the view others are told, its session's outgoing queue, and its body.
 struct Member {
     view: PeerView,
     outbox: Arc<SessionQueues>,
+    body: Option<Agent>,
+}
+
+impl Member {
+    /// The view states where the body stands.
+    fn stand(&mut self) {
+        if let Some(body) = self.body.as_ref() {
+            self.view.standing = Standing {
+                position: body.position,
+                plane: body.plane,
+                direction: body.facing,
+            };
+        }
+    }
 }
 
 /// A running copy of a map.
@@ -64,11 +84,19 @@ impl RunningCopy {
         self.elapsed
     }
 
-    /// A loaded player enters, and is answered with everyone already inside, in player order, which is
-    /// who it has to be told about (`ASURA/crates/asura-world/src/instance.rs:257-264`, `others`).
-    pub fn join(&mut self, view: PeerView, outbox: Arc<SessionQueues>) -> Vec<PeerView> {
+    /// A loaded player enters with its body, and is answered with everyone already inside, in player
+    /// order, which is who it has to be told about (`ASURA/crates/asura-world/src/instance.rs:257-264`,
+    /// `others`).
+    pub fn join(
+        &mut self,
+        view: PeerView,
+        outbox: Arc<SessionQueues>,
+        body: Option<Agent>,
+    ) -> Vec<PeerView> {
         let others = self.others(view.player_id);
-        self.members.insert(view.player_id, Member { view, outbox });
+        let mut member = Member { view, outbox, body };
+        member.stand();
+        self.members.insert(member.view.player_id, member);
         others
     }
 
@@ -92,12 +120,14 @@ impl RunningCopy {
         self.members.remove(&player_id).map(|member| member.view)
     }
 
-    /// Record where a player's body stands now, so a later introduction is the truth
+    /// Run something against a player's body, when the player is inside with one. Where the body stands
+    /// afterwards is what a later introduction names, so it is the truth
     /// (`ASURA/crates/asura-world/src/instance.rs:249-255`, `standing`).
-    pub fn moved(&mut self, player_id: u32, standing: Standing) {
-        if let Some(member) = self.members.get_mut(&player_id) {
-            member.view.standing = standing;
-        }
+    pub fn with_body<T>(&mut self, player_id: u32, work: impl FnOnce(&mut Agent) -> T) -> Option<T> {
+        let member = self.members.get_mut(&player_id)?;
+        let answer = work(member.body.as_mut()?);
+        member.stand();
+        Some(answer)
     }
 
     /// Remember a new displayed title for players who enter later.
@@ -152,8 +182,8 @@ mod tests {
     fn a_join_answers_everyone_already_inside() {
         let mut copy = RunningCopy::new(148, 1);
         let queues = Arc::new(SessionQueues::new());
-        assert!(copy.join(view(1), Arc::clone(&queues)).is_empty(), "the first player has nobody to meet");
-        assert_eq!(copy.join(view(3), queues), vec![view(1)], "the second meets the first");
+        assert!(copy.join(view(1), Arc::clone(&queues), None).is_empty(), "the first player has nobody to meet");
+        assert_eq!(copy.join(view(3), queues, None), vec![view(1)], "the second meets the first");
         assert_eq!(copy.player_ids(), vec![1, 3]);
         assert_eq!(copy.len(), 2);
     }
@@ -161,7 +191,7 @@ mod tests {
     #[test]
     fn a_leave_names_what_left_and_takes_it_out() {
         let mut copy = RunningCopy::new(148, 1);
-        copy.join(view(7), Arc::new(SessionQueues::new()));
+        copy.join(view(7), Arc::new(SessionQueues::new()), None);
         assert_eq!(copy.leave(7).map(|peer| peer.player_id), Some(7));
         assert!(copy.is_empty());
         assert_eq!(copy.leave(7), None, "leaving twice is not an error, and not a second farewell");
@@ -172,11 +202,28 @@ mod tests {
         let mut copy = RunningCopy::new(148, 1);
         let first = Arc::new(SessionQueues::new());
         let second = Arc::new(SessionQueues::new());
-        copy.join(view(1), Arc::clone(&first));
-        copy.join(view(2), Arc::clone(&second));
+        copy.join(view(1), Arc::clone(&first), None);
+        copy.join(view(2), Arc::clone(&second), None);
         copy.broadcast(1, &[vec![0x3C, 0x00]]);
         assert!(first.take_outgoing().is_empty(), "the sender is not told its own news");
         assert_eq!(second.take_outgoing(), vec![vec![0x3C, 0x00]], "the other player is");
+    }
+
+    /// The copy holds the body that entered with the player: work on it goes through the copy, and
+    /// where it stands afterwards is what the player is introduced at.
+    #[test]
+    fn the_copy_holds_the_body_and_introduces_it_where_it_stands() {
+        let mut copy = RunningCopy::new(148, 1);
+        let body = Agent::new(5, (10.0, 20.0), 0, (1.0, 0.0), 288.0);
+        copy.join(view(5), Arc::new(SessionQueues::new()), Some(body));
+        assert_eq!(copy.others(0)[0].standing.position, (10.0, 20.0), "it enters where its body stands");
+        let moved = copy.with_body(5, |body| {
+            body.position = (30.0, 40.0);
+            body.agent_id
+        });
+        assert_eq!(moved, Some(5));
+        assert_eq!(copy.others(0)[0].standing.position, (30.0, 40.0), "and is introduced where it is now");
+        assert_eq!(copy.with_body(9, |body| body.agent_id), None, "a player not inside has no body here");
     }
 
     #[test]

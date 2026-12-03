@@ -304,8 +304,9 @@ pub(crate) struct Connection {
     /// The district this connection entered, so [`WorldSession::leave_district`] can give the place
     /// back. `None` until a place has been entered.
     entered: Option<(u32, u32)>,
-    /// The player's own agent: where the client says it is. The client moves it; the world keeps
-    /// what it reports, which is what a later load or a second client would be told.
+    /// The player's own agent until it enters its running copy: the body the entry-point answer stands
+    /// the character on. The players answer hands it to the copy, which holds it from then on
+    /// (`Districts/Running.rs`), so this is empty while the player is in its map.
     agent: Option<crate::agents::Agent>,
     /// Whether the player is inside its running copy (`Player::IsInWorld`): from the players answer, which
     /// enters it, to the end of the connection. It decides which update handles a message
@@ -398,6 +399,11 @@ impl Connection {
     /// character on.
     pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent) {
         self.agent = Some(placed);
+    }
+
+    /// Hand the agent over to the running copy the player enters, which holds it from then on.
+    pub(crate) fn take_agent(&mut self) -> Option<crate::agents::Agent> {
+        self.agent.take()
     }
 }
 
@@ -1260,34 +1266,22 @@ impl WorldSession {
             .is_some_and(|closing| closing.load(std::sync::atomic::Ordering::Relaxed))
     }
 
-    /// Run something against this connection's own agent, when it has one.
+    /// Run something against this connection's own agent, when it has one: in its running copy once
+    /// the player is inside (`RunningCopy::with_body`, which also keeps where the body stands for later
+    /// introductions), and the connection's own until then.
     ///
-    /// Every message that moves a body goes through here, so this is also where its running copy learns
-    /// where the body stands: an introduction names the point a player is at **now**, not the one it
-    /// entered at (`ASURA/crates/asura-world/src/instance.rs:249-255`, `standing`, and `PeerView::from`,
-    /// which reads the live agent).
+    /// `work` runs with the copy locked, so it must not reach the copy itself.
     pub(crate) fn with_agent<T>(
         &self,
         state: &mut Connection,
         work: impl FnOnce(&mut crate::agents::Agent) -> T,
     ) -> Option<T> {
-        let player_id = state.player_id();
-        let agent = state.agent.as_mut()?;
-        let answer = work(agent);
-        let standing_copy = state.entered.and_then(|(map_id, district)| self.world.copy(map_id, district));
-        if let Some(copy) = standing_copy
-            && let Ok(mut copy) = copy.lock()
-        {
-            copy.moved(
-                player_id,
-                crate::districts::Standing {
-                    position: agent.position,
-                    plane: agent.plane,
-                    direction: agent.facing,
-                },
-            );
+        if state.in_world {
+            let copy = self.my_copy(state)?;
+            let mut copy = copy.lock().ok()?;
+            return copy.with_body(state.player_id(), work);
         }
-        Some(answer)
+        state.agent.as_mut().map(work)
     }
 
     /// The running copy this connection's player is in, once the load has entered one.
@@ -1732,10 +1726,11 @@ impl WorldSession {
     /// disposes exactly as the lifecycle says - so this only keeps the count honest.
     pub(crate) fn logout(&self, live: &mut Live) {
         let state = &mut live.state;
-        state.in_world = false;
         // The position the character leaves at is written before the place is given back: after the
-        // take below this connection no longer knows which map it was in.
+        // take below this connection no longer knows which map it was in, and the copy no longer holds
+        // the body.
         self.save_position(state);
+        state.in_world = false;
         let copy = self.my_copy(state);
         if let Some((map_id, district)) = state.entered.take()
             && let Ok(mut districts) = self.world.districts().lock()
