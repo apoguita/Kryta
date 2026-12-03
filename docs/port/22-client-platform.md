@@ -415,7 +415,7 @@ So the method works for these three, across a client update.
 Not enforced when this was read (the login connection enforces it since; see "What is built"). The
 portal keeps a map from session to account and adds to it at each login without
 looking for an earlier one (`game/src/Portal/mod.rs:163`, `:288`); the world keeps its connected
-players by player id in the copy each is in, with no account in the record (`game/src/Districts/Running.rs`); and the login
+players by player id, with no account in the record (`game/src/Districts/Peers.rs`); and the login
 database has no record of who is connected (`data/sql/base/db_auth/`). It is
 `docs/port/20-open-issues.md` item 10c.
 

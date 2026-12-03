@@ -220,7 +220,7 @@ avoid.
 
 ## The naming
 
-The reference names its directories after Azeroth's nouns. `game/` holds 44 here; the reference
+The reference names its directories after Azeroth's nouns. `game/` holds 43 here; the reference
 holds 50.
 
 **24 keep the reference's name:** Accounts, Achievements, Addons, Cache, Calendar, Chat, Combat,
@@ -233,11 +233,10 @@ AuctionHouse, Support <- Tickets.
 
 **3 keep their own names:** Maps, Guilds, Quests.
 
-**8 have no reference directory:** FileCheck (archive and version exchange before login), Portal
+**7 have no reference directory:** FileCheck (archive and version exchange before login), Portal
 (identity, party and storage over HTTP), Pack (the `Gw.dat` reader), Heroes, Cinematics, Characters
 (the character row, its 62-byte list record and its titles), Creation (the character-creation
-conversation and what a new character is given), Items (what a character holds and wears; the
-reference keeps an item under `Entities/`, and the owner made it a noun of its own on 2026-11-29).
+conversation and what a new character is given).
 
 **7 reference directories are dropped with a reason, not silently:** Battlegrounds,
 ArenaSpectator, Warden, Mails, Petitions, OutdoorPvP, DungeonFinding have no Tyrian counterpart.
@@ -284,13 +283,9 @@ the client is the judge rather than a test.
 | what the code is like: its style, its design, and where it is patched | `docs/port/21-code-assessment.md` |
 | the client platform: `Kryta.dll`, its link to the server, the offsets, and what is built | `docs/port/22-client-platform.md`; the code is `tools/client-dll/`, `tools/client-link/`, `authserver/src/Server/client_link.rs`, `config/flavors/Vanilla/Client/` |
 | the control panel: what it is today, what is wrong with it, and the direction for rebuilding it | `docs/port/23-control-panel.md` |
-| the world simulation and the enemy AI: the plan, its cost estimate and the decisions it needs | `docs/port/25-world-simulation.md` |
-| the simulation contract: the rules the world simulation is built by | `docs/port/26-simulation-contract.md` |
 | the recordings the ledger is waiting for: a checklist of directed tests | `docs/port/27-recording-checklist.md` |
 | the game's mechanics: an inventory of what each reads, changes and acts on, from the wiki; the first step toward the mechanics model | `docs/port/29-mechanics-inventory.md`, `docs/evidence/mechanics-inventory/` |
 | what the game's skills do: a census of 3,051 skills written as clauses, merged by meaning, and the 23 questions they are categorised by | `docs/port/30-skill-census.md`, `docs/evidence/skill-census/` |
-| the world simulation as a whole: its six parts, the state of each, and what the mechanics model is designed against | `docs/port/25-world-simulation.md`, "The whole picture" |
-| the mechanics model: the reference's model, how the game fits it, and the decisions taken | `docs/port/31-mechanics-model.md`, `docs/evidence/mechanics-model/` |
 | the Isle of the Nameless, the first map with NPCs: what is on it, what the sources show of its wire, the build order, and the recordings it needs | `docs/port/33-isle-of-the-nameless.md`, `docs/evidence/isle-of-the-nameless/` |
 | what happens in a running map besides combat - quests, drops, progress, death, a copy's life - read from the wiki and placed | `docs/port/32-world-inventory.md`, `docs/evidence/world-inventory/` |
 | the skill system: the three layers of a skill, the client's skill record, the messages a cast sends, each source's model, and what is settled | `docs/port/28-skill-system.md` |

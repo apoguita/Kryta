@@ -63,8 +63,9 @@ connection is: the seed exchange, the version message, the travel row's claim, t
 loop, the outbox and the district it gives back. Seven handler files are in `game/src/Handlers/` (item, movement, travel, chat, character, the
 three asks of a map load, and the title display), the frames of the load's answers are
 `game/Agents/Player.rs`'s, and where a character enters a map is
-`game/Agents/Entry.rs`'s. The map's clock was the session's too until 2026-11-28; it is the running
-copy's now (`game/src/Districts/Running.rs`, `RunningCopy::step`) - the third item's subject.
+`game/Agents/Entry.rs`'s. What is still the session's and should not be is the map's clock
+(`step_map`, which calls `Agent::advance` and `Portals::crossed` and decides when to advance and what
+to do with the result) - the third item's subject.
 **Done (2026-11-14, item family).** The item messages are the first family moved, all four of them:
 `answer_item_move`, `answer_equip_item`, `answer_drop_item` and `answer_unequip_item` are
 `impl WorldSession` members in `game/src/Handlers/ItemHandler.rs`, and the
@@ -82,8 +83,8 @@ handler needs (`say`, `send`, `characters()`, `bags()`, `item_templates()`, `equ
 one call each. Their decisions were already the nouns': `Agent::adopt_report` (ASURA's `AgentState`),
 `begin_walk`/`begin_manual_walk`/`advance`/`cancel_movement`/`adopt_correction` in `Agents/`, the route
 in `pathfind`/`directional`, and the wall in `Maps/Portals.rs`. What stays in the session is what is not a
-message: the map's clock (then `step_map`; since 2026-11-28 the copy's `RunningCopy::step`) and the
-transfer it can start (`cross_portal`), which the guide's third and fourth items own. No frame, order or size changed; the end-to-end journey's walk, its doorway
+message: the map's clock (`step_map`) and the transfer it can start (`cross_portal`), which the guide's
+third and fourth items own. No frame, order or size changed; the end-to-end journey's walk, its doorway
 crossing and its tick measurement all pass untouched.
 
 **Done (2026-11-14, travel and chat families).** The five travel messages and the one chat message
@@ -172,10 +173,9 @@ frames and the client confirm the same behaviour.
 
 ## 3. Simulation and lifecycle ownership
 
-**What exists.** `worldserver` drives `World::update`, which dispatches world hooks, steps the running
-copies that are due and sweeps empty districts. A running copy (`game/src/Districts/Running.rs`) owns
-the bodies in it and its clock; a connection reaches its player's agent through the copy it entered.
-`game/src/World/mod.rs` holds shared world data and the directory of copies.
+**What exists.** The session advances its player's agent in `WorldSession::step_map`.
+`worldserver` drives `World::update`, which dispatches world hooks and sweeps empty districts.
+`game/src/World/mod.rs` holds shared world data and districts. The agent tick remains in the session.
 
 **Reference.** AzerothCore's `src/server/apps/worldserver/Main.cpp:618` calls `sWorld->Update(diff)`;
 `src/server/game/World/World.cpp:1131` implements the world update, calls `sMapMgr->Update(diff)` at
@@ -219,23 +219,12 @@ rides the same loop on `StatusInterval` seconds. Two threads became one, no clie
 changed, and `World::update` takes only the tick it is told about, reading the clock itself when a slow
 thing is due.
 
-**Done (2026-11-28, the maps' own clocks).** A copy has one clock, as ASURA has one for each map
-(`Instance::run`, `ASURA/crates/asura-world/src/instance.rs:394-403`), and every connection in the copy
-waits on it beside its socket (`connection.rs:494-548`; `SessionIo::read_beside`). The world update
-drives each copy and a copy's clock serves its connections, which is the reference's shape. It changed
-who advances an agent and in what order relative to traffic, so the client's own timing is the
-measure: the session tests and the program's end-to-end test pass, and a client has not been run
-against it yet.
-
-**Done (2026-11-28, the rules a connection decided).** What play does to a character - arriving in
-a map, entering and leaving a district, items, the display mode, titles, travel, creation - is the
-world's, in a `Rules.rs` beside each noun (`docs/port/26-simulation-contract.md`), and the databases with it; a handler reads the message, asks
-the world or the copy, and writes the answer. The list is `docs/port/25-world-simulation.md`, "The
-rules that were the connection's".
-
-**Work to resolve (the rest).** A body no player owns, and a character's state held by the world
-instead of read from the database while a packet is answered (`docs/port/25-world-simulation.md`,
-"What the stage still needs of the rest").
+**Work to resolve (the rest).** The maps' own clocks: `WorldSession::step_map` still advances the
+agent and tests the doorway inside the connection's read loop, where ASURA has one clock per map
+(`Instance::run`, `ASURA/crates/asura-world/src/instance.rs:394-403`) that every connection in that map
+races against (`connection.rs:494-548`). Moving it changes who advances an agent and in what order
+relative to traffic, so the client's own timing is the measure, not an opinion; the reference's shape is
+the world update driving each map, and a map's clock serving its connections.
 
 **Evidence of completion.** A trace shows which component schedules and updates each implemented
 piece, instance lifecycle and movement remain correct with multiple connections, and client-visible

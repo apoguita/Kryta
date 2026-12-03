@@ -10,8 +10,6 @@
 //!   basic.json     the map's record: its id, kind, blob, name and instance-table value
 //!   spawns.json    where a character may stand on entry
 //!   portals.json   the walls a step crosses, and where an arrival from another map lands
-//!   agents.json    every agent the map's server creates besides its players (`Population.rs`)
-//!   dialogues.json what the map's NPCs say when talked to (`Dialogues.rs`)
 //!   <file id>.stripped.ffna   a map made outside the game, as its editor built it
 //!   <file id>.ffna            the same map as a client compiled it, which holds its walk graph
 //! ```
@@ -50,15 +48,6 @@ pub struct Pack {
     map_files: Vec<MapFiles>,
     /// What the pack states of its maps' rows in the client.
     client_rows: Vec<ClientRow>,
-    /// The maps' populations: one for each map whose folder holds an `agents.json`
-    /// (`game/Maps/Population.rs`).
-    populations: Vec<crate::maps::population::Population>,
-    /// The maps' dialogues: one for each map whose folder holds a `dialogues.json`
-    /// (`game/Maps/Dialogues.rs`).
-    dialogues: Vec<crate::maps::dialogues::Dialogues>,
-    /// The maps' gadgets: one for each map whose folder holds a `gadgets.json` beside its
-    /// `agents.json` (`game/Maps/Gadgets.rs`).
-    gadget_setups: Vec<crate::maps::gadgets::GadgetSetup>,
 }
 
 /// What one map's record states of the row the client itself holds for the map: its name, kind,
@@ -192,21 +181,6 @@ impl Pack {
         &self.client_rows
     }
 
-    /// The maps' populations, one for each map whose folder holds an `agents.json`.
-    pub fn populations(&self) -> &[crate::maps::population::Population] {
-        &self.populations
-    }
-
-    /// The maps' dialogues, one for each map whose folder holds a `dialogues.json`.
-    pub fn dialogues(&self) -> &[crate::maps::dialogues::Dialogues] {
-        &self.dialogues
-    }
-
-    /// The maps' gadgets, one for each map whose folder holds a `gadgets.json`.
-    pub fn gadget_setups(&self) -> &[crate::maps::gadgets::GadgetSetup] {
-        &self.gadget_setups
-    }
-
     /// One map's folder: its record, its spawn points and its doorways.
     fn read_map(&mut self, folder: &Path, log: &Log) -> Result<(), String> {
         let id = folder
@@ -312,78 +286,6 @@ impl Pack {
                     "Map {id} has no spawns.json: it has no measured entry point, and a character cannot be placed in it before one is measured."
                 ),
             );
-        }
-
-        // The map's population: every agent its server creates besides the players. A map with no
-        // such file has none (`docs/port/26-simulation-contract.md`, "Where a map's content plugs in").
-        let population = folder.join(crate::maps::population::POPULATION_FILE);
-        if population.exists() {
-            let text = std::fs::read_to_string(&population)
-                .map_err(|error| format!("{}: {error}", population.display()))?;
-            let read = crate::maps::population::Population::from_json(&text, id)
-                .map_err(|error| format!("{}: {error}", population.display()))?;
-            log.out(
-                LogLevel::Info,
-                "server.worldserver",
-                format!(
-                    "Map {id} has a population: {} agent(s) of {} definition(s) and {} gadget model(s), from {}.",
-                    read.agents.len(),
-                    read.definitions.len(),
-                    read.gadget_models.len(),
-                    population.display()
-                ),
-            );
-            // What its gadgets do when used, read against the population it names its agents in
-            // (`game/src/Maps/Gadgets.rs`).
-            let gadgets = folder.join(crate::maps::gadgets::GADGETS_FILE);
-            if gadgets.exists() {
-                let text = std::fs::read_to_string(&gadgets)
-                    .map_err(|error| format!("{}: {error}", gadgets.display()))?;
-                let setup = crate::maps::gadgets::GadgetSetup::from_json(&text, &read)
-                    .map_err(|error| format!("{}: {error}", gadgets.display()))?;
-                log.out(
-                    LogLevel::Info,
-                    "server.worldserver",
-                    format!(
-                        "Map {id} has {} gadget(s) that answer a use, {} bundle(s), {} timer(s), {} shot(s) and {} pulse(s), from {}.",
-                        setup.gadgets.len(),
-                        setup.bundles.len(),
-                        setup.timers.len(),
-                        setup.shots.len(),
-                        setup.pulses.len(),
-                        gadgets.display()
-                    ),
-                );
-                self.gadget_setups.push(setup);
-            }
-            self.populations.push(read);
-        } else if folder.join(crate::maps::gadgets::GADGETS_FILE).exists() {
-            return Err(format!(
-                "{}: a map's gadgets name its agents, and its folder holds no {}",
-                folder.join(crate::maps::gadgets::GADGETS_FILE).display(),
-                crate::maps::population::POPULATION_FILE
-            ));
-        }
-
-        // What the map's NPCs say, against the population just read: a dialogue names a definition
-        // of a living agent the folder's `agents.json` states (`game/src/Maps/Dialogues.rs`).
-        let dialogues = folder.join(crate::maps::dialogues::DIALOGUES_FILE);
-        if dialogues.exists() {
-            let text = std::fs::read_to_string(&dialogues)
-                .map_err(|error| format!("{}: {error}", dialogues.display()))?;
-            let population = self.populations.iter().find(|population| population.map_id == id);
-            let read = crate::maps::dialogues::Dialogues::from_json(&text, id, population)
-                .map_err(|error| format!("{}: {error}", dialogues.display()))?;
-            log.out(
-                LogLevel::Info,
-                "server.worldserver",
-                format!(
-                    "Map {id} has dialogues: {} NPC definition(s), from {}.",
-                    read.dialogues.len(),
-                    dialogues.display()
-                ),
-            );
-            self.dialogues.push(read);
         }
 
         let portals = folder.join("portals.json");

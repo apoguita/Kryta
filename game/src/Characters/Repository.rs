@@ -320,46 +320,8 @@ impl DatabaseCharacters {
                 Param::Integer(1i64 << (profession & 0x1f)), Param::Integer(i64::from(campaign)),
                 Param::Integer(1), Param::Flag(campaign == 0), Param::Integer(1),
                 Param::Integer(0), Param::Integer(i64::from(start_map)), Param::Integer(0)]);
-        let written = match reply.recv() {
-            Ok(Ok(rows)) => !rows.is_empty(),
-            Ok(Err(error)) => return Err(error),
-            Err(_) => return Err("the character database is shutting down".to_string()),
-        };
-        if written {
-            // The name is a character's again, so nothing holds it any longer (R124).
-            self.one_statement(
-                "DELETE FROM \"character_name_hold\" WHERE \"name\" = $1 RETURNING 1",
-                vec![Param::Text(name.to_string())],
-            )?;
-        }
-        Ok(written)
-    }
-
-    /// Whether `name` is held from `account`: a character of another account was deleted with that
-    /// name less than `days` ago (`docs/game-rules.md`, R124). The account that owned the deleted
-    /// character is never held from its own name, and `days` of zero holds nothing.
-    pub fn name_held_from(&self, name: &str, account: &str, days: u32) -> Result<bool, String> {
-        let rows = self.one_statement(
-            "SELECT 1 FROM \"character_name_hold\" WHERE \"name\" = $1 AND \"account_uuid\" <> $2 \
-             AND \"deleted_at\" > CURRENT_TIMESTAMP - ($3::text::int * INTERVAL '1 day')",
-            vec![
-                Param::Text(name.to_string()),
-                Param::Text(account.to_string()),
-                Param::Text(days.to_string()),
-            ],
-        )?;
-        Ok(rows != 0)
-    }
-
-    /// One statement, answered with how many rows it returned.
-    fn one_statement(&self, statement: &str, params: Vec<Param>) -> Result<usize, String> {
-        let reply = self
-            .pool
-            .lock()
-            .map_err(|_| "the character database pool is poisoned".to_string())?
-            .query_reply(statement, params);
         match reply.recv() {
-            Ok(Ok(rows)) => Ok(rows.len()),
+            Ok(Ok(rows)) => Ok(!rows.is_empty()),
             Ok(Err(error)) => Err(error),
             Err(_) => Err("the character database is shutting down".to_string()),
         }
@@ -1146,122 +1108,14 @@ impl DatabaseCharacters {
         Ok(Some(remaining))
     }
 
-    /// The id a new item is given - a split-off stack - from `item_id_seq`
-    /// (`data/sql/base/db_characters/0010-item-id-sequence.sql`).
-    ///
-    /// ASURA draws every owned item's id from one sequence (`ASURA/crates/asura-db/migrations/0006_inventory.sql:41`),
-    /// and aeratemark's fork of this tree does the same (`research/Kryta-aeratemark/game/src/Characters/Repository.rs:1122`,
-    /// `allocate_item_id`); it starts above every id the creation content numbers a set with.
-    pub fn allocate_item_id(&self) -> Result<u32, String> {
-        let rows = self.rows("SELECT nextval('item_id_seq')::bigint", Vec::new(), "allocate an item id")?;
-        rows.first()
-            .and_then(|row| row.try_get::<usize, i64>(0).ok())
-            .and_then(|id| u32::try_from(id).ok())
-            .ok_or_else(|| "the item id query answered no row".to_string())
-    }
-
-    /// Write one item a character now holds, as its row: a split-off stack, or an item picked up.
-    pub fn insert_item(&self, uuid: &str, item: &HeldItem) -> Result<bool, String> {
-        let rows = self.rows(
-            INSERT_HELD_ITEM,
-            vec![
-                Param::Text(uuid.to_string()),
-                Param::Integer(item.template_id),
-                Param::Integer(i64::from(item.file_id)),
-                Param::Integer(i64::from(item.dye_tint)),
-                Param::Integer(i64::from(item.dye_colors)),
-                Param::Integer(i64::from(item.item_id)),
-                Param::Integer(i64::from(item.bag_id)),
-                Param::Integer(i64::from(item.slot)),
-                Param::Integer(i64::from(item.quantity)),
-                Param::Integer(i64::from(item.profession)),
-                Param::Integer(i64::from(item.item_type)),
-                Param::Integer(i64::from(item.model_id)),
-                Param::Integer(i64::from(item.materials)),
-                Param::Integer(i64::from(item.unk1)),
-                Param::Integer(i64::from(item.flags)),
-                Param::Integer(i64::from(item.value)),
-                Param::Text(units_text(&item.name)),
-                Param::Text(dwords_text(&item.modifiers)),
-            ],
-            "write an item",
-        )?;
-        Ok(!rows.is_empty())
-    }
-
-    /// Set one of a character's stacks to `quantity`, and answer whether the row was the character's.
-    pub fn set_quantity(&self, uuid: &str, item_id: u32, quantity: u32) -> Result<bool, String> {
-        let rows = self.rows(
-            "UPDATE \"item_instance\" SET \"quantity\" = $1 \
-             WHERE \"character_uuid\" = $2 AND \"item_id\" = $3 RETURNING 1",
-            vec![
-                Param::Integer(i64::from(quantity)),
-                Param::Text(uuid.to_string()),
-                Param::Integer(i64::from(item_id)),
-            ],
-            "set a stack's quantity",
-        )?;
-        Ok(!rows.is_empty())
-    }
-
-    /// Put one of a character's items at a bag slot, with no rule asked: the caller has decided the
-    /// cell is free or is being exchanged (`0x0152`, the two items' places swapped).
-    pub fn place_item(&self, uuid: &str, item_id: u32, bag_id: u16, slot: u8) -> Result<bool, String> {
-        let rows = self.rows(
-            "UPDATE \"item_instance\" SET \"bag_id\" = $1, \"slot\" = $2 \
-             WHERE \"character_uuid\" = $3 AND \"item_id\" = $4 RETURNING 1",
-            vec![
-                Param::Integer(i64::from(bag_id)),
-                Param::Integer(i64::from(slot)),
-                Param::Text(uuid.to_string()),
-                Param::Integer(i64::from(item_id)),
-            ],
-            "place an item",
-        )?;
-        Ok(!rows.is_empty())
-    }
-
-    /// One statement, its rows, and a failure said in the log the way every statement here says it.
-    fn rows(
-        &self,
-        statement: &str,
-        params: Vec<Param>,
-        what: &str,
-    ) -> Result<Vec<postgres::Row>, String> {
-        let reply = match self.pool.lock() {
-            Ok(pool) => pool.query_reply(statement, params),
-            Err(_) => return Err("the character database pool is poisoned".to_string()),
-        };
-        match reply.recv() {
-            Ok(Ok(rows)) => Ok(rows),
-            Ok(Err(error)) => {
-                self.log.out(
-                    LogLevel::Error,
-                    "server.characters",
-                    format!("Cannot {what}: {error}"),
-                );
-                Err(error)
-            }
-            Err(_) => Err("the character database answered no query: it is shutting down".to_string()),
-        }
-    }
-
     /// Remove a character and every record that is its own - its items, its unlocks, its row.
     ///
     /// Reference: `CharacterDatabase.DeleteFromDB`, which deletes the character and the records that
     /// point at it together. The administration tool is the caller; neither a login's list nor a
     /// load ever deletes a row. Answers whether the character's own row was there.
-    ///
-    /// **The name is held first** (`docs/game-rules.md`, R124): the row's name and account are
-    /// copied into `character_name_hold` before the row goes, so the account that owned the
-    /// character can take the name again and nobody else can until the world's hold runs out.
     pub fn remove(&self, uuid: &str) -> Result<bool, String> {
         let mut gone = false;
         for statement in [
-            "INSERT INTO \"character_name_hold\" (\"name\", \"account_uuid\") \
-             SELECT \"name\", \"account_uuid\" FROM \"characters\" WHERE \"uuid\" = $1 \
-             ON CONFLICT (\"name\") DO UPDATE SET \"account_uuid\" = EXCLUDED.\"account_uuid\", \
-             \"deleted_at\" = CURRENT_TIMESTAMP RETURNING 1",
             "DELETE FROM \"item_instance\" WHERE \"character_uuid\" = $1 RETURNING 1",
             "DELETE FROM \"character_unlock\" WHERE \"character_uuid\" = $1 RETURNING 1",
             "DELETE FROM \"characters\" WHERE \"uuid\" = $1 RETURNING 1",
@@ -1272,7 +1126,7 @@ impl DatabaseCharacters {
             };
             match reply.recv() {
                 Ok(Ok(rows)) => {
-                    if statement.starts_with("DELETE FROM \"characters\"") {
+                    if statement.contains("\"characters\"") {
                         gone = !rows.is_empty();
                     }
                 }
@@ -1868,25 +1722,6 @@ let uuid = "00000000-0000-0000-0000-0000000000AB";
             !source.remove(uuid).expect("a second remove answers"),
             "nothing is left to remove"
         );
-
-        // R124: the name is held for the account that owned it. Another account is held from it for
-        // the hold's length, the owner never is, and a hold of no days holds nothing.
-        let other = "00000000-0000-0000-0000-00000000C10E";
-        assert!(source.name_held_from("Removable One", other, 7).expect("the hold reads"));
-        assert!(!source.name_held_from("Removable One", account, 7).expect("the hold reads"));
-        assert!(!source.name_held_from("Removable One", other, 0).expect("the hold reads"));
-        // The owner takes the name again, and then nothing holds it.
-        assert!(source
-            .insert_creation(uuid, account, "Removable One", 0, 1, 1, 148)
-            .expect("the owner's new character is written"));
-        assert!(!source.name_held_from("Removable One", other, 7).expect("the hold reads"));
-        assert!(source.remove(uuid).expect("the second character is removed"));
-        source
-            .pool
-            .lock()
-            .unwrap()
-            .query_with("DELETE FROM \"character_name_hold\" WHERE \"name\" = $1", &[&"Removable One"])
-            .expect("the test's hold is cleared");
         assert!(
             source.items_of(uuid).expect("the items are readable").is_empty(),
             "its items are gone"

@@ -16,39 +16,24 @@
 //! `kryta_world.instance` is what says which district holds which number and when it last emptied
 //! (`Instances.rs`, `data/sql/base/db_world/0003-instances.sql`).
 
-#[path = "Ground.rs"]
-pub mod ground;
-
 #[path = "Instances.rs"]
 pub mod instances;
 
 #[path = "Peers.rs"]
 pub mod peers;
 
-#[path = "Rules.rs"]
-pub mod rules;
-
-#[path = "Sight.rs"]
-pub mod sight;
-
-#[path = "Running.rs"]
-pub mod running;
-
-pub use ground::GroundItem;
 pub use instances::{DatabaseInstances, InstanceRow};
-pub use peers::{PeerView, Standing, farewell, introduction};
-pub use running::{Pushed, Report, Reported, RunningCopy, Segment, WalkAsked};
+pub use peers::{PeerView, Peers, Standing, farewell, introduction};
 
 use common::logging::{Log, LogLevel};
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::sync::Arc;
 
 use crate::world::map_kind::OUTPOST;
 use crate::world::MapEntry;
 
-/// One running copy of a map, as the directory holds it: which map, which district number, how many
-/// are inside, what the world database holds about it, and the copy itself.
-#[derive(Clone)]
+/// One running copy of a map: which map, which district number, who is inside, and what the world
+/// database holds about it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Copy {
     map_id: u32,
     district: u32,
@@ -57,12 +42,6 @@ struct Copy {
     db_id: Option<i64>,
     /// When the last member left, in unix seconds; `None` while somebody is inside (R37).
     empty_since: Option<u64>,
-    /// The copy itself: its bodies and its clock, behind its own lock (`Running.rs`). A connection
-    /// keeps this handle for as long as it is inside, so the directory's lock is never held while a
-    /// copy works.
-    running: Arc<Mutex<RunningCopy>>,
-    /// When the copy's clock is next due. `None` while it is not running: nobody is inside.
-    next_tick: Option<Instant>,
 }
 
 /// The live copies, and the district numbers they hold.
@@ -133,7 +112,6 @@ impl Districts {
                         ));
                     }
                     copy.members += 1;
-                    copy.empty_since = None;
                     return Ok(district_hint);
                 }
                 None => {
@@ -145,7 +123,6 @@ impl Districts {
 
         if let Some(copy) = self.first_with_room(map.id, allotment) {
             copy.members += 1;
-            copy.empty_since = None;
             return Ok(copy.district);
         }
 
@@ -193,7 +170,7 @@ impl Districts {
                 .empty_since
                 .is_some_and(|since| now.saturating_sub(since) >= hold);
             if !expired {
-                kept.push(copy.clone());
+                kept.push(*copy);
                 continue;
             }
             if let (Some(store), Some(db_id)) = (self.store.as_ref(), copy.db_id)
@@ -208,48 +185,6 @@ impl Districts {
         }
         self.copies = kept;
         disposed
-    }
-
-    /// The running copy a connection entered: the handle it keeps while it is inside.
-    pub fn running(&self, map_id: u32, district: u32) -> Option<Arc<Mutex<RunningCopy>>> {
-        self.copies
-            .iter()
-            .find(|copy| copy.map_id == map_id && copy.district == district)
-            .map(|copy| Arc::clone(&copy.running))
-    }
-
-    /// The copies whose clock is due at `now`, each moved on by one `period`.
-    ///
-    /// A copy runs on **its own deadline**: one somebody is inside is due a period after it was last
-    /// due, and one nobody is inside is not due at all - it costs nothing until it is entered again.
-    /// The deadline moves by one period from the one that fired and not from `now`, the cadence
-    /// `tokio::time::interval` keeps in `ASURA/crates/asura-world/src/instance.rs:394-403`
-    /// (`Instance::run`): measuring from `now` would add the step's own work to every interval. A
-    /// missed deadline is caught up one step at a time, which is that interval's own default.
-    ///
-    /// Reference: `MapMgr::Update` (`src/server/game/Maps/MapMgr.cpp:251`), which decides on the
-    /// world's own timer which maps are updated; the directory's lock is given back before any of
-    /// them is stepped.
-    pub fn due(&mut self, now: Instant, period: Duration) -> Vec<Arc<Mutex<RunningCopy>>> {
-        let mut due = Vec::new();
-        for copy in &mut self.copies {
-            if copy.members == 0 {
-                copy.next_tick = None;
-                continue;
-            }
-            match copy.next_tick {
-                Some(at) if now < at => {}
-                Some(at) => {
-                    copy.next_tick = Some(at + period);
-                    due.push(Arc::clone(&copy.running));
-                }
-                None => {
-                    copy.next_tick = Some(now + period);
-                    due.push(Arc::clone(&copy.running));
-                }
-            }
-        }
-        due
     }
 
     /// How many members a copy holds, for a test or a status line.
@@ -297,8 +232,6 @@ impl Districts {
             members: 1,
             db_id,
             empty_since: None,
-            running: Arc::new(Mutex::new(RunningCopy::new(map.id, district))),
-            next_tick: None,
         });
     }
 
@@ -418,28 +351,6 @@ mod tests {
         assert_eq!(districts.enter(&explorable(), 0, 0, 100).unwrap(), 2);
         assert_eq!(districts.count_of(5), 2);
         assert_eq!(districts.members(5, 1), 1);
-    }
-
-    #[test]
-    fn a_copy_is_due_on_its_own_deadline_and_only_while_somebody_is_inside() {
-        let mut districts = Districts::new();
-        let period = Duration::from_millis(100);
-        let start = Instant::now();
-        assert!(districts.due(start, period).is_empty(), "no copy, nothing due");
-        districts.enter(&outpost(), 0, 0, 100).unwrap();
-        assert_eq!(districts.due(start, period).len(), 1, "an entered copy starts its clock");
-        assert!(districts.due(start + Duration::from_millis(99), period).is_empty());
-        assert_eq!(districts.due(start + Duration::from_millis(100), period).len(), 1);
-        // The deadline moved by one period from the one that fired, not from when it was looked at.
-        assert!(districts.due(start + Duration::from_millis(199), period).is_empty());
-        assert_eq!(districts.due(start + Duration::from_millis(250), period).len(), 1);
-        assert_eq!(districts.due(start + Duration::from_millis(300), period).len(), 1);
-        districts.leave(148, 1, 0);
-        assert!(
-            districts.due(start + Duration::from_secs(5), period).is_empty(),
-            "an empty copy is not stepped"
-        );
-        assert!(districts.running(148, 1).is_some(), "but it is still held");
     }
 
     #[test]

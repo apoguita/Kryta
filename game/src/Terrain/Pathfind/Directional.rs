@@ -160,36 +160,6 @@ pub fn walk(
     offset: (f32, f32),
     settings: DirectionalSettings,
 ) -> Option<Vec<Waypoint>> {
-    follow(context, source, offset, settings, true)
-}
-
-/// Trace a straight line through connected cells and stop at the first wall it meets, with no slide:
-/// the points are the plane transitions on the way and, last, the contact with the wall - or the end of
-/// the offset when no wall is met. Empty when the source already stands against the wall.
-///
-/// Not ASURA's: this is [`walk`] cut at its own wall contact, for a click whose destination the
-/// finder cannot reach. Retail answers such a click with one leg **on the straight line** from the
-/// agent to the clicked point, ending where the ground ends, and then a stop; or, when there is no
-/// ground that way at all, with the stop alone
-/// (`recordings/client/feature/movement/click-unwalkable.jsonl` seq 407-469 and 528-533;
-/// `docs/evidence/recordings-2026-12-02/items-and-movement.md`, test 13).
-pub fn trace_to_wall(
-    context: &PathContext,
-    source: Pos,
-    offset: (f32, f32),
-    settings: DirectionalSettings,
-) -> Option<Vec<Waypoint>> {
-    follow(context, source, offset, settings, false)
-}
-
-/// The walker both of the above run: `slide` false stops at the first wall contact.
-fn follow(
-    context: &PathContext,
-    source: Pos,
-    offset: (f32, f32),
-    settings: DirectionalSettings,
-    slide: bool,
-) -> Option<Vec<Waypoint>> {
     let tolerance = settings.edge_tolerance;
     let distance = offset.0.hypot(offset.1);
     if !distance.is_finite() || !source.x.is_finite() || !source.y.is_finite() {
@@ -271,9 +241,6 @@ fn follow(
         // No connected cell covers the crossing. Preserve the contact, then consume only the exposed
         // part of this edge while sliding at the movement speed.
         emit(&mut points, source, position, plane, trap, tolerance);
-        if !slide {
-            return Some(points);
-        }
         let wall = *exits.first()?;
         let (a, b) = boundaries[wall];
         let edge = sub(b, a);

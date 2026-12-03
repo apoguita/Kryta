@@ -7,8 +7,8 @@ the schema and the settings, and the order the chain allows.
 
 ## The source of functionality: the owner's game-rules ledger
 
-How the game works is described in **`docs/game-rules.md`** - the owner's own ledger: 130 numbered rules
-(R1-R130, with R27b correcting R27) and 250 evidenced facts, grouped by subject - travel, districts and
+How the game works is described in **`docs/game-rules.md`** - the owner's own ledger: 67 numbered rules
+(R1-R67, with R27b correcting R27) and 234 evidenced facts, grouped by subject - travel, districts and
 instances; party, heroes and henchmen; items and commerce; quests and missions; characters, skills and movement; chat and social wire;
 death, resurrection and morale; guilds and alliance; aggro and monster AI; titles and character slots;
 combat numbers and skill mechanics; merchants, traders, trade and crafting. It also holds what is

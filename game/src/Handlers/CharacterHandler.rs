@@ -178,13 +178,22 @@ impl WorldSession {
             );
             return;
         }
-        // The world keeps the choice and says which pieces of the body change (`World::change_display_mode`).
-        let changed = self.world.change_display_mode(&sheet.uuid, map, value, mask);
-        let (old, new, kept) = (changed.old, changed.new, changed.kept);
+        let uuid = crate::characters::uuid_text(&sheet.uuid);
+        let characters = self.characters();
+        let old = visibility::load_flags(
+            characters
+                .as_ref()
+                .and_then(|characters| characters.visibility_flags(&uuid).unwrap_or(None)),
+        );
+        let new = visibility::apply(old, value, mask);
+        let worn = characters
+            .as_ref()
+            .and_then(|characters| characters.equipped_item_ids(&uuid, &self.bags()).ok())
+            .unwrap_or([0u32; 9]);
         let explorable = crate::server::world_session::is_explorable(map);
 
         let mut frames = vec![misc_packets::char_visibility_flags(value, mask)];
-        for (slot, item) in changed.slots {
+        for (slot, item) in visibility::slot_changes(old, new, worn, explorable) {
             frames.push(misc_packets::update_agent_visual_equipment_slot(
                 state.player_id(),
                 slot,
@@ -194,6 +203,12 @@ impl WorldSession {
         let writes = frames.len() - 1;
         self.send(io, peer, crypt, &frames, "the display mode").await;
 
+        let kept = match characters.map(|characters| characters.record_visibility_flags(&uuid, new)) {
+            Some(Ok(true)) => "stored".to_string(),
+            Some(Ok(false)) => "NOT stored: no character row matched".to_string(),
+            Some(Err(error)) => format!("NOT stored: {error}"),
+            None => "NOT stored: no character database".to_string(),
+        };
         self.say(
             LogLevel::Info,
             format!(
@@ -476,17 +491,7 @@ impl WorldSession {
             message[end + 3],
         ]);
 
-        // The world makes the character: its row, its starting items with the colours chosen, and
-        // its first unlock (`World::create_character`).
-        let made = self.world.create_character(crate::world::players::NewCharacter {
-            account: &version.account,
-            name: &name,
-            appearance,
-            profession: creation.profession,
-            campaign: creation.campaign,
-            colors: &creation.colors,
-        });
-        let Some(made) = made else {
+        let Some(pool) = self.characters.as_ref() else {
             self.say(
                 LogLevel::Error,
                 format!(
@@ -499,8 +504,35 @@ impl WorldSession {
             let _ = self.send(io, peer, crypt, &[refusal], "the refusal").await;
             return;
         };
-        match made {
-            Ok(None) => {
+
+        // A fresh identifier for the character: sixteen bytes the client will use from now on.
+        let mut id = [0u8; 16];
+        if getrandom::getrandom(&mut id).is_err() {
+            self.say(
+                LogLevel::Warn,
+                format!("Gameplay connection from {peer}: no entropy for a character id; using zero."),
+            );
+        }
+        let account = crate::characters::uuid_text(&version.account);
+
+        // Where the character starts, which is not where it was made: the first outpost this world
+        // hosts. `GameSrv_HandleCharCreationConfirm` writes the character's starting map into its own
+        // row, and the login's list reads it back, so a row without one is a character the client can
+        // only be sent back into the creation instance for.
+        let starting_outpost = self.starting_outpost();
+        let start_map = starting_outpost.map(|map| map.id as u16).unwrap_or(0);
+
+        let characters = crate::characters::DatabaseCharacters::new(
+            std::sync::Arc::clone(pool), self.log.clone(),
+        );
+        let reply = characters.insert_creation(
+            &crate::characters::uuid_text(&id), &account, &name, appearance,
+            creation.profession, creation.campaign, start_map,
+        );
+
+        match reply {
+            Ok(false) => {
+                // `ON CONFLICT (name) DO NOTHING` wrote nothing: the name is taken.
                 self.say(
                     LogLevel::Debug,
                     format!(
@@ -512,13 +544,95 @@ impl WorldSession {
                 );
                 let _ = self.send(io, peer, crypt, &[refusal], "the refusal").await;
             }
-            Ok(Some(created)) => {
-                for (level, note) in created.notes {
-                    self.say(level, format!("Gameplay connection from {peer}: {note}"));
+            Ok(true) => {
+                self.say(
+                    LogLevel::Debug,
+                    format!(
+                        "Gameplay connection from {peer}: the character '{name}' was created as {} (profession {}, campaign {}).",
+                        crate::characters::uuid_text(&id),
+                        creation.profession,
+                        creation.campaign
+                    ),
+                );
+
+                // The character's starting items are its own rows now: what a load draws from. The
+                // set comes from the creation record list, which is a setting; the rows are state.
+                let inventory = self
+                    .world
+                    .creation()
+                    .inventory(creation.campaign, creation.profession);
+                let characters = crate::characters::DatabaseCharacters::new(
+                    std::sync::Arc::clone(pool),
+                    self.log.clone(),
+                );
+                match characters.write_starting_items(
+                    &crate::characters::uuid_text(&id),
+                    &inventory,
+                    self.item_templates(),
+                ) {
+                    Ok(written) => {
+                        self.say(
+                            LogLevel::Debug,
+                            format!(
+                                "Gameplay connection from {peer}: the character's {written} starting item row(s) are written."
+                            ),
+                        );
+                        // The colours chosen on the creation screen are the items' own from here on:
+                        // the retail server's first load after a creation draws them with the colour
+                        // (`recordings/client/feature/character_creation/creation-armor-color-20261124.jsonl` seq 1314-1330). Written after the rows, so a row still finds its
+                        // template by the dye the set gave it.
+                        for item in inventory.equipped_items() {
+                            let Some(color) = item
+                                .slot
+                                .and_then(|slot| creation.colors.get(usize::from(slot)).copied())
+                                .flatten()
+                            else {
+                                continue;
+                            };
+                            if let Err(error) = characters.dye_item(
+                                &crate::characters::uuid_text(&id),
+                                item.id,
+                                u16::from(color),
+                            ) {
+                                self.say(
+                                    LogLevel::Error,
+                                    format!(
+                                        "Gameplay connection from {peer}: item {} keeps its set's colour, not the one chosen: {error}",
+                                        item.id
+                                    ),
+                                );
+                            }
+                        }
+                    }
+                    Err(error) => self.say(
+                        LogLevel::Error,
+                        format!(
+                            "Gameplay connection from {peer}: the character was created but its items are not written: {error}"
+                        ),
+                    ),
                 }
-                let id = created.id;
-                let starting_outpost = created.outpost;
-                let start_map = starting_outpost.as_ref().map(|map| map.id as u16).unwrap_or(0);
+
+                // R12: a character starts with one map unlocked. The world's first outpost is the
+                // one - the lowest map id this world hosts of that kind - and the gate that reads
+                // these rows arrives with the travel answer.
+                if let Some(outpost) = starting_outpost {
+                    match characters.unlock_map(&crate::characters::uuid_text(&id), outpost.id) {
+                        Ok(true) => self.say(
+                            LogLevel::Debug,
+                            format!(
+                                "Gameplay connection from {peer}: map {} ('{}') is unlocked for the new character (R12).",
+                                outpost.id, outpost.name
+                            ),
+                        ),
+                        Ok(false) => {}
+                        Err(error) => self.say(
+                            LogLevel::Error,
+                            format!(
+                                "Gameplay connection from {peer}: the character was created but its starting map is not unlocked: {error}"
+                            ),
+                        ),
+                    }
+                }
 
                 let settings = crate::characters::CharacterSettings {
                     last_outpost: start_map,

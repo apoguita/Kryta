@@ -37,18 +37,3 @@ pub mod instance;
 
 #[path = "TitleHandler.rs"]
 pub mod title;
-
-#[path = "MiscHandler.rs"]
-pub mod misc;
-
-#[path = "NpcHandler.rs"]
-pub mod npc;
-
-#[path = "SpellHandler.rs"]
-pub mod spell;
-
-#[path = "GadgetHandler.rs"]
-pub mod gadget;
-
-#[path = "CombatHandler.rs"]
-pub mod combat;

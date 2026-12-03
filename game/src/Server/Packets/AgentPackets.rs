@@ -35,8 +35,6 @@ pub const AGENT_STOP_MOVING: u16 = 0x0028;
 pub const AGENT_MOVE_TO_POINT: u16 = 0x0029;
 /// `GAME_SMSG_AGENT_UPDATE_SPEED` (`0x002B`): the agent's movement type and speed factor.
 pub const AGENT_UPDATE_SPEED: u16 = 0x002B;
-/// `GAME_SMSG_AGENT_UPDATE_DESTINATION` (`0x002A`): the agent is walking to another agent.
-pub const AGENT_UPDATE_DESTINATION: u16 = 0x002A;
 /// `GAME_SMSG_WORLD_REMOVE_AGENT` (`0x0021`): an agent has left the map.
 pub const WORLD_REMOVE_AGENT: u16 = 0x0021;
 /// `GAME_SMSG_AGENT_UPDATE_POSITION` (`0x002C`): where an agent is, sent to everyone else.
@@ -72,19 +70,15 @@ pub const AGENT_TYPE_LIVING: u8 = 1;
 ///
 /// Source: `ASURA`'s `crates/asura-protocol/src/game/mod.rs`, its `CreateAgent` struct and
 /// `world_create_agent` builder, which transcribe GWPS's `GameSrv_BuildCreateAgentMsg`
-/// field for field. `agent_type`, `h000b` and `h0027` differ by the kind of agent; the rest is what
-/// GWPS fills from its `GmAgent`. The per-kind fields are carried by the caller as aeratemark's fork
-/// of this tree carries them (`research/Kryta-aeratemark/game/src/Server/Packets/AgentPackets.rs:114-178`,
-/// `CreateAgent::LIVING`); a player's create finishes with [`CreateAgent::LIVING`], whose values are
-/// the ones this builder wrote as constants, so a player's bytes are unchanged.
+/// field for field. The one field that differs between a player and an item on the ground is
+/// `agent_type`; the rest is what GWPS fills from its `GmAgent`.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct CreateAgent {
     /// The id the rest of the stream refers to this body by.
     pub agent_id: u32,
-    /// What the client draws: a character class word for a player or an NPC, a gadget's or a map
-    /// object's model, an item's id for an item on the ground.
+    /// What the client draws: a character class word for a player, an item model for a drop.
     pub model_id: u32,
-    /// `1` a living body, `2` a gadget, `3` a map object, `4` an item on the ground.
+    /// `1` for a living body, `4` for a dropped item.
     pub agent_type: u8,
     /// Where the body stands, in the map's own units.
     pub position: (f32, f32),
@@ -96,82 +90,30 @@ pub struct CreateAgent {
     pub speed_base: f32,
     /// The team the body belongs to; 0 for a neutral body.
     pub player_team_token: u32,
-    /// The byte after the type: 5 a player, 9 an NPC, 1 a gadget, 0 a map object and an item on the
-    /// ground ([`H000B_PLAYER`] and the constants beside it).
-    pub h000b: u8,
-    /// The byte after the direction: 1 in every first create of the isle's tour
-    /// (`recordings/client/feature/isle/arrive-and-tour.jsonl`, all 129).
-    pub h001e: u8,
-    /// The float after the speed: 1.0 in every first create of the same file.
-    pub h0023: f32,
-    /// The dword after it: GWPS's "12.0 reinterpreted" for a living body ([`H0027_LIVING`]), a
-    /// float of its own for a gadget, `0x34000000` for a map object and an item ([`H0027_OBJECT`]).
-    pub h0027: u32,
-}
-
-/// `h000B` of a player's create: GWPS's own constant, and retail's
-/// (`recordings/client/feature/isle/arrive-and-tour.jsonl` seq 1125, the player A25).
-pub const H000B_PLAYER: u8 = 5;
-/// `h000B` of an NPC's create: 9 for all 102 living NPCs of the isle's tour (same file, seq 1162,
-/// 1168, 6432; `docs/evidence/recordings-2026-12-02/isle-arrival-dialogue-gadgets.md` A.9).
-pub const H000B_NPC: u8 = 9;
-/// `h000B` of a gadget's create: 1 for all 15 gadgets of the tour (seq 1101, 1104, 1156, 1484).
-pub const H000B_GADGET: u8 = 1;
-/// `h000B` of a map object's and an item on the ground's create: 0 (seq 1088-1116, 1658, 1704).
-pub const H000B_OBJECT: u8 = 0;
-/// `h0027` of every living create, players and NPCs alike: `0x41400000` (seq 1125, 1162).
-pub const H0027_LIVING: u32 = 0x4140_0000;
-/// `h0027` of a map object's and an item on the ground's create: `0x34000000` (seq 1088, 1658,
-/// 1704; `ASURA/crates/asura-protocol/src/game/mod.rs:1554-1579`, `item_agent`).
-pub const H0027_OBJECT: u32 = 0x3400_0000;
-/// `2` for a gadget (`isle-arrival-dialogue-gadgets.md` A.4, seq 1101).
-pub const AGENT_TYPE_GADGET: u8 = 2;
-/// `3` for a map object (seq 1088).
-pub const AGENT_TYPE_MAP_OBJECT: u8 = 3;
-/// `4` for an item on the ground (seq 1658).
-pub const AGENT_TYPE_ITEM: u8 = 4;
-
-impl CreateAgent {
-    /// What every player's create shares, to finish with struct-update syntax: a living body, `h000B`
-    /// 5, `h001E` 1, `h0023` 1.0 and `h0027` 12.0 reinterpreted - GWPS's constants, and retail's for
-    /// the player (seq 1125). The rest is zero and the caller's to state.
-    pub const LIVING: CreateAgent = CreateAgent {
-        agent_id: 0,
-        model_id: 0,
-        agent_type: AGENT_TYPE_LIVING,
-        position: (0.0, 0.0),
-        plane: 0,
-        direction: (1.0, 0.0),
-        speed_base: 0.0,
-        player_team_token: 0,
-        h000b: H000B_PLAYER,
-        h001e: 1,
-        h0023: 1.0,
-        h0027: H0027_LIVING,
-    };
 }
 
 /// `0x0020`: one agent created, 99 bytes fixed - the frame that puts a body in a map.
 ///
-/// The field order is GWPS's own (`GameSrv_BuildCreateAgentMsg` as ASURA transcribes it). The two
-/// `f32::INFINITY` pairs are what it sends for the unmodelled vectors, and every first create of the
-/// isle's tour carries the same five zero dwords, zero vector, infinite vectors and closing words
-/// (`arrive-and-tour.jsonl`, all 129). They are carried as measured rather than reasoned about.
+/// The field order and the five constants are GWPS's own (`GameSrv_BuildCreateAgentMsg` as
+/// ASURA transcribes it): the byte after the type is 5, the byte after the direction is 1, the float
+/// after the speed is 1.0, and the dword after it is `0x41400000` - "12.0 reinterpreted", as
+/// GWPS writes it. The two `f32::INFINITY` pairs are what it sends for the unmodelled vectors.
+/// They are carried as measured rather than reasoned about.
 pub fn world_create_agent(agent: &CreateAgent) -> Vec<u8> {
     let mut body = Vec::with_capacity(97);
     body.extend_from_slice(&agent.agent_id.to_le_bytes());
     body.extend_from_slice(&agent.model_id.to_le_bytes());
     body.push(agent.agent_type);
-    body.push(agent.h000b);
+    body.push(5); // h000B
     body.extend_from_slice(&agent.position.0.to_le_bytes());
     body.extend_from_slice(&agent.position.1.to_le_bytes());
     body.extend_from_slice(&agent.plane.to_le_bytes());
     body.extend_from_slice(&agent.direction.0.to_le_bytes());
     body.extend_from_slice(&agent.direction.1.to_le_bytes());
-    body.push(agent.h001e);
+    body.push(1); // h001E
     body.extend_from_slice(&agent.speed_base.to_le_bytes());
-    body.extend_from_slice(&agent.h0023.to_le_bytes());
-    body.extend_from_slice(&agent.h0027.to_le_bytes());
+    body.extend_from_slice(&1.0f32.to_le_bytes()); // h0023
+    body.extend_from_slice(&0x4140_0000u32.to_le_bytes()); // h0027
     body.extend_from_slice(&agent.player_team_token.to_le_bytes());
     for _ in 0..5 {
         body.extend_from_slice(&0u32.to_le_bytes()); // h002F..h003F
@@ -312,30 +254,6 @@ pub fn agent_stop_moving(agent: u32) -> (u16, Vec<u8>) {
     )
 }
 
-/// `GAME_SMSG_AGENT_UPDATE_ROTATION` (`0x002E`): an agent's facing angle.
-pub const AGENT_UPDATE_ROTATION: u16 = 0x002E;
-
-/// The second field of every `0x002E`: `0x40060A92`, 2.0944 (2 pi / 3), for every agent, in all nine
-/// retail recordings of 2026-12-02 (`recordings/client/feature/movement/strafe-and-turn.jsonl` seq
-/// 1555, 1667; `click-unwalkable.jsonl` seq 2, 5). What it means no source says; a full turn taking
-/// 2.86 s there (close to 2 pi / 2.0944 = 3.0 s) suggests a turn rate, which is not a source
-/// (`docs/evidence/recordings-2026-12-02/items-and-movement.md`, question 16). Sent as the client sent it.
-pub const AGENT_ROTATION_SECOND: u32 = 0x4006_0A92;
-
-/// `GAME_SMSG_AGENT_UPDATE_ROTATION` (`0x002E`): 14 bytes - the agent, the angle as the dword it was
-/// carried in (so `+inf`, `0x7F800000`, is echoed bit for bit), and [`AGENT_ROTATION_SECOND`].
-///
-/// The layout is the table's (`Tables.rs`, row `0x002E`: three dwords); the values are retail's answer
-/// to the client's `0x8040` (`strafe-and-turn.jsonl` seq 1548 -> 1555, `[54, +inf, 2.0944]`; seq
-/// 1667, `[54, 2.2281, 2.0944]`).
-pub fn agent_update_rotation(agent: u32, angle_bits: u32) -> (u16, Vec<u8>) {
-    let mut body = Vec::with_capacity(12);
-    body.extend_from_slice(&agent.to_le_bytes());
-    body.extend_from_slice(&angle_bits.to_le_bytes());
-    body.extend_from_slice(&AGENT_ROTATION_SECOND.to_le_bytes());
-    (AGENT_UPDATE_ROTATION, frame(AGENT_UPDATE_ROTATION, &body))
-}
-
 /// `GAME_SMSG_AGENT_MOVE_TO_POINT` (`0x0029`) in the two-byte-header form: 18 bytes - the agent, the
 /// destination, the destination's plane and the plane it is walking from.
 ///
@@ -356,30 +274,6 @@ pub fn agent_move_to_point(
     body.extend_from_slice(&plane.to_le_bytes());
     body.extend_from_slice(&current_plane.to_le_bytes());
     (AGENT_MOVE_TO_POINT, frame(AGENT_MOVE_TO_POINT, &body))
-}
-
-/// `GAME_SMSG_AGENT_UPDATE_DESTINATION` (`0x002A`): 22 bytes - the walker, where the agent it walks to
-/// stands, that agent's plane, the walker's plane, and that agent; the client walks itself there.
-///
-/// `research/Kryta-aeratemark/game/src/Server/Packets/VendorPackets.rs:196-213`
-/// (`agent_update_destination`, from `ASURA/crates/asura-protocol/src/game/mod.rs:2311-2336`), and
-/// retail's own at `recordings/client/feature/isle/master-of-combat-dialogue.jsonl` seq 34: `[25,
-/// (-5832, 1761), 0, 0, 28]`, the player walking to the Master of Combat.
-pub fn agent_update_destination(
-    agent: u32,
-    destination: (f32, f32),
-    plane: u16,
-    current_plane: u16,
-    target: u32,
-) -> (u16, Vec<u8>) {
-    let mut body = Vec::with_capacity(20);
-    body.extend_from_slice(&agent.to_le_bytes());
-    body.extend_from_slice(&destination.0.to_le_bytes());
-    body.extend_from_slice(&destination.1.to_le_bytes());
-    body.extend_from_slice(&plane.to_le_bytes());
-    body.extend_from_slice(&current_plane.to_le_bytes());
-    body.extend_from_slice(&target.to_le_bytes());
-    (AGENT_UPDATE_DESTINATION, frame(AGENT_UPDATE_DESTINATION, &body))
 }
 
 /// `GAME_SMSG_AGENT_MOVE_TO_POINT`, the live form: 24 bytes, `29 00 00 00 | agent | x | y | trap |
@@ -443,15 +337,14 @@ pub fn agent_update_effects(agent: u32, effects: u32) -> (u16, Vec<u8>) {
     (AGENT_UPDATE_EFFECTS, frame(AGENT_UPDATE_EFFECTS, &body))
 }
 
-/// `GAME_SMSG_WORLD_REMOVE_AGENT` (`0x0021`): six bytes - the header and the agent.
+/// `GAME_SMSG_WORLD_REMOVE_AGENT` (`0x0021`): 8 bytes - a four-byte game header and the agent.
 ///
-/// `research/OpenTyria/code/OpenTyria/msgdefs.c:1968-1971` and `:5418`; `research/Rurik/schema/overrides.json`,
-/// `GAME_SMSG.33`, read from the client, whose handler indexes its agent array by this dword
-/// (`docs/evidence/isle-of-the-nameless/agent-visibility-client.md`). The eight-byte form ASURA wrote
-/// put the agent at bytes 2-5, which the client read as an id past its array and crashed on at
-/// `Array.h(587)` (`docs/evidence/isle-of-the-nameless/crash-2026-12-03.md`).
+/// `ASURA/crates/asura-protocol/src/game/mod.rs:1358`, `world_remove_agent`; `GameSrv_BroadcastAgentRemove`.
 pub fn world_remove_agent(agent: u32) -> (u16, Vec<u8>) {
-    (WORLD_REMOVE_AGENT, frame(WORLD_REMOVE_AGENT, &agent.to_le_bytes()))
+    let mut body = Vec::with_capacity(6);
+    body.extend_from_slice(&0u16.to_le_bytes());
+    body.extend_from_slice(&agent.to_le_bytes());
+    (WORLD_REMOVE_AGENT, frame(WORLD_REMOVE_AGENT, &body))
 }
 
 /// `GAME_SMSG_AGENT_UPDATE_POSITION` (`0x002C`): 16 bytes - the agent, where it is, and the plane.
@@ -468,91 +361,6 @@ pub fn agent_update_position(agent: u32, position: (f32, f32), plane: u16) -> (u
     body.extend_from_slice(&position.1.to_le_bytes());
     body.extend_from_slice(&plane.to_le_bytes());
     (AGENT_UPDATE_POSITION, frame(AGENT_UPDATE_POSITION, &body))
-}
-
-/// `0x0107`, unnamed in the packet table: a gadget model declared, once per connection, before the
-/// first gadget drawn with it - the model, two dwords, a byte and an encoded string
-/// (`Tables.rs`: `AgentId, Dword, Dword, Byte, String16:32`).
-///
-/// Measured in `recordings/client/feature/isle/arrive-and-tour.jsonl` seq 1100
-/// (`0x0107 [75, 156384, 2, 100, "c6e"]` before gadget A15's `0x0020`), seq 1486 (`[13, 28181, 0, 100,
-/// ""]`), and every other first gadget of a model; no re-created gadget and no second gadget of a
-/// model carries one (`isle-arrival-dialogue-gadgets.md` A.4). What the fields after the model mean:
-/// no source says, so they are carried raw.
-pub const GADGET_DECLARE: u16 = 0x0107;
-/// `0x0108`, unnamed in the packet table: a gadget model declared by its model alone, in place of a
-/// `0x0107` (`arrive-and-tour.jsonl` seq 1500, `0x0108 [4177]` before gadget A1).
-pub const GADGET_DECLARE_MODEL: u16 = 0x0108;
-/// `GAME_SMSG_GADGET_SET_FLAGS` (`0x0115`): a gadget's flags, right after its `0x0020`, on every
-/// create (seq 1102 `[15, 0]`, seq 1801 `[21, 1]`).
-pub const GADGET_SET_FLAGS: u16 = 0x0115;
-/// `GAME_SMSG_MANIPULATE_MAP_OBJECT2` (`0x0111`): a map object's state, right after its `0x0020`
-/// (seq 1089 `[54727, 1, 1]`).
-pub const MANIPULATE_MAP_OBJECT2: u16 = 0x0111;
-/// `GAME_SMSG_MANIPULATE_MAP_OBJECT` (`0x010E`): a map object's state, after its `0x0111` (seq 1090
-/// `[54727, 3, 3]`).
-pub const MANIPULATE_MAP_OBJECT: u16 = 0x010E;
-/// `0x010F`, unnamed in the packet table: a map object's byte, after its `0x010E`, for some objects
-/// (seq 1109 `[23639, 7]`).
-pub const MAP_OBJECT_0X010F: u16 = 0x010F;
-
-/// A counted list of UTF-16 units, cut to the field's capacity: the wire's `String16`.
-fn units(out: &mut Vec<u8>, values: &[u16], capacity: usize) {
-    let used = &values[..values.len().min(capacity)];
-    out.extend_from_slice(&(used.len() as u16).to_le_bytes());
-    for value in used {
-        out.extend_from_slice(&value.to_le_bytes());
-    }
-}
-
-/// `0x0107`: the model, two dwords, a byte and the encoded string, in the table's order.
-pub fn gadget_declare(model: u32, dword1: u32, dword2: u32, byte: u8, name: &[u16]) -> Vec<u8> {
-    let mut body = Vec::with_capacity(13 + 2 + name.len().min(32) * 2);
-    body.extend_from_slice(&model.to_le_bytes());
-    body.extend_from_slice(&dword1.to_le_bytes());
-    body.extend_from_slice(&dword2.to_le_bytes());
-    body.push(byte);
-    units(&mut body, name, 32);
-    frame(GADGET_DECLARE, &body)
-}
-
-/// `0x0108`: the model alone, six bytes.
-pub fn gadget_declare_model(model: u32) -> Vec<u8> {
-    frame(GADGET_DECLARE_MODEL, &model.to_le_bytes())
-}
-
-/// `0x0115`: the gadget's agent and its flags, two dwords.
-pub fn gadget_set_flags(agent: u32, flags: u32) -> Vec<u8> {
-    let mut body = Vec::with_capacity(8);
-    body.extend_from_slice(&agent.to_le_bytes());
-    body.extend_from_slice(&flags.to_le_bytes());
-    frame(GADGET_SET_FLAGS, &body)
-}
-
-/// `0x0111`: the map object's id as a word, then two dwords (`Tables.rs`: `Word, Dword, Dword`).
-pub fn manipulate_map_object2(object: u16, first: u32, second: u32) -> Vec<u8> {
-    let mut body = Vec::with_capacity(10);
-    body.extend_from_slice(&object.to_le_bytes());
-    body.extend_from_slice(&first.to_le_bytes());
-    body.extend_from_slice(&second.to_le_bytes());
-    frame(MANIPULATE_MAP_OBJECT2, &body)
-}
-
-/// `0x010E`: the map object's id as a word, a byte and a dword (`Tables.rs`: `Word, Byte, Dword`).
-pub fn manipulate_map_object(object: u16, state: u8, value: u32) -> Vec<u8> {
-    let mut body = Vec::with_capacity(7);
-    body.extend_from_slice(&object.to_le_bytes());
-    body.push(state);
-    body.extend_from_slice(&value.to_le_bytes());
-    frame(MANIPULATE_MAP_OBJECT, &body)
-}
-
-/// `0x010F`: the map object's id as a word and a byte (`Tables.rs`: `Word, Byte`).
-pub fn map_object_0x010f(object: u16, value: u8) -> Vec<u8> {
-    let mut body = Vec::with_capacity(3);
-    body.extend_from_slice(&object.to_le_bytes());
-    body.push(value);
-    frame(MAP_OBJECT_0X010F, &body)
 }
 
 #[cfg(test)]
@@ -636,7 +444,6 @@ mod tests {
             direction: (0.0, 1.0),
             speed_base: 288.0,
             player_team_token: 2,
-            ..CreateAgent::LIVING
         };
         let frame = world_create_agent(&agent);
         assert_eq!(frame.len(), 99, "the table's own size");
@@ -667,19 +474,5 @@ mod tests {
         assert_eq!(&frame[83..85], &0u16.to_le_bytes());
         assert_eq!(&frame[85..89], &0u32.to_le_bytes());
         assert_eq!(&frame[97..99], &0u16.to_le_bytes());
-    }
-
-    /// `recordings/client/feature/movement/strafe-and-turn.jsonl` seq 1667: `2e000000 36000000 4e990e40
-    /// 920a0640` in the capture's struct layer; every field is a dword, so the wire is the same bytes with
-    /// a two-byte header.
-    #[test]
-    fn a_rotation_is_the_agent_the_angle_and_the_recorded_second_field() {
-        let (header, frame) = agent_update_rotation(54, 0x400E_994E);
-        assert_eq!(header, 0x002E);
-        assert_eq!(
-            frame,
-            vec![0x2E, 0x00, 0x36, 0, 0, 0, 0x4E, 0x99, 0x0E, 0x40, 0x92, 0x0A, 0x06, 0x40]
-        );
-        assert_eq!(frame.len(), 14, "the table's own size");
     }
 }

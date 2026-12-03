@@ -13,8 +13,6 @@
 //! - `Terms.rs`: the terms a pack's skills are written in, from the pack's `terms.json`.
 //! - `Factory.rs`: what can be worked out from a record alone - its amounts at a rank and the kind
 //!   of cast it is.
-//! - `Spell.rs`: a player using one of its own skills - the checks, the cast's steps and the
-//!   recharges, with the retail recordings' messages. Attack skills and combat are not here.
 
 #[path = "Catalog.rs"]
 pub mod catalog;
@@ -26,8 +24,6 @@ pub mod does;
 pub mod factory;
 #[path = "Record.rs"]
 pub mod record;
-#[path = "Spell.rs"]
-pub mod spell;
 #[path = "Terms.rs"]
 pub mod terms;
 

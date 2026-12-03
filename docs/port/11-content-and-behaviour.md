@@ -212,11 +212,6 @@ Py4GW Reforged commit `a5fd2e54d504605200a752b1bc991d618ed33c41`, including comb
 target scans, skill preparation, observations and interruption. The owner's sizing example was 100
 instances with 200 AI-controlled agents each. No benchmark in that review establishes capacity.
 
-`docs/port/25-world-simulation.md` is the plan this section feeds: HeroAI read again at the newer
-commit `007b71d`, how its generic engine decides, the behaviour tree's own tick rules - an action
-reports its result one tick late, so a pass of HeroAI's tree takes five ticks - the cost estimate
-for 100 instances of 100 enemies, and the decisions still to take.
-
 ## Profiles and isolated experiences
 
 One selected, self-contained profile supplies the game content for a server launch. It does not

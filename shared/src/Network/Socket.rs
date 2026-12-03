@@ -160,36 +160,6 @@ impl SessionIo {
         }
     }
 
-    /// Read into a buffer, or answer what `beside` produced when that comes first: what a session on
-    /// a map needs, because the map's own clock and the other players reach it through a channel and
-    /// must not wait for the client to say something.
-    ///
-    /// `Ok(Err(value))` is `beside`'s answer; it is looked at first, so a session drains what it was
-    /// pushed before it reads more. A read that was waiting is dropped with nothing lost: no byte
-    /// leaves the socket until a read completes.
-    pub async fn read_beside<F: std::future::Future>(
-        &mut self,
-        buffer: &mut [u8],
-        beside: F,
-    ) -> std::io::Result<Result<ReadOutcome, F::Output>> {
-        let mut beside = std::pin::pin!(beside);
-        let mut read = std::pin::pin!(self.read(buffer));
-        std::future::poll_fn(|context| {
-            if let std::task::Poll::Ready(value) = beside.as_mut().poll(context) {
-                return std::task::Poll::Ready(Ok(Err(value)));
-            }
-            match read.as_mut().poll(context) {
-                std::task::Poll::Ready(Ok(0)) => std::task::Poll::Ready(Ok(Ok(ReadOutcome::Closed))),
-                std::task::Poll::Ready(Ok(count)) => {
-                    std::task::Poll::Ready(Ok(Ok(ReadOutcome::Read(count))))
-                }
-                std::task::Poll::Ready(Err(error)) => std::task::Poll::Ready(Err(error)),
-                std::task::Poll::Pending => std::task::Poll::Pending,
-            }
-        })
-        .await
-    }
-
     /// Write everything in a buffer.
     pub async fn write_all(&mut self, buffer: &[u8]) -> std::io::Result<()> {
         let written = self.stream.write_all(buffer).await;

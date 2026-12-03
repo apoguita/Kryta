@@ -39,9 +39,9 @@ impl WorldSocketMgr {
     /// Bind and start serving gameplay connections.
     ///
     /// The world is shared with every session: each connection needs the world's id and its maps,
-    /// and neither changes while the listener runs. The character and login pools are handed to the
-    /// world (`World::attach_characters`, `attach_login`): its own operations write a character's rows
-    /// and claim the travel record a login wrote, and a session holds neither.
+    /// and neither changes while the listener runs. The character pool is shared too, because a
+    /// creation screen's confirm writes a character row and nothing else may open a second one. The
+    /// login pool is shared so a connection can claim the travel record its login wrote.
     #[allow(clippy::too_many_arguments)]
     pub fn start(
         world: Arc<World>,
@@ -54,20 +54,21 @@ impl WorldSocketMgr {
         trace: bool,
     ) -> Result<Self, String> {
         let closing = Arc::new(std::sync::atomic::AtomicBool::new(false));
-        // The databases are the world's: its own operations read and write a character's rows
-        // (`game/src/World/Players.rs`). The login pool is given only together with the character pool.
-        if let Some(characters) = characters {
-            world.attach_characters(characters, log.clone());
-            if let Some(login) = login {
-                world.attach_login(login, log.clone());
-            }
-        }
         let factory: SessionFactory = {
             let log = log.clone();
             let world = Arc::clone(&world);
+            let characters = characters.clone();
+            let login = login.clone();
             let closing = Arc::clone(&closing);
             Arc::new(move || {
+                // A session is given the login pool only together with the character pool.
                 let mut session = WorldSession::new(log.clone(), &world);
+                if let Some(characters) = characters.as_ref() {
+                    session = session.with_characters(Arc::clone(characters));
+                    if let Some(login) = login.as_ref() {
+                        session = session.with_login(Arc::clone(login));
+                    }
+                }
                 session.set_closing(Arc::clone(&closing));
                 Box::new(session) as Box<dyn Session>
             })

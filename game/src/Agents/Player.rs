@@ -109,7 +109,6 @@ impl Player {
         unlocked: &[u32],
         titles: &crate::characters::titles::VanillaTitles,
         preferences: Option<&[u8]>,
-        map_content: &[Vec<u8>],
     ) -> Vec<Vec<u8>> {
         let agent = self.agent;
         let player = self.player;
@@ -164,13 +163,8 @@ impl Player {
             agent,
             self.unlocked_professions,
         ));
-        // The bar a skill is checked against is this one (`skills::spell::LOAD_SKILLBAR`): the tree
-        // keeps no bar of a character's own.
         frames.push(character_packets::skillbar_update(
-            agent,
-            &crate::skills::spell::LOAD_SKILLBAR,
-            &[0u32; 8],
-            1,
+            agent, &[0u32; 8], &[0u32; 8], 1,
         ));
         // The character's own preferences, when it has uploaded some (`0x8045`), directly before
         // the unlocked skills: that is where the retail server sends them on every load
@@ -201,10 +195,6 @@ impl Player {
         frames.extend(crate::characters::titles::load_frames(titles));
         frames.push(agent_packets::agent_update_attributes(agent, &[0u32; 42]));
         frames.push(misc_packets::world_update_load_time(load_ms));
-        // The map's own map objects and gadgets in range come here, after `0x001F` and before the
-        // player's `0x0059`: retail's isle, seq 1087-1117
-        // (`recordings/client/feature/isle/arrive-and-tour.jsonl`; `RunningCopy::load_content`).
-        frames.extend(map_content.iter().cloned());
         frames.push(instance_packets::player_create(
             player, agent, appearance, &self.name,
         ));
@@ -227,7 +217,6 @@ impl Player {
                 direction,
                 speed_base: settings.agent_speed,
                 player_team_token: PLAYER_TEAM_TOKEN,
-                ..agent_packets::CreateAgent::LIVING
             },
         ));
         frames.push(agent_packets::agent_update_morale(agent, MORALE_FULL));
@@ -316,7 +305,7 @@ mod tests {
         )
         .expect("the titles file");
         let blob = [0x05u8, 0x00, 0x66, 0x11];
-        let with = player().load_block(&settings, 0, &[], &titles, Some(&blob), &[]);
+        let with = player().load_block(&settings, 0, &[], &titles, Some(&blob));
         let sent = headers(&with);
         let at = sent
             .iter()
@@ -326,7 +315,7 @@ mod tests {
         assert_eq!(with[at], character_packets::preferences_blob(&blob));
 
         // A character that never uploaded is sent the block without it, and nothing else moves.
-        let without = player().load_block(&settings, 0, &[], &titles, None, &[]);
+        let without = player().load_block(&settings, 0, &[], &titles, None);
         assert!(!headers(&without).contains(&character_packets::PREFERENCES_BLOB));
         let mut expected = with.clone();
         expected.remove(at);

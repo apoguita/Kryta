@@ -26,18 +26,6 @@ pub mod instance_table;
 #[path = "Portals.rs"]
 pub mod portals;
 
-#[path = "Rules.rs"]
-pub mod rules;
-
-#[path = "Population.rs"]
-pub mod population;
-
-#[path = "Dialogues.rs"]
-pub mod dialogues;
-
-#[path = "Gadgets.rs"]
-pub mod gadgets;
-
 #[path = "Pack.rs"]
 pub mod pack;
 

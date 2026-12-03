@@ -24,13 +24,17 @@ use shared::cryptography::AuthCrypt;
 use shared::network::socket::{Session, SessionFuture, SessionIo};
 
 use crate::server::packets::{
-    creation_load_block, instance_packets, misc_packets,
+    agent_packets, creation_load_block, instance_packets, misc_packets,
 };
 use crate::server::protocol::tables::game::{GAME_CMSG_TITLE_DISPLAY, GAME_CMSG_TITLE_HIDE};
 use crate::server::protocol::GameVersion;
 use crate::server::protocol::FrameError;
 use crate::handlers::character::Creation;
 use crate::world::World;
+
+/// What one step of the map's clock produced: the segment the agent walked across a doorway, if it
+/// crossed one, and the waypoint frames the tick carries.
+type StepOutcome = (Option<((f32, f32), (f32, f32))>, Option<Vec<u8>>);
 
 /// The agent id a character-creation connection's player is drawn as.
 ///
@@ -92,6 +96,18 @@ struct Claimed {
     facing: (f32, f32),
 }
 
+/// The last client-reported position checked for a doorway, and the segment between two finite
+/// reports.
+///
+/// `ASURA/crates/asura-world/src/player.rs:43-74`: `portal_position` and `last_step`. The doorway test
+/// is the wall the step crosses, so the pair is what a crossing needs - not the agent's position, which
+/// a simulation tick may already have advanced.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct PortalStep {
+    pub(crate) position: (f32, f32),
+    pub(crate) last_step: Option<((f32, f32), (f32, f32))>,
+}
+
 /// What a map's load decided before the client's first ask, which every answer on that map reads.
 ///
 /// The entry position, the load block and the player record all have to name the same place and the
@@ -116,9 +132,8 @@ pub(crate) struct MapLoad<'a> {
 /// Where a gameplay connection is in its conversation, which decides what a message means.
 ///
 /// A connection for the creation instance stays on the creation screen. A connection for a map is
-/// loading until the players ask is answered, and loaded from then on: only a loaded map is written
-/// what its copy pushes at it - the clock's ticks and what the other bodies do - and answers a title
-/// display.
+/// loading until the players ask is answered, and loaded from then on: only a loaded map is ticked,
+/// is written what other sessions push at it, and answers a title display.
 #[derive(Clone, Copy)]
 pub(crate) enum Phase<'a> {
     /// The creation screen, and the version message its confirm writes a character for.
@@ -129,23 +144,20 @@ pub(crate) enum Phase<'a> {
     Loaded(&'a MapLoad<'a>),
 }
 
+/// The map's clock, as one connection keeps it: the period, the absolute deadline of the next tick
+/// and the instant the last one went out.
+struct MapClock {
+    period: std::time::Duration,
+    next_tick: std::time::Instant,
+    last_tick: std::time::Instant,
+}
+
 /// `GAME_CMSG_ITEM_MOVE` (`0x8072`): a drag in the inventory - the item, the bag and the slot.
 const CLIENT_ITEM_MOVE: u16 = 0x8072;
-/// `GAME_CMSG_DROP_ITEM` (`0x802C`): the item as a dword and the count to drop as a byte.
+/// `GAME_CMSG_DROP_ITEM` (`0x802C`): the item as a dword and the count to drop as a byte. There is
+/// no handler for `GAME_CMSG_ITEM_DESTROY` (`0x8069`).
 const CLIENT_DROP_ITEM: u16 = 0x802C;
 const CLIENT_UNEQUIP_ITEM: u16 = 0x804F;
-/// `GAME_CMSG_ITEM_SPLIT_STACK` (`0x8075`): the item, the count, and the cell the new stack goes to.
-const CLIENT_ITEM_SPLIT_STACK: u16 = 0x8075;
-/// `GAME_CMSG_ITEM_DESTROY` (`0x8069`): the item, once the client has asked and been told yes.
-const CLIENT_ITEM_DESTROY: u16 = 0x8069;
-/// `GAME_CMSG_INTERACT_ITEM` (`0x803F`): the ground item agent to pick up.
-const CLIENT_INTERACT_ITEM: u16 = 0x803F;
-/// `GAME_CMSG_INTERACT_GADGET` (`0x8051`): the gadget used, and a byte
-/// (`recordings/client/feature/isle/gadgets.jsonl` seq 31: `[21, 0]`).
-const CLIENT_INTERACT_GADGET: u16 = 0x8051;
-/// `0x802E`, unnamed in the packet table, no fields: the carried bundle is dropped
-/// (`recordings/client/feature/isle/gadgets.jsonl` seq 689).
-const CLIENT_DROP_BUNDLE: u16 = 0x802E;
 /// The client's per-character preferences (`0x0045`, on the wire `0x8045`): a `u16` count and that
 /// many bytes, the packet table's `Array8(256)`. The client names the sender
 /// `CharMsgSendOrderStorePrefs` (`research/Eden/docs/re/configuration.md` 7.1).
@@ -177,25 +189,14 @@ const CLIENT_CANCEL_MOVEMENT: u16 = 0x8028;
 /// `0x00B1` without the client bit is a different message: the *server's* party update.
 const CLIENT_PARTY_TRAVEL: u16 = 0x80B1;
 
-/// `GAME_CMSG_TARGET_SELECT` (`0x80C1`, ten bytes): the player's selection changed - `[agent, 0]`,
-/// or `[0, 0]` when it clears (Rurik, `authsrv.py:13638-13647`; every retail recording of 2026-12-02).
-/// ASURA read it as a travel touch (`dispatch.rs:73`) and started nothing from it.
-const CLIENT_TARGET_SELECT: u16 = 0x80C1;
-/// `GAME_CMSG_ATTACK_AGENT`: the player orders an attack (`Tables.rs` row `0x8026`).
-const CLIENT_ATTACK_AGENT: u16 = crate::server::protocol::tables::game::GAME_CMSG_ATTACK_AGENT;
-
-/// `GAME_CMSG_ROTATE_PLAYER` (`0x8040`, ten bytes): the player turned by key.
-const CLIENT_ROTATE_PLAYER: u16 = 0x8040;
+/// `GAME_CMSG_TRAVEL_INIT` (`0x80C1`, ten bytes): the client touched a travel object. Two agent ids;
+/// `ASURA/crates/asura-world/src/dispatch.rs:73` answers it with `travel::handle_travel_init`.
+const CLIENT_TRAVEL_INIT: u16 = 0x80C1;
 
 /// `GAME_CMSG_SEND_CHAT_MESSAGE` (`0x8064`): the client speaks - `{agent u32, text String16}`, whose
 /// first unit is the channel (`ASURA/crates/asura-protocol/src/packets.rs`, and
 /// `ASURA/docs/reference/client-protocol.md:920-926`).
 const CLIENT_CHAT_MESSAGE: u16 = 0x8064;
-
-/// `GAME_CMSG_USE_SKILL` (`0x8046`) and the attack skill's `0x8027`: `[skill, copy, target, call]`
-/// (`recordings/client/feature/isle/own-skill.jsonl` seq 50; `master-of-damage.jsonl` seq 45).
-const CLIENT_USE_SKILL: u16 = 0x8046;
-const CLIENT_USE_ATTACK_SKILL: u16 = 0x8027;
 
 // The simulation's tick period is a setting (R33): `World.SimulationTickMs` (default 105 - the
 // reference sent one `0x001E` every 90-110 ms, average 105 ms over 1780 ticks,
@@ -210,8 +211,8 @@ const CLIENT_USE_ATTACK_SKILL: u16 = 0x8027;
 ///
 /// One task owns a connection, so this is plain data: [`WorldSession::run`] creates it and hands it,
 /// as `&mut`, to the loop, the dispatch and the handlers. Other sessions never reach it - they reach
-/// a connection through the copy it entered and the channel whose receiving end is `outbox`
-/// (`game/Districts/Running.rs`), and the listener through the closing flag the session holds.
+/// a connection through the peer registry and the channel whose receiving end is `outbox`
+/// (`game/Districts/Peers.rs`), and the listener through the closing flag the session holds.
 pub(crate) struct Connection {
     /// The account the version message named, kept for the travel hand-off a redirect writes: the
     /// login database's travel row is keyed by account and player token.
@@ -226,22 +227,25 @@ pub(crate) struct Connection {
     /// crossing: the load stands it there and faces it along the arrival, rather than scattering it
     /// around a spawn point (R13/R21).
     landing: Option<Claimed>,
+    /// The last client-reported position checked for a doorway, and the segment between finite
+    /// reports: `ASURA/crates/asura-world/src/player.rs:43-74` (`portal_position`, `last_step`,
+    /// `record_portal_step`). Simulation ticks never move it - a tick can cross a wall between
+    /// reports, and that movement must remain in the next check.
+    pub(crate) portal: PortalStep,
     /// The district this connection entered, so [`WorldSession::leave_district`] can give the place
     /// back. `None` until a place has been entered.
     entered: Option<(u32, u32)>,
-    /// The running copy this connection entered, kept for as long as it is inside. The player's body
-    /// is the copy's, not the connection's: the copy's clock walks it and the others are told about it
-    /// from there (`game/Districts/Running.rs`). `None` until a place has been entered.
-    copy: Option<std::sync::Arc<std::sync::Mutex<crate::districts::RunningCopy>>>,
-    /// What the copy pushed at this connection - its clock's ticks, what the other bodies did, a
-    /// doorway its own body walked through - which it scrambles with its own cipher and writes. A
-    /// session that has not loaded a map has no channel at all.
-    outbox: Option<tokio::sync::mpsc::UnboundedReceiver<crate::districts::Pushed>>,
+    /// The player's own agent: where the client says it is. The client moves it; the world keeps
+    /// what it reports, which is what a later load or a second client would be told.
+    agent: Option<crate::agents::Agent>,
+    /// The frames other sessions pushed to this one, which it scrambles with its own cipher and writes
+    /// when it next looks. A session that has not loaded a map has no channel at all.
+    outbox: Option<std::sync::mpsc::Receiver<Vec<u8>>>,
     /// The id this connection's player and agent are known by, drawn the moment a map load begins.
     ///
     /// One number for both, as every message in this tree already treats them: the load draws the body
     /// as `CHAR_CLASS_PLAYER_BASE | player`, the party records name the player, and the agent messages
-    /// name the agent. It is **drawn per connection** (`World::allocate_player_id`), not a constant, because two
+    /// name the agent. It is **drawn per connection** (`Peers::allocate`), not a constant, because two
     /// players in one map are two players: a second connection that carried the first one's id would be
     /// the same body to every client. `None` until a real map is loaded - the creation instance has no
     /// population to be told apart in.
@@ -258,17 +262,6 @@ pub(crate) struct Connection {
     /// Turns true when a later login took this connection's account: only one login per account is
     /// permitted, and the connection then ends (`game/Accounts/Logins.rs`).
     displaced: Option<crate::accounts::logins::Displaced>,
-    /// The agent the player has selected, as the client last told it (`GAME_CMSG_TARGET_SELECT`,
-    /// `0x80C1`): `[effective selection, auto selection]`, 0 meaning none. The reference keeps it on
-    /// the player (`src/server/game/Handlers/MiscHandler.cpp:534-538`, `SetSelection`); Rurik keeps
-    /// both fields on the connection (`research/Rurik/toolkit/authsrv/authsrv.py:45660-45690`).
-    pub(crate) selection: (u32, u32),
-    /// What this connection's player has said lately and the emote holding it, when one does
-    /// (`game/Chat/Rules.rs`): the throttle counts the one, a move or its own time ends the other.
-    pub(crate) speaker: crate::chat::rules::Speaker,
-    /// The conversation with an NPC this connection has open, when one is (`game/Agents/GossipDef.rs`;
-    /// the reference keeps it on the player, `Player::PlayerTalkClass`).
-    pub(crate) dialogue: Option<crate::agents::gossip_def::OpenDialogue>,
 }
 
 impl Connection {
@@ -279,16 +272,14 @@ impl Connection {
             moved: false,
             character: None,
             landing: None,
+            portal: PortalStep::default(),
             entered: None,
-            copy: None,
+            agent: None,
             outbox: None,
             id: None,
             unanswered: std::collections::BTreeMap::new(),
             login: 0,
             displaced: None,
-            selection: (0, 0),
-            speaker: crate::chat::rules::Speaker::default(),
-            dialogue: None,
         }
     }
 
@@ -299,7 +290,7 @@ impl Connection {
     }
 
     /// The district this connection entered, when it has entered one: the number a copy is known by
-    /// (`game/Districts/`). Zero before a place is entered.
+    /// (`game/Districts/`), and the half a peer registry keys on. Zero before a place is entered.
     pub(crate) fn district(&self) -> u32 {
         self.entered.map(|(_, district)| district).unwrap_or(0)
     }
@@ -309,38 +300,39 @@ impl Connection {
         self.entered.map(|(map_id, _)| map_id).unwrap_or(0)
     }
 
-    /// Put this connection's own agent in the copy it entered: the body the entry-point answer
-    /// stands the character on, and what it holds when the world has the numbers for it.
-    pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent, unit: Option<crate::agents::Unit>) {
-        let player_id = self.player_id();
-        if let Some(copy) = self.copy.as_ref()
-            && let Ok(mut copy) = copy.lock()
-        {
-            copy.place(player_id, placed);
-            if let Some(unit) = unit {
-                copy.give_unit(player_id, unit);
-            }
-        }
+    /// Preserve the full reported movement even when simulation ticks advanced the agent meanwhile.
+    ///
+    /// `ASURA/crates/asura-world/src/player.rs:60-74`, `record_portal_step`: the segment between two
+    /// finite client reports, and nothing at all when the client reported the same point again.
+    pub(crate) fn record_portal_step(&mut self, position: (f32, f32)) {
+        self.portal.last_step =
+            (self.portal.position != position).then_some((self.portal.position, position));
+        self.portal.position = position;
     }
 
-    /// Take the segment the doorway test consumes, if one of this connection's reports left one in
-    /// its copy (`RunningCopy::take_portal_step`).
-    pub(crate) fn take_portal_step(&mut self) -> Option<crate::districts::Segment> {
-        let player_id = self.player_id();
-        self.copy.as_ref()?.lock().ok()?.take_portal_step(player_id)
+    /// Where the character entered: the first report is measured from here, not from nowhere.
+    ///
+    /// `ASURA/crates/asura-world/src/connection.rs:318-319`: `portal_position` starts at the standing
+    /// position the load put the agent on, so a step across a doorway at the entry point is a step.
+    pub(crate) fn start_portal_position(&mut self, position: (f32, f32)) {
+        self.portal.position = position;
+        self.portal.last_step = None;
     }
 
-    /// The running copy this connection entered, when it has entered one.
-    pub(crate) fn copy(&self) -> Option<&std::sync::Arc<std::sync::Mutex<crate::districts::RunningCopy>>> {
-        self.copy.as_ref()
+    /// Take the segment the doorway test consumes, if a report left one.
+    pub(crate) fn take_portal_step(&mut self) -> Option<((f32, f32), (f32, f32))> {
+        self.portal.last_step.take()
     }
 
-    /// Keep the receiving end of the channel the copy pushes this connection's frames into, once the
-    /// copy holds the sending end.
-    pub(crate) fn open_outbox(
-        &mut self,
-        receiving: tokio::sync::mpsc::UnboundedReceiver<crate::districts::Pushed>,
-    ) {
+    /// Put this connection's own agent in the map: the body the entry-point answer stands the
+    /// character on.
+    pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent) {
+        self.agent = Some(placed);
+    }
+
+    /// Keep the receiving end of the channel other sessions push this one's frames into, once the
+    /// peer registry holds the sending end.
+    pub(crate) fn open_outbox(&mut self, receiving: std::sync::mpsc::Receiver<Vec<u8>>) {
         self.outbox = Some(receiving);
     }
 }
@@ -352,8 +344,15 @@ impl Connection {
 pub struct WorldSession {
     pub(crate) log: Log,
     /// The world this connection answers for. Its maps, settings, content, path graphs, doorways,
-    /// district copies and operation registry are read through it, never copied.
+    /// district copies, peer registry and operation registry are read through it, never copied.
     pub(crate) world: std::sync::Arc<World>,
+    /// The character database, when the program opened one: a creation screen's confirm writes a row
+    /// there. A session without it can draw the screen but cannot finish it.
+    pub(crate) characters: Option<std::sync::Arc<std::sync::Mutex<database::database::DatabaseWorkerPool>>>,
+    /// The login database, when the program opened one: the travel record a login wrote is claimed
+    /// here, once, and decides the map and the district the connection loads
+    /// (`docs/port/06-world-plan.md`, "The three seams").
+    pub(crate) login: Option<std::sync::Arc<std::sync::Mutex<database::database::DatabaseWorkerPool>>>,
     /// The master secret to draw the exchange from, when the caller wants a known one. A program
     /// leaves it empty and every connection draws its own.
     master: Option<[u8; shared::cryptography::handshake::MASTER_SECRET_LEN]>,
@@ -371,28 +370,29 @@ impl WorldSession {
         Self {
             log,
             world: std::sync::Arc::clone(world),
+            characters: None,
+            login: None,
             master: None,
             closing: None,
         }
     }
 
-    /// The same session, in a world able to write a character: the database is the world's
-    /// (`World::attach_characters`), and this gives it one when the program did not.
+    /// The same session, able to write a character.
     pub fn with_characters(
-        self,
+        mut self,
         characters: std::sync::Arc<std::sync::Mutex<database::database::DatabaseWorkerPool>>,
     ) -> Self {
-        self.world.attach_characters(characters, self.log.clone());
+        self.characters = Some(characters);
         self
     }
 
-    /// The same session, in a world able to claim a travel: the travel table is in the login
-    /// database, and the version message's token pair is what claims a row.
+    /// The same session, able to claim a travel: the travel table is in the login database, and the
+    /// version message's token pair is what claims a row.
     pub fn with_login(
-        self,
+        mut self,
         login: std::sync::Arc<std::sync::Mutex<database::database::DatabaseWorkerPool>>,
     ) -> Self {
-        self.world.attach_login(login, self.log.clone());
+        self.login = Some(login);
         self
     }
 
@@ -408,23 +408,67 @@ impl WorldSession {
         self
     }
 
-    /// The inventory a load draws (`World::inventory`); a read that failed is said.
+    /// The inventory a load draws: the character's own rows when it has them - what a confirm wrote -
+    /// and the creation record set otherwise, which is what every character starts from.
     fn load_inventory(&self, sheet: &CharacterSheet) -> crate::creation::Inventory {
-        let (inventory, failed) = self.world.inventory(sheet);
-        if let Some(error) = failed {
-            self.say(
-                LogLevel::Warn,
-                format!(
-                    "The character's items cannot be read ({error}); the creation record's set is drawn instead."
-                ),
+        if let Some(pool) = self.characters.as_ref() {
+            let characters = crate::characters::DatabaseCharacters::new(
+                std::sync::Arc::clone(pool),
+                self.log.clone(),
             );
+            match characters.items_of(&crate::characters::uuid_text(&sheet.uuid)) {
+                Ok(held) if !held.is_empty() => {
+                    return crate::creation::inventory_from_held(
+                        crate::creation::bags(self.world.creation()),
+                        &held,
+                        self.world.templates(),
+                        &self.log,
+                    );
+                }
+                Ok(_) => {}
+                Err(error) => self.say(
+                    LogLevel::Warn,
+                    format!(
+                        "The character's items cannot be read ({error}); the creation record's set is drawn instead."
+                    ),
+                ),
+            }
         }
-        inventory
+        self.world
+            .creation()
+            .inventory(sheet.campaign, sheet.profession)
     }
 
-    /// The character database, when the program opened one: the world's.
+    /// The item templates this world read at start-up: what an item's kind and slot come from.
+    pub(crate) fn item_templates(&self) -> &[crate::data_stores::ItemDefinition] {
+        self.world.templates()
+    }
+
+    /// The bag a character wears things in, when the content names one (`BagType_Equipped`).
+    pub(crate) fn equipped_bag(&self) -> Option<crate::creation::Bag> {
+        crate::creation::equipped_bag(self.world.creation()).copied()
+    }
+
+    /// The bags this world's content gives a character, or none when the world read no creation data.
+    pub(crate) fn bags(&self) -> Vec<crate::creation::Bag> {
+        crate::creation::bags(self.world.creation()).to_vec()
+    }
+
+    /// Which slot each kind of item is worn in, from the content (`config/flavors/Vanilla/World/creation/worn_slots.json`). Empty
+    /// when the world read no such file, and then nothing is worn: the caller refuses rather than
+    /// choosing a slot.
+    pub(crate) fn worn(&self) -> &[crate::creation::WornSlot] {
+        self.world.creation().worn()
+    }
+
+    /// The character database, when the program opened one.
     pub(crate) fn characters(&self) -> Option<crate::characters::DatabaseCharacters> {
-        self.world.characters()
+        self.characters.as_ref().map(|pool| {
+            crate::characters::DatabaseCharacters::new(
+                std::sync::Arc::clone(pool),
+                self.log.clone(),
+            )
+        })
     }
 
     pub(crate) fn say(&self, level: LogLevel, text: impl Into<String>) {
@@ -593,9 +637,13 @@ impl WorldSession {
         // what makes the map and the district the login's decision rather than the client's. A
         // connection with no record - the creation screen, or a client that never asked - keeps the
         // map its version message names (`docs/port/06-world-plan.md`, "The three seams").
-        let travel = match self.world.travels() {
-            Some(travels) => {
+        let travel = match self.login.as_ref() {
+            Some(login) => {
                 let account = crate::characters::uuid_text(&version.account);
+                let travels = crate::maps::DatabaseTravels::new(
+                    std::sync::Arc::clone(login),
+                    self.log.clone(),
+                );
                 match travels.claim(self.world.realm(), &account, version.player_token) {
                     Ok(Some(travel)) => {
                         // One login per account: this connection joins its login, and a later
@@ -711,16 +759,17 @@ impl WorldSession {
             // The district the connection enters: the travel's own number when it named one (R57),
             // otherwise the first with room (R22) - and a named full district is refused rather than
             // moved (R58). The allotment is the world's setting (R5).
-            let entered = self.world.admit(
-                map,
-                travel.map(|travel| travel.district).unwrap_or(0),
-                u32::from(language),
-            );
+            let entered = match self.world.districts().lock() {
+                Ok(mut districts) => districts.enter(
+                    map,
+                    travel.map(|travel| travel.district).unwrap_or(0),
+                    u32::from(language),
+                    self.world.settings().district_allotment,
+                ),
+                Err(_) => Err("the world's district copies are poisoned".to_string()),
+            };
             let district = match entered {
-                Ok((district, copy)) => {
-                    state.copy = copy;
-                    district
-                }
+                Ok(district) => district,
                 Err(refusal) => {
                     self.say(
                         LogLevel::Warn,
@@ -734,14 +783,28 @@ impl WorldSession {
             };
             state.entered = Some((map.id, district));
 
-            // R14: the outpost the character is now in is its last outpost (`World::record_last_outpost`).
-            if let Err(error) = self.world.record_last_outpost(&version.character, map) {
-                self.say(
-                    LogLevel::Warn,
-                    format!(
-                        "Gameplay connection from {peer}: the character's last outpost cannot be recorded: {error}"
-                    ),
+            // R14: the outpost the character is now in is its last outpost, so a later load - or the
+            // login's list - places it there. **Only an outpost**: an explorable must not overwrite it
+            // (`ASURA/crates/asura-world/src/player.rs:447`), or a party that walks into one and logs out
+            // would be sent back into it instead of the town it came from.
+            if map.kind == Some(crate::world::map_kind::OUTPOST)
+                && let Some(pool) = self.characters.as_ref()
+            {
+                let characters = crate::characters::DatabaseCharacters::new(
+                    std::sync::Arc::clone(pool),
+                    self.log.clone(),
                 );
+                if let Err(error) = characters.set_last_outpost(
+                    &crate::characters::uuid_text(&version.character),
+                    map.id as u16,
+                ) {
+                    self.say(
+                        LogLevel::Warn,
+                        format!(
+                            "Gameplay connection from {peer}: the character's last outpost cannot be recorded: {error}"
+                        ),
+                    );
+                }
             }
 
             // The load itself: the block the world sends unasked, and then what the client asks
@@ -774,7 +837,7 @@ impl WorldSession {
         // From here the client asks what it needs for the creation screen, and what it asks for is
         // answered in the reference's order: the player-data block, the PvP half, a profession
         // change, and the confirm.
-        self.serve(state, io, &peer, &mut crypt, Phase::Creation(&version))
+        self.serve(state, io, &peer, &mut crypt, Phase::Creation(&version), None)
             .await;
     }
 
@@ -797,6 +860,7 @@ impl WorldSession {
         peer: &str,
         crypt: &mut AuthCrypt,
         mut phase: Phase<'_>,
+        mut clock: Option<MapClock>,
     ) {
         // The creation screen's own state; only that phase's arms read it.
         let mut creation = Creation::start();
@@ -807,8 +871,6 @@ impl WorldSession {
         // error. It happens when a header's row disagrees with the client's own packing, so a wait
         // longer than a client tolerates is said out loud, once.
         let mut stalled: Option<(u16, usize, std::time::Instant)> = None;
-        // What the copy pushed while this connection waited on its socket, to be written first.
-        let mut woken: Option<crate::districts::Pushed> = None;
         loop {
             // The world is going down: the listener set this before it stopped, and a session that
             // keeps turning would answer a client that is being kicked (`KickAll`). Ending here is
@@ -830,21 +892,11 @@ impl WorldSession {
                 );
                 return;
             }
-            // Whatever the copy pushed at this connection - its clock's tick, an introduction, a
-            // farewell, a move - is written before anything else is read: it travels plaintext and is
-            // scrambled here, with this connection's own cipher (`game/Districts/Running.rs`). A
-            // doorway the copy's clock walked this body through ends the connection's stay on the map.
-            if let Phase::Loaded(load) = phase
-                && !self
-                    .flush_outbox(state, io, peer, crypt, load, woken.take())
-                    .await
-            {
-                return;
-            }
-            // An emote that ends by itself (a `/bow`) is ended on the first wake after its time
-            // (`game/Handlers/ChatHandler.rs`, `end_emote_when_due`).
+            // Whatever other sessions pushed at this one - an introduction, a farewell, a move - is
+            // written before anything else is read: it travels plaintext and is scrambled here, with
+            // this connection's own cipher (`game/Districts/Peers.rs`).
             if matches!(phase, Phase::Loaded(_)) {
-                self.end_emote_when_due(state, io, peer, crypt).await;
+                self.flush_outbox(state, io, peer, crypt).await;
             }
             // Everything already unscrambled and not yet answered, before any more is read.
             while let Some(bytes) = pending.first_chunk::<2>() {
@@ -931,34 +983,65 @@ impl WorldSession {
             }
 
             // The two things this connection waits on, and neither is a poll: the client's next bytes,
-            // and - on a loaded map - what its copy pushes, the clock's tick first among it.
-            // `ASURA/crates/asura-world/src/connection.rs:494-548` races the same two. The clock is the
-            // copy's (`World::update`, `RunningCopy::step`), so its moment does not move because
-            // traffic arrived here.
-            let read = match state.outbox.as_mut() {
-                Some(outbox) if matches!(phase, Phase::Loaded(_)) => {
-                    match io.read_beside(&mut buffer, outbox.recv()).await {
-                        Ok(Ok(outcome)) => Ok(outcome),
-                        Ok(Err(Some(pushed))) => {
-                            woken = Some(pushed);
-                            continue;
-                        }
-                        Ok(Err(None)) => {
-                            // The copy let go of this body's channel: nothing more will be pushed,
-                            // and the client is still served what it asks.
-                            state.outbox = None;
-                            continue;
-                        }
-                        Err(error) => Err(error),
-                    }
+            // and - on a map - the map's clock. `ASURA/crates/asura-world/src/connection.rs:494-548`
+            // races the same two, and the clock's moment does not move because traffic arrived.
+            let read = match clock.as_ref() {
+                Some(clock) => {
+                    let wait = clock
+                        .next_tick
+                        .saturating_duration_since(std::time::Instant::now());
+                    io.read_timeout(&mut buffer, wait).await
                 }
-                _ => io.read(&mut buffer).await.map(|count| match count {
+                None => io.read(&mut buffer).await.map(|count| match count {
                     0 => shared::network::socket::ReadOutcome::Closed,
                     count => shared::network::socket::ReadOutcome::Read(count),
                 }),
             };
             match read {
-                Ok(shared::network::socket::ReadOutcome::TimedOut) => {}
+                Ok(shared::network::socket::ReadOutcome::TimedOut) => {
+                    let Some(clock) = clock.as_mut() else {
+                        continue;
+                    };
+                    // Cadence, not drift: the next deadline moves by one period from the one that
+                    // fired, the way `tokio::time::interval` does in `Instance::run`
+                    // (`ASURA/crates/asura-world/src/instance.rs:394-403`). Measuring the period from
+                    // "now" instead would add the tick's own work to every interval, and the map would
+                    // run a few percent slow for as long as it runs. A missed deadline is caught up one
+                    // tick at a time, which is that interval's own default.
+                    clock.next_tick += clock.period;
+                    if let Phase::Loaded(load) = phase {
+                        // **How long it has been since the last tick**, not a counter: the client advances
+                        // its simulation - and its sync copy of every agent - by this number
+                        // (`ASURA/crates/asura-world/src/instance.rs:369`, `world_simulation_tick`); a
+                        // counter here makes everything the client draws run at the wrong speed.
+                        let now = std::time::Instant::now();
+                        let elapsed = now.duration_since(clock.last_tick);
+                        clock.last_tick = now;
+                        // The map's clock advances every agent by the elapsed time, and **the doorway is
+                        // decided on the segment the advance walked** - not on a report's - because that is
+                        // the copy this server believes and the one the client is drawn from
+                        // (`ASURA/crates/asura-world/src/instance.rs:290-308`). A crossing found here is
+                        // pushed to the connection and served before anything else, as `portal_inbox` is in
+                        // `connection.rs:498-502`.
+                        let (crossed, walk) = self.step_map(state, elapsed);
+                        let mut frames = vec![misc_packets::world_simulation_tick(
+                            u32::try_from(elapsed.as_millis()).unwrap_or(u32::MAX),
+                        )];
+                        if let Some(walk) = walk {
+                            frames.push(walk);
+                        }
+                        // The tick is periodic, so its report is routine: a `Trace` line, because one
+                        // line per connection per `World.SimulationTickMs` would be the whole of the log.
+                        self.send_quiet(io, peer, crypt, &frames, "a tick").await;
+                        if let Some((from, to)) = crossed {
+                            // The travelling body leaves the map it is in: the clock that crossed it has
+                            // already been announced, then the transfer is served.
+                            self.cross_portal(state, io, peer, crypt, load.sheet, from, to)
+                                .await;
+                            return;
+                        }
+                    }
+                }
                 Ok(shared::network::socket::ReadOutcome::Closed) => {
                     if matches!(phase, Phase::Creation(_)) {
                         self.say(
@@ -1079,9 +1162,9 @@ impl WorldSession {
                 self.answer_title_display(state, io, peer, header, message, crypt, load)
                     .await;
             }
-            // A drag in the inventory: a move to an empty cell (`0x014B`), a merge onto a stack of
-            // the same item (`0x014D` + `0x0139`) or an exchange (`0x0152`), as the retail server
-            // answers them (`recordings/client/feature/items/move-split-merge.jsonl` seq 22-195).
+            // A drag in the inventory: where the item goes is a row, the rules are ASURA's, and
+            // the client is told the placement back. `0x8072` is the client's own `9` bytes - the
+            // item, the bag and the slot - and `0x013E` is the placement.
             (CLIENT_ITEM_MOVE, Phase::Loading(load) | Phase::Loaded(load)) => {
                 self.answer_item_move(state, io, peer, message, crypt, load.sheet, load.map)
                     .await;
@@ -1102,13 +1185,9 @@ impl WorldSession {
             // a walk, `0x803D` reports where the client is and the direction it is walking in,
             // `0x8028` cancels, and `0x8047` is the stopping point a cancel carries.
             (CLIENT_MOVE_TO_COORD, Phase::Loading(_) | Phase::Loaded(_)) => {
-                self.end_emote_on_move(state, io, peer, crypt).await;
-                self.stop_attack_on_move(state, io, peer, crypt).await;
                 self.answer_move_to_coord(state, io, peer, message, crypt).await;
             }
             (CLIENT_MOVE_TO_COORD_WITH_DIR, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.end_emote_on_move(state, io, peer, crypt).await;
-                self.stop_attack_on_move(state, io, peer, crypt).await;
                 self.answer_position_update(state, io, peer, message, crypt).await;
                 // The step the report moved the agent along, checked against the map's own
                 // walls (`ASURA/crates/asura-world/src/dispatch.rs:44-54`).
@@ -1140,29 +1219,11 @@ impl WorldSession {
                 self.answer_party_travel(state, io, peer, message, crypt, load.sheet)
                     .await;
             }
-            // The player's selection (`0x80C1`): kept, and nothing is sent - the retail server never
-            // answers it (`recordings/client/feature/movement/click-unwalkable.jsonl` seq 435). A
-            // doorway is crossed from the player's own step, never from this message
-            // (`ASURA/crates/asura-world/src/travel.rs:319-388`).
-            (CLIENT_TARGET_SELECT, Phase::Loading(_) | Phase::Loaded(_)) => {
-                self.answer_target_select(state, peer, message);
-            }
-            // The player orders an attack (`0x8026`): `game/Handlers/CombatHandler.rs`.
-            (CLIENT_ATTACK_AGENT, Phase::Loaded(load)) => {
-                self.answer_attack_agent(state, io, peer, message, crypt, load)
-                    .await;
-            }
-            // The player turned by key (`0x8040`): answered `0x002E` and kept as the facing.
-            // A skill of the player's own bar (`game/Handlers/SpellHandler.rs`): checked, begun, and
-            // its later steps sent by the copy's clock; an attack skill is read and logged only.
-            (CLIENT_USE_SKILL, Phase::Loaded(_)) => {
-                self.answer_use_skill(state, io, peer, message, crypt).await;
-            }
-            (CLIENT_USE_ATTACK_SKILL, Phase::Loaded(_)) => {
-                self.answer_use_attack_skill(peer, message);
-            }
-            (CLIENT_ROTATE_PLAYER, Phase::Loading(_) | Phase::Loaded(_)) => {
-                self.answer_rotate_player(state, io, peer, message, crypt).await;
+            // The client touched a travel object (`0x80C1`): named in the log and nothing more,
+            // because a crossing is decided from the player's own step, not from the touch
+            // (`ASURA/crates/asura-world/src/travel.rs:132-169`).
+            (CLIENT_TRAVEL_INIT, Phase::Loading(load) | Phase::Loaded(load)) => {
+                self.answer_travel_init(state, peer, message, load.sheet).await;
             }
             // The client speaks: a line on a channel, or one of the reference's commands
             // (`ASURA/crates/asura-world/src/chat.rs`).
@@ -1170,50 +1231,23 @@ impl WorldSession {
                 self.answer_chat_message(state, io, peer, message, crypt, load.sheet)
                     .await;
             }
-            // The client drops a whole stack (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item as a dword
-            // and the count as a byte): the record removed, the ground item's agent and the drop
-            // line - the retail server's answer (`recordings/client/feature/items/ground-explorable.jsonl`
-            // seq 59-64), in `game/Handlers/ItemHandler.rs`.
+            // The client drops `count` of an item (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item as a
+            // dword and the count as a byte). The working implementation's `drop_item`
+            // (`ASURA/crates/asura-world/src/item.rs:187`) takes them off the stack and puts
+            // **nothing on the wire**: both messages a drop could send crashed a live client -
+            // `ITEM_REMOVE` with the stack re-created cloned the item, and the ground agent
+            // (`0x0020`, `AgentType_Item`) crashed with that message as the log's last line -
+            // and neither appears in any capture (`item.rs:236-246`). So the stack is the state
+            // and silence is the answer.
             (CLIENT_DROP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_drop_item(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
+                self.answer_drop_item(peer, message, load.sheet);
             }
-            // `GAME_CMSG_UNEQUIP_ITEM` (`0x804F`): the worn piece's equipped slot and the cell it
-            // goes to (`recordings/client/feature/items/equip-swap.jsonl` seq 131-133).
-            (CLIENT_UNEQUIP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_unequip_item(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
-            }
-            // A stack split by Shift-drag (`0x8075`, `move-split-merge.jsonl` seq 90-95).
-            (CLIENT_ITEM_SPLIT_STACK, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_split_item(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
-            }
-            // A destroy the client has confirmed (`0x8069`, `drop-and-destroy-outpost.jsonl` seq
-            // 126-127).
-            (CLIENT_ITEM_DESTROY, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_destroy_item(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
-            }
-            // A pickup of an item on the ground (`0x803F`, `ground-explorable.jsonl` seq 1083-1097).
-            // A bundle the map's gadgets.json states (the repair kit, the flag) is carried, not bagged
-            // (`gadgets.jsonl` seq 136-152), in `game/Handlers/GadgetHandler.rs`.
-            (CLIENT_INTERACT_ITEM, Phase::Loaded(load)) => {
-                if !self
-                    .answer_pick_up_bundle(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await
-                {
-                    self.answer_pick_up(state, io, peer, message, crypt, load.sheet)
-                        .await;
-                }
-            }
-            // A gadget used (`0x8051`, `gadgets.jsonl` seq 31-817), in `game/Handlers/GadgetHandler.rs`.
-            (CLIENT_INTERACT_GADGET, Phase::Loaded(_)) => {
-                self.answer_interact_gadget(state, io, peer, message, crypt).await;
-            }
-            // The carried bundle dropped (`0x802E`, `gadgets.jsonl` seq 689-699).
-            (CLIENT_DROP_BUNDLE, Phase::Loaded(_)) => {
-                self.answer_drop_bundle(state, io, peer, crypt).await;
+            // `GAME_CMSG_UNEQUIP_ITEM` (`0x804F`): the working implementation answers it by
+            // saying what it cannot do - the message carries no item id and no capture shows
+            // what it means, and dragging the item out of the equipped bag works instead
+            // (`ASURA/crates/asura-world/src/item.rs:555`).
+            (CLIENT_UNEQUIP_ITEM, Phase::Loading(_) | Phase::Loaded(_)) => {
+                self.answer_unequip_item(peer);
             }
             // The client's per-character preferences changed (a weapon set was ticked, say): the
             // whole blob is kept on the character's row, and **nothing is sent back** - on the
@@ -1223,21 +1257,13 @@ impl WorldSession {
             (CLIENT_STORE_PREFERENCES, Phase::Loading(load) | Phase::Loaded(load)) => {
                 self.answer_store_preferences(peer, message, load.sheet);
             }
-            // The client wears one of its items: the slot its kind is worn in, in exchange for
-            // whatever was worn there (`0x0152`) or into the empty slot (`0x014B`), and the piece's
-            // visual position (`0x006F`) - the retail server's answer
-            // (`recordings/client/feature/items/equip-swap.jsonl` seq 41-185).
+            // The client wears one of its items: the slot its kind is worn in, in the equipped
+            // bag, with whatever was worn there taken off to the first free carrying slot - and
+            // the agent's worn items sent again, which is the one thing the client cannot work
+            // out for itself (`ASURA/crates/asura-world/src/item.rs:314-436`).
             (CLIENT_EQUIP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
                 self.answer_equip_item(state, io, peer, message, crypt, load.sheet, load.map)
                     .await;
-            }
-            // A talk to an NPC (`0x8039`) and a choice in its dialogue (`0x803B`): the walk and the
-            // page, retail's (`master-of-combat-dialogue.jsonl` seq 31-253), in `game/Handlers/NpcHandler.rs`.
-            (crate::server::protocol::tables::game::GAME_CMSG_INTERACT_LIVING, Phase::Loaded(_)) => {
-                self.answer_interact_living(state, io, peer, message, crypt).await;
-            }
-            (crate::server::protocol::tables::game::GAME_CMSG_SEND_DIALOG, Phase::Loaded(_)) => {
-                self.answer_send_dialog(state, io, peer, message, crypt).await;
             }
             // A message this world does not answer, or one that arrived in a phase it has no
             // meaning in: said once per header, repeats are a count, and the connection stays
@@ -1261,7 +1287,14 @@ impl WorldSession {
     /// `game/src/Characters/Sheet.rs`'s and `DatabaseCharacters::sheet`'s; what this keeps is the one
     /// thing only the connection knows: which character its version message named.
     fn character_sheet(&self, version: &crate::server::protocol::GameVersion) -> CharacterSheet {
-        self.world.sheet(version.character)
+        let Some(pool) = self.characters.as_ref() else {
+            return CharacterSheet::missing(version.character);
+        };
+        let characters = crate::characters::DatabaseCharacters::new(
+            std::sync::Arc::clone(pool),
+            self.log.clone(),
+        );
+        characters.sheet(&crate::characters::uuid_text(&version.character), version.character)
     }
 
     /// Tell this session how to learn the world is shutting down.
@@ -1280,76 +1313,69 @@ impl WorldSession {
             .is_some_and(|closing| closing.load(std::sync::atomic::Ordering::Relaxed))
     }
 
-    /// Write everything the copy has pushed at this connection, in the order it was pushed, and
-    /// nothing when it pushed nothing. `first` is what woke the connection, when something did.
-    ///
-    /// Answers whether the connection goes on: a doorway the copy's clock walked this body through is
-    /// served here - after the tick that found it, which is already written - and the travelling body
-    /// then leaves the map (`ASURA/crates/asura-world/src/connection.rs:498-502`).
+    /// Write everything other sessions have pushed at this one, and nothing when they pushed nothing.
     async fn flush_outbox(
         &self,
         state: &mut Connection,
         io: &mut SessionIo,
         peer: &str,
         crypt: &mut AuthCrypt,
-        load: &MapLoad<'_>,
-        first: Option<crate::districts::Pushed>,
-    ) -> bool {
-        use crate::districts::Pushed;
-        let mut pushed: Vec<Pushed> = first.into_iter().collect();
-        if let Some(receiver) = state.outbox.as_mut() {
-            while let Ok(next) = receiver.try_recv() {
-                pushed.push(next);
+    ) {
+        let mut frames: Vec<Vec<u8>> = Vec::new();
+        if let Some(receiver) = state.outbox.as_ref() {
+            while let Ok(frame) = receiver.try_recv() {
+                frames.push(frame);
             }
         }
-        for next in pushed {
-            match next {
-                Pushed::Frames(frames) => {
-                    self.send(io, peer, crypt, &frames, "what the copy announced").await;
-                }
-                // The tick is periodic, so its report is routine: a `Trace` line, because one line
-                // per connection per `World.SimulationTickMs` would be the whole of the log.
-                Pushed::Tick(frames) => {
-                    self.send_quiet(io, peer, crypt, &frames, "a tick").await;
-                }
-                Pushed::Crossed((from, to)) => {
-                    self.cross_portal(state, io, peer, crypt, load.sheet, from, to)
-                        .await;
-                    return false;
-                }
-            }
+        if !frames.is_empty() {
+            self.send(io, peer, crypt, &frames, "what another session announced").await;
         }
-        true
     }
 
     /// Run something against this connection's own agent, when it has one.
     ///
-    /// The body is the copy's (`RunningCopy::with_agent`,
-    /// `ASURA/crates/asura-world/src/instance.rs:233`, `with_slot`), so an introduction names the point
-    /// a player is at **now** without being told: the copy reads the same agent this changes.
+    /// Every message that moves a body goes through here, so this is also where the peer registry learns
+    /// where the body stands: an introduction names the point a player is at **now**, not the one it
+    /// entered at (`ASURA/crates/asura-world/src/instance.rs:249-255`, `standing`, and `PeerView::from`,
+    /// which reads the live agent).
     pub(crate) fn with_agent<T>(
         &self,
         state: &mut Connection,
         work: impl FnOnce(&mut crate::agents::Agent) -> T,
     ) -> Option<T> {
         let player_id = state.player_id();
-        state.copy.as_ref()?.lock().ok()?.with_agent(player_id, work)
-    }
-
-    /// Tell everyone else in this connection's copy something its own body did.
-    pub(crate) fn broadcast(&self, state: &Connection, frames: &[Vec<u8>]) {
-        if let Some(copy) = state.copy.as_ref()
-            && let Ok(copy) = copy.lock()
-        {
-            copy.broadcast(state.player_id(), frames);
+        let agent = state.agent.as_mut()?;
+        let answer = work(agent);
+        if let Ok(mut peers) = self.world.peers().lock() {
+            peers.moved(
+                player_id,
+                crate::districts::Standing {
+                    position: agent.position,
+                    plane: agent.plane,
+                    direction: agent.facing,
+                },
+            );
         }
+        Some(answer)
     }
 
     /// Draw this connection's id, once. A connection that already has one keeps it.
     fn draw_player_id(&self, state: &mut Connection) {
-        if state.id.is_none() {
-            state.id = Some(self.world.allocate_player_id());
+        if state.id.is_none()
+            && let Ok(mut peers) = self.world.peers().lock()
+        {
+            state.id = Some(peers.allocate());
         }
+    }
+
+    /// The outpost this world starts a fresh character in: `World.StartingOutpost`, or the lowest-id
+    /// outpost it hosts when that row is absent, which is said in the log rather than hidden.
+    ///
+    /// R12 gives a new character exactly one unlock; R14 places a load at the character's last outpost.
+    pub(crate) fn starting_outpost(&self) -> Option<&crate::world::MapEntry> {
+        // The rule is the world's (`crate::world::first_outpost`), over the maps it hosts and the
+        // number from its settings.
+        crate::world::first_outpost(self.world.maps(), self.world.settings().starting_outpost)
     }
 
     /// A map's load: the block the world sends unasked, the ping pair, and everything the load
@@ -1451,9 +1477,11 @@ impl WorldSession {
         .await;
 
         // This connection's own id, drawn before anything names it: the load block, the entry point and
-        // every message after them carry the same number (`World::allocate_player_id`).
+        // every message after them carry the same number (`Peers::allocate`).
         self.draw_player_id(state);
         let inventory = self.load_inventory(&sheet);
+        // The instant the last tick went out, so the next one carries how long it really has been.
+        let last_tick = std::time::Instant::now();
         // Where the character stands, chosen once: the entry-position answer and the agent the load
         // creates have to be the same place. The saved position is read here, once, because it is what
         // a reconnect to the map the character left resumes at (R14,
@@ -1481,9 +1509,38 @@ impl WorldSession {
         } else {
             sheet.appearance
         };
-        // The item ids the agent is drawn wearing on this map, and the display mode the character
-        // last chose (`World::drawn_wearing`).
-        let (equipped, visibility) = self.world.drawn_wearing(&sheet, &inventory, map);
+        // The item ids the agent is drawn wearing, taken from the equipped bag. A slot the character
+        // wears nothing in is zero.
+        // The nine-dword list is the client's wire order, which is not the equipped bag's own order:
+        // a piece's cell in the bag and its position here are two numbers, and the table names both
+        // (`config/flavors/Vanilla/World/creation/worn_slots.json`).
+        let mut equipped = [0u32; 9];
+        if let Some(bag) = crate::creation::equipped_bag(self.world.creation()) {
+            for item in inventory.items_in(bag.id) {
+                if let Some(slot) = crate::creation::wire_slot(self.worn(), item.item_type)
+                    && let Some(held) = equipped.get_mut(slot as usize)
+                {
+                    *held = item.id;
+                }
+            }
+        }
+        // The display mode the character last chose (`0x8057`), and the worn list without what it
+        // hides on this kind of map: the client's own body draws what the list names, so the list
+        // is the only way a hidden piece stays off it
+        // (`research/Rurik/toolkit/authsrv/visstatus.py`, `strip_visual`). A read that fails is
+        // the default, every slot shown.
+        let visibility = crate::characters::visibility::load_flags(
+            self.characters().and_then(|characters| {
+                characters
+                    .visibility_flags(&crate::characters::uuid_text(&sheet.uuid))
+                    .unwrap_or(None)
+            }),
+        );
+        let equipped = crate::characters::visibility::strip_visual(
+            equipped,
+            visibility,
+            self::is_explorable(map),
+        );
         let told = crate::agents::Player {
             agent,
             player,
@@ -1499,9 +1556,17 @@ impl WorldSession {
             level: sheet.level,
             name: sheet.name.clone(),
         };
-        // The map's clock is not this connection's: the copy it entered is stepped by the world's own
-        // loop on the copy's deadline, independent of anything a client sends
-        // (`ASURA/crates/asura-world/src/instance.rs:394-403`, `Instance::run`; `World::update`).
+        // The map's clock: ASURA's `Instance::run` owns one per map and wakes on its own interval
+        // (`ASURA/crates/asura-world/src/instance.rs:394-403`), independent of anything a client sends -
+        // "a map still ticks every interval, it just no longer owns a task that sleeps". A tick driven
+        // by the socket's own read timeout is starved by exactly the traffic it should be pacing (each
+        // arriving message restarts the wait), and a starving clock is a doorway crossed late.
+        //
+        // So the deadline is **absolute**: `next_tick` moves by one period from the tick that fired,
+        // whatever the client sends in between.
+        let period = std::time::Duration::from_millis(u64::from(self.world.settings().simulation_tick_ms));
+        let next_tick = std::time::Instant::now() + period;
+
         let load = MapLoad {
             map,
             sheet: &sheet,
@@ -1510,16 +1575,76 @@ impl WorldSession {
             load_started,
             state: told,
         };
-        self.serve(state, io, peer, crypt, Phase::Loading(&load))
+        let clock = MapClock {
+            period,
+            next_tick,
+            last_tick,
+        };
+        self.serve(state, io, peer, crypt, Phase::Loading(&load), Some(clock))
             .await;
     }
 
 
 
-    /// The position this character was saved at, or `None` when it has never been saved
-    /// (`World::saved_position`). A read that fails is said and places the character without one.
+    /// Write where the destination puts the character before the redirect, or clear the saved position
+    /// when the trigger states none.
+    ///
+    /// `ASURA/crates/asura-world/src/travel.rs:446-468`: best-effort - a failed write must not refuse a
+    /// travel the player asked for, and a spawn point is the worst case if it does.
+    pub(crate) fn place_for_travel(
+        &self,
+        destination: &crate::world::MapEntry,
+        landing: Option<(f32, f32)>,
+        sheet: &CharacterSheet,
+    ) {
+        let Some(pool) = self.characters.as_ref() else {
+            return;
+        };
+        let repository =
+            crate::characters::DatabaseCharacters::new(std::sync::Arc::clone(pool), self.log.clone());
+        let uuid = crate::characters::uuid_text(&sheet.uuid);
+        match landing {
+            Some((x, y)) => {
+                let position = crate::characters::Position {
+                    map_id: destination.id,
+                    x,
+                    y,
+                    plane: 0,
+                };
+                if let Err(error) = repository.record_position(&uuid, &position) {
+                    self.say(
+                        LogLevel::Warn,
+                        format!(
+                            "The landing point for map {} was not written ({error}); the destination's spawn list answers instead.",
+                            destination.id
+                        ),
+                    );
+                }
+            }
+            None => {
+                if let Err(error) = repository.forget_position(&uuid) {
+                    self.say(
+                        LogLevel::Warn,
+                        format!(
+                            "The saved position was not cleared for the travel to map {} ({error}); the destination may resume where the character stood.",
+                            destination.id
+                        ),
+                    );
+                }
+            }
+        }
+    }
+
+    /// The position this character was saved at, or `None` when it has never been saved.
+    ///
+    /// `ASURA/crates/asura-world/src/connection.rs:257-261`: read once, at the load, and handed to the
+    /// entry rule. `pos_plane IS NULL` is what "never saved" means
+    /// (`ASURA/crates/asura-store/src/state/character.rs:226-246`).
     fn saved_position(&self, sheet: &CharacterSheet) -> Option<crate::characters::Position> {
-        match self.world.saved_position(&sheet.uuid) {
+        let pool = self.characters.as_ref()?;
+        let repository =
+            crate::characters::DatabaseCharacters::new(std::sync::Arc::clone(pool), self.log.clone());
+        match repository.position(&crate::characters::uuid_text(&sheet.uuid)) {
             Ok(position) => position,
             Err(error) => {
                 self.say(
@@ -1533,8 +1658,13 @@ impl WorldSession {
         }
     }
 
-    /// Where the character stands on this map (`World::entry_point`). What this connection adds is the
-    /// one thing only it knows: the landing the travel it claimed stated.
+    /// One point of a map's own spawn list, scattered by the world's setting (R13) - or, when the
+    /// travel this connection claimed was a doorway crossing, the landing that doorway states (R21).
+    ///
+    /// The rule is the agent's own and lives in `crate::agents::entry_point`
+    /// (`game/src/Agents/Entry.rs`, ASURA's `Standing::at_spawn`/`arrival`/`resume`, `agent.rs:460-545`);
+    /// what this connection adds is the three things the rule needs that only it knows: the landing the
+    /// claimed travel stated, the position the character was saved at, and the world's scatter.
     fn entry_point(
         &self,
         state: &Connection,
@@ -1550,7 +1680,13 @@ impl WorldSession {
                 facing: claimed.facing,
             }
         });
-        self.world.entry_point(map, landing, saved)
+        crate::agents::entry_point(&crate::agents::Entering {
+            map,
+            spawns: self.world.spawns(),
+            landing,
+            saved,
+            scatter: self.world.settings().spawn_scatter,
+        })
     }
 
 
@@ -1689,11 +1825,51 @@ impl WorldSession {
         // The position the character leaves at is written before the place is given back: after the
         // take below this connection no longer knows which map it was in.
         self.save_position(state);
-        // The place is given back and the body is taken out of everyone else's world
-        // (`World::depart`).
-        let player_id = state.player_id();
-        self.world
-            .depart(state.entered.take(), state.copy.take(), player_id, unix_now());
+        if let Some((map_id, district)) = state.entered.take()
+            && let Ok(mut districts) = self.world.districts().lock()
+        {
+            districts.leave(map_id, district, unix_now());
+        }
+        // And the body is taken back out of everyone else's world: the player destroyed, then its agent
+        // removed, in that order (`ASURA/crates/asura-world/src/instance.rs:466-473`, `farewell`).
+        if let Ok(mut peers) = self.world.peers().lock()
+            && let Some(peer) = peers.leave(state.player_id())
+        {
+            let frames = crate::districts::farewell(peer.player_id, peer.agent_id);
+            peers.broadcast(peer.player_id, peer.map_id, peer.district, &frames);
+        }
+    }
+
+    /// One step of the map's clock: advance this agent by `elapsed`, and answer the waypoint it crossed
+    /// and the doorway its own movement crossed.
+    ///
+    /// `ASURA/crates/asura-world/src/instance.rs:290-308`, `Instance::step`: the agents are advanced
+    /// first, and **the doorway is tested on the segment the advance walked** - `before` to `after`,
+    /// where both are this server's own copy - because that is the position the client is drawn from. A
+    /// crossing found here is served immediately (`connection.rs:498-502`, biased ahead of everything).
+    fn step_map(&self, state: &mut Connection, elapsed: std::time::Duration) -> StepOutcome {
+        let map_id = state.map_id();
+        self.with_agent(state, |agent| {
+            let before = agent.position;
+            let waypoint = agent.advance(elapsed.as_secs_f32());
+            let after = agent.position;
+            let crossed = if before != after {
+                self.world.portals().crossed(map_id, before, after)
+            } else {
+                None
+            };
+            let walk = waypoint.map(|waypoint| {
+                agent_packets::agent_move_to_point(
+                    agent.agent_id,
+                    (waypoint.pos.x, waypoint.pos.y),
+                    waypoint.pos.plane,
+                    agent.plane,
+                )
+                .1
+            });
+            (crossed.map(|_| (before, after)), walk)
+        })
+        .unwrap_or((None, None))
     }
 
     /// Save where the character stood, so a later load resumes there (R14).
@@ -1719,7 +1895,19 @@ impl WorldSession {
         else {
             return;
         };
-        if let Err(error) = self.world.save_position(&uuid, &map, (x, y), plane) {
+        let Some(pool) = self.characters.as_ref() else {
+            return;
+        };
+        let repository =
+            crate::characters::DatabaseCharacters::new(std::sync::Arc::clone(pool), self.log.clone());
+        let position = crate::characters::Position {
+            map_id: map.id,
+            x,
+            y,
+            plane: plane as i16,
+        };
+        if let Err(error) = repository.record_position(&crate::characters::uuid_text(&uuid), &position)
+        {
             self.say(
                 LogLevel::Warn,
                 format!(
@@ -1731,7 +1919,7 @@ impl WorldSession {
     }
 
     /// The map this connection loaded, when it loaded one.
-    pub(crate) fn map(&self, state: &Connection) -> Option<crate::world::MapEntry> {
+    fn map(&self, state: &Connection) -> Option<crate::world::MapEntry> {
         let map_id = state.map_id();
         self.world.maps().iter().find(|map| map.id == map_id).cloned()
     }
@@ -1795,37 +1983,6 @@ mod tests {
         world
     }
 
-    /// The world's own loop, for a test that has no program around it: the copies are stepped by
-    /// `World::update` and by nothing else, so a test that expects a tick runs one
-    /// (`worldserver/src/main.rs`, `start_world_loop`). It stops when the guard is dropped.
-    struct WorldLoop(Arc<std::sync::atomic::AtomicBool>, Option<std::thread::JoinHandle<()>>);
-
-    impl WorldLoop {
-        fn start(world: &Arc<World>) -> Self {
-            let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
-            let (world, stopping) = (Arc::clone(world), Arc::clone(&stop));
-            let thread = std::thread::spawn(move || {
-                let mut previous = std::time::Instant::now();
-                while !stopping.load(std::sync::atomic::Ordering::Relaxed) {
-                    std::thread::sleep(std::time::Duration::from_millis(1));
-                    let now = std::time::Instant::now();
-                    world.update(now.duration_since(previous));
-                    previous = now;
-                }
-            });
-            Self(stop, Some(thread))
-        }
-    }
-
-    impl Drop for WorldLoop {
-        fn drop(&mut self) {
-            self.0.store(true, std::sync::atomic::Ordering::Relaxed);
-            if let Some(thread) = self.1.take() {
-                let _ = thread.join();
-            }
-        }
-    }
-
     fn factory(log: Log, world: std::sync::Arc<World>, master: [u8; MASTER_SECRET_LEN]) -> shared::network::socket::SessionFactory {
         Arc::new(move || {
             Box::new(WorldSession::new(log.clone(), &world).with_master(master)) as Box<dyn Session>
@@ -1838,7 +1995,6 @@ mod tests {
     fn a_session_told_the_world_is_closing_ends_without_answering() {
         let log = Log::new();
         let world = Arc::new(world());
-        let _world_loop = WorldLoop::start(&world);
         let closing = Arc::new(std::sync::atomic::AtomicBool::new(true));
         let factory: shared::network::socket::SessionFactory = {
             let log = log.clone();
@@ -1883,6 +2039,84 @@ mod tests {
 
         manager.stop_network();
         log.shutdown();
+    }
+
+    /// The map's clock decides a doorway: `ASURA/crates/asura-world/src/instance.rs:290-308` advances the
+    /// agent and tests the segment **the advance walked**, so a walk that carries the character into an
+    /// arch is crossed by the server's own copy - no client report has to straddle the wall, which is
+    /// what made a click-walk into a door late.
+    #[test]
+    fn the_map_clock_crosses_a_doorway_its_own_walk_reached() {
+        let arch = crate::maps::Arch {
+            from_map: 148,
+            idx: 0,
+            to_map: Some(146),
+            // The wall map 148 states, as `data/sql/base/db_world/0012-map-content.sql` holds it.
+            from: (7523.469, 5129.551),
+            to: (7055.75, 5592.349),
+        };
+        let mut prepared = world();
+        prepared.set_portals(crate::maps::Portals::new(vec![arch], 250.0));
+        let prepared = std::sync::Arc::new(prepared);
+        let session = WorldSession::new(Log::new(), &prepared);
+        let mut state = Connection::new();
+        state.entered = Some((148, 1));
+        // The agent is on the near side of the arch, walking a straight line through it, at the world's
+        // own speed.
+        let speed = prepared.settings().agent_speed;
+        let mut agent = crate::agents::Agent::new(1, (7277.4, 5417.9), 0, (1.0, 0.0), speed);
+        let walked = agent.begin_walk(vec![crate::terrain::Waypoint {
+            pos: crate::terrain::Pos {
+                x: 7184.3,
+                y: 5307.3,
+                plane: 0,
+            },
+            trap_id: 0,
+        }]);
+        assert!(walked.is_some(), "the walk starts");
+        state.place_agent(agent);
+
+        // One step of the clock, long enough to carry the agent over the wall - and no client report
+        // anywhere near it.
+        let (crossed, _) = session.step_map(&mut state, std::time::Duration::from_millis(500));
+        let (from, to) = crossed.expect("the clock crossed the arch the walk reached");
+        assert!(from != to, "the segment is the advance's own");
+        assert!(
+            prepared
+                .portals()
+                .crossed(148, from, to)
+                .is_some_and(|crossed| crossed.to_map == Some(146)),
+            "and it is the arch that leads to 146"
+        );
+    }
+
+    /// `ASURA/crates/asura-world/src/player.rs:60-74`: the doorway test consumes the segment between two
+    /// finite reports, once, and a point reported twice is not a step at all. A simulation tick between
+    /// the reports must not shorten it, which is why the segment is kept beside the agent.
+    #[test]
+    fn a_reported_step_is_the_segment_between_two_reports_and_is_consumed_once() {
+        let mut session = Connection::new();
+        session.start_portal_position((7277.4, 5417.9));
+        session.record_portal_step((7277.4, 5417.9));
+        assert!(
+            session.take_portal_step().is_none(),
+            "a report of the point the character entered at is not a step"
+        );
+        session.record_portal_step((7184.3, 5307.3));
+        assert_eq!(
+            session.take_portal_step(),
+            Some(((7277.4, 5417.9), (7184.3, 5307.3))),
+            "the step is the pair of reports"
+        );
+        assert!(
+            session.take_portal_step().is_none(),
+            "a step is consumed once, so a second message cannot cross the same wall"
+        );
+        session.record_portal_step((7184.3, 5307.3));
+        assert!(
+            session.take_portal_step().is_none(),
+            "a report of the same point is not a step"
+        );
     }
 
     #[test]
@@ -2003,7 +2237,6 @@ mod tests {
         // what a client would read.
         let log = Log::new();
         let world = Arc::new(world());
-        let _world_loop = WorldLoop::start(&world);
         let master = [0x5Au8; MASTER_SECRET_LEN];
 
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory(
@@ -2264,7 +2497,6 @@ mod tests {
     fn a_world_that_is_not_this_one_is_closed() {
         let log = Log::new();
         let world = Arc::new(world());
-        let _world_loop = WorldLoop::start(&world);
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory(
             log.clone(),
             Arc::clone(&world),
@@ -2332,7 +2564,6 @@ Logger.root = 6,Console
         expected_ids.sort_unstable();
         configured.load_titles(titles_path, &log).unwrap();
         let world = Arc::new(configured);
-        let _world_loop = WorldLoop::start(&world);
         let master = [0x5Au8; MASTER_SECRET_LEN];
         let factory = factory(log.clone(), Arc::clone(&world), master);
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory);
@@ -2718,7 +2949,6 @@ Logger.root = 6,Console
             .join("../config/flavors/Vanilla/World/titles.json");
         configured.load_titles(catalog, &log).unwrap();
         let world = Arc::new(configured);
-        let _world_loop = WorldLoop::start(&world);
         let master = [0x5Au8; MASTER_SECRET_LEN];
         let factory = factory(log.clone(), Arc::clone(&world), master);
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory);
@@ -2975,16 +3205,15 @@ Logger.root = 6,Console
             "the travel's map, district and language, not the version message's"
         );
 
-        // R12: nothing is unlocked by the head of a load. The arrival is what unlocks a map, and it
-        // is recorded when the players ask is answered (`World::arrive`;
-        // `ASURA/crates/asura-world/src/player.rs:442-462`) - not before the character is in it.
+        // R12: the character had no unlock rows, so the load wrote the world's first outpost for
+        // it before entering - the same starting unlock a confirm writes.
         let unlocked = crate::characters::DatabaseCharacters::new(
             Arc::clone(&characters),
             log.clone(),
         )
         .unlocked_maps(&character_text)
         .expect("the character's unlocks");
-        assert!(unlocked.is_empty(), "the head of a load unlocks nothing: {unlocked:?}");
+        assert_eq!(unlocked, vec![148], "the starting unlock the load wrote");
 
         // 4. The ping pair, then the character's own items - the rows the confirm wrote, drawn the
         // same way the creation set would be - and then where it stands on map 148's own file.
@@ -3139,22 +3368,12 @@ Logger.root = 6,Console
         // 4e. A drop (`0x802C`, the item and a count byte): the stack is the state and **nothing goes
         // back**, which is what the working implementation does and what its notes on the two
         // candidates say each cost a live client (`ASURA/crates/asura-world/src/item.rs:187-246`).
-        // The creation content holds no stack since its two backpack stacks were taken out, so the
-        // test makes one of this character's own rows a stack of three before dropping from it.
         let dropped = starting
             .items
             .iter()
-            .find(|item| item.id != worn.id && item.id != 1)
-            .expect("the set carries an item besides the two already moved")
+            .find(|item| item.id != worn.id && item.id != 1 && item.quantity > 1)
+            .expect("the set carries a stack of more than one")
             .id;
-        characters
-            .lock()
-            .unwrap()
-            .query_with(
-                "UPDATE \"item_instance\" SET \"quantity\" = 3 WHERE \"character_uuid\" = $1 AND \"item_id\" = $2",
-                &[&character_text, &i64::from(dropped)],
-            )
-            .expect("the row is made a stack");
         let before = crate::characters::DatabaseCharacters::new(Arc::clone(&characters), log.clone())
             .items_of(&character_text)
             .expect("the item rows are readable")
@@ -3189,8 +3408,7 @@ Logger.root = 6,Console
             .find(|row| row.item_id == dropped)
             .map(|row| row.quantity)
             .expect("the stack is still there");
-        // This connection is in an outpost, where a drop is refused (`docs/game-rules.md`, R114).
-        assert_eq!(after, before, "nothing was taken off the stack: an item cannot be dropped in an outpost");
+        assert_eq!(after, before - 1, "one was taken off the stack");
 
         // 5. The record is claimed once: a second claim finds nothing.
         let claimed = crate::maps::DatabaseTravels::new(Arc::clone(&login), log.clone())
@@ -3333,7 +3551,6 @@ Logger.root = 6,Console
         });
         prepared.set_maps(maps, spawns);
         let world = Arc::new(prepared);
-        let _world_loop = WorldLoop::start(&world);
 
         let master = [0x44u8; MASTER_SECRET_LEN];
         let factory: shared::network::socket::SessionFactory = {
@@ -3496,7 +3713,6 @@ Logger.root = 6,Console
         let pool = Arc::new(std::sync::Mutex::new(pool));
 
         let world = Arc::new(world());
-        let _world_loop = WorldLoop::start(&world);
         let master = [0x77u8; MASTER_SECRET_LEN];
         let factory: shared::network::socket::SessionFactory = {
             let log = log.clone();
