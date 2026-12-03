@@ -161,7 +161,7 @@ ASURA's table marks 36 rows `Handled`; its dispatch also answers `0x80C1`, which
 | `0x001E` | simulation tick | `world_simulation_tick(delta_ms)` | same | ported (ours until 2026-11-12: a counter) |
 | `0x001F` | load time | `world_update_load_time` | same | ported |
 | `0x0020` | create agent (99) | `world_create_agent`, `CreateAgent` | same | ported |
-| `0x0021` | remove agent | `world_remove_agent` | `agent_packets::world_remove_agent` | ported |
+| `0x0021` | remove agent | `world_remove_agent` | `agent_packets::world_remove_agent`, six bytes (OpenTyria `msgdefs.c:5418`; Rurik `schema/overrides.json` GAME_SMSG.33, read from the client) | ported; ASURA's eight bytes were the struct layer and crashed the client at `Array.h(587)` (corrected 2026-12-03, `docs/evidence/isle-of-the-nameless/crash-2026-12-03.md`) |
 | `0x0022` | controlled agent | `world_update_controlled_agent` | same | ported |
 | `0x0025` | agent update direction (15) | `agent_update_direction` / `_live` | `agent_packets::agent_update_direction`, both forms | ported |
 | `0x0028` | agent stop moving | `agent_stop_moving` | `agent_packets::agent_stop_moving` | ported |
@@ -174,7 +174,7 @@ ASURA's table marks 36 rows `Handled`; its dispatch also answers `0x80C1`, which
 | `0x003C` | player flags | `player_update_flags` | same | ported |
 | `0x0048` | display cape | `agent_display_cape` | same | ported |
 | `0x0059` | player create (91) | `player_create` | same | ported |
-| `0x005A` | player destroy | `player_destroy` | `character_packets::player_destroy` | ported |
+| `0x005A` | player destroy | `player_destroy` | `character_packets::player_destroy`, six bytes (OpenTyria `msgdefs.c:5475`; Rurik GAME_SMSG.90) | ported; ASURA's eight bytes were the struct layer (corrected 2026-12-03) |
 | `0x005D` | chat: the body, one fragment | `chat_message_core` | `chat_packets::chat_message_core` over `all_chat_body`, fragmented at 121 | ported: the body is a **coded string** (`0x0108 0x0107 text 0x0001`, `GmText.c:43-57` and `Rurik/studies/chat/FINDINGS.md:263`) and long text is fragmented, not truncated. ASURA's table and this tree before 0012 wrote bare text capped at 122, which is what left `/maps` past one frame |
 | `0x005E` | chat: the server speaking | `chat_message_server` | `chat_packets::chat_message_server(player, channel)` | ported: `[u16 player, u8 channel]`, **5 bytes** (`msgdefs.info` `GAME_SMSG_0094`; bytes `5e00 0100 06`, `FINDINGS.md:264`). ASURA wrote two dwords; **it is sent now** (`answer_line`, `Channel_Global`) as `GmChat.c:116-143` sends it, and the owner's live client read `/maps`'s answer off the screen - the first authored text rendered on this channel in either server |
 | `0x0061` | chat: which player spoke | `chat_message_local` | `chat_packets::chat_message_local(player, channel)` | ported: `[u16 player, u8 channel]`, **5 bytes** (`msgdefs.info` `GAME_SMSG_0097`; bytes `6100 0100 03`). ASURA wrote two dwords |
@@ -188,8 +188,8 @@ ASURA's table marks 36 rows `Handled`; its dispatch also answers `0x80C1`, which
 | `0x009C` | morale | `agent_update_morale` | same | ported |
 | `0x009F` | agent property, int | `agent_property_update_int` | same | ported |
 | `0x00A2` | agent property, float | `agent_property_update_float` | same | ported |
-| `0x00B0` | a player's party size | `player_update_party_size` | `party_packets::player_update_party_size` | ported |
-| `0x00B1` | a player's party | `player_update_party` | `party_packets::player_update_party` | ported |
+| `0x00B0` | a player's party size | `player_update_party_size` | `party_packets::player_update_party_size`: word, byte, five bytes (OpenTyria `msgdefs.c:2972-2976`; Headquarter `packets.c:2975-2979`) | ported; ASURA's twelve bytes were the struct layer (corrected 2026-12-03) |
+| `0x00B1` | a player's party | `player_update_party` | `party_packets::player_update_party`: two words, six bytes (OpenTyria `msgdefs.c:2978-2982`; Rurik GAME_SMSG.177) | ported; ASURA's twelve bytes were the struct layer (corrected 2026-12-03) |
 | `0x00B5` | `GAME_SMSG_PREFERENCES_BLOB` (262) | none: ASURA does not send it (`docs/evidence/ui-settings-persistence.md` 3), and no research project does | `character_packets::preferences_blob`, in `Player::load_block` directly before `0x00DB`, carrying the blob the character's `0x8045` stored | **ported thin**, from retail recordings: the message sits between `0x008A` and `0x00DB` in a load and carries a count and that many bytes (`recordings/client/session/login-to-spawn-20261124-180308.jsonl` seq 1252-1254), and they are the bytes the client last uploaded (`recordings/client/feature/preferences/weapon-sets-travel-20261124.jsonl` seq 466, 1608). Thin in two ways. **A character that has never uploaded is sent no `0x00B5`**, where retail sends one on every recorded load: what retail sends a new character is not recorded - the only blob seen with every setting at its usual state is the 50 bytes of seq 1253, the same 50 Rurik recorded on another account (`research/Rurik/studies/newopcodes/FINDINGS.md:1846`). And this tree's exploration grid (`0x008B`, `0x008A`) is sent earlier in the load than retail's, so `0x00B5` follows `0x00DA` here and `0x008A` there |
 | `0x00B6` | unlocked professions | `player_update_unlocked_professions` | same | ported |
 | `0x00B7` | profession | `player_update_profession` | same | ported |

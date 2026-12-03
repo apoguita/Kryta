@@ -177,16 +177,14 @@ pub fn character_update_factions(progress: &[u32; FACTIONS_DWORDS]) -> Vec<u8> {
     frame(CHARACTER_UPDATE_FACTIONS, &body)
 }
 
-/// `GAME_SMSG_PLAYER_DESTROY` (`0x005A`): a player has left the map - eight bytes, a four-byte game
-/// header and the player id.
+/// `GAME_SMSG_PLAYER_DESTROY` (`0x005A`): a player has left the map - six bytes, the header and the
+/// player id.
 ///
-/// `GameSrv_BroadcastPlayerDestroy` (`GmPlayer.c:314`); `ASURA/crates/asura-protocol/src/game/mod.rs:1352`,
-/// `player_destroy`. The client's own sniffer calls `0x5A` `AGENT_DESTROY_PLAYER`, and the capture
-/// carries `5a 00 00 00 | 0b 00 00 00`.
+/// `research/OpenTyria/code/OpenTyria/msgdefs.c:2367-2370` and `:5475`; `research/Rurik/schema/overrides.json`,
+/// `GAME_SMSG.90`, read from the client. The capture `5a 00 00 00 | 0b 00 00 00` is the sniffer's
+/// struct layer (`docs/port/02-wire.md`, "Three kinds of capture"), not two padding bytes on the wire.
 pub fn player_destroy(player: u32) -> (u16, Vec<u8>) {
-    let mut body = vec![0u8; 6];
-    body[2..6].copy_from_slice(&player.to_le_bytes());
-    (PLAYER_DESTROY, frame(PLAYER_DESTROY, &body))
+    (PLAYER_DESTROY, frame(PLAYER_DESTROY, &player.to_le_bytes()))
 }
 
 /// One of the four faction caps: the header names the faction, then the cap.

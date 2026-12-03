@@ -337,14 +337,15 @@ pub fn agent_update_effects(agent: u32, effects: u32) -> (u16, Vec<u8>) {
     (AGENT_UPDATE_EFFECTS, frame(AGENT_UPDATE_EFFECTS, &body))
 }
 
-/// `GAME_SMSG_WORLD_REMOVE_AGENT` (`0x0021`): 8 bytes - a four-byte game header and the agent.
+/// `GAME_SMSG_WORLD_REMOVE_AGENT` (`0x0021`): six bytes - the header and the agent.
 ///
-/// `ASURA/crates/asura-protocol/src/game/mod.rs:1358`, `world_remove_agent`; `GameSrv_BroadcastAgentRemove`.
+/// `research/OpenTyria/code/OpenTyria/msgdefs.c:1968-1971` and `:5418`; `research/Rurik/schema/overrides.json`,
+/// `GAME_SMSG.33`, read from the client, whose handler indexes its agent array by this dword
+/// (`docs/evidence/isle-of-the-nameless/agent-visibility-client.md`). The eight-byte form ASURA wrote
+/// put the agent at bytes 2-5, which the client read as an id past its array and crashed on at
+/// `Array.h(587)` (`docs/evidence/isle-of-the-nameless/crash-2026-12-03.md`).
 pub fn world_remove_agent(agent: u32) -> (u16, Vec<u8>) {
-    let mut body = Vec::with_capacity(6);
-    body.extend_from_slice(&0u16.to_le_bytes());
-    body.extend_from_slice(&agent.to_le_bytes());
-    (WORLD_REMOVE_AGENT, frame(WORLD_REMOVE_AGENT, &body))
+    (WORLD_REMOVE_AGENT, frame(WORLD_REMOVE_AGENT, &agent.to_le_bytes()))
 }
 
 /// `GAME_SMSG_AGENT_UPDATE_POSITION` (`0x002C`): 16 bytes - the agent, where it is, and the plane.
