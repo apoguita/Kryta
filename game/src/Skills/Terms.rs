@@ -22,10 +22,9 @@ use super::record::{Skill, SkillError};
 pub const TERMS_FILE: &str = "terms.json";
 
 /// The fields a skill's `does` section names terms for, in the order the file states them.
-pub const FIELDS: [&str; 12] = [
+pub const FIELDS: [&str; 11] = [
     "kind",
     "aim",
-    "applies_when",
     "rule",
     "when",
     "if",

@@ -320,7 +320,9 @@ rules to the census and writes, on 2026-12-02:
 
 The census is also written into every skill it read as the `does` section, in terms
 (`docs/port/31-mechanics-model.md`, "How a skill states what it does"); for that, the 216 phrases
-no group held were placed, and `if` gained two groups, so the merged files hold 542 groups.
+no group held were placed, and `if` gained two groups, so the merged files hold 542 groups. 24 of
+them are where and when the world puts a skill in force, not the skill's own, and are written to
+`world-placement.json` instead of the skill files.
 
 The world reads `categories.json` with the skills, and a skill naming a question or an answer it
 does not have stops the load (`game/src/Skills/Categories.rs`). A pack can add its own questions and

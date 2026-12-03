@@ -1,6 +1,8 @@
 # The mechanics model
 
-**Status (2026-12-02): the structure and the fourteen decisions are taken; nothing is built.** The
+**Status (2026-12-02): the structure and the fifteen decisions are taken; the first piece is built** -
+what a body holds: Health, Energy, their pips, natural regeneration, morale, overcast, death and
+resurrection (`game/src/Agents/Unit.rs`, `StatSystem.rs`; `config/flavors/Vanilla/World/body.json`). The
 owner, on the draft: "if everythign is based on azerothcore, i guess theres not much to decide now,
 just stay within the same boundaries and methodology". So the rule of this page is the rule of the
 whole port: the reference's model, as it is, wherever it has an answer; the game's own documented
@@ -145,6 +147,7 @@ Taken by that rule: the reference where it has an answer, the game where it does
 | 12 | Are damage, Health loss, life stealing and sacrifice four events? | Yes, four kinds of event a trigger can wait for | The game keeps them apart, and skills react to one and not the others |
 | 13 | Is the reference's threat kept? | No: the enemy AI is HeroAI, which picks its own targets | Owner, 2026-11-28: HeroAI is this server's combat AI |
 | 14 | Are the caps one table, and do chances multiply? | One JSON table of limits; chances multiply, as the game states | The game's caps and its rule for chances (`29-mechanics-inventory.md`) |
+| 15 | Is what a body wears in the same model as skills? | Yes, in the reference's three routes. An item's own fixed numbers (a weapon's damage and type, armour's rating) are flat modifiers on the body while it is worn. Each upgrade, inscription, rune and insignia is a lasting effect with standing changes, its source the item, applied when worn and removed when taken off. A chance-on-hit upgrade is a clause started by the hit, as the item's own trigger | The reference applies a worn item by `Player::_ApplyItemMods` (`Entities/Player/Player.cpp:6763`): its fixed stats as flat modifiers (`_ApplyItemBonuses`, `:6800`; `_ApplyWeaponDamage`, `:7098`), its equip spells as auras cast with the item as their source (`ApplyEquipSpell`, `:7387`) and removed with it (`Unit::RemoveAurasDueToItemSpell`, `Entities/Unit/Unit.cpp:5119`), its enchantments the same two ways (`Player::ApplyEnchantment`, `PlayerStorage.cpp:4414`), and its on-hit spells as procs (`Player::CastItemCombatSpell`, `Player.cpp:7426`). The wiki: "all effects are internally implemented as skills" (`29-mechanics-inventory.md`). Session's choice, 2026-12-02, at the owner's word to settle it |
 
 ## How a skill states what it does
 
@@ -165,9 +168,23 @@ reference's parts:
 - **A number** is written `{ "part": "base", "value": "20...65", "from": "scale" }`: `from` names
   the client amount it comes from (`scale`, `bonus_scale`, `duration`), so a rank scales it as
   the client does (`value_at_rank`, decision 5); `fixed` is a number in none of them.
-- **The terms** are the pack's `terms.json`: 542 terms in 12 fields, each with its definition,
+- **The terms** are the pack's `terms.json`: 518 terms in 11 fields, each with its definition,
   what it may carry, the reference's element and how well it fits (`mapping.json`). A skill naming a
   term the pack lacks stops the load (`game/src/Skills/Terms.rs`).
+
+**A skill is only a skill** (owner, 2026-12-02: "things like 'when' are not within the scope of a
+skill, that will be the scope of a map maker or map setup"). A skill states its own timing - on use,
+when its projectile hits, every second, when its effect ends - because that is how it works, as a
+spell's triggers are part of the spell. Where and when the world puts a skill in force is not in it:
+the places, modes, quests, festivals and PvP formats it holds in, which row of a page it is, who
+grants a lasting effect and what changes it from outside, the clauses a map's events start (shrine
+bonuses, mission stages, blessing ranks) or that hold only in a place, mission event or mode, and the
+rules of where a skill may be had and by whom. The reference keeps the same apart from the spell, in
+its `spell_area` table (`SpellMgr.h`, `SpellArea`: the spell, the area, the quests that start and
+end it). What the census read of it - 1,219 skills: 778 places and modes, 278 variants, 319 clauses,
+124 rules and 702 entries on lasting effects - is `docs/evidence/skill-census/world-placement.json`,
+for the map setup to take when it is designed; its 24 terms are not terms of the pack, so a skill
+that names one is refused.
 
 Every phrase the census wrote is a term. The 216 that no group held - who a lasting effect is on
 (131) and the conditions of a skill's rules (85) - were placed by two readers on 2026-12-02, with two
@@ -175,11 +192,19 @@ new conditions, `skill_was_copied` and `combo_requirement`, both with no referen
 
 ## What is not settled
 
+- **The map setup** that takes `world-placement.json` is not designed
+  (`docs/port/25-world-simulation.md`).
 - **What a term carries is only partly stated.** 426 terms take a parameter (which condition, which
   damage type, how far). `with` holds it for 3,395 of the 31,231 uses of those terms: where the
   phrase states it after a colon ("apply condition: Bleeding") and for damage types. For the others
-  it is in `says` only, and the model cannot carry them out until each term's parameters are read
-  into fields.
+  it is in `says` only. This is a detail of each skill, not of the model (owner, 2026-12-02: "this
+  are technicalities of each skill, not the skill factory per se"): a term's parameters are read
+  into fields when the mechanism that carries them out is built, not before.
+- **The terms equipment needs.** The wiki's equipment pages are read into the model
+  (`29-mechanics-inventory.md`, "What a body wears and uses"): every entry takes one of decision
+  15's three routes or is a rule of the body. The terms lack some of what they need - an effect that
+  lasts while its item is worn, an item's lasting kind, core and bonus armour, armour by piece - and
+  each is added when the mechanism that carries it is built.
 - **What the client is sent** as a body's values and effects change. That comes from sources and
   recordings under Rule 0, and the recordings of skills and combat do not exist (issue 62).
 - **The 449 rows of the client's table the census did not read**, and the 194 standing changes the
@@ -188,5 +213,7 @@ new conditions, `skill_was_copied` and `combo_requirement`, both with no referen
 
 ## The next step
 
-Each term's parameters are read out of `says` into fields, starting with the terms most skills use;
-then the model is built, mechanism by mechanism, each tested against the skills that use it.
+The skill factory's structure is settled: a skill, what it does, and what a body wears all fit the
+model, and the wiki's equipment pages are read into it. The model is built next, mechanism by
+mechanism, each tested against the skills and items that use it; each term's parameters, and the
+terms equipment lacks, are written as the mechanism that carries them is built.

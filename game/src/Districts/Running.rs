@@ -19,10 +19,20 @@ use std::time::Instant;
 use tokio::sync::mpsc::UnboundedSender;
 
 use super::peers::{PeerView, Standing};
-use crate::agents::{Adopted, Agent};
+use crate::agents::{Adopted, Agent, BodyRules, Unit};
 use crate::server::packets::{agent_packets, misc_packets};
 use crate::terrain::pathfind::PathGraphs;
 use crate::terrain::{Pos, Walk};
+
+/// What the copy's gadgets are doing: their states, the bundles, and what a use started
+/// (`game/src/Districts/Gadgets.rs`). A child of this module, because it runs against the copy's
+/// bodies and sight.
+#[path = "Gadgets.rs"]
+pub mod gadgets;
+
+// The copy's fights (`game/Combat/Fight.rs`): a child module, so it reaches the copy's bodies.
+#[path = "Fighting.rs"]
+mod fighting;
 
 /// A straight piece of movement: where it began and where it ended.
 pub type Segment = ((f32, f32), (f32, f32));
@@ -63,6 +73,9 @@ struct Told {
     /// was never placed.
     standing: Standing,
     outbox: UnboundedSender<Pushed>,
+    /// What this connection was told of the map's own agents (`Sight.rs`, the reference's
+    /// `m_clientGUIDs`).
+    known: super::sight::Known,
 }
 
 /// The last client-reported position checked for a doorway, and the segment between two finite
@@ -86,7 +99,11 @@ pub enum WalkAsked {
     /// The body is walking: the frames that say so, which the others were told and the walker is to
     /// be. Empty when the finder's path had no point, which sends nothing.
     Walking(Vec<Vec<u8>>),
-    /// There is no way there, or the map has no graph: the body stands still and nothing is sent.
+    /// There is no way there and no ground at all on the straight line toward it: the body stands
+    /// still and is told so with a bare stop, which the others were told and the walker is to be
+    /// (`recordings/client/feature/movement/click-unwalkable.jsonl` seq 528-533).
+    Stopped(Vec<u8>),
+    /// The map has no graph: the body stands still and nothing is sent.
     Standing {
         /// The agent that was asked to walk.
         agent_id: u32,
@@ -115,6 +132,9 @@ struct Body {
     /// `None` while its client is still loading: the clock does not walk it, nobody is told about it and
     /// it is sent nothing (`instance.rs:104-107`, `loading`).
     told: Option<Told>,
+    /// What the body holds - its Health, Energy and what moves them (`game/Agents/Unit.rs`) - once the
+    /// load gave it one. The clock runs it with the time that passed, as it walks the agent.
+    unit: Option<Unit>,
 }
 
 /// One running copy of a map.
@@ -125,10 +145,27 @@ pub struct RunningCopy {
     /// The bodies no player owns, by agent id: the piping for an NPC and nothing more
     /// (`docs/port/26-simulation-contract.md`, "Where a map's content plugs in"). What such a body
     /// is, where it stands and where it walks is the map's configuration; nothing here states any of
-    /// it, and nothing puts one in a copy yet. Ordered, so the same inputs make the same step.
+    /// it; the map's population is put here by `populate`. Ordered, so the same inputs make the same step.
     unowned: std::collections::BTreeMap<u32, Agent>,
+    /// The map's population, once the copy was given it (`game/Maps/Population.rs`).
+    population: Option<std::sync::Arc<crate::maps::population::Population>>,
+    /// Every agent of the population put in this copy, in creation order.
+    spawned: Vec<super::sight::Spawned>,
+    /// What each living one of them holds (`game/Agents/Unit.rs`), by agent id.
+    units: std::collections::BTreeMap<u32, Unit>,
     /// When the clock last stepped, as the time it was handed. `None` before the first step.
     last_tick: Option<Instant>,
+    /// What lies on this copy's ground, and the frames it owes a body later (`Ground.rs`).
+    ground: super::ground::Ground,
+    /// What the players' bodies carry between steps - their effects, their death - and the clock the
+    /// map's effect areas pulse by (`game/Agents/Life.rs`).
+    life: crate::agents::CopyLife,
+    /// The skills its players use: their bars, casts and recharges (`game/Skills/Spell.rs`).
+    casts: crate::skills::spell::Casts,
+    /// What the map's gadgets are doing in this copy (`Gadgets.rs`).
+    gadgets: gadgets::CopyGadgets,
+    /// The players' attacks on the map's NPCs and what the NPCs go through in them (`game/Combat/Fight.rs`).
+    fight: crate::combat::Fight,
 }
 
 impl RunningCopy {
@@ -139,7 +176,15 @@ impl RunningCopy {
             district,
             bodies: HashMap::new(),
             unowned: std::collections::BTreeMap::new(),
+            population: None,
+            spawned: Vec::new(),
+            units: std::collections::BTreeMap::new(),
             last_tick: None,
+            ground: super::ground::Ground::default(),
+            life: crate::agents::CopyLife::default(),
+            casts: crate::skills::spell::Casts::default(),
+            gadgets: gadgets::CopyGadgets::default(),
+            fight: crate::combat::Fight::default(),
         }
     }
 
@@ -164,6 +209,7 @@ impl RunningCopy {
             agent: None,
             portal: PortalStep::default(),
             told: None,
+            unit: None,
         });
         body.portal = PortalStep {
             position: agent.position,
@@ -230,11 +276,68 @@ impl RunningCopy {
                 self.broadcast(player_id, &reply);
                 WalkAsked::Walking(reply)
             }
-            Walk::NoPath | Walk::NoGraph => {
+            // A click the finder refuses is retail's, not ASURA's (which answers nothing): one leg on
+            // the straight line toward the click, cut where the ground ends, and a stop when it is
+            // walked (`click-unwalkable.jsonl` seq 407-469: `0x0029` to (-2523.2, -9014.5), 0.341 of
+            // the way to the click, then `0x0028`); or, when that line has no ground at all, the stop
+            // alone (seq 528-533). The leg is one `0x0029`, not divided into the cadence's points (seq
+            // 413 is the only one before the stop), preceded by the speed only when it changed, as a
+            // found walk is (`0x002B` [1, 1] at seq 142 for click A, none for click B).
+            Walk::NoPath => match graphs.walk_straight(map_id as i32, from, to) {
+                Walk::Found(leg) if !leg.is_empty() => {
+                    let begun = self.with_agent(player_id, |agent| {
+                        let speed = (agent.move_type != 1 || agent.move_speed != 1.0)
+                            .then(|| agent_packets::agent_update_speed(agent_id, 1.0, 1));
+                        agent.move_type = 1;
+                        agent.move_speed = 1.0;
+                        let first = agent.begin_walk(leg)?;
+                        agent.motion.stop_on_arrival = true;
+                        Some((
+                            agent_packets::agent_move_to_point(
+                                agent_id,
+                                (first.pos.x, first.pos.y),
+                                first.pos.plane,
+                                agent.plane,
+                            ),
+                            speed,
+                        ))
+                    });
+                    let Some((walk, speed)) = begun.flatten() else {
+                        return WalkAsked::Walking(Vec::new());
+                    };
+                    let mut reply: Vec<Vec<u8>> = speed.into_iter().map(|(_, frame)| frame).collect();
+                    reply.push(walk.1);
+                    self.broadcast(player_id, &reply);
+                    WalkAsked::Walking(reply)
+                }
+                _ => {
+                    self.with_agent(player_id, |agent| agent.cancel_movement());
+                    let stop = agent_packets::agent_stop_moving(agent_id).1;
+                    self.broadcast(player_id, std::slice::from_ref(&stop));
+                    WalkAsked::Stopped(stop)
+                }
+            },
+            Walk::NoGraph => {
                 self.with_agent(player_id, |agent| agent.cancel_movement());
                 WalkAsked::Standing { agent_id, from }
             }
         }
+    }
+
+    /// A body turns by key (`GAME_CMSG_ROTATE_PLAYER`, `0x8040`, `[angle, amount]`, both floats carried
+    /// as dwords): the copy keeps the facing, and the walker is answered `0x002E` with the angle it sent,
+    /// bit for bit (`recordings/client/feature/movement/strafe-and-turn.jsonl` seq 1548-1555: `+inf`
+    /// while turning, echoed as `+inf`; seq 1667: the final angle 2.2281, echoed). A finite angle is
+    /// the new facing, as the unit vector a spawn angle is (`game/src/Maps/mod.rs:65`); `+inf` and
+    /// `-inf` say only that the body is turning (Rurik, `authsrv.py:13654-13663`) and change nothing.
+    ///
+    /// Only the walker is answered: what the others are sent for a player's turn needs a recording
+    /// with two clients (`docs/evidence/recordings-2026-12-02/items-and-movement.md`, question 17).
+    pub fn turn(&mut self, player_id: u32, angle_bits: u32) -> Option<Vec<u8>> {
+        self.with_agent(player_id, |agent| {
+            agent.face_angle(f32::from_bits(angle_bits));
+            agent_packets::agent_update_rotation(agent.agent_id, angle_bits).1
+        })
     }
 
     /// A client says where its body is, and the offset it is walking in (`GAME_CMSG_POSITION_UPDATE`,
@@ -360,8 +463,8 @@ impl RunningCopy {
     /// draw, from the counter the players' ids come from (`World::allocate_player_id`), so no two
     /// bodies in a copy share one.
     ///
-    /// **No client is told about it**: what creates such an agent on a client is a packet sequence
-    /// that has to come from a source (Rule 0; `docs/port/20-open-issues.md`, issue 58).
+    /// Spawning alone tells no client: a body of the map's population is told by range
+    /// (`RunningCopy::load_content`, `update_sight`), with retail's messages (`Sight.rs`).
     pub fn spawn(&mut self, agent: Agent) {
         self.unowned.insert(agent.agent_id, agent);
     }
@@ -374,6 +477,179 @@ impl RunningCopy {
     /// Run something against a body no player owns: how it is given somewhere to walk.
     pub fn with_unowned<T>(&mut self, agent_id: u32, work: impl FnOnce(&mut Agent) -> T) -> Option<T> {
         self.unowned.get_mut(&agent_id).map(work)
+    }
+
+    /// Put a map's population in the copy, once: every entry gets an agent id from `allocate`, in the
+    /// file's order - which is retail's creation order - and each living one a body no player owns
+    /// ([`RunningCopy::spawn`]) with what it holds: its definition's level and, where a source states
+    /// them, its Health and Energy (`Unit::create_creature`). `body` is `None` in a world that read no
+    /// body numbers, and then no unit is made. A copy already populated is left as it is.
+    pub fn populate(
+        &mut self,
+        population: std::sync::Arc<crate::maps::population::Population>,
+        mut allocate: impl FnMut() -> u32,
+        body: Option<&BodyRules>,
+    ) {
+        if self.population.is_some() {
+            return;
+        }
+        for (index, entry) in population.agents.iter().enumerate() {
+            let agent_id = allocate();
+            let item_ids = match &entry.kind {
+                crate::maps::population::Kind::Living { items, .. } => (0..items.len())
+                    .map(|slot| super::sight::held_item_id(agent_id, slot))
+                    .collect(),
+                crate::maps::population::Kind::GroundItem { .. } => {
+                    vec![super::sight::held_item_id(agent_id, 0)]
+                }
+                _ => Vec::new(),
+            };
+            if let crate::maps::population::Kind::Living {
+                definition,
+                level,
+                speed,
+                ..
+            } = &entry.kind
+            {
+                self.spawn(Agent::new(
+                    agent_id,
+                    entry.position,
+                    entry.plane,
+                    entry.direction,
+                    *speed,
+                ));
+                if let (Some(rules), Some(stated)) = (body, population.definition(*definition)) {
+                    let level = level.unwrap_or(u32::from(stated.level));
+                    self.units.insert(
+                        agent_id,
+                        Unit::create_creature(rules, level, stated.health, stated.energy),
+                    );
+                }
+            }
+            self.spawned.push(super::sight::Spawned {
+                agent_id,
+                entry: index,
+                item_ids,
+            });
+        }
+        self.population = Some(population);
+    }
+
+    /// The agents of the population put in this copy, in creation order.
+    pub fn spawned(&self) -> &[super::sight::Spawned] {
+        &self.spawned
+    }
+
+    /// What one of the copy's own living agents holds.
+    pub fn unit_of(&self, agent_id: u32) -> Option<&Unit> {
+        self.units.get(&agent_id)
+    }
+
+    /// The map's own agents a loading player is created with: those within their kind's range of where
+    /// its body stands, split as a load sends them - the ones created before the player's own
+    /// `0x0059`, and the ones after the load's `0x018E` (`isle-arrival-dialogue-gadgets.md` A.3:
+    /// seq 1088-1116 and 1155-1375). The connection is from here told them; call it after
+    /// [`RunningCopy::join`].
+    pub fn load_content(&mut self, player_id: u32) -> (Vec<Vec<u8>>, Vec<Vec<u8>>) {
+        let mut before = Vec::new();
+        let mut after = Vec::new();
+        let Some(population) = self.population.clone() else {
+            return (before, after);
+        };
+        let Some(here) = self
+            .bodies
+            .get(&player_id)
+            .and_then(|body| body.agent.as_ref())
+            .map(|agent| agent.position)
+        else {
+            return (before, after);
+        };
+        let Self {
+            bodies,
+            spawned,
+            unowned,
+            gadgets,
+            ..
+        } = self;
+        let Some(told) = bodies.get_mut(&player_id).and_then(|body| body.told.as_mut()) else {
+            return (before, after);
+        };
+        for one in spawned.iter() {
+            let entry = &population.agents[one.entry];
+            let standing = standing_of(entry, unowned.get(&one.agent_id));
+            if distance(here, standing.position) > super::sight::range_of(&population, entry)
+                || !gadgets.shown(one.agent_id)
+            {
+                continue;
+            }
+            let frames = super::sight::create_frames(&population, one, standing, &mut told.known);
+            match entry.load_phase {
+                crate::maps::population::LoadPhase::BeforePlayer => before.extend(frames),
+                crate::maps::population::LoadPhase::AfterLoadFinish => after.extend(frames),
+            }
+        }
+        (before, after)
+    }
+
+    /// Tell every loaded connection of the map's own agents that came into range of its body or went
+    /// out of it since: an agent within its kind's range is created, and one beyond it removed with a
+    /// lone `0x0021` (`isle-arrival-dialogue-gadgets.md` A.5; the reference's
+    /// `Player::UpdateVisibilityOf`). Answers nothing: the frames go to each connection's outbox.
+    pub fn update_sight(&mut self) {
+        let Some(population) = self.population.clone() else {
+            return;
+        };
+        let Self {
+            bodies,
+            spawned,
+            unowned,
+            gadgets,
+            ..
+        } = self;
+        for body in bodies.values_mut() {
+            let (Some(agent), Some(told)) = (body.agent.as_ref(), body.told.as_mut()) else {
+                continue;
+            };
+            let here = agent.position;
+            let mut frames = Vec::new();
+            for one in spawned.iter() {
+                let entry = &population.agents[one.entry];
+                let standing = standing_of(entry, unowned.get(&one.agent_id));
+                let within = distance(here, standing.position)
+                    <= super::sight::range_of(&population, entry)
+                    && gadgets.shown(one.agent_id);
+                let created = told.known.created.contains(&one.agent_id);
+                if within && !created {
+                    frames.extend(super::sight::create_frames(
+                        &population,
+                        one,
+                        standing,
+                        &mut told.known,
+                    ));
+                } else if !within && created {
+                    told.known.created.remove(&one.agent_id);
+                    frames.push(agent_packets::world_remove_agent(one.agent_id).1);
+                }
+            }
+            if !frames.is_empty() {
+                let _ = told.outbox.send(Pushed::Frames(frames));
+            }
+        }
+    }
+
+    /// Give a player's body what it holds: its Health and Energy (`game/Agents/Unit.rs`).
+    pub fn give_unit(&mut self, player_id: u32, unit: Unit) {
+        if let Some(body) = self.bodies.get_mut(&player_id) {
+            body.unit = Some(unit);
+        }
+    }
+
+    /// Run something against what one player's body holds, when it holds anything.
+    pub fn with_unit<T>(&mut self, player_id: u32, work: impl FnOnce(&mut Unit) -> T) -> Option<T> {
+        self.bodies
+            .get_mut(&player_id)
+            .and_then(|body| body.unit.as_mut())
+            .map(work)
     }
 
     /// Run something against one player's agent, when it has one (`instance.rs:233`, `with_slot`).
@@ -401,6 +677,7 @@ impl RunningCopy {
                 agent: None,
                 portal: PortalStep::default(),
                 told: None,
+                unit: None,
             })
             .told = Some(Told {
             name: view.name,
@@ -408,6 +685,7 @@ impl RunningCopy {
             displayed_rank: view.displayed_rank,
             standing: view.standing,
             outbox,
+            known: super::sight::Known::default(),
         });
         others
     }
@@ -451,6 +729,10 @@ impl RunningCopy {
     /// Take a player back out, answering its view when the others had been told about it.
     pub fn leave(&mut self, player_id: u32) -> Option<PeerView> {
         let body = self.bodies.remove(&player_id)?;
+        self.life.forget(player_id);
+        self.casts.forget(player_id);
+        self.gadgets.forget(player_id);
+        self.fight.forget(player_id);
         self.view(player_id, &body)
     }
 
@@ -505,12 +787,27 @@ impl RunningCopy {
     /// **The doorway is tested on the segment the advance walked** - `before` to `after`, both this
     /// server's own copy - and a crossing goes to the connection whose body it is, after the tick that
     /// found it.
-    pub fn step(&mut self, now: Instant, portals: &crate::maps::Portals) {
+    ///
+    /// **What a body holds runs by the same time**: each told body's Health and Energy regenerate by
+    /// their pips (`Unit::regenerate`, the reference's `Player::RegenerateAll` called from its
+    /// `Player::Update`). What a client is told as these change is `step_life`, which the world runs
+    /// after this step (`game/Agents/Life.rs`). `body` is `None` in a world that read no
+    /// body numbers, and then nothing regenerates.
+    pub fn step(&mut self, now: Instant, portals: &crate::maps::Portals, body: Option<&BodyRules>) {
         let Some(last) = self.last_tick.replace(now) else {
             return;
         };
         let elapsed = now.saturating_duration_since(last);
         let delta = elapsed.as_secs_f32();
+
+        if let Some(rules) = body {
+            let elapsed_ms = u32::try_from(elapsed.as_millis()).unwrap_or(u32::MAX);
+            for told in self.bodies.values_mut().filter(|told| told.told.is_some()) {
+                if let Some(unit) = told.unit.as_mut() {
+                    unit.regenerate(rules, elapsed_ms);
+                }
+            }
+        }
 
         // The bodies no player owns are walked by the same clock, and nothing is said of them.
         for agent in self.unowned.values_mut() {
@@ -553,6 +850,12 @@ impl RunningCopy {
                     .1,
                 );
             }
+            // A click cut short where the ground ends is stopped when its leg is walked
+            // (`click-unwalkable.jsonl` seq 469), and every told player hears it as it heard the leg.
+            if agent.motion.stop_on_arrival && agent.motion.speed == 0.0 {
+                agent.motion.stop_on_arrival = false;
+                walks.push(agent_packets::agent_stop_moving(agent.agent_id).1);
+            }
         }
 
         let tick = misc_packets::world_simulation_tick(u32::try_from(elapsed.as_millis()).unwrap_or(u32::MAX));
@@ -570,7 +873,346 @@ impl RunningCopy {
                 let _ = told.outbox.send(Pushed::Crossed(segment));
             }
         }
+        self.deliver_owed(now);
+        // The gadgets: a use walked to, the timers, the shots and the pulses (`Gadgets.rs`).
+        self.step_gadgets(now);
+
+        // What each connection is told of the map's own agents follows where its body now stands.
+        self.update_sight();
     }
+}
+
+/// The ground of a copy: what a drop leaves and a pickup takes (`game/src/Districts/Ground.rs`).
+impl RunningCopy {
+    /// Put an item on this copy's ground.
+    pub fn put_ground_item(&mut self, item: super::ground::GroundItem) {
+        self.ground.put(item);
+    }
+
+    /// Take an item off this copy's ground, when the agent is one lying on it.
+    pub fn take_ground_item(&mut self, agent_id: u32) -> Option<super::ground::GroundItem> {
+        self.ground.take(agent_id)
+    }
+
+    /// The item an agent is, when it lies on this copy's ground.
+    pub fn ground_item(&self, agent_id: u32) -> Option<&super::ground::GroundItem> {
+        self.ground.get(agent_id)
+    }
+
+    /// Owe one player's connection these frames at `due`: the copy's clock hands them over at the
+    /// first step that reaches it.
+    pub fn owe(&mut self, due: Instant, player_id: u32, frames: Vec<Vec<u8>>) {
+        self.ground.owe(due, player_id, frames);
+    }
+
+    /// Hand every owed frame that has fallen due to its body's connection. A body that has left is
+    /// owed nothing any more.
+    fn deliver_owed(&mut self, now: Instant) {
+        for (player_id, frames) in self.ground.due(now) {
+            if let Some(told) = self
+                .bodies
+                .get(&player_id)
+                .and_then(|body| body.told.as_ref())
+            {
+                let _ = told.outbox.send(Pushed::Frames(frames));
+            }
+        }
+    }
+
+    /// What the players' bodies go through in a step, after the clock's own (`step`): the map's effect
+    /// areas, the effects whose time ran out, what each client is told of its Health, a death and a
+    /// return (`game/Agents/Life.rs`, the reference's `Player::Update` for these parts). Each told body
+    /// that holds a `Unit` is stepped, in id order; its frames go to its own client only, as the
+    /// recordings are each the body's own client (`docs/evidence/recordings-2026-12-02/
+    /// isle-conditions-torches-death.md`). A body put at a resurrection point has its doorway step
+    /// forgotten, so the jump is not a walk across a wall.
+    ///
+    /// `setup` is the map's effect areas and resurrection points, `None` for a map with neither; `body`
+    /// is `None` in a world that read no body numbers, and then nothing is done.
+    pub fn step_life(
+        &mut self,
+        now: Instant,
+        setup: Option<&crate::agents::LifeSetup>,
+        body: Option<&BodyRules>,
+        effects: &crate::agents::EffectRules,
+    ) {
+        let Some(body) = body else {
+            return;
+        };
+        let Some(pulses) = self.life.advance(now, setup) else {
+            return;
+        };
+        self.step_life_by(&pulses, setup, body, effects);
+    }
+
+    /// `step_life` with the copy's clock already advanced: what a test drives by milliseconds.
+    pub fn step_life_by(
+        &mut self,
+        pulses: &crate::agents::life::Pulses,
+        setup: Option<&crate::agents::LifeSetup>,
+        body: &BodyRules,
+        effects: &crate::agents::EffectRules,
+    ) {
+        let rules = crate::agents::LifeRules { body, effects, setup };
+        let mut players: Vec<u32> = self
+            .bodies
+            .iter()
+            .filter(|(_, body)| body.told.is_some() && body.agent.is_some() && body.unit.is_some())
+            .map(|(id, _)| *id)
+            .collect();
+        players.sort_unstable();
+        for player_id in players {
+            let Some(held) = self.bodies.get_mut(&player_id) else {
+                continue;
+            };
+            let (Some(unit), Some(agent)) = (held.unit.as_mut(), held.agent.as_mut()) else {
+                continue;
+            };
+            let stepped = self.life.step_player(player_id, pulses, unit, agent, rules);
+            if let Some(position) = stepped.moved_to {
+                held.portal = PortalStep {
+                    position,
+                    last_step: None,
+                };
+            }
+            if let Some(told) = held.told.as_ref()
+                && !stepped.frames.is_empty()
+            {
+                let _ = told.outbox.send(Pushed::Frames(stepped.frames));
+            }
+        }
+        self.step_casts(pulses.now_ms, rules);
+    }
+
+    /// The bodies' clock, to advance by hand in a test.
+    pub fn life_mut(&mut self) -> &mut crate::agents::CopyLife {
+        &mut self.life
+    }
+}
+
+/// What a use of a skill did: the order's frames for the caster's client, and what of the skill was
+/// left out, for the log.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Used {
+    /// The frames of the order (`0x00E4` ...; for an instant skill the whole batch).
+    pub frames: Vec<Vec<u8>>,
+    /// What the use does not carry out, in words, when it leaves anything out.
+    pub left_out: Vec<String>,
+}
+
+/// The skills a copy's players use (`game/Skills/Spell.rs`): the reference's `Spell` runs against the
+/// map's own units in the same way (`Map::Update` -> `Unit::Update` -> `Spell::update`).
+impl RunningCopy {
+    /// Give a player's body a bar to use skills from; until then the bar is the load's
+    /// (`spell::LOAD_SKILLBAR`).
+    pub fn set_skillbar(&mut self, player_id: u32, bar: [u32; 8]) {
+        self.casts.set_bar(player_id, bar);
+    }
+
+    /// Put a body no player owns in the copy with what it holds: a creature a skill can land on.
+    pub fn give_creature(&mut self, agent: Agent, unit: Unit) {
+        self.units.insert(agent.agent_id, unit);
+        self.spawn(agent);
+    }
+
+    /// A player uses one of its skills (`GAME_CMSG_USE_SKILL`, `0x8046`; `Spell::prepare`): checked,
+    /// and begun on the copy's clock. The order's frames are the answer, for the caster's own client;
+    /// the steps after it go to that client's outbox as the clock reaches them (`step_casts`).
+    pub fn use_skill(
+        &mut self,
+        player_id: u32,
+        used: crate::skills::spell::UseSkill,
+        skills: &crate::skills::Catalog,
+        rules: crate::agents::LifeRules<'_>,
+    ) -> Result<Used, crate::skills::spell::Refusal> {
+        use crate::skills::spell::{EffectOn, Refusal};
+        let now = self.life.now_ms();
+        let skill = skills.get(used.skill).ok_or(Refusal::UnknownSkill)?;
+        let target_alive = if used.target == 0 {
+            None
+        } else if let Some(unit) = self.units.get(&used.target) {
+            Some(!unit.is_dead())
+        } else {
+            self.bodies
+                .values()
+                .find(|body| body.agent.as_ref().is_some_and(|agent| agent.agent_id == used.target))
+                .and_then(|body| body.unit.as_ref())
+                .map(|unit| !unit.is_dead())
+        };
+        let Self { bodies, casts, .. } = self;
+        let body = bodies.get_mut(&player_id).ok_or(Refusal::NoBody)?;
+        let (Some(agent), Some(unit)) = (body.agent.as_ref(), body.unit.as_mut()) else {
+            return Err(Refusal::NoBody);
+        };
+        let (mut frames, cast) = casts.begin(
+            player_id,
+            agent.agent_id,
+            used,
+            &skill.client,
+            unit,
+            target_alive,
+            now,
+        )?;
+
+        let mut left_out = Vec::new();
+        match rules.effects.kind(used.skill) {
+            None => left_out.push(
+                "its effect is not applied: the world's effects.json holds no row for it".to_string(),
+            ),
+            Some(kind) => {
+                if cast.duration.is_none() {
+                    left_out.push(
+                        "its effect is not applied: its record states no duration in seconds"
+                            .to_string(),
+                    );
+                } else if let EffectOn::Target(target) = cast.effect_on
+                    && !self.units.contains_key(&target)
+                {
+                    left_out.push(format!(
+                        "its effect is not applied: agent {target} is a player, and an effect from another's skill is not built"
+                    ));
+                }
+                if !kind.unheld.is_empty() {
+                    left_out.push(format!(
+                        "its effect leaves out what the body does not hold: {}",
+                        kind.unheld.join(", ")
+                    ));
+                }
+            }
+        }
+        if let Some(does) = skill.does.as_ref() {
+            let other: Vec<&str> = does
+                .clauses
+                .iter()
+                .map(|clause| clause.does.is.as_str())
+                .filter(|does| *does != "put_lasting_effect")
+                .collect();
+            if !other.is_empty() {
+                left_out.push(format!(
+                    "its other clauses are not run: {}",
+                    other.join(", ")
+                ));
+            }
+        }
+
+        if cast.instant
+            && let Some(cast) = self.casts.land_at_once(player_id)
+        {
+            frames.extend(self.landing(player_id, &cast, rules));
+        }
+        Ok(Used { frames, left_out })
+    }
+
+    /// A cast lands: what comes before its effect, the effect on the body it goes on, and what comes
+    /// after (`spell::landing_head`, `spell::landing_tail`).
+    fn landing(
+        &mut self,
+        player_id: u32,
+        cast: &crate::skills::spell::Cast,
+        rules: crate::agents::LifeRules<'_>,
+    ) -> Vec<Vec<u8>> {
+        use crate::skills::spell::{self, EffectOn};
+        let mut frames = spell::landing_head(cast);
+        if let Some(seconds) = cast.duration {
+            let Self {
+                bodies,
+                life,
+                units,
+                unowned,
+                ..
+            } = self;
+            match cast.effect_on {
+                EffectOn::Caster => {
+                    if let Some(body) = bodies.get_mut(&player_id)
+                        && let (Some(unit), Some(agent)) = (body.unit.as_mut(), body.agent.as_mut())
+                    {
+                        frames.extend(life.put_on(
+                            player_id,
+                            cast.skill,
+                            cast.rank,
+                            seconds as f32,
+                            unit,
+                            agent,
+                            rules,
+                        ));
+                    }
+                }
+                EffectOn::Target(target) => {
+                    if let (Some(unit), Some(agent)) = (units.get_mut(&target), unowned.get_mut(&target)) {
+                        frames.extend(life.put_on_creature(
+                            player_id,
+                            cast.skill,
+                            cast.rank,
+                            seconds as f32,
+                            unit,
+                            agent,
+                            rules,
+                        ));
+                    }
+                }
+            }
+        }
+        frames.extend(spell::landing_tail(cast));
+        frames
+    }
+
+    /// The casts' steps the clock reached (`Spell::update`), and the creatures' effects that ran out,
+    /// each to the client of the player it belongs to.
+    fn step_casts(&mut self, now_ms: u64, rules: crate::agents::LifeRules<'_>) {
+        use crate::skills::spell::{self, Due};
+        for (player_id, due) in self.casts.due(now_ms) {
+            let frames = match due {
+                Due::Land(cast) => self.landing(player_id, &cast, rules),
+                Due::Complete(cast) => spell::complete(&cast),
+                Due::Recharged(agent, skill, copy) => vec![spell::recharged(agent, skill, copy)],
+            };
+            self.tell(player_id, frames);
+        }
+        let Self {
+            life,
+            units,
+            unowned,
+            ..
+        } = self;
+        for (player_id, frames) in life.step_creatures(now_ms, units, unowned, rules) {
+            self.tell(player_id, frames);
+        }
+    }
+
+    /// Push frames to one player's client, when it is told anything.
+    fn tell(&self, player_id: u32, frames: Vec<Vec<u8>>) {
+        if frames.is_empty() {
+            return;
+        }
+        if let Some(told) = self.bodies.get(&player_id).and_then(|body| body.told.as_ref()) {
+            let _ = told.outbox.send(Pushed::Frames(frames));
+        }
+    }
+}
+
+/// Where one of the copy's own agents stands: a living one where its body is now, every other kind
+/// where its entry puts it.
+fn standing_of(
+    entry: &crate::maps::population::Entry,
+    body: Option<&Agent>,
+) -> super::sight::Standing {
+    match body {
+        Some(agent) => super::sight::Standing {
+            position: agent.position,
+            plane: agent.plane,
+            direction: agent.facing,
+        },
+        None => super::sight::Standing {
+            position: entry.position,
+            plane: entry.plane,
+            direction: entry.direction,
+        },
+    }
+}
+
+/// The distance between two points of the map.
+fn distance(a: (f32, f32), b: (f32, f32)) -> f32 {
+    ((a.0 - b.0) * (a.0 - b.0) + (a.1 - b.1) * (a.1 - b.1)).sqrt()
 }
 
 #[cfg(test)]
@@ -643,7 +1285,7 @@ mod tests {
         assert!(copy.join(view(2), tx2, start).is_empty(), "a loading body is not introduced");
 
         let portals = crate::maps::Portals::empty();
-        copy.step(start + Duration::from_millis(100), &portals);
+        copy.step(start + Duration::from_millis(100), &portals, None);
         assert_eq!(tick_of(rx2.try_recv().expect("the told body is ticked")), (100, 1));
         assert_eq!(
             copy.with_agent(1, |agent| agent.position),
@@ -669,7 +1311,7 @@ mod tests {
         copy.join(view(2), tx2, start);
 
         let portals = crate::maps::Portals::empty();
-        copy.step(start + Duration::from_millis(100), &portals);
+        copy.step(start + Duration::from_millis(100), &portals, None);
         // 28.8 units in 100 ms: past the first point, so the second is announced - to the walker and
         // to the player watching it (R96).
         assert_eq!(tick_of(rx1.try_recv().unwrap()), (100, 2));
@@ -707,7 +1349,7 @@ mod tests {
         let (tx1, mut rx1) = unbounded_channel();
         copy.join(view(1), tx1, start);
 
-        copy.step(start + Duration::from_millis(500), &portals);
+        copy.step(start + Duration::from_millis(500), &portals, None);
         tick_of(rx1.try_recv().expect("the tick comes first"));
         match rx1.try_recv().expect("then the crossing") {
             Pushed::Crossed((from, to)) => {
@@ -744,7 +1386,7 @@ mod tests {
         assert!(copy.take_portal_step(1).is_none(), "the same point is not a step");
 
         // The clock walks the agent between the two reports; the reported segment is untouched.
-        copy.step(start + Duration::from_millis(100), &crate::maps::Portals::empty());
+        copy.step(start + Duration::from_millis(100), &crate::maps::Portals::empty(), None);
         copy.record_portal_step(1, (7184.3, 5307.3));
         assert_eq!(
             copy.take_portal_step(1),
@@ -831,11 +1473,33 @@ mod tests {
         body.begin_walk(vec![waypoint(110.0), waypoint(900.0)]);
         copy.spawn(body);
 
-        copy.step(start + Duration::from_millis(100), &crate::maps::Portals::empty());
+        copy.step(start + Duration::from_millis(100), &crate::maps::Portals::empty(), None);
         assert_eq!(tick_of(rx1.try_recv().unwrap()), (100, 1), "the tick, and nothing about the body");
         assert!(rx1.try_recv().is_err());
         assert!(copy.with_unowned(10, |agent| agent.position.0).unwrap() > 110.0, "and it did walk");
         assert!(copy.despawn(10) && !copy.despawn(10));
+    }
+
+    /// What a body holds runs by the copy's clock once its client is told: a loading body does not
+    /// regenerate, a told one does, and nothing is pushed for it.
+    #[test]
+    fn a_told_bodys_energy_regenerates_by_the_copys_clock() {
+        let rules = crate::agents::unit::tests::rules();
+        let start = Instant::now();
+        let mut copy = RunningCopy::new(5, 1);
+        copy.place(1, Agent::new(1, (0.0, 0.0), 0, (1.0, 0.0), 288.0));
+        copy.give_unit(1, Unit::create(&rules, 20));
+        copy.with_unit(1, |unit| unit.modify_energy(-10));
+        let (tx1, mut rx1) = unbounded_channel();
+        copy.join(view(1), tx1, start);
+        let mut now = start;
+        for _ in 0..30 {
+            now += Duration::from_millis(100);
+            copy.step(now, &crate::maps::Portals::empty(), Some(&rules));
+        }
+        assert_eq!(copy.with_unit(1, |unit| unit.energy()), Some(12), "2 pips for 3 seconds: 2 points");
+        let pushed: Vec<Pushed> = std::iter::from_fn(|| rx1.try_recv().ok()).collect();
+        assert_eq!(pushed.len(), 30, "one tick a step and nothing else");
     }
 
     /// The sizing case of `docs/port/25-world-simulation.md`, for the part that exists: 100 copies of
@@ -875,7 +1539,7 @@ mod tests {
         for step in 1..=STEPS {
             let now = start + Duration::from_millis(100 * u64::from(step));
             for copy in &mut copies {
-                copy.step(now, &portals);
+                copy.step(now, &portals, None);
             }
             // What a connection would have written is taken off, as its session would.
             for receiver in &mut receivers {
@@ -897,12 +1561,122 @@ mod tests {
         let start = Instant::now();
         let mut copy = RunningCopy::new(148, 1);
         let portals = crate::maps::Portals::empty();
-        copy.step(start, &portals);
+        copy.step(start, &portals, None);
         // Nobody for a minute, and no step in it; then someone finishes loading.
         let later = start + Duration::from_secs(60);
         let (tx1, mut rx1) = unbounded_channel();
         copy.join(view(1), tx1, later);
-        copy.step(later + Duration::from_millis(100), &portals);
+        copy.step(later + Duration::from_millis(100), &portals, None);
         assert_eq!(tick_of(rx1.try_recv().unwrap()), (100, 1));
+    }
+
+    /// A recorded message in the capture's struct layer (every field padded to a dword) put back on
+    /// the wire, given each field's wire width in the table's order (the header first).
+    fn wire_of(struct_hex: &str, widths: &[usize]) -> Vec<u8> {
+        let bytes: Vec<u8> = (0..struct_hex.len())
+            .step_by(2)
+            .map(|at| u8::from_str_radix(&struct_hex[at..at + 2], 16).unwrap())
+            .collect();
+        let mut wire = Vec::new();
+        for (field, width) in widths.iter().enumerate() {
+            wire.extend_from_slice(&bytes[field * 4..field * 4 + width]);
+        }
+        wire
+    }
+
+    /// Test 13 of the recordings of 2026-12-02, clicks B and C
+    /// (`recordings/client/feature/movement/click-unwalkable.jsonl`): a click the finder cannot reach
+    /// is one `0x0029` on the straight line toward it, ending where the ground ends (seq 413), then
+    /// `0x0028` once the leg is walked (seq 469); a second click from that edge, with no ground on its
+    /// line, is `0x0028` alone (seq 533). Agent 54 is the recording's player. The map is a ledge and an
+    /// island (`terrain::pathfind::a_ledge_and_an_island`): the recording does not name its map, so the
+    /// point where the ground ends is this graph's, and every other field is the recording's.
+    #[test]
+    fn a_click_with_no_path_walks_to_the_edge_and_stops_or_stops_at_once() {
+        let graphs = crate::terrain::pathfind::PathGraphs::holding(
+            148,
+            crate::terrain::pathfind::a_ledge_and_an_island(),
+        );
+        let start = Instant::now();
+        let mut copy = RunningCopy::new(148, 1);
+        copy.place(54, Agent::new(54, (5.0, 2.0), 0, (1.0, 0.0), 288.0));
+        let (tx1, mut rx1) = unbounded_channel();
+        let (tx2, mut rx2) = unbounded_channel();
+        copy.join(view(54), tx1, start);
+        copy.join(view(2), tx2, start);
+
+        // Click B (seq 407): the island, beyond the ledge's edge.
+        let click = Pos { x: 5.0, y: 25.0, plane: 0 };
+        let WalkAsked::Walking(reply) = copy.walk_to(54, click, &graphs) else {
+            panic!("the ledge is walked toward the click");
+        };
+        // One frame: the speed was already [1, 1], as it was for click B (no `0x002B` before seq 413).
+        assert_eq!(reply.len(), 1, "one leg, not divided: {reply:?}");
+        let recorded = wire_of(
+            "2900000036000000c7b21dc5d9d90cc60000000000000000",
+            &[2, 4, 4, 4, 2, 2],
+        );
+        let mut expected = recorded.clone();
+        expected[6..10].copy_from_slice(&5.0f32.to_le_bytes());
+        expected[10..14].copy_from_slice(&5.0f32.to_le_bytes());
+        assert_eq!(reply[0], expected, "seq 413's fields, with this graph's edge as the point");
+        assert_eq!(rx2.try_recv(), Ok(Pushed::Frames(reply.clone())), "the other player sees the leg");
+
+        // The leg is 3 units: one 100 ms step walks it, and the stop is told with that step.
+        let stop = wire_of("2800000036000000", &[2, 4]);
+        copy.step(start + Duration::from_millis(100), &crate::maps::Portals::empty(), None);
+        for rx in [&mut rx1, &mut rx2] {
+            match rx.try_recv().expect("the step") {
+                Pushed::Tick(frames) => assert_eq!(&frames[1..], std::slice::from_ref(&stop), "seq 469"),
+                other => panic!("not a tick: {other:?}"),
+            }
+        }
+        assert_eq!(copy.with_agent(54, |agent| agent.position), Some((5.0, 5.0)));
+        // The stop is told once.
+        copy.step(start + Duration::from_millis(200), &crate::maps::Portals::empty(), None);
+        assert_eq!(tick_of(rx1.try_recv().unwrap()), (100, 1));
+        let _ = rx2.try_recv();
+
+        // Click C (seq 528), from the edge: nothing to walk, so the stop alone.
+        assert_eq!(copy.walk_to(54, click, &graphs), WalkAsked::Stopped(stop.clone()), "seq 533");
+        assert_eq!(rx2.try_recv(), Ok(Pushed::Frames(vec![stop])));
+        assert_eq!(copy.with_agent(54, |agent| agent.motion.speed), Some(0.0));
+    }
+
+    /// Test 14 step 4 (`recordings/client/feature/movement/strafe-and-turn.jsonl`): a turn by key is
+    /// echoed as `0x002E` [agent, the same angle, 2.0944], for the `+inf` start (seq 1548 -> 1555) and
+    /// the final angle (seq 1661 -> 1667); the final angle becomes the facing the copy keeps, and the
+    /// `+inf` one leaves it.
+    #[test]
+    fn a_turn_is_echoed_as_recorded_and_kept_as_the_facing() {
+        let start = Instant::now();
+        let mut copy = RunningCopy::new(148, 1);
+        copy.place(54, Agent::new(54, (0.0, 0.0), 0, (1.0, 0.0), 288.0));
+        let (tx1, _rx1) = unbounded_channel();
+        let (tx2, mut rx2) = unbounded_channel();
+        copy.join(view(54), tx1, start);
+        copy.join(view(2), tx2, start);
+
+        let turning = wire_of("400000000000807f0000803f", &[2, 4, 4]);
+        let angle = u32::from_le_bytes(turning[2..6].try_into().unwrap());
+        assert_eq!(
+            copy.turn(54, angle),
+            Some(wire_of("2e000000360000000000807f920a0640", &[2, 4, 4, 4])),
+            "seq 1555"
+        );
+        assert_eq!(copy.with_agent(54, |agent| agent.facing), Some((1.0, 0.0)));
+
+        let turned = wire_of("400000004e990e400000803f", &[2, 4, 4]);
+        let angle = u32::from_le_bytes(turned[2..6].try_into().unwrap());
+        assert_eq!(
+            copy.turn(54, angle),
+            Some(wire_of("2e000000360000004e990e40920a0640", &[2, 4, 4, 4])),
+            "seq 1667"
+        );
+        let facing = copy.with_agent(54, |agent| agent.facing).unwrap();
+        let radians = f32::from_bits(angle);
+        assert!((facing.0 - radians.cos()).abs() < 1e-6 && (facing.1 - radians.sin()).abs() < 1e-6);
+        assert!(rx2.try_recv().is_err(), "the others are not told: no recording shows what they get");
+        assert_eq!(copy.turn(9, angle), None, "no body, no answer");
     }
 }

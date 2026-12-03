@@ -16,6 +16,9 @@
 //! `kryta_world.instance` is what says which district holds which number and when it last emptied
 //! (`Instances.rs`, `data/sql/base/db_world/0003-instances.sql`).
 
+#[path = "Ground.rs"]
+pub mod ground;
+
 #[path = "Instances.rs"]
 pub mod instances;
 
@@ -25,9 +28,13 @@ pub mod peers;
 #[path = "Rules.rs"]
 pub mod rules;
 
+#[path = "Sight.rs"]
+pub mod sight;
+
 #[path = "Running.rs"]
 pub mod running;
 
+pub use ground::GroundItem;
 pub use instances::{DatabaseInstances, InstanceRow};
 pub use peers::{PeerView, Standing, farewell, introduction};
 pub use running::{Pushed, Report, Reported, RunningCopy, Segment, WalkAsked};

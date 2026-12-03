@@ -43,149 +43,15 @@
       "is": "granted_by",
       "says": "granted by an NPC"
     },
-    "applies_when": [
-      {
-        "is": "in_location",
-        "says": "in Istan, Kourna, Vabbi or The Desolation (the page's Locations)"
-      }
-    ],
-    "clauses": [
-      {
-        "amount": [
-          {
-            "from": "other",
-            "of": "insect slain",
-            "part": "per_each",
-            "value": "1..7"
-          }
-        ],
-        "do": {
-          "is": "title_points",
-          "says": "gain promotion points: Sunspear",
-          "with": "Sunspear"
-        },
-        "if": [
-          {
-            "is": "game_mode",
-            "says": "in normal mode"
-          }
-        ],
-        "inside": "Insect Hunt",
-        "n": 1,
-        "note": "Infobox: Istan 1, Kourna 4, Vabbi 7. Applies to Arachnids as well as Insects.",
-        "to": {
-          "is": "you",
-          "says": "you"
-        },
-        "uncertain": "Only the low end (1) of 1..7 equals scale 1.",
-        "when": {
-          "is": "self_kills",
-          "says": "you slay an insect"
-        }
-      },
-      {
-        "amount": [
-          {
-            "from": "other",
-            "of": "insect slain",
-            "part": "per_each",
-            "value": "4..8"
-          }
-        ],
-        "do": {
-          "is": "title_points",
-          "says": "gain promotion points: Sunspear",
-          "with": "Sunspear"
-        },
-        "if": [
-          {
-            "is": "game_mode",
-            "says": "in hard mode"
-          }
-        ],
-        "inside": "Insect Hunt",
-        "n": 2,
-        "note": "Applies to Arachnids as well as Insects.",
-        "to": {
-          "is": "you",
-          "says": "you"
-        },
-        "when": {
-          "is": "self_kills",
-          "says": "you slay an insect"
-        }
-      },
-      {
-        "amount": [
-          {
-            "from": "other",
-            "of": "insect slain while under this bounty",
-            "part": "per_each",
-            "value": "4..8"
-          },
-          {
-            "from": "other",
-            "of": "promotion points",
-            "part": "cap",
-            "value": "100..200"
-          }
-        ],
-        "do": {
-          "is": "title_points",
-          "says": "gain promotion points: Sunspear",
-          "with": "Sunspear"
-        },
-        "if": [
-          {
-            "is": "game_mode",
-            "says": "in hard mode"
-          }
-        ],
-        "inside": "Insect Hunt",
-        "n": 3,
-        "note": "Additional points.",
-        "to": {
-          "is": "you",
-          "says": "you"
-        },
-        "uncertain": "Only the high end (200) of the cap equals bonus 200.",
-        "when": {
-          "is": "self_kills",
-          "says": "you slay an insect boss"
-        }
-      }
-    ],
     "kind": {
       "is": "blessing",
       "says": "blessing (bounty)"
     },
     "lasting": [
       {
-        "changes": [
-          {
-            "by": [
-              {
-                "from": "fixed",
-                "part": "base",
-                "value": "double"
-              }
-            ],
-            "change": {
-              "is": "experience",
-              "says": "experience from insects"
-            },
-            "if": [
-              {
-                "is": "game_mode",
-                "says": "in normal mode"
-              }
-            ]
-          }
-        ],
         "counts": [
           "insects slain while this lasts"
         ],
-        "granted_by": "the page does not say",
         "kind": {
           "is": "bounty",
           "says": "bounty"
@@ -205,10 +71,6 @@
       "unused_client_amounts": [
         "duration 196608/196608 (code)"
       ]
-    },
-    "variant": {
-      "is": "ambiguous",
-      "matched_by": "scale 1 = Istan normal-mode points; bonus 200 = Vabbi hard-mode maximum; no single region and mode of the page holds both"
     }
   },
   "effect": {},

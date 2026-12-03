@@ -57,7 +57,7 @@ impl WorldSession {
                         point.0, point.1, point.2, map.id
                     ),
                 );
-                state.place_agent(crate::agents::Agent::new(
+                let agent = crate::agents::Agent::new(
                     state.player_id(),
                     (point.0, point.1),
                     point.2,
@@ -67,7 +67,14 @@ impl WorldSession {
                     // with no angle keeps `(1, 0)`, `map_spawns.rs:44-53`).
                     point.3,
                     self.world.settings().agent_speed,
-                ));
+                );
+                // What the body holds, created full at the character's level
+                // (`game/Agents/Unit.rs`; the reference's `Player::InitStatsForLevel`).
+                let unit = self
+                    .world
+                    .body()
+                    .map(|rules| crate::agents::Unit::create(rules, u32::from(player.level)));
+                state.place_agent(agent, unit);
                 vec![player.spawn_answer(map)]
             }
             None => {
@@ -176,9 +183,15 @@ impl WorldSession {
         // connection, and what the others do reaches it (`RunningCopy::join`,
         // `ASURA/crates/asura-world/src/instance.rs:179`, `loaded`).
         let (sending, receiving) = tokio::sync::mpsc::unbounded_channel();
-        let others = match state.copy().map(|copy| copy.lock()) {
-            Some(Ok(mut copy)) => copy.join(me.clone(), sending, std::time::Instant::now()),
-            _ => Vec::new(),
+        let (others, (content_before, content_after)) = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => {
+                let others = copy.join(me.clone(), sending, std::time::Instant::now());
+                // The map's own agents within range of where the body stands: map objects and
+                // gadgets before the player, NPCs after the load's last message
+                // (`isle-arrival-dialogue-gadgets.md` A.3; `RunningCopy::load_content`).
+                (others, copy.load_content(state.player_id()))
+            }
+            _ => (Vec::new(), (Vec::new(), Vec::new())),
         };
         state.open_outbox(receiving);
         let mut frames = Vec::with_capacity(40);
@@ -214,6 +227,7 @@ impl WorldSession {
             &unlocked,
             self.world.titles(),
             preferences.as_deref(),
+            &content_before,
         ));
         // Send peer selections after this load has defined the corresponding ranks.
         frames.extend(
@@ -227,6 +241,7 @@ impl WorldSession {
                     )
                 }),
         );
+        frames.extend(content_after);
         let count = frames.len();
         self.send(io, peer, crypt, &frames, "the players and the load's last message")
             .await;

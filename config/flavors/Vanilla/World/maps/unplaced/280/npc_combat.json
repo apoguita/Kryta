@@ -1,0 +1,44 @@
+{
+ "note": "The Isle of the Nameless's bodies in a fight: the armour of each kind a source states, how long after its death each kind is brought back where it fell, and the Master of Damage, who judges the damage a player does to him. Read once at start-up by game/src/Combat/Rules.rs; a missing or unknown field stops the program. Edit and restart to change the map.",
+ "information": {
+  "bodies": "One row per NPC definition (agents.json's definitions). armour is the rating a source states, null where none does; respawn_after_ms the time from the death to the return in place (0x00F1 [npc, 0], 0x00A2 [55, npc, 1.0], 0x0026 [npc, 9]), null for a body that stays dead (R31: a body comes back only where the map says so). A definition with no row has neither.",
+  "judges": "The Master of Damage (definition 144), as recorded in recordings/client/feature/isle/master-of-damage.jsonl (docs/evidence/recordings-2026-12-02/isle-attacks-and-skill.md, test 27). His clock counts damage by the second; every report_every_seconds seconds he says the average (string average_text) on channel 11 as 0x005D + 0x005F [npc, channel, speaker_name]; the emote ended_by_emote aimed at him ends the test: at his next second 0x009F [before_closing_line, npc, 0], the total line (total_text), a heal of what he lost, and team team_while_closing; best_after_ms later the same with the best-second line (best_text) and his own team again. The string ids are the coded numbers 0x8101 0x451D, 0x451C and 0x451E (seq 103, 349, 401)."
+ },
+ "map_id": 280,
+ "bodies": [
+  { "definition": 152, "what": "Suit of 60 Armor", "armour": 60, "respawn_after_ms": 30000, "source": "Armour: 'Practice target with, predictably, 60 armor rating' (docs/evidence/isle-of-the-nameless/wiki.md, Suit_of_60_Armor.html). Return: practice-target.jsonl seq 311 (tick 645380343) to seq 554-557 (645410343), 30.000 s." },
+  { "definition": 153, "what": "Suit of 80 Armor", "armour": 80, "respawn_after_ms": 30000, "source": "Armour: wiki.md, Suit_of_80_Armor.html. Return: 'Practice targets respawn at 30 s +-0.011 (n=15)' (rurik.md, Respawn) and the wiki's 'resurrected after 30 seconds with full health' (Practice_target.html); not in a recording of this tree." },
+  { "definition": 154, "what": "Suit of 100 Armor", "armour": 100, "respawn_after_ms": 30000, "source": "Armour: wiki.md, Suit_of_100_Armor.html. Return: as definition 153." },
+  { "definition": 155, "what": "The practice dummies: Adjacent, Nearby, In the Area, Practice Target, the bow targets", "armour": null, "respawn_after_ms": 30000, "source": "Return: 'Practice targets respawn at 30 s +-0.011 (n=15)' (rurik.md, Respawn) and Practice_target.html (wiki.md 1.1). No source states their armour." },
+  { "definition": 144, "what": "Master of Damage", "armour": 60, "respawn_after_ms": null, "source": "Armour: 'Master of Damage has 590 health, 30 energy and 60 armor rating' (wiki.md 2.B); he heals before a lethal hit and never dies (master-of-damage.jsonl seq 219-220), and his page has no respawn note." },
+  { "definition": 129, "what": "Master of Lightning", "armour": null, "respawn_after_ms": 120000, "source": "Each fighting master's page: 'will resurrect after two minutes, with full health and energy, at the location he was defeated' (wiki.md 1.1 and 2.B). Not recorded." },
+  { "definition": 131, "what": "Master of Enchantment", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 132, "what": "Master of Energy Denial", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 133, "what": "Master of Hammers", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 134, "what": "Master of Healing", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 135, "what": "Master of Hexes", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 136, "what": "Master of Interrupts", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 137, "what": "Master of Survival", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 138, "what": "Master of Spirits", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." },
+  { "definition": 140, "what": "Master of Axes", "armour": null, "respawn_after_ms": 120000, "source": "As definition 129." }
+ ],
+ "judges": [
+  {
+   "definition": 144,
+   "what": "Master of Damage",
+   "second_ms": 1000,
+   "report_every_seconds": 5,
+   "channel": 11,
+   "speaker_name": [33025, 1993, 46074, 39956, 23922],
+   "average_text": 49949,
+   "total_text": 49948,
+   "best_text": 49950,
+   "before_closing_line": 65,
+   "ended_by_emote": "bow",
+   "best_after_ms": 8000,
+   "team_while_closing": "nonc",
+   "heals_before_lethal": true,
+   "source": "master-of-damage.jsonl: reports at seq 103, 175, 259, 329, exactly 5000 ms apart by tick, each 0x005D then 0x005F [92, 11, 0x8101 0x07C9 0xB3FA 0x9C14 0x5D72]; the heal before lethal damage at seq 219-220; /bow (0x8064 [92, '/BOW'], seq 338) answered at the next second (seq 348-353: 0x009F [65, 92, 0], the total, 0x00A2 [55, 92, 0.44068], 0x002F [92, 'nonc']) and 8000 ms later (seq 400-405, with 'mon1'). The wiki's 'reports dps every 5 s' and 'will automatically heal before dealt lethal damage' (wiki.md 2.B)."
+  }
+ ]
+}

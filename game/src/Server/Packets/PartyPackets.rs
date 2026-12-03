@@ -60,28 +60,31 @@ pub fn party_player_add(party_id: u16, player_id: u16, is_loaded: u8) -> Vec<u8>
     frame(PARTY_PLAYER_ADD, &body)
 }
 
-/// `GAME_SMSG_PLAYER_UPDATE_PARTY_SIZE` (`0x00B0`): twelve bytes - a four-byte game header, the player
-/// and the size.
+/// `GAME_SMSG_PLAYER_UPDATE_PARTY_SIZE` (`0x00B0`): five bytes - the header, the player as a word and
+/// the size as a byte.
 ///
-/// `ASURA/crates/asura-protocol/src/game/mod.rs:1327`, `player_update_party_size`: the table says five
-/// bytes and a live capture carries twelve every time a map loads, so the two leading zero bytes are
-/// written as body and the wire matches the capture.
+/// `research/OpenTyria/code/OpenTyria/msgdefs.c:2972-2976` and `:5561` (`{176, 3, GAME_SMSG_0176, 5}`);
+/// `research/Headquarter/code/client/packets.c:2975-2979`. The twelve bytes ASURA wrote were the
+/// sniffer's struct layer, every field widened to four (`docs/port/02-wire.md`, "Three kinds of
+/// capture"); sent as they were, they misframe the stream
+/// (`docs/evidence/isle-of-the-nameless/crash-2026-12-03.md`).
 pub fn player_update_party_size(player: u32, party_size: u32) -> Vec<u8> {
-    let mut body = Vec::with_capacity(10);
-    body.extend_from_slice(&0u16.to_le_bytes());
-    body.extend_from_slice(&player.to_le_bytes());
-    body.extend_from_slice(&party_size.to_le_bytes());
+    let mut body = Vec::with_capacity(3);
+    body.extend_from_slice(&(player as u16).to_le_bytes());
+    body.push(party_size as u8);
     frame(PLAYER_UPDATE_PARTY_SIZE, &body)
 }
 
-/// `GAME_SMSG_PLAYER_UPDATE_PARTY` (`0x00B1`): which player leads the party this player is in -
-/// captured as `b1 00 00 00 | 07 00 00 00 | 07 00 00 00`, player 7 leading its own party
-/// (`ASURA/crates/asura-protocol/src/game/mod.rs:1341`).
+/// `GAME_SMSG_PLAYER_UPDATE_PARTY` (`0x00B1`): six bytes - the header and two words, the player and the
+/// leader of its party.
+///
+/// `research/OpenTyria/code/OpenTyria/msgdefs.c:2978-2982` and `:5562`; `research/Rurik/schema/overrides.json`,
+/// `GAME_SMSG.177`, read from the client. The capture `b1 00 00 00 | 07 00 00 00 | 07 00 00 00` is the
+/// struct layer of the same two words.
 pub fn player_update_party(player: u32, party_leader: u32) -> Vec<u8> {
-    let mut body = Vec::with_capacity(10);
-    body.extend_from_slice(&0u16.to_le_bytes());
-    body.extend_from_slice(&player.to_le_bytes());
-    body.extend_from_slice(&party_leader.to_le_bytes());
+    let mut body = Vec::with_capacity(4);
+    body.extend_from_slice(&(player as u16).to_le_bytes());
+    body.extend_from_slice(&(party_leader as u16).to_le_bytes());
     frame(PLAYER_UPDATE_PARTY, &body)
 }
 

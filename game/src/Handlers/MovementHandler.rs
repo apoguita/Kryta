@@ -1,4 +1,5 @@
-//! The movement family: the four messages that say where an agent is and where it wants to go.
+//! The movement family: the messages that say where an agent is, where it wants to go and which way
+//! it faces.
 //!
 //! Reference: `src/server/game/Handlers/MovementHandler.cpp`, whose `HandleMovementOpcodes`-family
 //! members read the message and call into the movement objects. The behaviours are ASURA's, ported
@@ -30,6 +31,11 @@ impl WorldSession {
     /// checks `0 < agent->waypoints.len`), and the answer is the finder's first waypoint -
     /// not the client's destination - because the client predicts a straight line and a straight line
     /// through a wall is what this message corrects.
+    ///
+    /// A click the finder refuses is answered as retail answers it, not as ASURA does (nothing): a leg
+    /// cut short where the ground ends and a stop when it is walked, or a bare stop
+    /// (`recordings/client/feature/movement/click-unwalkable.jsonl` seq 407-469, 528-533;
+    /// `RunningCopy::walk_to`). A map with no graph still sends nothing.
     pub(crate) async fn answer_move_to_coord(
         &self,
         state: &mut Connection,
@@ -72,6 +78,16 @@ impl WorldSession {
                     self.send_quiet(io, peer, crypt, &reply, "the walk").await;
                 }
             }
+            WalkAsked::Stopped(stop) => {
+                self.say(
+                    LogLevel::Debug,
+                    format!(
+                        "Gameplay connection from {peer}: no path and no ground toward ({:.1}, {:.1}) plane {plane}: the agent is stopped.",
+                        destination.0, destination.1
+                    ),
+                );
+                self.send_quiet(io, peer, crypt, &[stop], "the stop").await;
+            }
             WalkAsked::Standing { agent_id, from } => {
                 self.say(
                     LogLevel::Debug,
@@ -82,6 +98,53 @@ impl WorldSession {
                 );
             }
         }
+    }
+
+    /// `GAME_CMSG_ROTATE_PLAYER` (`0x8040`, ten bytes): the player turned by key - `[angle, amount]`,
+    /// both IEEE floats carried as dwords (Rurik, `authsrv.py:13654-13663`).
+    ///
+    /// The reference turns a player in `HandleMovementOpcodes` (`MSG_MOVE_SET_FACING`,
+    /// `src/server/game/Server/Protocol/Opcodes.cpp:349`), so it is here. The answer is retail's:
+    /// `0x002E` `[agent, the same angle, 2.0944]` to the turner, for the `+inf` "still turning" form
+    /// and for the final angle alike (`recordings/client/feature/movement/strafe-and-turn.jsonl` seq
+    /// 1548 -> 1555 and 1661 -> 1667); the facing is kept in the running copy (`RunningCopy::turn`).
+    /// The second field, the amount, was 1.0 in both and is not read.
+    pub(crate) async fn answer_rotate_player(
+        &self,
+        state: &mut Connection,
+        io: &mut SessionIo,
+        peer: &str,
+        message: &[u8],
+        crypt: &mut AuthCrypt,
+    ) {
+        let body = &message[2..];
+        if body.len() < 8 {
+            self.say(
+                LogLevel::Warn,
+                format!(
+                    "Gameplay connection from {peer}: a turn is {} bytes and needs 10; it cannot be read.",
+                    message.len()
+                ),
+            );
+            return;
+        }
+        let angle_bits = u32::from_le_bytes([body[0], body[1], body[2], body[3]]);
+        let player_id = state.player_id();
+        let answer = match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(mut copy)) => copy.turn(player_id, angle_bits),
+            _ => None,
+        };
+        let Some(answer) = answer else {
+            return;
+        };
+        self.say(
+            LogLevel::Debug,
+            format!(
+                "Gameplay connection from {peer}: the player turned to {} (0x{angle_bits:08X}); the turn is echoed.",
+                f32::from_bits(angle_bits)
+            ),
+        );
+        self.send_quiet(io, peer, crypt, &[answer], "the turn").await;
     }
 
     /// `GAME_CMSG_POSITION_UPDATE` (`0x803D`): where the client is, and the offset it is walking in.

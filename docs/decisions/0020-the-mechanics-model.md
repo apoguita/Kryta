@@ -35,5 +35,14 @@ the decisions table in `docs/port/31-mechanics-model.md`.
 | 13 | threat | dropped | the enemy AI is HeroAI (owner, 2026-11-28) |
 | 14 | chances added; Azeroth's caps | one JSON table of caps; chances multiply | the game's rule |
 
+Three more, taken when what a body holds was built (2026-12-02, `game/src/Agents/Unit.rs`), each the
+game's rule as `docs/evidence/mechanics-inventory/body-values.md` quotes it:
+
+| the reference | here | why |
+|---|---|---|
+| a lowered maximum clamps the current value; a raised one leaves it (`Unit::SetMaxHealth`, `Unit.cpp:12003`) | the current value moves by as much as its maximum, and a living body keeps at least 1 Health | entry 2: "400 of 500 ... 430 of 530"; entry 6 for Energy |
+| out-of-combat regeneration from a stat, every 2 seconds (`Player::RegenerateHealth`, `Player.cpp:2031`) | natural regeneration of 1 to 7 pips by how long the body has been calm, added to the other sources when they sum to 0 or better | entry 4 |
+| none | overcast: maximum Energy held back, recovering a point every 3 seconds, alive or dead | entry 9 |
+
 Decisions 5, 6, 8 and 9 take the reference's own shape (a value step, a stun-like standing change,
 a totem-like body, a world object) and are not departures.

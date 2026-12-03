@@ -1,0 +1,46 @@
+{
+ "note": "The numbers a player's attack runs by: who may be attacked, when a swing lands, what a landed swing gives, when a body killed by it is told dead, the weapons a player swings and the damage arithmetic. Read once at start-up by game/src/Combat/Rules.rs; a missing or unknown field stops the program. Edit and restart to change a world's rules.",
+ "information": {
+  "foe_teams": "The team codes (the four characters of 0x0020's team field) a player's attack is answered for. Every body attacked in the retail recordings of 2026-12-02 is 'mon1' (recordings/client/feature/isle/arrive-and-tour.jsonl seq 1172-1189; isle-attacks-and-skill.md), and Rurik reads 'mon1' as foe and 'nonc' as green (docs/evidence/isle-of-the-nameless/rurik.md, section 3).",
+  "adrenaline_per_hit": "0x00CF's second field after each landed swing: [25, 25] in practice-target.jsonl seq 141 and every hit after it (doubled to 50 under For Great Justice!, which is the skill's, master-of-damage.jsonl seq 167).",
+  "death_after_hit_ms": "How long after the lethal hit an NPC is told dead (0x00F1 [npc, 0x10], 0x0026 [npc, 8]): 250 ms by the client's ticks, practice-target.jsonl seq 307 (645380093) to seq 311 (645380343).",
+  "swings": "When a swing lands, for each attack interval a recording measured: the interval is the weapon's base duration times the modifier, as 0x0035 states them, and the hit comes hit_after_ms after the swing's 0x00A0 [4]. An interval no row holds is not started: no recording says when its swing lands.",
+  "weapons": "The weapons a player's lead hand can hold, by item type: the base attack duration 0x0035 sends, the attribute its strike level is read from, and the armour a critical takes off. Rurik's content table [weapon_type.*] and [attack_speed.rates] (research/Rurik/content/world.toml:1257-1311, 1473-1490), each OBSERVED on retail's wire there; the axe's 1.33 is also this tree's own recording (armour-suits.jsonl seq 68). A duration is written as the single-precision float the wire carries: 1.33 is 0x3FAA3D70 there, 1.3299999237060547 exactly, one bit below the nearest single to 1.33; the sword's and the daggers' are taken to be the same float, which no recording of theirs shows.",
+  "damage": "Rurik's measured swing arithmetic (research/Rurik/toolkit/authsrv/combatmath.py:628-670, authsrv.py:19156-19162): points = round(roll x 2^((SL - AR) / armour_divisor)), SL = per_rank x rank up to the threshold (level + threshold_level_offset) / threshold_level_divisor and per_rank_above_threshold beyond it, and the chance of a critical by rank, measured at five ranks on the isle (Rurik interpolates between them and holds the ends). docs/game-rules.md E180."
+ },
+ "foe_teams": ["mon1"],
+ "adrenaline_per_hit": 25,
+ "death_after_hit_ms": 250,
+ "swings": [
+  {
+   "interval_ms": 1330,
+   "hit_after_ms": 563,
+   "recorded": "Axe at modifier 1.0 (0x0035 [25, 1.33, 1.0]): armour-suits.jsonl seq 69 (tick 645458718) to the hit at seq 73 (645459281), 563 ms; master-of-damage.jsonl seq 316 to 319, 563 ms; swing to swing seq 316 to 327, 1329 ms."
+  },
+  {
+   "interval_ms": 891,
+   "hit_after_ms": 344,
+   "recorded": "Axe at modifier 0.67 under Seven Weapon Stance (0x0035 [25, 1.33, 0.67]): practice-target.jsonl seq 130 (tick 645367265) to the hit at seq 140 (645367609), 344 ms; 15 swings over 12.476 s, 0.891 s apart (isle-attacks-and-skill.md, test 23)."
+  }
+ ],
+ "weapons": [
+  { "item_type": 2, "name": "axe", "attack_seconds": 1.3299999237060547, "attribute": 18, "critical_armour_reduction": 20, "source": "Rurik world.toml [weapon_type.axe] and [attack_speed.rates] axe; armour-suits.jsonl seq 68 0x0035 base 1.33; Axe Mastery is attribute 18 (practice-target.jsonl seq 99-113, the stance raising 18)." },
+  { "item_type": 27, "name": "sword", "attack_seconds": 1.3299999237060547, "attribute": 20, "critical_armour_reduction": 20, "source": "Rurik world.toml [weapon_type.sword] and [attack_speed.rates] sword." },
+  { "item_type": 32, "name": "daggers", "attack_seconds": 1.3299999237060547, "attribute": 29, "critical_armour_reduction": 20, "source": "Rurik world.toml [weapon_type.daggers] and [attack_speed.rates] daggers." },
+  { "item_type": 15, "name": "hammer", "attack_seconds": 1.75, "attribute": 19, "critical_armour_reduction": 20, "source": "Rurik world.toml [weapon_type.hammer] and [attack_speed.rates] hammer." }
+ ],
+ "damage": {
+  "armour_divisor": 40,
+  "per_rank": 5,
+  "per_rank_above_threshold": 2,
+  "threshold_level_offset": 4,
+  "threshold_level_divisor": 2,
+  "critical_rate_by_rank": [
+   { "rank": 8, "rate": 0.0625 },
+   { "rank": 9, "rate": 0.1569 },
+   { "rank": 11, "rate": 0.1860 },
+   { "rank": 12, "rate": 0.2368 },
+   { "rank": 13, "rate": 0.3429 }
+  ]
+ }
+}

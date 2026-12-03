@@ -1,0 +1,160 @@
+{
+  "note": "What the isle's gadgets do when they are used: the Master of Items' lever and trebuchet, the repair kit, the flag and the Obelisk Flag Stand. Each gadget has states and uses; a use names the state it is made in and the bundle the player holds (or null for none), the state it leaves, and the messages it sends, in order. Read once at start-up through the world (game/src/Maps/Gadgets.rs) against the map's agents.json; a missing or unknown field, or an entry that is not the kind a field needs, stops the program. A use the file does not state is answered with nothing. Edit and restart to change what a gadget does.",
+  "information": {
+    "source": "recordings/client/feature/isle/gadgets.jsonl (test 30, the owner's run of 2026-12-02), read in docs/evidence/recordings-2026-12-02/isle-arrival-dialogue-gadgets.md section C. Every value names the seq it came from in its 'recorded' text. Values whose meaning no source gives (the 0x0115 flags, the 0x010E and 0x010F values, 0x0112, 0x0151's word, 0x003B's attribute, 0x00F1's word, 0x0047, 0x00CF and the 0x009F 20 value) are the recorded values, sent as they are.",
+    "entries": "entry, object and hits name an agent of agents.json by its recorded_agent (test 22's numbering). The test 30 copy numbered the same agents the same way, except the repair kit (A88 there, A103 here).",
+    "use_reach": "A use made farther than this from the gadget's point walks the player there first, with 0x002B and 0x002A as seq 33-34 and 182-183, and is made on arrival (seq 204: 1.47 s after the walk began, the walk's length at 288). Rurik's PICKUP_REACH, the distance its server counts a walk to an item as arrived at (research/Rurik/toolkit/authsrv/loot.py:68-71, marked RECONSTRUCTION there); no recording gives a gadget's own.",
+    "carrying": "What a held bundle does to the body (seq 137-152 and 204-211): speed is the 0x0027 while carrying (230.4); hold_word is 0x0151's first field; status_while_carrying and status_after are the 0x00F1 words; attribute and its two pairs are 0x003B's. When the bundle is released the body's own speed before the pickup is sent back.",
+    "bundles": "An item on the ground that is carried rather than put in a bag. lines_after_pick_up are the coded lines sent on channel 10 after the pickup line; droppable is whether 0x802E puts it back on the ground (only the flag's drop is recorded).",
+    "steps": "map_object_state is 0x010E [object, byte, value]; map_object_0x010f is 0x010F [object, value]; gadget_flags is 0x0115 [gadget, flags]; gadget_0x0112 is 0x0112 [gadget, value]; release lets go of the bundle (0x0151, the two weapons, 0x00F1, 0x003B) and it is gone; respawn puts a new copy of a bundle at its own entry's point (0x0161, 0x0020); restore_speed sends the speed back; fire starts a shot; start_timer and start_pulse start the named timer or pulse.",
+    "shots": "A shot sends 0x00A1 (the effect at the impact point) effect_after_ms after it is fired and 0x0047 landing_after_ms after (seq 342 and 400: 5.076 s and 7.100 s after seq 315). hits are the bodies the recorded shot struck (seq 384-399), by entry: every practice target but A38 and A42, which stand 1305 and 1366 from the impact against 1249 for the farthest struck (A43). health_fraction is the recorded 0x00A2 17 value. What a hit does to the body is the NPC's death, which is not built: the hit list is computed and kept (RunningCopy::shot_hits), and nothing is sent for it.",
+    "timers": "A timer runs its steps after_ms after it is started and leaves its gadget in the state then (seq 1029-1032: 29.983 s after the capture at seq 804; the Master of Items: 'it will change to enemy control 30 seconds after you capture it').",
+    "pulses": "A pulse strikes one player within range of its entry, first_after_ms after it starts and then every every_ms (seq 1037, 0.507 s after seq 1029, then ten more about 2.5 s apart; Obelisk_Flag_Stand: 'once every 2.5 seconds and only affects foes within earshot'). range is earshot, 1012 (docs/game-rules.md E139, Rurik studies/monsterai/FINDINGS.md:759-763). Each strike is 0x00CF [player, value_0x00cf], 0x009F [10, player, skill], 0x00A2 [17, player, health_fraction], 0x009F [20, player, value_property_20] (seq 1037-1040), and the body loses health_fraction of its maximum Health."
+  },
+  "map_id": 280,
+  "use_reach": 2.0,
+  "carrying": {
+    "speed": 230.40000915527344,
+    "hold_word": 1,
+    "status_while_carrying": 0,
+    "status_after": 393216,
+    "attribute": 6,
+    "attribute_while_carrying": [0, 0],
+    "attribute_after": [0, 5],
+    "recorded": "gadgets.jsonl seq 142 (0x0151 [1, 203]), 145 (0x00F1 [25, 0]), 146 (0x003B [25, 6, 0, 0]), 149 (0x0027 [25, 230.4]); seq 205-211 (0x0151 [1, 0], 0x00F1 [25, 393216], 0x003B [25, 6, 0, 5], 0x0027 [25, 288])"
+  },
+  "bundles": [
+    {
+      "name": "repair kit",
+      "entry": 103,
+      "lines_after_pick_up": [],
+      "droppable": false,
+      "recorded": "gadgets.jsonl seq 136-152: one pickup line; no drop of the kit is recorded"
+    },
+    {
+      "name": "flag",
+      "entry": 24,
+      "lines_after_pick_up": [[2042, 57608, 60927, 30576]],
+      "droppable": true,
+      "recorded": "gadgets.jsonl seq 507-510: the pickup line, then 07FA E108 EDFF 7770 on channel 10; seq 689-699: the drop"
+    }
+  ],
+  "gadgets": [
+    {
+      "name": "lever",
+      "entry": 21,
+      "initial": "broken",
+      "uses": [
+        {
+          "in": "broken",
+          "holding": null,
+          "then": "broken",
+          "steps": [],
+          "recorded": "gadgets.jsonl seq 31-34 (the walk, then nothing) and seq 76 (nothing at all)"
+        },
+        {
+          "in": "broken",
+          "holding": "repair kit",
+          "then": "repaired",
+          "steps": [
+            {"step": "map_object_state", "object": 22, "byte": 2, "value": 2},
+            {"step": "release"},
+            {"step": "restore_speed"}
+          ],
+          "recorded": "gadgets.jsonl seq 180-211: the walk (182-183), then 0x010E [55387, 2, 2], the release, 0x0027"
+        },
+        {
+          "in": "repaired",
+          "holding": null,
+          "then": "loaded",
+          "steps": [
+            {"step": "map_object_state", "object": 22, "byte": 17, "value": 2},
+            {"step": "gadget_flags", "gadget": 21, "flags": 4}
+          ],
+          "recorded": "gadgets.jsonl seq 246-249"
+        },
+        {
+          "in": "loaded",
+          "holding": null,
+          "then": "fired",
+          "steps": [
+            {"step": "map_object_state", "object": 22, "byte": 12, "value": 2},
+            {"step": "gadget_flags", "gadget": 21, "flags": 3},
+            {"step": "fire", "shot": "trebuchet"}
+          ],
+          "recorded": "gadgets.jsonl seq 315-317; the shot seq 342 and 384-400. No use after the shot is recorded, so the fired lever answers nothing"
+        }
+      ],
+      "recorded": "agents.json A21, the Lever; the trebuchet is map object A22 (object 55387)"
+    },
+    {
+      "name": "obelisk flag stand",
+      "entry": 19,
+      "initial": "neutral",
+      "uses": [
+        {
+          "in": "neutral",
+          "holding": "flag",
+          "then": "captured",
+          "steps": [
+            {"step": "release"},
+            {"step": "respawn", "bundle": "flag"},
+            {"step": "gadget_flags", "gadget": 19, "flags": 11},
+            {"step": "gadget_flags", "gadget": 19, "flags": 9},
+            {"step": "gadget_0x0112", "gadget": 19, "value": 6},
+            {"step": "map_object_state", "object": 20, "byte": 1, "value": 0},
+            {"step": "map_object_0x010f", "object": 20, "value": 6},
+            {"step": "restore_speed"},
+            {"step": "start_timer", "timer": "obelisk turns"}
+          ],
+          "recorded": "gadgets.jsonl seq 758-817: the walk (778), then the release, the new flag at its spawn point, 0x0115 11 and 9, 0x0112 6, 0x010E [6059, 1, 0], 0x010F [6059, 6], 0x0027. No use of the captured or the enemy-held stand is recorded"
+        }
+      ],
+      "recorded": "agents.json A19, the Obelisk Flag Stand; the obelisk is map object A20 (object 6059)"
+    }
+  ],
+  "timers": [
+    {
+      "name": "obelisk turns",
+      "gadget": "obelisk flag stand",
+      "after_ms": 30000,
+      "then": "enemy",
+      "steps": [
+        {"step": "gadget_flags", "gadget": 19, "flags": 9},
+        {"step": "gadget_0x0112", "gadget": 19, "value": 2},
+        {"step": "map_object_state", "object": 20, "byte": 1, "value": 0},
+        {"step": "map_object_0x010f", "object": 20, "value": 2},
+        {"step": "start_pulse", "pulse": "obelisk lightning"}
+      ],
+      "recorded": "gadgets.jsonl seq 1029-1032, 116.197 s against the capture's 86.214 s"
+    }
+  ],
+  "shots": [
+    {
+      "name": "trebuchet",
+      "impact": [-8257.4443359375, 2379.54736328125],
+      "plane": 0,
+      "effect_after_ms": 5076,
+      "effect": 151,
+      "landing_after_ms": 7100,
+      "landing_0x0047": [16.0, 0.25],
+      "hits": [33, 34, 35, 36, 37, 39, 40, 41, 43, 66, 67, 68, 70, 71, 72, 88],
+      "health_fraction": -1.4729167222976685,
+      "recorded": "gadgets.jsonl seq 342 (0x00A1 [(-8257.44, 2379.55), 0, 0, 151, 0, 0] at 56.666 s), seq 384-399 (0x00A2 [17, a, -1.4729] for 16 bodies at 58.690 s), seq 400 (0x0047 [16.0, 0.25, (-8257.44, 2379.55), 0]); the shot at seq 315, 51.590 s"
+    }
+  ],
+  "pulses": [
+    {
+      "name": "obelisk lightning",
+      "entry": 20,
+      "first_after_ms": 507,
+      "every_ms": 2500,
+      "range": 1012.0,
+      "skill": 499,
+      "value_0x00cf": 6,
+      "health_fraction": -0.059278350323438644,
+      "value_property_20": 396,
+      "recorded": "gadgets.jsonl seq 1037-1040 (116.704 s) and ten more to seq 1267-1270 (141.661 s): 0x00CF [25, 6], 0x009F [10, 25, 499], 0x00A2 [17, 25, -0.0592784], 0x009F [20, 25, 396]"
+    }
+  ]
+}

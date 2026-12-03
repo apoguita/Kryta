@@ -76,6 +76,7 @@ pub fn introduction(peer: &PeerView, appearance: u32, speed: f32, team_token: u3
             direction: peer.standing.direction,
             speed_base: speed,
             player_team_token: team_token,
+            ..agent_packets::CreateAgent::LIVING
         }),
     ]
 }

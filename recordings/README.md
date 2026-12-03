@@ -80,7 +80,7 @@ movement-sniff.log                                the client-side movement sniff
 ## The index
 
 `index.jsonl` is one JSON line per indexed recording - the way to search at thousands of files. It
-does not cover the folder: it holds 22 lines (7 `asura`, 13 `client`, 2 `gwps`) for 44 recordings, so
+does not cover the folder: it holds 46 lines (7 `asura`, 37 `client`, 2 `gwps`) for 68 recordings, so
 a file without a line is read from its own header and its folder:
 
 ```json

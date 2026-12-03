@@ -18,6 +18,11 @@
 //! (`says`). Numbers are [`Part`]s that name the client amount they come from, so a rank scales them
 //! as the client does (`Factory.rs`, `value_at_rank`).
 //!
+//! A skill states only what it is and does. Where and when the world puts it in force - a region, a
+//! mission, a quest, a festival, a game mode, PvP, who grants it, the events of a map - is not the
+//! skill's: the reference keeps that apart from the spell too, in its `spell_area` table
+//! (`SpellMgr.h`, `SpellArea`), and here it is the map's setup (owner, 2026-12-02).
+//!
 //! The form is the skill census's clause form (`docs/evidence/skill-census/BRIEF-clauses.md`), with
 //! its phrases replaced by the terms they were merged into (`docs/port/30-skill-census.md`). It
 //! describes; nothing here carries a skill out.
@@ -210,10 +215,6 @@ pub struct Lasting {
     pub removable: Option<String>,
     /// What the page says of its stacking.
     pub stacking: Option<String>,
-    /// Who or what puts it on, when no clause of the skill does.
-    pub granted_by: Option<String>,
-    /// What changes its size from outside.
-    pub changed_by: Vec<String>,
     /// The census reader's note.
     pub note: Option<String>,
 }
@@ -229,15 +230,6 @@ pub struct Rule {
     pub amount: Vec<Part>,
 }
 
-/// Which of several skills one page describes this one is.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Variant {
-    /// Which it is.
-    pub is: String,
-    /// What decided it.
-    pub matched_by: String,
-}
-
 /// What a skill does.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Does {
@@ -247,10 +239,6 @@ pub struct Does {
     pub aim: Option<Term>,
     /// What using it costs, as stated.
     pub costs: Vec<String>,
-    /// Which variant of its page it is.
-    pub variant: Option<Variant>,
-    /// Conditions on the whole skill: a mode, a region.
-    pub applies_when: Vec<Term>,
     /// Its rules about its own use.
     pub rules: Vec<Rule>,
     /// Everything that happens.
@@ -485,8 +473,6 @@ impl Does {
                     .put("renews", json!(lasting.renews))
                     .put("removable", json!(lasting.removable))
                     .put("stacking", json!(lasting.stacking))
-                    .put("granted_by", json!(lasting.granted_by))
-                    .put("changed_by", json!(lasting.changed_by))
                     .put("note", json!(lasting.note))
                     .done()
             })
@@ -502,15 +488,10 @@ impl Does {
                     .done()
             })
             .collect();
-        let variant = self.variant.as_ref().map(|variant| {
-            Out::new().put("is", json!(variant.is)).put("matched_by", json!(variant.matched_by)).done()
-        });
         Out::new()
             .put("kind", self.kind.as_ref().map(term_to).unwrap_or(Value::Null))
             .put("aim", self.aim.as_ref().map(term_to).unwrap_or(Value::Null))
             .put("costs", json!(self.costs))
-            .put("variant", variant.unwrap_or(Value::Null))
-            .put("applies_when", terms_to(&self.applies_when))
             .put("rules", Value::Array(rules))
             .put("clauses", Value::Array(clauses))
             .put("lasting", Value::Array(lasting))
@@ -524,15 +505,8 @@ impl Does {
         let top = Fields::new(
             value,
             "`does`".to_owned(),
-            &["kind", "aim", "costs", "variant", "applies_when", "rules", "clauses", "lasting", "notes"],
+            &["kind", "aim", "costs", "rules", "clauses", "lasting", "notes"],
         )?;
-        let variant = match top.object.get("variant") {
-            None => None,
-            Some(value) => {
-                let fields = Fields::new(value, "`does.variant`".to_owned(), &["is", "matched_by"])?;
-                Some(Variant { is: fields.word("is")?, matched_by: fields.word("matched_by")? })
-            }
-        };
         let mut rules = Vec::new();
         for (index, value) in top.list("rules")?.iter().enumerate() {
             let fields = Fields::new(value, format!("rule {}", index + 1), &["rule", "if", "amount"])?;
@@ -549,7 +523,7 @@ impl Does {
                 format!("lasting effect {}", index + 1),
                 &[
                     "name", "kind", "on", "for", "charges", "counts", "changes", "ends", "thresholds",
-                    "renews", "removable", "stacking", "granted_by", "changed_by", "note",
+                    "renews", "removable", "stacking", "note",
                 ],
             )?;
             let name = fields.word("name")?;
@@ -585,8 +559,6 @@ impl Does {
                 renews: fields.optional_word("renews")?,
                 removable: fields.optional_word("removable")?,
                 stacking: fields.optional_word("stacking")?,
-                granted_by: fields.optional_word("granted_by")?,
-                changed_by: fields.words("changed_by")?,
                 note: fields.optional_word("note")?,
                 name,
             });
@@ -656,8 +628,6 @@ impl Does {
             kind: top.optional_term("kind")?,
             aim: top.optional_term("aim")?,
             costs: top.words("costs")?,
-            variant,
-            applies_when: top.terms("applies_when")?,
             rules,
             clauses,
             lasting,
@@ -670,7 +640,6 @@ impl Does {
         let mut all: Vec<(&'static str, &Term)> = Vec::new();
         all.extend(self.kind.iter().map(|term| ("kind", term)));
         all.extend(self.aim.iter().map(|term| ("aim", term)));
-        all.extend(self.applies_when.iter().map(|term| ("applies_when", term)));
         for rule in &self.rules {
             all.push(("rule", &rule.rule));
             all.extend(rule.conditions.iter().map(|term| ("if", term)));

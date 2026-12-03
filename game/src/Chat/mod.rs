@@ -19,6 +19,9 @@ pub mod commands;
 #[path = "Operations.rs"]
 pub mod operations;
 
+#[path = "Rules.rs"]
+pub mod rules;
+
 use crate::maps::travel_targets::{TRAVEL_TARGETS, TravelTarget};
 use crate::world::MapEntry;
 

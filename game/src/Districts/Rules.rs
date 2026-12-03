@@ -30,7 +30,22 @@ impl World {
             .lock()
             .map_err(|_| "the world's district copies are poisoned".to_string())?;
         let district = districts.enter(map, district_hint, language, self.settings().district_allotment)?;
-        Ok((district, districts.running(map.id, district)))
+        let running = districts.running(map.id, district);
+        drop(districts);
+        // A copy is given its map's population when it is first entered: every agent the map's
+        // file states, with ids from the counter the players' come from (`RunningCopy::populate`).
+        if let (Some(copy), Some(population)) = (running.as_ref(), self.population(map.id))
+            && let Ok(mut copy) = copy.lock()
+        {
+            copy.populate(population, || self.allocate_player_id(), self.body());
+        }
+        // And what its gadgets do when used (`RunningCopy::set_gadgets`), once it has its population.
+        if let (Some(copy), Some(setup)) = (running.as_ref(), self.gadget_setup(map.id))
+            && let Ok(mut copy) = copy.lock()
+        {
+            copy.set_gadgets(setup);
+        }
+        Ok((district, running))
     }
 
     /// R14: the outpost a character is now in is its last outpost, so a later load - or the login's

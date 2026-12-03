@@ -86,16 +86,18 @@ map itself. The service provides the mechanism and no data.
 | telling the clients in range about it, from a ported source | what it is: its definition |
 | running a behaviour the configuration names | which behaviour, and its parameters |
 
-**Built (2026-11-29), and it is all the piping there is:** the first two rows - a copy holds such a
-body, walks it with its clock and takes it out (`RunningCopy::spawn`, `despawn`, `with_unowned`,
-`game/src/Districts/Running.rs`). It has no groups, no waking and no behaviour. **Not built:**
-telling a client, which needs its source first (issue 58 of `docs/port/20-open-issues.md`); reading
-a map's agents, whose file is not designed; behaviours. Nothing puts a body in a copy, and the tree
-ships no such content. The owner's limit (2026-11-29): only the piping that is necessary, and
-nothing beyond it. *Proposed:* a map states
-its agents in a file in its own folder under `config/flavors/<flavor>/World/maps/`, beside
-`basic.json`, `spawns.json` and `portals.json`, read once at start-up by `game/src/Maps/Pack.rs`; a
-map with no such file has no agents. The file's name and fields are not designed.
+**Built:** a copy holds a body no player owns, walks it with its clock and takes it out
+(`RunningCopy::spawn`, `despawn`, `with_unowned`, `game/src/Districts/Running.rs`; 2026-11-29). A map
+states its agents in `agents.json` in its own folder, beside `basic.json`, `spawns.json` and
+`portals.json`, read once at start-up by `game/src/Maps/Pack.rs` through the strict reader
+`game/src/Maps/Population.rs`; a map with no such file has none. A copy is given its map's
+population when first entered (`World::admit` -> `RunningCopy::populate`, ids from the players'
+counter, each living one a `Unit`), and a client is told the agents in range of its body, at load
+and while it walks, with retail's messages and order (`game/src/Districts/Sight.rs`;
+`docs/port/09-parity-audit.md`, section 5). Only the Isle of the Nameless has a file
+(`maps/unplaced/280/agents.json`). It has no groups, no waking and no behaviour: nothing moves,
+fights or talks. The owner's limit (2026-11-29): only the piping that is necessary, and nothing
+beyond it.
 
 ## Where today's code does not meet this
 

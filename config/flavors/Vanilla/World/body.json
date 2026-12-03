@@ -1,0 +1,42 @@
+{
+ "note": "The numbers a body's Health and Energy run by: how big they are, how fast pips move them, when natural regeneration starts and how it grows, the morale scale, and how overcast recovers. Read once at start-up by game/src/Agents/Unit.rs; a missing or unknown field stops the program. Edit and restart to change a world's rules.",
+ "information": {
+  "source": "The Guild Wars Wiki, as docs/evidence/mechanics-inventory/body-values.md quotes it: entries 2 (maximum health), 3 and 5 (regeneration and degeneration), 4 (natural regeneration), 7 and 8 (energy and its regeneration), 9 (overcast), 31 and 32 (morale and death penalty), 48 (death).",
+  "health": "A body's maximum Health is at_level_zero + per_level x level: 100 at level 1 and 480 at level 20 for a character, level*20+80 for most creatures (Level.html, Creature.html). A pip of regeneration or degeneration is 2 Health a second (Pip.html). The sum of every source is capped at plus or minus pip_cap after all calculations (Health.html, Effect_stacking.html). Maximum Health never goes below lowest_maximum.",
+  "energy": "Every profession has 20 Energy and 2 pips of Energy regeneration before its equipment (Energy.html). A pip is 1 Energy every seconds_per_point seconds (Pip.html). The sum is capped at plus or minus pip_cap.",
+  "natural_regeneration": "A body that is below full Health and has not lost Health, attacked, or been the target of a foe's spell or signet for a while regenerates by itself: each row is how long it has been calm and the pips it then has (Health.html: 5, 7, 9, 11, 13, 15 and 17 seconds give +1 to +7). It adds to every other source and needs their sum to be 0 or better.",
+  "morale": "Morale is one percentage from lowest to highest, on base Health and base Energy only (Morale.html). A death costs death_penalty points where a map's rules say death costs any, except within grace_ms of a resurrection (Death_Penalty.html: 14 seconds in PvE).",
+  "overcast": "Overcast lowers maximum Energy and recovers 1 point every recovers_one_every_ms, alive or dead (Exhaustion.html)."
+ },
+ "health": {
+  "at_level_zero": 80,
+  "per_level": 20,
+  "per_pip_per_second": 2,
+  "pip_cap": 10,
+  "lowest_maximum": 1
+ },
+ "energy": {
+  "base": 20,
+  "base_pips": 2,
+  "seconds_per_point": 3,
+  "pip_cap": 10
+ },
+ "natural_regeneration": [
+  { "calm_ms": 5000, "pips": 1 },
+  { "calm_ms": 7000, "pips": 2 },
+  { "calm_ms": 9000, "pips": 3 },
+  { "calm_ms": 11000, "pips": 4 },
+  { "calm_ms": 13000, "pips": 5 },
+  { "calm_ms": 15000, "pips": 6 },
+  { "calm_ms": 17000, "pips": 7 }
+ ],
+ "morale": {
+  "lowest": -60,
+  "highest": 10,
+  "death_penalty": 15,
+  "grace_ms": 14000
+ },
+ "overcast": {
+  "recovers_one_every_ms": 3000
+ }
+}

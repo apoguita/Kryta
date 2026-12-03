@@ -496,6 +496,11 @@ fn load_maps(
     let maps = world.load_maps(&pack, &format!("the map pack at {world_pack}"), log)?;
     world.load_titles(std::path::Path::new(&world_pack).join("titles.json"), log)?;
     world.load_skills(std::path::Path::new(&world_pack).join("skills"), log)?;
+    world.load_body(std::path::Path::new(&world_pack).join(game::agents::BODY_FILE), log)?;
+    world.load_chat(std::path::Path::new(&world_pack).join(game::chat::rules::CHAT_FILE), log)?;
+    world.load_items(std::path::Path::new(&world_pack).join(game::items::ITEMS_FILE), log)?;
+    world.load_life(&world_pack, log)?;
+    world.load_combat(&world_pack, log)?;
     // The maps this world can put a client in: a record the pack states no type or no blob for is a
     // destination the client can resolve and this world cannot load, so it is not asked for a graph
     // (`ASURA/crates/asura-world/src/catalogue.rs:54-63`).

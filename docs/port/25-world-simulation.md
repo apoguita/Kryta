@@ -25,8 +25,8 @@ it. This page plans three parts of it - the container (a copy, its bodies, its c
 scheduling of many copies, and the enemy AI.
 
 It does not plan **the mechanics model**: what a body holds - health, energy, attributes, effects -
-and how the game's mechanics change those things and each other. That part is not designed, here or
-anywhere in this tree (owner, 2026-12-01; `docs/port/20-open-issues.md`, issue 64). The owner's
+and how the game's mechanics change those things and each other. That part is designed in
+`docs/port/31-mechanics-model.md` and not built (`docs/port/20-open-issues.md`, issue 64). The owner's
 reason it comes first: the mechanics "interact amosngs eachother, and ewe could even want to add
 our own ones", so they cannot be added one at a time as each is wanted; they are described in one
 shared model, and a new one - the game's or a server's own - is added by describing it there.
@@ -38,7 +38,8 @@ is a design of them.
 
 ## The whole picture (2026-12-02)
 
-The world simulation is six parts. Each has its page; this table is where they meet.
+The world simulation is six parts. Each has its page; this table is where they meet, with what
+else happens in a running map and where it sits.
 
 | part | what it is | state | where it is written |
 |---|---|---|---|
@@ -47,6 +48,7 @@ The world simulation is six parts. Each has its page; this table is where they m
 | scheduling | many copies stepped by a pool, each when it is due; enemies ticked around players | recommended; issues 47, 48, 51 open | this page, "The design (recommended)" |
 | map content | where agents stand, what they do, where they walk: configuration of the map | the piping that holds and walks a body no player owns is built; the map file is not designed; telling a client needs a source (issue 58) | `docs/port/26-simulation-contract.md`, "Where a map's content plugs in" |
 | the enemy AI | HeroAI, ported as the decider | read and planned; issues 52 to 55 open; nothing built | this page, "The enemy AI: HeroAI" |
+| what else happens in a running map | quests and missions, drops, experience and progress, death and defeat, a copy's life and travel: each placed in one of these parts or in the character's and account's state, with the reference's noun for it | read from the wiki, not designed (issue 65) | `docs/port/32-world-inventory.md` |
 | **the mechanics model** | what a body holds - Health, Energy, attributes, effects - and how the mechanics change it and each other | **designed, not built**: `docs/port/31-mechanics-model.md` (issue 64). Its inputs are gathered; below | `docs/port/20-open-issues.md`, issue 64 |
 
 **What the mechanics model is to be designed against.** The design is right when every entry of
@@ -67,9 +69,10 @@ enemies do not exist (issue 62; `docs/port/28-skill-system.md`, "Recordings this
 449 rows of the client's skill table are not in the census, because this tree has not matched their
 pages. The census is each reader's reading, not checked by a second.
 
-**The next step** is building the mechanics model, whose structure and decisions are taken, and in
-whose terms every skill the census read now states what it does (`docs/port/31-mechanics-model.md`,
-issue 64). Nothing in the
+**The next step** is building the mechanics model, whose structure and decisions are taken, in
+whose terms every skill the census read now states what it does, and in which equipment is placed
+(`docs/port/31-mechanics-model.md`, decision 15; issue 64). The wiki's equipment pages are read
+into it (`docs/port/29-mechanics-inventory.md`, "What a body wears and uses"). Nothing in the
 other parts waits on it except what a body holds; the enemy AI decides with skills, so it needs the
 model before it can act.
 
@@ -233,6 +236,7 @@ What is not done by this:
 | the worker pool | not built: one thread steps every copy (issue 51). The measurement above says when it is needed |
 | `game/src/Behaviour/`, `Combat/`, `Movement/`, `Parties/`, `Drops/` | empty: nothing to redo |
 | `game/src/Skills/` | holds the skill factory (2026-12-01): what a skill is, read from JSON, and nothing that uses one (`docs/port/28-skill-system.md`) |
+| what a body holds | the first piece of the mechanics model (2026-12-02): a player's body in a copy holds its Health and Energy, created full at its level, with the reference's modifier store and maximum formula (`game/src/Agents/StatSystem.rs`) and its regeneration run by the copy's clock - pips summed and capped, natural regeneration by calm time, morale on the base values, overcast, death and resurrection (`game/src/Agents/Unit.rs`). Every number is the pack's `body.json`. Proven by the tests of both files and `a_told_bodys_energy_regenerates_by_the_copys_clock`. **No client is told any of it**: the load still states the settings `AgentHealth` and `AgentEnergy`, and what a client is sent as the values change needs a source (issue 62). Not here yet: adrenaline (a skill bar), equipment's and attributes' modifiers, bodies no player owns |
 
 ## The reference: what carries over and what does not
 

@@ -1082,12 +1082,22 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
         assert_eq!(&said[20..22], &[0x61, 0x00], "who spoke it");
         assert_eq!(u16::from_le_bytes([said[22], said[23]]), 1, "the speaker");
         assert_eq!(said[24], 3, "Channel_All, the channel `!` speaks on");
+        // Alone in the outpost, the line is followed by retail's Advisory notice `#1915` about the
+        // speaker: `0x005D [0x087B]` and `0x005E [player, 13]`
+        // (`recordings/client/feature/chat/throttle.jsonl` seq 41-42).
+        let mut notice = read_exact(&mut stream, 6 + 5);
+        reading.apply(&mut notice);
+        assert_eq!(
+            notice,
+            vec![0x5D, 0x00, 0x01, 0x00, 0x7B, 0x08, 0x5E, 0x00, 0x01, 0x00, 0x0D],
+            "the outpost notice after a line nobody else hears"
+        );
 
         // The answers the server composes are sent, not only logged (`docs/decisions/0012-chat-text-is-sent.md`):
         // each line is a `0x005D` body and then a five-byte `0x005E` tag. `/maps` is the alias table,
         // several lines of it; `/tp ascalon` is the command's own "You are already here." (this
-        // connection is in map 148); an unknown command is answered with nothing
-        // (`docs/game-rules.md`, R111); and `@` is one of the channels the reference ignores, which
+        // connection is in map 148); an unknown command is answered with no line but with `0x0106 [4]`
+        // (`recordings/client/feature/chat/commands-and-emote.jsonl` seq 327); and `@` is one of the channels the reference ignores, which
         // is answered with nothing (`ASURA/crates/asura-world/src/chat.rs:288-352`).
         //
         // A `/stuck` is sent behind each one as a marker: its `0x002C` says the command's own
@@ -1106,13 +1116,17 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
             }
             let mut lines = 0;
             loop {
-                let (header, _) = next_answer(&mut stream, &mut reading);
+                let (header, answer) = next_answer(&mut stream, &mut reading);
                 match header {
                     0x005D => {
                         let mut tag = read_exact(&mut stream, 5);
                         reading.apply(&mut tag);
                         assert_eq!(&tag[..2], &[0x5E, 0x00], "{command}: a body is followed by its tag");
                         lines += 1;
+                    }
+                    0x0106 => {
+                        assert_eq!(command, "/nonsense", "only an unknown command is answered with 0x0106");
+                        assert_eq!(&answer[2..], &4u32.to_le_bytes(), "the recorded value");
                     }
                     0x002C => break,
                     other => panic!("{command} was answered with 0x{other:04X}, not a chat line"),

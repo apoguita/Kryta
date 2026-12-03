@@ -131,10 +131,21 @@ pub(crate) enum Phase<'a> {
 
 /// `GAME_CMSG_ITEM_MOVE` (`0x8072`): a drag in the inventory - the item, the bag and the slot.
 const CLIENT_ITEM_MOVE: u16 = 0x8072;
-/// `GAME_CMSG_DROP_ITEM` (`0x802C`): the item as a dword and the count to drop as a byte. There is
-/// no handler for `GAME_CMSG_ITEM_DESTROY` (`0x8069`).
+/// `GAME_CMSG_DROP_ITEM` (`0x802C`): the item as a dword and the count to drop as a byte.
 const CLIENT_DROP_ITEM: u16 = 0x802C;
 const CLIENT_UNEQUIP_ITEM: u16 = 0x804F;
+/// `GAME_CMSG_ITEM_SPLIT_STACK` (`0x8075`): the item, the count, and the cell the new stack goes to.
+const CLIENT_ITEM_SPLIT_STACK: u16 = 0x8075;
+/// `GAME_CMSG_ITEM_DESTROY` (`0x8069`): the item, once the client has asked and been told yes.
+const CLIENT_ITEM_DESTROY: u16 = 0x8069;
+/// `GAME_CMSG_INTERACT_ITEM` (`0x803F`): the ground item agent to pick up.
+const CLIENT_INTERACT_ITEM: u16 = 0x803F;
+/// `GAME_CMSG_INTERACT_GADGET` (`0x8051`): the gadget used, and a byte
+/// (`recordings/client/feature/isle/gadgets.jsonl` seq 31: `[21, 0]`).
+const CLIENT_INTERACT_GADGET: u16 = 0x8051;
+/// `0x802E`, unnamed in the packet table, no fields: the carried bundle is dropped
+/// (`recordings/client/feature/isle/gadgets.jsonl` seq 689).
+const CLIENT_DROP_BUNDLE: u16 = 0x802E;
 /// The client's per-character preferences (`0x0045`, on the wire `0x8045`): a `u16` count and that
 /// many bytes, the packet table's `Array8(256)`. The client names the sender
 /// `CharMsgSendOrderStorePrefs` (`research/Eden/docs/re/configuration.md` 7.1).
@@ -166,14 +177,25 @@ const CLIENT_CANCEL_MOVEMENT: u16 = 0x8028;
 /// `0x00B1` without the client bit is a different message: the *server's* party update.
 const CLIENT_PARTY_TRAVEL: u16 = 0x80B1;
 
-/// `GAME_CMSG_TRAVEL_INIT` (`0x80C1`, ten bytes): the client touched a travel object. Two agent ids;
-/// `ASURA/crates/asura-world/src/dispatch.rs:73` answers it with `travel::handle_travel_init`.
-const CLIENT_TRAVEL_INIT: u16 = 0x80C1;
+/// `GAME_CMSG_TARGET_SELECT` (`0x80C1`, ten bytes): the player's selection changed - `[agent, 0]`,
+/// or `[0, 0]` when it clears (Rurik, `authsrv.py:13638-13647`; every retail recording of 2026-12-02).
+/// ASURA read it as a travel touch (`dispatch.rs:73`) and started nothing from it.
+const CLIENT_TARGET_SELECT: u16 = 0x80C1;
+/// `GAME_CMSG_ATTACK_AGENT`: the player orders an attack (`Tables.rs` row `0x8026`).
+const CLIENT_ATTACK_AGENT: u16 = crate::server::protocol::tables::game::GAME_CMSG_ATTACK_AGENT;
+
+/// `GAME_CMSG_ROTATE_PLAYER` (`0x8040`, ten bytes): the player turned by key.
+const CLIENT_ROTATE_PLAYER: u16 = 0x8040;
 
 /// `GAME_CMSG_SEND_CHAT_MESSAGE` (`0x8064`): the client speaks - `{agent u32, text String16}`, whose
 /// first unit is the channel (`ASURA/crates/asura-protocol/src/packets.rs`, and
 /// `ASURA/docs/reference/client-protocol.md:920-926`).
 const CLIENT_CHAT_MESSAGE: u16 = 0x8064;
+
+/// `GAME_CMSG_USE_SKILL` (`0x8046`) and the attack skill's `0x8027`: `[skill, copy, target, call]`
+/// (`recordings/client/feature/isle/own-skill.jsonl` seq 50; `master-of-damage.jsonl` seq 45).
+const CLIENT_USE_SKILL: u16 = 0x8046;
+const CLIENT_USE_ATTACK_SKILL: u16 = 0x8027;
 
 // The simulation's tick period is a setting (R33): `World.SimulationTickMs` (default 105 - the
 // reference sent one `0x001E` every 90-110 ms, average 105 ms over 1780 ticks,
@@ -236,6 +258,17 @@ pub(crate) struct Connection {
     /// Turns true when a later login took this connection's account: only one login per account is
     /// permitted, and the connection then ends (`game/Accounts/Logins.rs`).
     displaced: Option<crate::accounts::logins::Displaced>,
+    /// The agent the player has selected, as the client last told it (`GAME_CMSG_TARGET_SELECT`,
+    /// `0x80C1`): `[effective selection, auto selection]`, 0 meaning none. The reference keeps it on
+    /// the player (`src/server/game/Handlers/MiscHandler.cpp:534-538`, `SetSelection`); Rurik keeps
+    /// both fields on the connection (`research/Rurik/toolkit/authsrv/authsrv.py:45660-45690`).
+    pub(crate) selection: (u32, u32),
+    /// What this connection's player has said lately and the emote holding it, when one does
+    /// (`game/Chat/Rules.rs`): the throttle counts the one, a move or its own time ends the other.
+    pub(crate) speaker: crate::chat::rules::Speaker,
+    /// The conversation with an NPC this connection has open, when one is (`game/Agents/GossipDef.rs`;
+    /// the reference keeps it on the player, `Player::PlayerTalkClass`).
+    pub(crate) dialogue: Option<crate::agents::gossip_def::OpenDialogue>,
 }
 
 impl Connection {
@@ -253,6 +286,9 @@ impl Connection {
             unanswered: std::collections::BTreeMap::new(),
             login: 0,
             displaced: None,
+            selection: (0, 0),
+            speaker: crate::chat::rules::Speaker::default(),
+            dialogue: None,
         }
     }
 
@@ -274,13 +310,16 @@ impl Connection {
     }
 
     /// Put this connection's own agent in the copy it entered: the body the entry-point answer
-    /// stands the character on.
-    pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent) {
+    /// stands the character on, and what it holds when the world has the numbers for it.
+    pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent, unit: Option<crate::agents::Unit>) {
         let player_id = self.player_id();
         if let Some(copy) = self.copy.as_ref()
             && let Ok(mut copy) = copy.lock()
         {
             copy.place(player_id, placed);
+            if let Some(unit) = unit {
+                copy.give_unit(player_id, unit);
+            }
         }
     }
 
@@ -802,6 +841,11 @@ impl WorldSession {
             {
                 return;
             }
+            // An emote that ends by itself (a `/bow`) is ended on the first wake after its time
+            // (`game/Handlers/ChatHandler.rs`, `end_emote_when_due`).
+            if matches!(phase, Phase::Loaded(_)) {
+                self.end_emote_when_due(state, io, peer, crypt).await;
+            }
             // Everything already unscrambled and not yet answered, before any more is read.
             while let Some(bytes) = pending.first_chunk::<2>() {
                 let header = u16::from_le_bytes(*bytes);
@@ -1035,9 +1079,9 @@ impl WorldSession {
                 self.answer_title_display(state, io, peer, header, message, crypt, load)
                     .await;
             }
-            // A drag in the inventory: where the item goes is a row, the rules are ASURA's, and
-            // the client is told the placement back. `0x8072` is the client's own `9` bytes - the
-            // item, the bag and the slot - and `0x013E` is the placement.
+            // A drag in the inventory: a move to an empty cell (`0x014B`), a merge onto a stack of
+            // the same item (`0x014D` + `0x0139`) or an exchange (`0x0152`), as the retail server
+            // answers them (`recordings/client/feature/items/move-split-merge.jsonl` seq 22-195).
             (CLIENT_ITEM_MOVE, Phase::Loading(load) | Phase::Loaded(load)) => {
                 self.answer_item_move(state, io, peer, message, crypt, load.sheet, load.map)
                     .await;
@@ -1058,9 +1102,13 @@ impl WorldSession {
             // a walk, `0x803D` reports where the client is and the direction it is walking in,
             // `0x8028` cancels, and `0x8047` is the stopping point a cancel carries.
             (CLIENT_MOVE_TO_COORD, Phase::Loading(_) | Phase::Loaded(_)) => {
+                self.end_emote_on_move(state, io, peer, crypt).await;
+                self.stop_attack_on_move(state, io, peer, crypt).await;
                 self.answer_move_to_coord(state, io, peer, message, crypt).await;
             }
             (CLIENT_MOVE_TO_COORD_WITH_DIR, Phase::Loading(load) | Phase::Loaded(load)) => {
+                self.end_emote_on_move(state, io, peer, crypt).await;
+                self.stop_attack_on_move(state, io, peer, crypt).await;
                 self.answer_position_update(state, io, peer, message, crypt).await;
                 // The step the report moved the agent along, checked against the map's own
                 // walls (`ASURA/crates/asura-world/src/dispatch.rs:44-54`).
@@ -1092,11 +1140,29 @@ impl WorldSession {
                 self.answer_party_travel(state, io, peer, message, crypt, load.sheet)
                     .await;
             }
-            // The client touched a travel object (`0x80C1`): named in the log and nothing more,
-            // because a crossing is decided from the player's own step, not from the touch
-            // (`ASURA/crates/asura-world/src/travel.rs:132-169`).
-            (CLIENT_TRAVEL_INIT, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_travel_init(state, peer, message, load.sheet).await;
+            // The player's selection (`0x80C1`): kept, and nothing is sent - the retail server never
+            // answers it (`recordings/client/feature/movement/click-unwalkable.jsonl` seq 435). A
+            // doorway is crossed from the player's own step, never from this message
+            // (`ASURA/crates/asura-world/src/travel.rs:319-388`).
+            (CLIENT_TARGET_SELECT, Phase::Loading(_) | Phase::Loaded(_)) => {
+                self.answer_target_select(state, peer, message);
+            }
+            // The player orders an attack (`0x8026`): `game/Handlers/CombatHandler.rs`.
+            (CLIENT_ATTACK_AGENT, Phase::Loaded(load)) => {
+                self.answer_attack_agent(state, io, peer, message, crypt, load)
+                    .await;
+            }
+            // The player turned by key (`0x8040`): answered `0x002E` and kept as the facing.
+            // A skill of the player's own bar (`game/Handlers/SpellHandler.rs`): checked, begun, and
+            // its later steps sent by the copy's clock; an attack skill is read and logged only.
+            (CLIENT_USE_SKILL, Phase::Loaded(_)) => {
+                self.answer_use_skill(state, io, peer, message, crypt).await;
+            }
+            (CLIENT_USE_ATTACK_SKILL, Phase::Loaded(_)) => {
+                self.answer_use_attack_skill(peer, message);
+            }
+            (CLIENT_ROTATE_PLAYER, Phase::Loading(_) | Phase::Loaded(_)) => {
+                self.answer_rotate_player(state, io, peer, message, crypt).await;
             }
             // The client speaks: a line on a channel, or one of the reference's commands
             // (`ASURA/crates/asura-world/src/chat.rs`).
@@ -1104,23 +1170,50 @@ impl WorldSession {
                 self.answer_chat_message(state, io, peer, message, crypt, load.sheet)
                     .await;
             }
-            // The client drops `count` of an item (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item as a
-            // dword and the count as a byte). The working implementation's `drop_item`
-            // (`ASURA/crates/asura-world/src/item.rs:187`) takes them off the stack and puts
-            // **nothing on the wire**: both messages a drop could send crashed a live client -
-            // `ITEM_REMOVE` with the stack re-created cloned the item, and the ground agent
-            // (`0x0020`, `AgentType_Item`) crashed with that message as the log's last line -
-            // and neither appears in any capture (`item.rs:236-246`). So the stack is the state
-            // and silence is the answer.
+            // The client drops a whole stack (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item as a dword
+            // and the count as a byte): the record removed, the ground item's agent and the drop
+            // line - the retail server's answer (`recordings/client/feature/items/ground-explorable.jsonl`
+            // seq 59-64), in `game/Handlers/ItemHandler.rs`.
             (CLIENT_DROP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_drop_item(peer, message, load.sheet, load.map);
+                self.answer_drop_item(state, io, peer, message, crypt, load.sheet, load.map)
+                    .await;
             }
-            // `GAME_CMSG_UNEQUIP_ITEM` (`0x804F`): the working implementation answers it by
-            // saying what it cannot do - the message carries no item id and no capture shows
-            // what it means, and dragging the item out of the equipped bag works instead
-            // (`ASURA/crates/asura-world/src/item.rs:555`).
-            (CLIENT_UNEQUIP_ITEM, Phase::Loading(_) | Phase::Loaded(_)) => {
-                self.answer_unequip_item(peer);
+            // `GAME_CMSG_UNEQUIP_ITEM` (`0x804F`): the worn piece's equipped slot and the cell it
+            // goes to (`recordings/client/feature/items/equip-swap.jsonl` seq 131-133).
+            (CLIENT_UNEQUIP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
+                self.answer_unequip_item(state, io, peer, message, crypt, load.sheet, load.map)
+                    .await;
+            }
+            // A stack split by Shift-drag (`0x8075`, `move-split-merge.jsonl` seq 90-95).
+            (CLIENT_ITEM_SPLIT_STACK, Phase::Loading(load) | Phase::Loaded(load)) => {
+                self.answer_split_item(state, io, peer, message, crypt, load.sheet, load.map)
+                    .await;
+            }
+            // A destroy the client has confirmed (`0x8069`, `drop-and-destroy-outpost.jsonl` seq
+            // 126-127).
+            (CLIENT_ITEM_DESTROY, Phase::Loading(load) | Phase::Loaded(load)) => {
+                self.answer_destroy_item(state, io, peer, message, crypt, load.sheet, load.map)
+                    .await;
+            }
+            // A pickup of an item on the ground (`0x803F`, `ground-explorable.jsonl` seq 1083-1097).
+            // A bundle the map's gadgets.json states (the repair kit, the flag) is carried, not bagged
+            // (`gadgets.jsonl` seq 136-152), in `game/Handlers/GadgetHandler.rs`.
+            (CLIENT_INTERACT_ITEM, Phase::Loaded(load)) => {
+                if !self
+                    .answer_pick_up_bundle(state, io, peer, message, crypt, load.sheet, load.map)
+                    .await
+                {
+                    self.answer_pick_up(state, io, peer, message, crypt, load.sheet)
+                        .await;
+                }
+            }
+            // A gadget used (`0x8051`, `gadgets.jsonl` seq 31-817), in `game/Handlers/GadgetHandler.rs`.
+            (CLIENT_INTERACT_GADGET, Phase::Loaded(_)) => {
+                self.answer_interact_gadget(state, io, peer, message, crypt).await;
+            }
+            // The carried bundle dropped (`0x802E`, `gadgets.jsonl` seq 689-699).
+            (CLIENT_DROP_BUNDLE, Phase::Loaded(_)) => {
+                self.answer_drop_bundle(state, io, peer, crypt).await;
             }
             // The client's per-character preferences changed (a weapon set was ticked, say): the
             // whole blob is kept on the character's row, and **nothing is sent back** - on the
@@ -1130,13 +1223,21 @@ impl WorldSession {
             (CLIENT_STORE_PREFERENCES, Phase::Loading(load) | Phase::Loaded(load)) => {
                 self.answer_store_preferences(peer, message, load.sheet);
             }
-            // The client wears one of its items: the slot its kind is worn in, in the equipped
-            // bag, with whatever was worn there taken off to the first free carrying slot - and
-            // the agent's worn items sent again, which is the one thing the client cannot work
-            // out for itself (`ASURA/crates/asura-world/src/item.rs:314-436`).
+            // The client wears one of its items: the slot its kind is worn in, in exchange for
+            // whatever was worn there (`0x0152`) or into the empty slot (`0x014B`), and the piece's
+            // visual position (`0x006F`) - the retail server's answer
+            // (`recordings/client/feature/items/equip-swap.jsonl` seq 41-185).
             (CLIENT_EQUIP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
                 self.answer_equip_item(state, io, peer, message, crypt, load.sheet, load.map)
                     .await;
+            }
+            // A talk to an NPC (`0x8039`) and a choice in its dialogue (`0x803B`): the walk and the
+            // page, retail's (`master-of-combat-dialogue.jsonl` seq 31-253), in `game/Handlers/NpcHandler.rs`.
+            (crate::server::protocol::tables::game::GAME_CMSG_INTERACT_LIVING, Phase::Loaded(_)) => {
+                self.answer_interact_living(state, io, peer, message, crypt).await;
+            }
+            (crate::server::protocol::tables::game::GAME_CMSG_SEND_DIALOG, Phase::Loaded(_)) => {
+                self.answer_send_dialog(state, io, peer, message, crypt).await;
             }
             // A message this world does not answer, or one that arrived in a phase it has no
             // meaning in: said once per header, repeats are a count, and the connection stays

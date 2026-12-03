@@ -7,10 +7,32 @@ Vanilla/
   titles.json         vanilla title IDs and editable custom titles
   vanilla-title-wire.json   captured vanilla title packet records
   character_spawn.json      the map a new character is created in, per campaign
+  body.json           the numbers a body's Health and Energy run by: maximum by level, pips,
+                      natural regeneration, morale and overcast (game/src/Agents/Unit.rs)
+  chat.json           the chat throttle and the emotes a slash command performs (game/src/Chat/Rules.rs)
+  items.json          the numbers items run by: where a dropped item lands and how long a pickup
+                      holds the character (game/src/Items/Settings.rs)
+  effects.json        how a client is shown a lasting effect: each class's and each skill's marks
+                      and status bits (game/src/Agents/Effects.rs)
+  combat.json         the numbers a player's attack runs by: foes, swing timings, adrenaline, the
+                      weapons and the damage arithmetic (game/src/Combat/Rules.rs)
   maps/               one folder per map, by campaign, area, kind and id:
                         <campaign>/<area>/<kind>/<map id>/basic.json    the map's own record
                         <campaign>/<area>/<kind>/<map id>/spawns.json   where a character may stand
                         <campaign>/<area>/<kind>/<map id>/portals.json  arches and arrival points
+                        <...>/<map id>/effect_areas.json          places that put an effect on a player
+                        <...>/<map id>/resurrection_points.json   where a dead player returns
+                        <...>/<map id>/npc_combat.json            its bodies' armour and return in a fight,
+                                                                  and the Master of Damage's test
+                        <campaign>/<area>/<kind>/<map id>/agents.json   the map's NPCs, gadgets, map
+                                                                        objects and ground items, and the
+                                                                        ranges a client is told them at
+                                                                        (game/src/Maps/Population.rs)
+                        <...>/<map id>/dialogues.json             what the map's NPCs say when talked to: pages,
+                                                                        buttons and choices (game/src/Maps/Dialogues.rs)
+                        <...>/<map id>/gadgets.json   what the map's gadgets do when used: their
+                                                      states, uses, bundles, timers, shots and pulses
+                                                      (game/src/Maps/Gadgets.rs)
                         unplaced/<map id>/...                           a map with no campaign folder
   skills/             one folder for each skill, holding skill.json (skills/README.md)
   creation/
@@ -37,6 +59,26 @@ Vanilla/
   E232), copied from ASURA's pack. Only the panel reads it today, for its character creation
   (`tools/manage/src/pages/players.rs`); a null map refuses that creation. The world's own creation
   confirm does not read it.
+
+- `body.json` is every number a body's Health and Energy run by, from the wiki as
+  `docs/evidence/mechanics-inventory/body-values.md` quotes it; its `information` block names the page
+  for each. Which values a body has, and the order a maximum is worked out in, are the engine's
+  (`game/src/Agents/StatSystem.rs`, the reference's `StatSystem.cpp`); the numbers are this file's.
+
+- `effects.json` is how a client is shown each lasting effect, read from the retail recordings of
+  2026-12-02 (`docs/evidence/recordings-2026-12-02/isle-conditions-torches-death.md`). What an effect
+  changes is its skill's own file; where and for how long the world puts it on a player is a map's
+  `effect_areas.json` (map 280: the ten Students and the three torches), and where a dead player
+  returns is a map's `resurrection_points.json`. All three are read at start-up (`World::load_life`).
+  A skill a player uses has its lasting effect applied only when this file holds a row for it (Putrid
+  Bile and Seven Weapon Stance from `docs/evidence/recordings-2026-12-02/isle-attacks-and-skill.md`);
+  every other skill's cast runs without its effect, and the log says so.
+
+- `combat.json` is what a player's attack runs by, read from the retail recordings of 2026-12-02
+  (`docs/evidence/recordings-2026-12-02/isle-attacks-and-skill.md`) and Rurik's measured damage
+  formula; a map's `npc_combat.json` says what its bodies are in a fight (map 280: the suits' armour,
+  the practice targets' 30 s return, the masters' two minutes, the Master of Damage's test). Both are
+  read at start-up (`World::load_combat`).
 
 Every file carries a `note` and an `information` block saying what a row means and where the numbers
 came from, so a reader does not have to open the code to know what they are looking at.

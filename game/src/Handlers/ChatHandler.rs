@@ -85,20 +85,10 @@ impl WorldSession {
                     );
                     return;
                 }
-                // Trade chat exists only in outposts (`docs/game-rules.md`, R109): anywhere else a
-                // trade line is told to no one, its speaker included.
-                if speaker == '$'
-                    && self.map(state).and_then(|map| map.kind) != Some(crate::world::map_kind::OUTPOST)
-                {
-                    self.say(
-                        LogLevel::Debug,
-                        format!(
-                            "Gameplay connection from {peer}: {} spoke on the trade channel outside an outpost; there is no trade chat there, and nothing is sent.",
-                            sheet.name
-                        ),
-                    );
-                    return;
-                }
+                // A Trade line outside an outpost is spoken and echoed as anywhere else: retail echoed
+                // `$hello` in an explorable on channel 12 and added its notice
+                // (`recordings/client/feature/chat/trade-explorable.jsonl` seq 46-50), which is why the
+                // drop this tree carried for R109 is gone.
                 let channel = match speaker {
                     '#' => chat_packets::CHANNEL_GROUP,
                     '$' => chat_packets::CHANNEL_TRADE,
@@ -107,12 +97,44 @@ impl WorldSession {
                 let Some(player) = self.player_tag(state, peer) else {
                     return;
                 };
+                // The throttle: past its count, retail refuses the line with an Advisory line about
+                // the speaker - `#1902` and its key, then `0x005E [player, 13]` - and sends no echo
+                // (`recordings/client/feature/chat/throttle.jsonl` seq 159-161, 195-197, 220-222,
+                // 246-248). The count and the window are the pack's `chat.json`.
+                if let Some(rules) = self.world.chat()
+                    && !state
+                        .speaker
+                        .admit(&rules.throttle, channel, std::time::Instant::now())
+                {
+                    let frames =
+                        chat_packets::advisory_frames(&chat_packets::THROTTLE_REFUSAL, player);
+                    self.send(io, peer, crypt, &frames, "the throttle's refusal").await;
+                    self.say(
+                        LogLevel::Debug,
+                        format!(
+                            "Gameplay connection from {peer}: {} spoke faster than the throttle allows on channel {channel}; the line is refused and not echoed.",
+                            sheet.name
+                        ),
+                    );
+                    return;
+                }
                 let mut frames = chat_packets::all_chat_frames(&spoken);
                 frames.push(chat_packets::chat_message_local(player, channel));
                 // Everyone in the map and district, the speaker included: GWPS broadcasts the
                 // body and the tag (`GmChat.c:176-177`, `GameSrv_BroadcastChatMessage*`), and the
                 // speaker's own client shows nothing unless it is told.
                 self.broadcast(state, &frames);
+                // Then, to the speaker alone, the Advisory notice retail adds after a line in the
+                // situations its recordings show it (`chat::rules::notice_after`): the echo pair
+                // first, the notice pair after it (`throttle.jsonl` seq 39-42,
+                // `trade-explorable.jsonl` seq 47-50, `channels-outpost.jsonl` seq 1137-1140).
+                if let Some(notice) = crate::chat::rules::notice_after(
+                    self.map(state).and_then(|map| map.kind),
+                    channel,
+                    self.alone_in_copy(state),
+                ) {
+                    frames.extend(chat_packets::advisory_frames(notice, player));
+                }
                 self.send(io, peer, crypt, &frames, "a spoken line").await;
                 self.say(
                     LogLevel::Debug,
@@ -131,14 +153,32 @@ impl WorldSession {
                 // world's own registry. There is no match on a command here.
                 let spoken = spoken.trim();
                 let Some((row, values)) = self.world.commands().resolve_chat(spoken) else {
-                    // An unknown slash command gets nothing (`docs/game-rules.md`, R111). GWPS
-                    // answers "Unknown command" here (`GmChat.c:130-140`, `GameSrv_SendInvalidCommand`);
-                    // the owner's rule is the game's, and that answer is not sent. A command asked
-                    // with the wrong shape resolves to nothing as well, and is silent with it.
+                    // An emote the pack states (`chat.json`): its line and its animation.
+                    if let Some(emote) = self
+                        .world
+                        .chat()
+                        .and_then(|rules| rules.emote(spoken))
+                        .cloned()
+                    {
+                        // The line's agent field: the target the emote is aimed at
+                        // (`master-of-damage.jsonl` seq 338, `0x8064 [92, '/BOW']`).
+                        let target = u32::from_le_bytes([body[0], body[1], body[2], body[3]]);
+                        self.perform_emote(state, io, peer, crypt, &emote, target).await;
+                        return;
+                    }
+                    // Anything else is answered as retail answers `/nonsense`: `0x0106 [4]` and no
+                    // chat line (`recordings/client/feature/chat/commands-and-emote.jsonl` seq
+                    // 326-327; R111's "no error line" holds). GWPS's "Unknown command" line
+                    // (`GmChat.c:130-140`) is not sent. A command asked with the wrong shape resolves
+                    // to nothing as well, and is answered the same way.
+                    let answer =
+                        chat_packets::unknown_command_answer(chat_packets::UNKNOWN_COMMAND_VALUE);
+                    self.send(io, peer, crypt, &[answer], "the unknown-command answer")
+                        .await;
                     self.say(
                         LogLevel::Debug,
                         format!(
-                            "Gameplay connection from {peer}: {spoken:?} is not a command this world has; nothing is sent."
+                            "Gameplay connection from {peer}: {spoken:?} is not a command this world has; answered with 0x0106 [4]."
                         ),
                     );
                     return;
@@ -235,6 +275,120 @@ impl WorldSession {
         ));
         self.send(io, peer, crypt, &frames, "an answer").await;
         self.say(LogLevel::Debug, format!("Gameplay connection from {peer}: {text}"));
+    }
+
+    /// An emote: its chat line, then the animation and the hold on the player, to the emoting player.
+    ///
+    /// `recordings/client/feature/chat/commands-and-emote.jsonl`: `/dance` is answered by `0x005D`
+    /// [`#1693`, `0x010D`, player] + `0x005E` [player, 6] (seq 804-805), `0x009F` [`0x1C`, agent, the
+    /// animation] (seq 806) and `0x009F` [8, agent, 1] (seq 807); `/bow` the same with `#1687` and
+    /// property `0x16` (seq 1482-1485). Retail sent the two `0x009F` 100-150 ms after the line (by the
+    /// client's ticks); they are sent in the same batch here, in the recorded order. Who else is told an
+    /// emote is not recorded, so nobody else is.
+    async fn perform_emote(
+        &self,
+        state: &mut Connection,
+        io: &mut SessionIo,
+        peer: &str,
+        crypt: &mut AuthCrypt,
+        emote: &crate::chat::rules::Emote,
+        target: u32,
+    ) {
+        let Some(player) = self.player_tag(state, peer) else {
+            return;
+        };
+        let Some(agent) = self.with_agent(state, |agent| agent.agent_id) else {
+            self.say(
+                LogLevel::Debug,
+                format!(
+                    "Gameplay connection from {peer}: /{} asked with no body to play it; nothing is sent.",
+                    emote.command
+                ),
+            );
+            return;
+        };
+        let property = if emote.looped {
+            chat_packets::PROPERTY_ANIMATION_LOOPED
+        } else {
+            chat_packets::PROPERTY_ANIMATION
+        };
+        let mut frames = chat_packets::emote_line_frames(emote.text_id, player);
+        // An emote stops the player's attack, between its line and its animation
+        // (`master-of-damage.jsonl` seq 339-340 the line, 341 `0x009F [8, 25, 0]`, 342-343).
+        frames.extend(self.attack_stop_frames(state));
+        frames.push(crate::server::packets::agent_packets::agent_property_update_int(
+            property,
+            agent,
+            emote.animation,
+        ));
+        frames.push(crate::server::packets::agent_packets::agent_property_update_int(
+            chat_packets::PROPERTY_FREEZE_PLAYER,
+            agent,
+            1,
+        ));
+        self.send(io, peer, crypt, &frames, "an emote").await;
+        state.speaker.hold(crate::chat::rules::Holding {
+            agent,
+            ends_at: emote
+                .ends_after
+                .map(|after| std::time::Instant::now() + after),
+        });
+        self.say(
+            LogLevel::Debug,
+            format!("Gameplay connection from {peer}: /{} played on agent {agent}.", emote.command),
+        );
+        self.emote_at_judge(state, peer, target, &emote.command);
+    }
+
+    /// The player moved: an emote holding it ends with `0x009F` [8, agent, 0], before the move is
+    /// answered (`commands-and-emote.jsonl` seq 1330 the client's `0x803D`, seq 1336 the release, seq
+    /// 1338 the move's own answer). Nothing is sent when no emote holds the player. The recorded move
+    /// is `0x803D`; a click to walk (`0x803E`) ends it the same way, which no recording shows yet
+    /// (`docs/port/09-parity-audit.md`, row `0x009F`).
+    pub(crate) async fn end_emote_on_move(
+        &self,
+        state: &mut Connection,
+        io: &mut SessionIo,
+        peer: &str,
+        crypt: &mut AuthCrypt,
+    ) {
+        if let Some(agent) = state.speaker.release() {
+            self.send_emote_end(io, peer, crypt, agent).await;
+        }
+    }
+
+    /// An emote whose own time is up ends with `0x009F` [8, agent, 0]: the `/bow` at
+    /// `commands-and-emote.jsonl` seq 1545, 1000 ms by the client's ticks after its line (seq 1482),
+    /// with no client message between. The time is the emote's row in `chat.json`.
+    pub(crate) async fn end_emote_when_due(
+        &self,
+        state: &mut Connection,
+        io: &mut SessionIo,
+        peer: &str,
+        crypt: &mut AuthCrypt,
+    ) {
+        if let Some(agent) = state.speaker.release_due(std::time::Instant::now()) {
+            self.send_emote_end(io, peer, crypt, agent).await;
+        }
+    }
+
+    async fn send_emote_end(&self, io: &mut SessionIo, peer: &str, crypt: &mut AuthCrypt, agent: u32) {
+        let frame = crate::server::packets::agent_packets::agent_property_update_int(
+            chat_packets::PROPERTY_FREEZE_PLAYER,
+            agent,
+            0,
+        );
+        self.send(io, peer, crypt, &[frame], "an emote's end").await;
+    }
+
+    /// Whether no other player is in this connection's copy - the one fact the recordings tie the
+    /// Advisory notice to (`chat::rules::notice_after`). A connection with no copy hears nobody.
+    fn alone_in_copy(&self, state: &Connection) -> bool {
+        let player_id = state.player_id();
+        match state.copy().map(|copy| copy.lock()) {
+            Some(Ok(copy)) => copy.others(player_id).is_empty(),
+            _ => true,
+        }
     }
 
     /// This connection's player id as the chat tag carries it: `0x0061` and `0x005E` hold a `u16`

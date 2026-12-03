@@ -254,6 +254,61 @@ Two limits. The scrape is an old one: Orison of Healing reads 20...60...70 on it
 client holds 30 and 80, so a skill changed since. And the page that defines the notation
 (`Template:Gr`) was not read: the live wiki refuses automated requests.
 
+## What a body wears and uses (2026-12-02)
+
+The pages this inventory first left out - weapons, upgrades, inscriptions, armour, runes,
+insignias, consumables, and the bodies that are not characters - were read on 2026-12-02 by five
+readers, at the owner's word, after the mechanics model placed equipment in it
+(`docs/port/31-mechanics-model.md`, decision 15). Each reader wrote the inventory of its group and
+then, for each entry, the model's route it takes (flat, lasting or clause) and the terms of
+`terms.json` that say it. Their instructions are
+`docs/evidence/mechanics-inventory/BRIEF-equipment.md`.
+
+| group | file | entries | flat | lasting | clause | none |
+|---|---|---|---|---|---|---|
+| weapons and off-hand items | `equipment-weapons.md` | 35 | 19 | 3 | 3 | 15 |
+| weapon upgrades and inscriptions | `equipment-weapon-upgrades.md` | 106 | 4 | 72 | 21 | 9 |
+| armour, runes, insignias, headgear | `equipment-armour.md` | 71 | 6 | 57 | 0 | 8 |
+| consumables | `equipment-consumables.md` | 60 | 0 | 22 | 24 | 14 |
+| pets, minions, spirits, summons, heroes, henchmen, creatures | `equipment-other-bodies.md` | 47 | 2 | 9 | 6 | 25 (and 9 a body of its own) |
+
+The counts are each reader's; a row with two routes is counted under one or both, as its file says.
+
+**Every entry fits one of the three routes or is a rule of the body.** The "none" entries are not
+things worn: they are the body's own values and rules (armour by hit location, the 40-point rule,
+the order of armour calculation, a creature's values by level, a pet's growth) or the item system
+outside the body (slots, salvage, stacks of 250). No entry needed a fourth route.
+
+**What the terms do not yet say.** Found by every group that read worn items:
+
+- *while worn, and taken off or the weapon set swapped.* No term says an effect lasts as long as its
+  item is worn; `when: while_equipped` means a skill on the bar. Every lasting entry of the
+  weapon, upgrade and armour groups needs it, as the reference's item auras end with their item.
+- *an item's lasting kind.* No `lasting_kind` is an upgrade, an inscription, a rune or an insignia;
+  the nearest is `passive_effect`.
+- *core and bonus armour.* An inscription's and an insignia's armour is core and uncapped; an
+  inherent or other upgrade's is bonus, capped at +25 with the single highest effect above it.
+- *by armour piece.* An insignia's or rune's armour counts on its own piece only, and Survivor,
+  Radiant and Tormentor's differ by chest, legs and other pieces.
+- *counts*: skills recharging, minions, spirits anywhere on the map, equipped signets.
+- *base and bonus armour penetration*; *strike level*; *critical factor* (1.414, the scythe 1.09);
+  *an unmet requirement* (a weapon at 1/3 of its damage, a shield's or focus's fixed values).
+- *consumables*: "don't stack if used twice", the drunk level's five tiers, one summoned ally an
+  instance, the morale and death-penalty scale, "cannot be used if it would do nothing".
+- *bodies*: one pet, the minion cap checked only when a minion is made, a minion's decay, the
+  level table of creatures, hard mode's changes.
+
+Each file lists all of its own `no term` phrases. They are additions to the terms, written when
+the mechanism that carries them is built, as every term's parameters are (decision 15 and "What is
+not settled", `docs/port/31-mechanics-model.md`).
+
+**Where the pages disagree**, each file quotes both and settles nothing: bow attack intervals and
+ranges, the scythe's critical factor, a staff's energy, inscription lower bounds between
+`Inscription` and `List_of_weapon_upgrades`, Zealous and Vampiric strength, "of Fortitude",
+whether an unmet requirement affects inscriptions, Spiked Eggnog's tiers, the Birthday Cupcake's
+sweet points, the experience a level needs, Runes of Holding on two bags. The damage and armour
+formulas on the wiki are pictures the scrape does not hold.
+
 ## What was not read
 
 - **Single skills.** No skill's own page was opened; a mechanic that exists only on one skill's
@@ -264,14 +319,13 @@ client holds 30 and 80, so a skill changed since. And the page that defines the 
 - **Pages met and not read**, among them: the talk pages the critical-hit and half-range notes
   point to; `Unexpected_hero_behavior`, the hero control pages and `Tanking`; `Target_Acquisition`,
   `Targeting` and `Called_target`; `Skill_chaining`, `Attack_Chain` and `Doublecast`;
-  `Natural_Resistance`, `Quarterknocking`; `Dishonorable_Combatant_System`; the weapon pages one by
-  one; `Inscription` and the lists of weapon upgrades; half of `Game_mechanics`. Each file lists its
-  own.
+  `Natural_Resistance`, `Quarterknocking`; `Dishonorable_Combatant_System`; half of
+  `Game_mechanics`. Each file lists its own; the equipment files list theirs.
 - **Pages the scrape does not hold** under the name asked for, listed in each file with the page
   that was read in its place.
 
 ## What comes next
 
-The census of what each skill does is done (`docs/port/30-skill-census.md`). Next is the design of
-the mechanics model, with the owner, tested against this inventory and the census: a design is
-right when every entry can be said in it. That is issue 64, and it is not started.
+The census of what each skill does is done (`docs/port/30-skill-census.md`), and the mechanics
+model is designed against it and this inventory (`docs/port/31-mechanics-model.md`, issue 64). Next
+is building it, mechanism by mechanism.

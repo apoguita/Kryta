@@ -127,6 +127,31 @@ pub struct World {
     titles: crate::characters::titles::VanillaTitles,
     /// Every skill this world runs with, read from the pack's `skills/` tree (`game/Skills/Catalog.rs`).
     skills: crate::skills::Catalog,
+    /// The numbers a body's Health and Energy run by, read from the pack's `body.json`
+    /// (`game/Agents/Unit.rs`). `None` until read; the program reads it before it serves.
+    body: Option<crate::agents::BodyRules>,
+    /// The pack's chat rules - the throttle and the emotes - read from `chat.json`
+    /// (`game/Chat/Rules.rs`). `None` until read; the program reads it before it serves.
+    chat: Option<crate::chat::rules::ChatRules>,
+    /// The numbers a world's items run by, read from the pack's `items.json` (`game/Items/Settings.rs`).
+    /// `None` until read; the program reads it before it serves.
+    items: Option<crate::items::ItemSettings>,
+    /// How a client is shown each lasting effect, with what its skill says it changes, read from the
+    /// pack's `effects.json` against the skills (`game/Agents/Effects.rs`).
+    effect_rules: crate::agents::EffectRules,
+    /// Each map's effect areas and resurrection points, read from its folder (`game/Agents/Life.rs`).
+    life: std::collections::HashMap<u32, crate::agents::LifeSetup>,
+    /// The pack's attack numbers (`combat.json`) and each map's bodies in a fight (`npc_combat.json`),
+    /// read by `load_combat` (`game/Combat/Rules.rs`). `None` until read.
+    combat: Option<(crate::combat::CombatRules, std::collections::HashMap<u32, crate::combat::NpcCombat>)>,
+    /// Every map's population, from its folder's `agents.json` (`game/Maps/Population.rs`): what a
+    /// copy of the map is given when it opens.
+    populations: Vec<Arc<crate::maps::population::Population>>,
+    /// The maps' dialogues, one for each map whose folder states them (`game/Maps/Dialogues.rs`).
+    dialogues: Vec<Arc<crate::maps::dialogues::Dialogues>>,
+    /// Every map's gadgets, from its folder's `gadgets.json` (`game/Maps/Gadgets.rs`): what a copy of
+    /// the map is given when it opens.
+    gadget_setups: Vec<Arc<crate::maps::gadgets::GadgetSetup>>,
     /// Where a character may stand on entry, per map (R13).
     spawns: Vec<crate::maps::MapSpawn>,
     /// Where a portal crossing puts a character, per destination and source map (R21).
@@ -217,6 +242,26 @@ pub fn first_outpost(maps: &[MapEntry], wanted: u32) -> Option<&MapEntry> {
         .min_by_key(|map| map.id)
 }
 
+/// Every map folder under a pack's `maps/` - a folder holding a `basic.json` - with the id its name is
+/// (`game/Maps/Pack.rs` has refused a folder whose record states another one).
+fn map_folders(root: &std::path::Path, found: &mut Vec<(u32, std::path::PathBuf)>) -> Result<(), String> {
+    let entries = std::fs::read_dir(root).map_err(|error| format!("{} cannot be listed: {error}", root.display()))?;
+    for entry in entries {
+        let path = entry
+            .map_err(|error| format!("{} cannot be listed: {error}", root.display()))?
+            .path();
+        if path.is_dir() {
+            if path.join("basic.json").is_file()
+                && let Some(map_id) = path.file_name().and_then(|name| name.to_str()).and_then(|name| name.parse().ok())
+            {
+                found.push((map_id, path.clone()));
+            }
+            map_folders(&path, found)?;
+        }
+    }
+    Ok(())
+}
+
 impl World {
     /// Read this pack's title records before opening the listener.
     pub fn load_titles(&mut self, path: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
@@ -260,6 +305,236 @@ impl World {
         &self.skills
     }
 
+    /// Read this pack's body numbers before opening the listener. A file that does not read stops the
+    /// program (`AGENTS.md` rule 7).
+    pub fn load_body(&mut self, path: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let path = path.as_ref();
+        let rules = std::fs::read_to_string(path)
+            .map_err(|error| error.to_string())
+            .and_then(|text| crate::agents::BodyRules::from_json(&text))
+            .map_err(|error| format!("{}: {error}", path.display()))
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!(
+                "Loaded the body's numbers from {}: Health {} at level 0 and {} a level, Energy {} with {} pip(s).",
+                path.display(),
+                rules.health.at_level_zero,
+                rules.health.per_level,
+                rules.energy.base,
+                rules.energy.base_pips
+            ),
+        );
+        self.body = Some(rules);
+        Ok(())
+    }
+
+    /// Read this pack's chat rules before opening the listener. A file that does not read stops the
+    /// program (`AGENTS.md` rule 7).
+    pub fn load_chat(&mut self, path: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let path = path.as_ref();
+        let rules = std::fs::read_to_string(path)
+            .map_err(|error| error.to_string())
+            .and_then(|text| crate::chat::rules::ChatRules::from_json(&text))
+            .map_err(|error| format!("{}: {error}", path.display()))
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!(
+                "Loaded the chat rules from {}: {} line(s) a window of {} ms, {} emote(s).",
+                path.display(),
+                rules.throttle.lines,
+                rules.throttle.window.as_millis(),
+                rules.emotes.len()
+            ),
+        );
+        self.chat = Some(rules);
+        Ok(())
+    }
+
+    /// The chat rules, once read.
+    pub fn chat(&self) -> Option<&crate::chat::rules::ChatRules> {
+        self.chat.as_ref()
+    }
+
+    /// Read this pack's item numbers before opening the listener. A file that does not read stops the
+    /// program (`AGENTS.md` rule 7).
+    pub fn load_items(&mut self, path: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let path = path.as_ref();
+        let settings = std::fs::read_to_string(path)
+            .map_err(|error| error.to_string())
+            .and_then(|text| crate::items::ItemSettings::from_json(&text))
+            .map_err(|error| format!("{}: {error}", path.display()))
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!(
+                "Loaded the item numbers from {}: a drop lands {} units off the dropper, a pickup holds for {} ms.",
+                path.display(),
+                settings.drop_offset,
+                settings.pickup_hold_ms
+            ),
+        );
+        self.items = Some(settings);
+        Ok(())
+    }
+
+    /// The numbers a world's items run by, once read.
+    pub fn item_settings(&self) -> Option<crate::items::ItemSettings> {
+        self.items
+    }
+
+    /// The numbers a body runs by, once read.
+    pub fn body(&self) -> Option<&crate::agents::BodyRules> {
+        self.body.as_ref()
+    }
+
+    /// Read what the bodies in this world's copies go through, before opening the listener: the
+    /// pack's `effects.json` against the skills already read (`load_skills` first), and each map
+    /// folder's `effect_areas.json` and `resurrection_points.json`, either of which a map may lack. A
+    /// file that does not read, or an area whose effect the world does not hold, stops the program
+    /// (`AGENTS.md` rule 7).
+    pub fn load_life(&mut self, pack: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let pack = pack.as_ref();
+        let read = |path: &std::path::Path| {
+            std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))
+        };
+        let effects_path = pack.join(crate::agents::EFFECTS_FILE);
+        let effect_rules = read(&effects_path)
+            .and_then(|text| crate::agents::EffectRules::from_json(&text, &self.skills))
+            .map_err(|error| format!("{}: {error}", effects_path.display()))
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+
+        let mut folders = Vec::new();
+        map_folders(&pack.join("maps"), &mut folders)?;
+        let mut life = std::collections::HashMap::new();
+        for (map_id, folder) in folders {
+            let mut setup = crate::agents::LifeSetup::default();
+            let areas = folder.join(crate::agents::EFFECT_AREAS_FILE);
+            if areas.is_file() {
+                setup.areas = read(&areas)
+                    .and_then(|text| crate::agents::dynamic_object::from_json(&text))
+                    .map_err(|error| format!("{}: {error}", areas.display()))?;
+                for area in &setup.areas {
+                    if effect_rules.kind(area.skill).is_none() {
+                        return Err(format!(
+                            "{}: '{}' puts on skill {}, which {} does not hold",
+                            areas.display(),
+                            area.name,
+                            area.skill,
+                            crate::agents::EFFECTS_FILE
+                        ));
+                    }
+                }
+            }
+            let points = folder.join(crate::misc::RESURRECTION_POINTS_FILE);
+            if points.is_file() {
+                setup.resurrection = Some(
+                    read(&points)
+                        .and_then(|text| crate::misc::game_graveyard::from_json(&text))
+                        .map_err(|error| format!("{}: {error}", points.display()))?,
+                );
+            }
+            if !setup.areas.is_empty() || setup.resurrection.is_some() {
+                log.out(
+                    LogLevel::Info,
+                    "server.worldserver",
+                    format!(
+                        "Map {map_id}: {} effect area(s), {} resurrection point(s).",
+                        setup.areas.len(),
+                        setup.resurrection.as_ref().map_or(0, |points| points.points.len())
+                    ),
+                );
+                life.insert(map_id, setup);
+            }
+        }
+        for kind in effect_rules.iter().filter(|kind| !kind.unheld.is_empty()) {
+            log.out(
+                LogLevel::Debug,
+                "server.worldserver",
+                format!(
+                    "Effect of skill {}: the body does not hold {} yet; nothing is done for it.",
+                    kind.skill,
+                    kind.unheld.join(", ")
+                ),
+            );
+        }
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!("Loaded {} effect(s) from {}.", effect_rules.len(), effects_path.display()),
+        );
+        self.effect_rules = effect_rules;
+        self.life = life;
+        Ok(())
+    }
+
+    /// Every effect this world holds.
+    pub fn effect_rules(&self) -> &crate::agents::EffectRules {
+        &self.effect_rules
+    }
+
+    /// Read the attack numbers before opening the listener: the pack's `combat.json` and each map
+    /// folder's `npc_combat.json`, which a map may lack. A file that does not read stops the program
+    /// (`AGENTS.md` rule 7).
+    pub fn load_combat(&mut self, pack: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let pack = pack.as_ref();
+        let read = |path: &std::path::Path| {
+            std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))
+        };
+        let path = pack.join(crate::combat::COMBAT_FILE);
+        let rules = read(&path)
+            .and_then(|text| crate::combat::CombatRules::from_json(&text))
+            .map_err(|error| format!("{}: {error}", path.display()))
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+        let mut folders = Vec::new();
+        map_folders(&pack.join("maps"), &mut folders)?;
+        let mut maps = std::collections::HashMap::new();
+        for (map_id, folder) in folders {
+            let file = folder.join(crate::combat::NPC_COMBAT_FILE);
+            if file.is_file() {
+                let stated = read(&file)
+                    .and_then(|text| crate::combat::NpcCombat::from_json(&text, map_id))
+                    .map_err(|error| format!("{}: {error}", file.display()))?;
+                log.out(
+                    LogLevel::Info,
+                    "server.worldserver",
+                    format!(
+                        "Map {map_id}: {} kind(s) of body in a fight, {} judge(s).",
+                        stated.bodies.len(),
+                        stated.judges.len()
+                    ),
+                );
+                maps.insert(map_id, stated);
+            }
+        }
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!(
+                "Loaded the attack numbers from {}: {} weapon(s), {} swing timing(s).",
+                path.display(),
+                rules.weapons.len(),
+                rules.swings.len()
+            ),
+        );
+        self.combat = Some((rules, maps));
+        Ok(())
+    }
+
+    /// The attack numbers, once read.
+    pub fn combat_rules(&self) -> Option<&crate::combat::CombatRules> {
+        self.combat.as_ref().map(|(rules, _)| rules)
+    }
+
+    /// What a map says of its bodies in a fight, when it says anything.
+    pub fn npc_combat(&self, map_id: u32) -> Option<&crate::combat::NpcCombat> {
+        self.combat.as_ref().and_then(|(_, maps)| maps.get(&map_id))
+    }
+
     /// An empty world, before its settings are read.
     pub fn new(realm: u32) -> Self {
         Self {
@@ -270,6 +545,15 @@ impl World {
             creation: crate::creation::Tables::default(),
             titles: crate::characters::titles::VanillaTitles::default(),
             skills: crate::skills::Catalog::default(),
+            body: None,
+            chat: None,
+            items: None,
+            effect_rules: crate::agents::EffectRules::default(),
+            life: std::collections::HashMap::new(),
+            combat: None,
+            populations: Vec::new(),
+            dialogues: Vec::new(),
+            gadget_setups: Vec::new(),
             spawns: Vec::new(),
             arrivals: Vec::new(),
             settings: world_config::WorldConfig::default(),
@@ -519,7 +803,24 @@ impl World {
         };
         for copy in due {
             if let Ok(mut copy) = copy.lock() {
-                copy.step(now, &self.portals);
+                copy.step(now, &self.portals, self.body.as_ref());
+                let map_id = copy.map_id();
+                copy.step_life(now, self.life.get(&map_id), self.body.as_ref(), &self.effect_rules);
+                // The players' attacks (`game/Combat/Fight.rs`); a swing's number is `Damage.rs`'s.
+                let rules = self.combat_rules();
+                let mut damage = |ask: &crate::combat::SwingAsk| match rules {
+                    Some(rules) => crate::combat::damage::swing(ask, &rules.damage, &mut crate::combat::damage::draw),
+                    None => Err(crate::combat::Missing::AttributeRank),
+                };
+                if let Some(missing) = copy.step_combat(now, rules, self.npc_combat(map_id), self.body.as_ref(), &mut damage)
+                    && let Some(log) = self.log.get()
+                {
+                    log.out(
+                        LogLevel::Debug,
+                        "server.worldserver",
+                        format!("Map {map_id}: a swing landed with no damage; this tree lacks {}.", missing.says()),
+                    );
+                }
             }
         }
         if !self.settings.instance_tick {
@@ -606,6 +907,9 @@ impl World {
         self.maps = records;
         self.spawns = spawns;
         self.arrivals = maps.arrivals()?;
+        self.populations = maps.populations().iter().cloned().map(Arc::new).collect();
+        self.dialogues = maps.dialogues().iter().cloned().map(Arc::new).collect();
+        self.gadget_setups = maps.gadget_setups().iter().cloned().map(Arc::new).collect();
         log.out(
             LogLevel::Info,
             "server.worldserver",
@@ -618,6 +922,33 @@ impl World {
             ),
         );
         Ok(self.maps.len())
+    }
+
+    /// A map's population, when its folder states one.
+    pub fn population(&self, map_id: u32) -> Option<Arc<crate::maps::population::Population>> {
+        self.populations.iter().find(|population| population.map_id == map_id).cloned()
+    }
+
+    /// A map's dialogues, when its folder states them.
+    pub fn dialogues(&self, map_id: u32) -> Option<Arc<crate::maps::dialogues::Dialogues>> {
+        self.dialogues.iter().find(|dialogues| dialogues.map_id == map_id).cloned()
+    }
+
+    /// Give a map its dialogues directly: what a test does.
+    pub fn set_dialogues(&mut self, dialogues: crate::maps::dialogues::Dialogues) {
+        self.dialogues.retain(|known| known.map_id != dialogues.map_id);
+        self.dialogues.push(Arc::new(dialogues));
+    }
+
+    /// A map's gadgets, when its folder states them.
+    pub fn gadget_setup(&self, map_id: u32) -> Option<Arc<crate::maps::gadgets::GadgetSetup>> {
+        self.gadget_setups.iter().find(|setup| setup.map_id == map_id).cloned()
+    }
+
+    /// Give a map its population directly: what a test does.
+    pub fn set_population(&mut self, population: crate::maps::population::Population) {
+        self.populations.retain(|known| known.map_id != population.map_id);
+        self.populations.push(Arc::new(population));
     }
 
     /// Give the world its maps and their spawn points directly: what a test does, and what a program
@@ -652,6 +983,19 @@ mod tests {
     use super::*;
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
+
+    /// The pack's `body.json` is read at start-up, and a missing one stops the program.
+    #[test]
+    fn the_body_numbers_are_read_from_the_pack() {
+        let log = Log::new();
+        let mut world = World::new(1);
+        assert!(world.body().is_none());
+        world
+            .load_body("../config/flavors/Vanilla/World/body.json", &log)
+            .expect("the pack's body.json reads");
+        assert_eq!(world.body().map(|rules| rules.energy.base), Some(20));
+        assert!(World::new(1).load_body("../config/flavors/Vanilla/World/none.json", &log).is_err());
+    }
 
     /// The exit-code contract the reference's `main` states (`Main.cpp:434-439`): a stop is asked for
     /// once, the first request decides the code, and a world that was never asked answers `0`.

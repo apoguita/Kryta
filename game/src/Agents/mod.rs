@@ -11,13 +11,37 @@
 //! (`agent.rs:59`), `POSITION_UPDATE_MAX_ELAPSED_MS` (`agent.rs:63`) and the correction ceiling, which
 //! is its setting `config/Server/movement.json` (`max_allowed_correction`).
 
+#[path = "DynamicObject.rs"]
+pub mod dynamic_object;
+pub use dynamic_object::{EffectArea, EFFECT_AREAS_FILE};
+
+#[path = "Effects.rs"]
+pub mod effects;
+pub use effects::{EffectRules, EFFECTS_FILE};
+
+#[path = "Life.rs"]
+pub mod life;
+pub use life::{CopyLife, LifeRules, LifeSetup};
+
 #[path = "Entry.rs"]
 pub mod entry;
 pub use entry::{entry_point, Entering, Landing};
 
+// A player's conversation with an NPC: the reference's `GossipDef`.
+#[path = "GossipDef.rs"]
+pub mod gossip_def;
+
 #[path = "Player.rs"]
 pub mod player;
 pub(crate) use player::Player;
+
+#[path = "StatSystem.rs"]
+pub mod stat_system;
+pub use stat_system::{FlatModifier, Modifiers, PctModifier, UnitMod};
+
+#[path = "Unit.rs"]
+pub mod unit;
+pub use unit::{BodyRules, Unit, BODY_FILE};
 
 use std::time::{Duration, Instant};
 
@@ -87,6 +111,11 @@ pub struct Motion {
     pub direction: (f32, f32),
     /// Zero when the agent is standing still.
     pub speed: f32,
+    /// The walk is a click cut short where the ground ends, and its arrival is told with a stop
+    /// (`0x0028`): retail walks such a leg and then stops the agent, about the leg's walking time
+    /// later (`recordings/client/feature/movement/click-unwalkable.jsonl` seq 413 and 469: 277 units,
+    /// 0.97 s). Not GWPS's; cleared by every new walk and every stop.
+    pub stop_on_arrival: bool,
 }
 
 impl Agent {
@@ -129,6 +158,7 @@ impl Agent {
     /// is that, and it returns the waypoint so the caller can broadcast it. `None` when the path is
     /// empty, which GWPS also ignores (`if (0 < agent->waypoints.len)`).
     pub fn begin_walk(&mut self, waypoints: Vec<Waypoint>) -> Option<Waypoint> {
+        self.motion.stop_on_arrival = false;
         self.motion.waypoints = waypoints;
         self.motion.waypoint_idx = 0;
         let first = *self.motion.waypoints.first()?;
@@ -158,8 +188,20 @@ impl Agent {
     /// Stand where you are: the destination collapses to the position and the speed to zero
     /// (`agent.rs:193`).
     pub fn cancel_movement(&mut self) {
+        self.motion.stop_on_arrival = false;
         self.motion.destination = self.here();
         self.motion.speed = 0.0;
+    }
+
+    /// Face an angle the client turned to (`GAME_CMSG_ROTATE_PLAYER`, `0x8040`): the facing becomes the
+    /// angle's unit vector, as a spawn angle's is (`game/src/Maps/mod.rs:65`). An infinite angle is the
+    /// client's "still turning" (`recordings/client/feature/movement/strafe-and-turn.jsonl` seq 1548;
+    /// Rurik, `authsrv.py:13654-13663`) and, like any angle that is not finite, leaves the facing as it
+    /// was.
+    pub fn face_angle(&mut self, angle: f32) {
+        if angle.is_finite() {
+            self.facing = (angle.cos(), angle.sin());
+        }
     }
 
     /// Take a position the client reported as the agent's own, exactly (`agent.rs:205`).
@@ -170,6 +212,7 @@ impl Agent {
 
     /// Start walking straight at `destination`, replacing any walk in progress (`agent.rs:214`).
     pub fn walk_to(&mut self, destination: Pos) {
+        self.motion.stop_on_arrival = false;
         self.motion.waypoints.clear();
         self.motion.waypoint_idx = 0;
         self.set_destination(destination);

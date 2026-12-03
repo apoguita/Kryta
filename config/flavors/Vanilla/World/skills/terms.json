@@ -700,155 +700,6 @@
       ]
     },
     {
-      "name": "applies_when",
-      "terms": [
-        {
-          "definition": "the effect holds in Player versus Player play, in general or in a named PvP format or map",
-          "difference": "Game skills have separate PvP values; the reference only restricts where a spell is cast.",
-          "fit": "partial",
-          "name": "in_pvp",
-          "parameters": [
-            "format: any PvP | GvG | Alliance Battles | Hero Battles | Heroes' Ascent | named PvP map"
-          ],
-          "reference": [
-            "SPELL_ATTR3_ONLY_BATTLEGROUNDS (SharedDefines.h:492)",
-            "SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND (SharedDefines.h:534)"
-          ]
-        },
-        {
-          "definition": "the effect holds in a named place: a region, explorable area, town, mission, dungeon, elite area, or a terrain of the named places",
-          "difference": "None found.",
-          "fit": "same",
-          "name": "in_location",
-          "parameters": [
-            "place: region (Istan, Kourna, Vabbi, The Desolation, ...) | explorable area | mission | dungeon level | elite area | this area | outside a place | most zones"
-          ],
-          "reference": [
-            "SpellInfo AreaGroupId (SpellInfo.h:339-586)",
-            "SpellArea (SpellMgr.h:523-539)"
-          ]
-        },
-        {
-          "definition": "the effect holds inside a minigame: Polymock, Costume Brawl, Rollerbeetle Racing, the Dragon Arena",
-          "fit": "close",
-          "name": "in_minigame",
-          "parameters": [
-            "minigame: Polymock | Costume Brawl | Rollerbeetle Racing | Dragon Arena",
-            "where: the game | its outpost | a named map of it"
-          ],
-          "reference": [
-            "SpellArea (SpellMgr.h:523-539)"
-          ]
-        },
-        {
-          "definition": "the effect holds while a named quest (or a mission given as a quest) is being played",
-          "difference": "None found.",
-          "fit": "same",
-          "name": "during_quest",
-          "parameters": [
-            "quest: named"
-          ],
-          "reference": [
-            "SpellArea questStart/questEnd (SpellMgr.h:523-539)"
-          ]
-        },
-        {
-          "definition": "the effect holds only in one game mode, normal or hard",
-          "fit": "close",
-          "name": "game_mode",
-          "parameters": [
-            "mode: normal | hard"
-          ],
-          "reference": [
-            "SpellMgr::GetSpellIdForDifficulty (SpellMgr.cpp:538-592)"
-          ]
-        },
-        {
-          "definition": "the effect holds during a seasonal festival or one of its events, finales or quests",
-          "difference": "No element of the reference expresses it.",
-          "fit": "none",
-          "name": "during_festival",
-          "parameters": [
-            "festival: Wintersday | Halloween | Canthan New Year (year) | Dragon Festival | Farewell to Gaile",
-            "part: event | finale | quests | match"
-          ],
-          "reference": []
-        },
-        {
-          "definition": "the effect holds only in PvE (the skill is PvE-only)",
-          "fit": "partial",
-          "name": "pve_only",
-          "reference": [
-            "SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND (SharedDefines.h:534)"
-          ]
-        },
-        {
-          "definition": "the effect holds while a named Flux (a monthly PvP rule) is in effect, by its dates",
-          "difference": "No element of the reference expresses it.",
-          "fit": "none",
-          "name": "during_flux",
-          "parameters": [
-            "flux: named or this",
-            "dates: month | date range | every month named"
-          ],
-          "reference": []
-        },
-        {
-          "definition": "the effect holds while the character is transformed or riding: a rollerbeetle, a Junundu, the Spirit Form disguise",
-          "difference": "None found.",
-          "fit": "same",
-          "name": "in_form",
-          "parameters": [
-            "form: rollerbeetle | Junundu | Spirit Form disguise"
-          ],
-          "reference": [
-            "SpellInfo Stances / StancesNot (SpellInfo.h:339-586)",
-            "SpellInfo::CheckShapeshift (SpellInfo.cpp:1468-1521)"
-          ]
-        },
-        {
-          "definition": "the effect is used only by NPCs, or by a named NPC",
-          "fit": "partial",
-          "name": "npc_only",
-          "parameters": [
-            "user: NPC opponents | named NPC (Reiko)"
-          ],
-          "reference": [
-            "creature spell list (Unit.h)"
-          ]
-        },
-        {
-          "definition": "the effect holds at a named rank of a title track",
-          "difference": "No element of the reference expresses it.",
-          "fit": "none",
-          "name": "title_rank",
-          "parameters": [
-            "title: Asura | Deldrimor (Dwarven Raider) | Ebon Vanguard | Norn (Hunting Party)",
-            "rank: 2 | 3 | 4 | 8 normal or 10 hard"
-          ],
-          "reference": []
-        },
-        {
-          "definition": "the effect holds while holding a named bundle item",
-          "fit": "close",
-          "name": "holding_item",
-          "parameters": [
-            "item: Improvised Fire Bomb | Scepter of Ether"
-          ],
-          "reference": [
-            "SpellInfo Totem[2] (SpellInfo.h:339-586)"
-          ]
-        },
-        {
-          "definition": "the feature has been removed or replaced and does not apply to the current game",
-          "difference": "No element of the reference expresses it.",
-          "fit": "none",
-          "name": "removed_from_game",
-          "reference": []
-        }
-      ]
-    },
-    {
       "name": "rule",
       "terms": [
         {
@@ -857,19 +708,6 @@
           "fit": "none",
           "name": "elite",
           "reference": []
-        },
-        {
-          "definition": "the skill can be used only in PvE and not by heroes or in PvP",
-          "difference": "Location restrictions; not a PvE/PvP split of skills, nor a hero restriction.",
-          "fit": "partial",
-          "name": "pve_only",
-          "parameters": [
-            "wording: PvE only | PvE-only skill | PvE skill: usable only in PvE | PvE skill: cannot be equipped for PvP or by heroes"
-          ],
-          "reference": [
-            "SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND (SharedDefines.h:534)",
-            "SPELL_ATTR3_ONLY_BATTLEGROUNDS (SharedDefines.h:492)"
-          ]
         },
         {
           "definition": "the skill cannot target its user",
@@ -1049,20 +887,6 @@
           "reference": []
         },
         {
-          "definition": "how the skill can, or cannot, be obtained",
-          "fit": "partial",
-          "name": "acquisition",
-          "parameters": [
-            "route: captured from Mursaat | scroll used by a party member | bought for faction | granted by an NPC | quest | expansion | not capturable | not obtainable | not by tome or Echo",
-            "counts toward Skill Hunter: no",
-            "pets: charmed in PvE, given in PvP"
-          ],
-          "reference": [
-            "SPELL_EFFECT_LEARN_SPELL (SharedDefines.h:802)",
-            "spell_required (SpellMgr.cpp:1390)"
-          ]
-        },
-        {
           "definition": "the exact adrenaline the skill needs to be fully charged",
           "difference": "Reference cost is taken from one pool; the game's adrenal skill fills its own pool to its threshold.",
           "fit": "partial",
@@ -1155,28 +979,6 @@
           "reference": [
             "SPELL_ATTR5_ALLOW_WHILE_STUNNED (SharedDefines.h:558)",
             "SPELL_ATTR0_ALLOW_CAST_WHILE_DEAD (SharedDefines.h:393)"
-          ]
-        },
-        {
-          "definition": "who uses the skill: monsters only, a named NPC, or a stated creature",
-          "fit": "partial",
-          "name": "user_restriction",
-          "parameters": [
-            "user: monster | named NPC | Guild Lord | Norn | any non-pet animal | summoned spirit"
-          ],
-          "reference": [
-            "SPELL_ATTR7_HORDE_SPECIFIC_SPELL (SharedDefines.h:637)"
-          ]
-        },
-        {
-          "definition": "where or when the effect can be had (blessings and bounties)",
-          "fit": "close",
-          "name": "availability",
-          "parameters": [
-            "where: listed locations | Hard mode only | after defeating the Norn"
-          ],
-          "reference": [
-            "SpellArea (SpellMgr.h:523-539)"
           ]
         },
         {
@@ -1295,14 +1097,6 @@
             "amount: -40"
           ],
           "reference": []
-        },
-        {
-          "definition": "the skill is on the Codex Arena restricted list",
-          "fit": "partial",
-          "name": "codex_restricted",
-          "reference": [
-            "SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND (SharedDefines.h:534)"
-          ]
         },
         {
           "definition": "a rule of the skill's damage",
@@ -1506,13 +1300,6 @@
             "bundle",
             "delay after drop"
           ],
-          "reference": []
-        },
-        {
-          "definition": "the effect happens when a shrine bonus is given or collected",
-          "difference": "No element of the reference expresses it.",
-          "fit": "none",
-          "name": "shrine_bonus",
           "reference": []
         },
         {
@@ -1734,27 +1521,6 @@
           "reference": [
             "summoner notification in Unit::Kill (Unit.cpp:13583-13914)"
           ]
-        },
-        {
-          "definition": "the effect happens on a mission or world event (a stage reached, a checkpoint, a boss appearing, a title maxed, a correct answer)",
-          "fit": "partial",
-          "name": "scripted_event",
-          "parameters": [
-            "event"
-          ],
-          "reference": [
-            "SPELL_EFFECT_SEND_EVENT (SharedDefines.h:827)"
-          ]
-        },
-        {
-          "definition": "the effect happens when a blessing's random bonus or a rank increase is granted",
-          "difference": "No element of the reference expresses it.",
-          "fit": "none",
-          "name": "blessing_bonus_or_rank",
-          "parameters": [
-            "bonus: Hunt Rank Up | Vanguard Commendation | rank increase while dead"
-          ],
-          "reference": []
         },
         {
           "definition": "the effect happens just before damage that would kill the target lands",
@@ -2104,18 +1870,6 @@
     {
       "name": "if",
       "terms": [
-        {
-          "definition": "the clause holds only in one game mode: normal mode, hard mode, or PvE as a whole",
-          "difference": "The reference swaps the whole spell per difficulty; the game holds a clause in normal or hard mode.",
-          "fit": "partial",
-          "name": "game_mode",
-          "parameters": [
-            "mode: normal | hard | PvE"
-          ],
-          "reference": [
-            "SpellMgr::GetSpellIdForDifficulty (SpellMgr.cpp:538-592)"
-          ]
-        },
         {
           "definition": "the creature is inside the area of the skill's own spirit, ward, well, aura, trap or shield, which selects who the effect reaches",
           "fit": "close",
@@ -2471,19 +2225,6 @@
           ]
         },
         {
-          "definition": "the creature is in or near a named place, mission, territory, shrine or objective",
-          "difference": "None found.",
-          "fit": "same",
-          "name": "in_location",
-          "parameters": [
-            "place: Sorrow's Furnace | Asura territory | Norn territory | Gate of Desolation | outpost | shrine | furnace | pillars | altar"
-          ],
-          "reference": [
-            "SpellInfo AreaGroupId (SpellInfo.h:339-586)",
-            "SpellInfo::CheckLocation (SpellInfo.cpp:1523-1614)"
-          ]
-        },
-        {
           "definition": "how or whether the skill's effect ended: early, by renewal, by recasting, by death, or within a first span",
           "difference": "Renewal is not a remove mode in the reference.",
           "fit": "close",
@@ -2540,17 +2281,6 @@
           ],
           "reference": [
             "Spell::CheckPower (Spell.cpp:7428-7475)"
-          ]
-        },
-        {
-          "definition": "the clause holds during a named event or phase of a mission",
-          "fit": "partial",
-          "name": "during_event",
-          "parameters": [
-            "event: Snowball Dominance | before the Siege Engineers die | named quests | festival finale"
-          ],
-          "reference": [
-            "SPELL_EFFECT_SEND_EVENT (SharedDefines.h:827)"
           ]
         },
         {

@@ -10,8 +10,8 @@ it. A recording of the real game doing that one thing shows it.
 So each test below is: **start a recording, do one small thing in the real game, stop the
 recording.** The file that comes out is what the server is then built from.
 
-There are 21 tests. Tests 1 to 15 need one account. Tests 16 to 21 need two accounts logged in at
-the same time on two clients.
+There are 31 tests. Tests 1 to 15 and 22 to 31 need one account. Tests 16 to 21 need two accounts
+logged in at the same time on two clients.
 
 ## Words used below
 
@@ -58,7 +58,7 @@ Rules for every test:
 How to speak on a channel: press Enter, then type the channel's mark before the text. `!` is All,
 `$` is Trade, `#` is Team, `"` starts a whisper.
 
-- [ ] **Test 1 - talking on three channels in a town.**
+- [x] **Test 1 - talking on three channels in a town.**
   Shows what the server sends back for each channel, and what it says to a player who uses Team
   chat with nobody in the party (R108, R109, R110).
   Where: any outpost, alone - not in a party with anyone.
@@ -67,7 +67,7 @@ How to speak on a channel: press Enter, then type the channel's mark before the 
   2. Say `hello` on Trade.
   3. Say `hello` on Team.
 
-- [ ] **Test 2 - whispering.**
+- [x] **Test 2 - whispering.**
   Shows how a private message is sent, and what the game answers when the other player is offline
   or does not exist (R106, R107).
   Where: any outpost. Needed: the name of one character that is online right now in a different
@@ -77,7 +77,7 @@ How to speak on a channel: press Enter, then type the channel's mark before the 
   2. Whisper `hello` to the character that is offline.
   3. Whisper `hello` to a made-up name that nobody has.
 
-- [ ] **Test 3 - a wrong command, and emotes.**
+- [x] **Test 3 - a wrong command, and emotes.**
   Shows whether the game answers a command it does not know, and what an emote sends (R111, R112).
   Where: any outpost.
   File: `recordings/client/feature/chat/commands-and-emote.jsonl`
@@ -86,7 +86,7 @@ How to speak on a channel: press Enter, then type the channel's mark before the 
      stops.
   3. Type `/bow` and press Enter.
 
-- [ ] **Test 4 - talking too fast.**
+- [x] **Test 4 - talking too fast.**
   Shows what the game does when a player floods the chat, and when it lets the player talk again
   (R113).
   Where: any outpost.
@@ -96,7 +96,7 @@ How to speak on a channel: press Enter, then type the channel's mark before the 
   2. Wait five seconds, then say one more line.
   3. Wait thirty-five seconds, then say one more line.
 
-- [ ] **Test 5 - Trade chat outside a town.**
+- [x] **Test 5 - Trade chat outside a town.**
   Shows whether Trade chat exists outside an outpost (R109).
   Where: any explorable.
   File: `recordings/client/feature/chat/trade-explorable.jsonl`
@@ -108,7 +108,7 @@ How to speak on a channel: press Enter, then type the channel's mark before the 
 "Items in a town" means: standing in an outpost with the inventory window open, moving the things
 the character carries. Nothing here needs another player.
 
-- [ ] **Test 6 - moving, splitting and joining items.**
+- [x] **Test 6 - moving, splitting and joining items.**
   Shows what the game sends when an item changes slot, when a stack is split in two, and when two
   stacks are joined (R119).
   Where: any outpost. Needed in the bags: one stack of at least four of something, a second,
@@ -119,7 +119,7 @@ the character carries. Nothing here needs another player.
   3. Drag one stack onto the other stack of the same thing, so they join.
   4. Drag a single item onto a slot that already holds a different item.
 
-- [ ] **Test 7 - trying to drop, and destroying.**
+- [x] **Test 7 - trying to drop, and destroying.**
   Shows what the game does when a player tries to drop an item in a town, and what destroying an
   item sends (R114, R122).
   Where: any outpost. Needed: one item you do not mind losing.
@@ -128,7 +128,7 @@ the character carries. Nothing here needs another player.
   2. Use the destroy button on an item, and when the game asks to confirm, cancel.
   3. Use the destroy button on the same item again, and confirm.
 
-- [ ] **Test 8 - changing what the character wears, in a town.**
+- [x] **Test 8 - changing what the character wears, in a town.**
   Shows what the game sends when a weapon or an armour piece is changed (R117, R118).
   Where: any outpost. Needed in the bags: a second weapon, and a second armour piece for one body
   part (a second pair of gloves, for example).
@@ -140,7 +140,7 @@ the character carries. Nothing here needs another player.
 
 ### Items outside a town
 
-- [ ] **Test 9 - dropping an item and picking it up.**
+- [x] **Test 9 - dropping an item and picking it up.**
   Shows how an item lying on the ground is sent to the client, and what picking it up sends
   (R115, R116).
   Where: any explorable, somewhere no monster will interrupt. Needed: one single item, and one
@@ -152,7 +152,7 @@ the character carries. Nothing here needs another player.
   4. Drop two off the stack of four.
   5. Pick those two up.
 
-- [ ] **Test 10 - picking up with no room.**
+- [x] **Test 10 - picking up with no room.**
   Shows what the game says when the bags are full (R120).
   Where: any explorable. Needed: bags with every slot full.
   File: `recordings/client/feature/items/pickup-full-inventory.jsonl`
@@ -160,7 +160,7 @@ the character carries. Nothing here needs another player.
   2. Fill that empty slot: take off a piece of armour or the weapon so that it goes into the bag.
   3. Try to pick up the item on the ground.
 
-- [ ] **Test 11 - changing what the character wears, outside a town.**
+- [x] **Test 11 - changing what the character wears, outside a town.**
   Shows whether anything is different from test 8 when it is done in an explorable (R118).
   Where: any explorable. Needed: the same second weapon and second armour piece as test 8.
   File: `recordings/client/feature/items/equip-swap-explorable.jsonl`
@@ -169,7 +169,7 @@ the character carries. Nothing here needs another player.
 
 ### Movement
 
-- [ ] **Test 12 - walking instead of running.**
+- [x] **Test 12 - walking instead of running.**
   Shows what the walk keybind sends and how the server changes the character's speed
   (R99, R104).
   Where: any outpost, with a clear straight path.
@@ -180,14 +180,14 @@ the character carries. Nothing here needs another player.
   4. Press the walk key again to go back to running.
   5. Hold the forward key for three seconds, then let go.
 
-- [ ] **Test 13 - clicking somewhere the character cannot go.**
+- [x] **Test 13 - clicking somewhere the character cannot go.**
   Shows what the game does with a click on unreachable ground (R100).
   Where: any outpost.
   File: `recordings/client/feature/movement/click-unwalkable.jsonl`
   1. Click on open ground a short way off, and wait until the character has stopped there.
   2. Click on something that cannot be walked on: a roof, a wall, or water.
 
-- [ ] **Test 14 - strafing, backing up and turning.**
+- [x] **Test 14 - strafing, backing up and turning.**
   Shows what the client sends for each kind of keyboard movement (R97, R103).
   Where: any outpost, with room around the character.
   File: `recordings/client/feature/movement/strafe-and-turn.jsonl`
@@ -265,6 +265,84 @@ standing next to each other and able to see each other. Only the watcher's clien
   1. The actor drops an item on the ground.
   2. The watcher picks it up.
 
+## The Isle of the Nameless
+
+These tests are for the first map with NPCs (`docs/port/33-isle-of-the-nameless.md`). Each is made in
+the PvE Isle of the Nameless: travel to the Great Temple of Balthazar, walk north over the bridge and
+through the portal. Go alone, with no heroes or henchmen. Each test starts **after** the isle has
+loaded and the character is standing still, unless it says otherwise.
+
+- [x] **Test 22 - arriving on the isle and walking past everyone.**
+  Shows every NPC, creature and gadget the server creates, in its order, and where each stands.
+  **Start the recording in the Great Temple, before walking through the portal.**
+  File: `recordings/client/feature/isle/arrive-and-tour.jsonl`
+  1. Walk through the portal onto the isle.
+  2. Walk slowly once around the whole isle, passing close to every NPC, target, torch and gadget.
+     Attack nothing and talk to nobody.
+
+- [x] **Test 23 - killing a practice target and watching it come back.**
+  Shows an attack, the damage numbers, the target's Health, its death and its return after 30 seconds.
+  File: `recordings/client/feature/isle/practice-target.jsonl`
+  1. Target a Practice Target and attack it with your weapon until it dies.
+  2. Stand still and wait 40 seconds.
+
+- [x] **Test 24 - one hit on each armour suit.**
+  Shows the damage the same weapon does against 60, 80 and 100 armour.
+  File: `recordings/client/feature/isle/armour-suits.jsonl`
+  1. Attack the Suit of 60 Armor five times, then stop.
+  2. Do the same to the Suit of 80 Armor.
+  3. Do the same to the Suit of 100 Armor.
+
+- [x] **Test 25 - the students, one condition at a time.**
+  Shows who puts a condition on you, how often, how far the circle reaches, and how the condition ends.
+  File: `recordings/client/feature/isle/students.jsonl`
+  For each of the ten Students of a condition, in turn:
+  1. Walk slowly toward the circle around the student and stop as soon as the condition appears.
+  2. Stand there 10 seconds.
+  3. Walk away and wait until the condition is gone from your effects bar.
+
+- [x] **Test 26 - the three torches.**
+  Shows the gadgets' effects and how often they are put on again.
+  File: `recordings/client/feature/isle/torches.jsonl`
+  For each torch, in turn:
+  1. Stand next to it for 10 seconds.
+  2. Walk away and wait until its effect is gone.
+
+- [x] **Test 27 - the Master of Damage.**
+  Shows a body that does not fight back, its damage report, and what /bow does.
+  File: `recordings/client/feature/isle/master-of-damage.jsonl`
+  1. Talk to the Master of Damage and start his test.
+  2. Attack him for 15 seconds.
+  3. Type `/bow`.
+
+- [x] **Test 28 - talking to a master and choosing every answer.**
+  Shows a dialogue, what each choice sends, and what the master answers.
+  File: `recordings/client/feature/isle/master-of-combat-dialogue.jsonl`
+  1. Talk to the Master of Combat.
+  2. Choose the first answer and read the reply to its end.
+  3. Talk to him again and choose the next answer. Repeat until every answer has been chosen once.
+
+- [x] **Test 29 - being hexed, and dying.**
+  Shows an NPC using skills on you, a hex on the player, the player's death and its return at a shrine.
+  File: `recordings/client/feature/isle/master-of-hexes-death.jsonl`
+  1. Attack the Master of Hexes and keep attacking until you die. Use no skills.
+  2. Wait until the game brings you back, then stand still 10 seconds.
+
+- [x] **Test 30 - the Master of Items' gadgets.**
+  Shows what interacting with a gadget sends and what the server answers.
+  File: `recordings/client/feature/isle/gadgets.jsonl`
+  1. Pull the lever once. Wait. Pull it again.
+  2. Load the trebuchet once. Wait. Fire it.
+  3. Pick up the flag. Walk ten steps. Drop it.
+  4. Capture the obelisk with the flag, then wait 40 seconds next to it.
+
+- [x] **Test 31 - one skill of your own on a target.**
+  Shows your own skill being used, its energy and recharge, and its effect on an NPC.
+  File: `recordings/client/feature/isle/own-skill.jsonl`
+  Put one hex or one condition skill on your bar first, in the town.
+  1. Use it on a Practice Target.
+  2. Wait until it has recharged and its effect has ended on the target.
+
 ## What each test makes possible
 
 | tests | what can be built, or checked, once the files exist |
@@ -276,5 +354,26 @@ standing next to each other and able to see each other. Only the watcher's clien
 | 12, 13, 14, 17 | walk speed and its keybind, what a moving client sends, what the others are told of it |
 | 18 | the distance at which a player appears and vanishes |
 | 15, 20 | logging out to the character list, and how arrivals and departures are told to the others |
+| 22 | the Isle of the Nameless with its NPCs and gadgets standing: what is created, in what order, where |
+| 23, 24, 27, 31 | an attack and its damage, an NPC's Health, death and return, a skill used on an NPC |
+| 25, 26, 29 | conditions and hexes on the player, who puts them there, and the player's death and return |
+| 28, 30 | dialogue with a master, and the gadgets |
 
-If time is short, the order that unblocks the most is: 1, 3, 6, 7, 8, 9, then 16.
+## What came back (2026-12-02)
+
+The owner recorded tests 1 to 14 and 22 to 31 on the live game. What each file holds, step by step
+with sequence numbers, is `docs/evidence/recordings-2026-12-02/`; the files are indexed in
+`recordings/index.jsonl`.
+
+Every step was done as written (owner, 2026-12-02). Where a file seems to lack a step, the step is
+one the client keeps to itself and the server never hears of: talking to the Master of Damage, who is
+a foe, is the first attack; leaving a dialogue sends nothing.
+
+Still to record:
+
+- **Test 15** and the two-account **tests 16 to 21**.
+- **Test 2 again, once the capture tool keeps the whisper answer.** The tool's sanitiser dropped every
+  `0x000E` record whole as a name header, so whether a name was online, offline or unknown cannot be
+  read (`chat.md`, test 2). The fault is the tool's, not the recording's.
+
+If time is short, the order that unblocks the most is: 16, then 2 once the tool is fixed.

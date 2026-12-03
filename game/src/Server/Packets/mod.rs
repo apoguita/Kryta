@@ -10,16 +10,28 @@ pub mod agent_packets;
 pub mod character_packets;
 #[path = "ChatPackets.rs"]
 pub mod chat_packets;
+#[path = "CombatPackets.rs"]
+pub mod combat_packets;
+#[path = "DeathPackets.rs"]
+pub mod death_packets;
+#[path = "EffectPackets.rs"]
+pub mod effect_packets;
+#[path = "GadgetPackets.rs"]
+pub mod gadget_packets;
 #[path = "InstancePackets.rs"]
 pub mod instance_packets;
 #[path = "ItemPackets.rs"]
 pub mod item_packets;
 #[path = "MiscPackets.rs"]
 pub mod misc_packets;
+#[path = "NpcPackets.rs"]
+pub mod npc_packets;
 #[path = "PartyPackets.rs"]
 pub mod party_packets;
 #[path = "TitlePackets.rs"]
 pub mod title_packets;
+#[path = "SkillPackets.rs"]
+pub mod skill_packets;
 
 pub use instance_packets::{
     CHAR_CREATION_START, INSTANCE_LOAD_HEAD, INSTANCE_PLAYER_DATA_DONE, INSTANCE_PLAYER_DATA_START,

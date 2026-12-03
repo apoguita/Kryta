@@ -5,8 +5,10 @@
 //! the request. The behaviours here are ASURA's, ported whole, and its own files say why they are one
 //! cycle and not one per trigger: `ASURA/crates/asura-world/src/travel.rs` - `/tp`
 //! (`answer_teleport_command`, `travel.rs:184-258`), the world map's request (`answer_party_travel`,
-//! `:279-302`), the travel object's touch (`answer_travel_init`, `:132-169`), and the doorway a step
-//! crossed (`cross_portal`, `:319-388`). Every one of them ends in `begin_transfer` (`:401-534`).
+//! `:279-302`), and the doorway a step crossed (`cross_portal`, `:319-388`). Every one of them ends in
+//! `begin_transfer` (`:401-534`). ASURA's fourth arm, the "travel object's touch" it read in
+//! `0x80C1` (`:132-169`), started nothing; the message is the player's selection
+//! (`game/src/Handlers/MiscHandler.rs`), and is answered there.
 //!
 //! Each trigger is an `impl WorldSession` method the session calls; `begin_transfer` is private to
 //! this file.
@@ -239,46 +241,6 @@ impl WorldSession {
                 host[2],
                 host[3],
                 port
-            ),
-        );
-    }
-
-    /// `GAME_CMSG_TRAVEL_INIT` (`0x80C1`, ten bytes): the client touched a travel object - a portal, a
-    /// door, a signpost.
-    ///
-    /// `ASURA/crates/asura-world/src/travel.rs:132-169` (`handle_travel_init`), ported whole: the two
-    /// agent ids are read - the object the player used, and a second one that has been zero in every
-    /// measurement - and the touch is named in the log. **It names an agent, not a map**, so the
-    /// destination is this server's knowledge and not the client's: the object it names leads somewhere
-    /// only because a row says so. The doorway crossing itself is decided from the player's own step
-    /// (`travel.rs:319-388`, `portal_crossed`), not from this message, so this arm starts no transfer -
-    /// which is exactly what it does in the working implementation.
-    pub(crate) async fn answer_travel_init(
-        &self,
-        state: &mut Connection,
-        peer: &str,
-        message: &[u8],
-        sheet: &CharacterSheet,
-    ) {
-        let body = &message[2..];
-        if body.len() < 8 {
-            self.say(
-                LogLevel::Warn,
-                format!(
-                    "Gameplay connection from {peer}: a travel touch is {} bytes and needs 10; it cannot be read.",
-                    message.len()
-                ),
-            );
-            return;
-        }
-        let agent = u32::from_le_bytes([body[0], body[1], body[2], body[3]]);
-        let other = u32::from_le_bytes([body[4], body[5], body[6], body[7]]);
-        self.say(
-            LogLevel::Debug,
-            format!(
-                "Gameplay connection from {peer}: the character '{}' touched a travel object in map {}: TRAVEL_INIT agent 0x{agent:08X}, second 0x{other:08X}; no portal row names that agent, so no travel starts.",
-                sheet.name,
-                state.map_id()
             ),
         );
     }

@@ -1,0 +1,23 @@
+{
+  "note": "The places on this map that put a lasting effect on a player standing in them: the ten Students' circles and the three torches. A player inside is given the effect at once, it is renewed on every pulse while the player stays, and it ends one duration after the last renewal. What the effect is and does is the skill's own file; how a client is shown it is effects.json. Read once at start-up (game/src/Agents/DynamicObject.rs).",
+  "information": {
+    "source": "the retail recordings of 2026-12-02 (docs/evidence/recordings-2026-12-02/isle-conditions-torches-death.md, tests 25 and 26): the skill, rank, duration and the 3000 ms pulse of every row are the recorded 0x0042 and 0x0043; the positions are the Students' and the torches' own create messages (recordings/client/feature/isle/arrive-and-tour.jsonl seq 1484-1871).",
+    "radius": "bounded, not measured: a Student's condition lands when the client says it is 90 to 100 units away, still renews at 101 standing and at about 133 walking away, so the circle is between about 100 and 133 - 120 is chosen inside that bracket. A torch's lands at a client-reported 114 to 144 on one approach each and nothing bounds it from above - 150 is chosen. Change either here.",
+    "fields": "name: who stands there, for people; x, y: the centre; radius: how far from it a player is inside; skill, rank: the 0x0042's; seconds: the duration; pulse_ms: how often a player inside is renewed."
+  },
+  "areas": [
+    { "name": "Student of Disease", "x": -10830.0, "y": 1173.0, "radius": 120.0, "skill": 483, "rank": 0, "seconds": 5.0, "pulse_ms": 3000 },
+    { "name": "Student of Dazed", "x": -10848.0, "y": 1424.0, "radius": 120.0, "skill": 485, "rank": 0, "seconds": 10.0, "pulse_ms": 3000 },
+    { "name": "Student of Weakness", "x": -10855.0, "y": 1680.0, "radius": 120.0, "skill": 486, "rank": 0, "seconds": 16.0, "pulse_ms": 3000 },
+    { "name": "Student of Poison", "x": -10866.0, "y": 1918.0, "radius": 120.0, "skill": 484, "rank": 0, "seconds": 5.0, "pulse_ms": 3000 },
+    { "name": "Student of Blind", "x": -10867.0, "y": 2165.0, "radius": 120.0, "skill": 479, "rank": 0, "seconds": 8.0, "pulse_ms": 3000 },
+    { "name": "Student of Crippled", "x": -10874.0, "y": 2422.0, "radius": 120.0, "skill": 481, "rank": 0, "seconds": 10.0, "pulse_ms": 3000 },
+    { "name": "Student of Burning", "x": -10876.0, "y": 2686.0, "radius": 120.0, "skill": 480, "rank": 0, "seconds": 3.0, "pulse_ms": 3000 },
+    { "name": "Student of Bleeding", "x": -10879.0, "y": 2945.0, "radius": 120.0, "skill": 478, "rank": 0, "seconds": 8.0, "pulse_ms": 3000 },
+    { "name": "Student of Deep Wound", "x": -10848.0, "y": 3193.0, "radius": 120.0, "skill": 482, "rank": 0, "seconds": 10.0, "pulse_ms": 3000 },
+    { "name": "Student of Cracked Armor", "x": -10804.0, "y": 3422.0, "radius": 120.0, "skill": 2077, "rank": 0, "seconds": 10.0, "pulse_ms": 3000 },
+    { "name": "Torch of Hexes", "x": -4890.0, "y": 2826.0, "radius": 150.0, "skill": 998, "rank": 0, "seconds": 30.0, "pulse_ms": 3000 },
+    { "name": "Torch of Hexes (degeneration)", "x": -4771.0, "y": 3241.0, "radius": 150.0, "skill": 999, "rank": 0, "seconds": 10.0, "pulse_ms": 3000 },
+    { "name": "Torch of Enchanting", "x": -5176.0, "y": 3108.0, "radius": 150.0, "skill": 984, "rank": 0, "seconds": 30.0, "pulse_ms": 3000 }
+  ]
+}

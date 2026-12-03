@@ -1,0 +1,89 @@
+{
+ "note": "What the isle's NPCs say when a player talks to them: each NPC definition's pages, as retail sent them. A page is the body, the buttons under it and the choices its body text offers; a player's interact opens the page of choice 0, and a choice opens the page stated for it. Read once at start-up through the world (game/src/Maps/Dialogues.rs); a missing or unknown field, a definition agents.json does not state, or a choice offered with no page and not stated as closing stops the program. Edit and restart to change what an NPC says.",
+ "information": {
+   "source": "recordings/client/feature/isle/master-of-combat-dialogue.jsonl (the owner's test 28 of 2026-12-02), decoded field for field; docs/evidence/recordings-2026-12-02/isle-arrival-dialogue-gadgets.md section B reads the same file. Only the Master of Combat is recorded; the other masters' wiki text (docs/evidence/isle-of-the-nameless/wiki.md) has no string ids, so they have no pages here.",
+   "strings": "body and label are encoded strings, the u16 units the client resolves itself (string ids, not text), as the recording carries them.",
+   "spacing_ms": "the time between two steps of a page after its body: each button, then the closing 0x009F [12, npc, 0]. The recording's client ticks put them 125 to 157 ms apart (seq 39-43, 80-81, 118-122, 180-184, 249-253).",
+   "fields": "definition: the NPC definition (agents.json) the pages belong to; what: a name for people; closing: choices that close the dialogue and are answered with nothing (128, the leave button, is closed by the client itself - the owner, 2026-12-02); pages[].choice: the 0x803B id that opens it, 0 being the first page; notices: 0x007A messages sent before the body, raw (no source names 0x007A); body: 0x0080; buttons[]: 0x007E icon, label, choice and skill (0xFFFFFFFF on every recorded button); links: the choices the body text itself offers, which the client sends with no button carrying them; recorded: the seqs."
+ },
+ "map_id": 280,
+ "spacing_ms": 150,
+ "dialogues": [
+  {
+   "definition": 142,
+   "what": "Master of Combat",
+   "closing": [128],
+   "pages": [
+    {
+     "choice": 0,
+     "notices": [],
+     "body": [3412, 38942, 61704, 1450],
+     "buttons": [
+      { "icon": 11, "label": [3418, 48691, 34029, 2778], "choice": 31, "skill": 4294967295 },
+      { "icon": 11, "label": [3411, 61717, 54021, 3417], "choice": 11, "skill": 4294967295 },
+      { "icon": 11, "label": [3415, 41264, 48989, 17202], "choice": 21, "skill": 4294967295 },
+      { "icon": 15, "label": [10981, 56770, 59190, 3361], "choice": 128, "skill": 4294967295 }
+     ],
+     "links": [],
+     "recorded": "seq 37-43 (after the interact, seq 31), and again after choice 0 at seq 116-122, 178-184, 247-253"
+    },
+    {
+     "choice": 31,
+     "notices": [],
+     "body": [3416, 39477, 37719, 2241],
+     "buttons": [],
+     "links": [32],
+     "recorded": "seq 51-53, after choice 31 (seq 50); the client then sent 32 (seq 77)"
+    },
+    {
+     "choice": 32,
+     "notices": [],
+     "body": [3417, 46742, 51261, 26189],
+     "buttons": [
+      { "icon": 11, "label": [3284, 34235, 60315, 6603], "choice": 0, "skill": 4294967295 }
+     ],
+     "links": [],
+     "recorded": "seq 78-81, after choice 32 (seq 77)"
+    },
+    {
+     "choice": 11,
+     "notices": [
+      { "dword": 22, "strings": [[33026, 14904, 55900, 50068, 5011], [33026, 14905, 65108, 38950, 6086], [33026, 14906, 33382, 46188, 24863]], "dwords": [15, 0, 0, 0, 18] }
+     ],
+     "body": [3409, 54594, 35492, 29781],
+     "buttons": [],
+     "links": [12],
+     "recorded": "seq 134-137, after choice 11 (seq 133); the client then sent 12 (seq 153)"
+    },
+    {
+     "choice": 12,
+     "notices": [],
+     "body": [3410, 50627, 50017, 30414],
+     "buttons": [
+      { "icon": 11, "label": [3284, 34235, 60315, 6603], "choice": 0, "skill": 4294967295 }
+     ],
+     "links": [],
+     "recorded": "seq 156-159, after choice 12 (seq 153)"
+    },
+    {
+     "choice": 21,
+     "notices": [],
+     "body": [3413, 48395, 43461, 6311],
+     "buttons": [],
+     "links": [22],
+     "recorded": "seq 197-199, after choice 21 (seq 196); the client then sent 22 (seq 222)"
+    },
+    {
+     "choice": 22,
+     "notices": [],
+     "body": [3414, 36054, 54791, 27256],
+     "buttons": [
+      { "icon": 11, "label": [3284, 34235, 60315, 6603], "choice": 0, "skill": 4294967295 }
+     ],
+     "links": [],
+     "recorded": "seq 223-226, after choice 22 (seq 222)"
+    }
+   ]
+  }
+ ]
+}

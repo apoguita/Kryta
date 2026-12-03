@@ -291,6 +291,8 @@ the client is the judge rather than a test.
 | what the game's skills do: a census of 3,051 skills written as clauses, merged by meaning, and the 23 questions they are categorised by | `docs/port/30-skill-census.md`, `docs/evidence/skill-census/` |
 | the world simulation as a whole: its six parts, the state of each, and what the mechanics model is designed against | `docs/port/25-world-simulation.md`, "The whole picture" |
 | the mechanics model: the reference's model, how the game fits it, and the decisions taken | `docs/port/31-mechanics-model.md`, `docs/evidence/mechanics-model/` |
+| the Isle of the Nameless, the first map with NPCs: what is on it, what the sources show of its wire, the build order, and the recordings it needs | `docs/port/33-isle-of-the-nameless.md`, `docs/evidence/isle-of-the-nameless/` |
+| what happens in a running map besides combat - quests, drops, progress, death, a copy's life - read from the wiki and placed | `docs/port/32-world-inventory.md`, `docs/evidence/world-inventory/` |
 | the skill system: the three layers of a skill, the client's skill record, the messages a cast sends, each source's model, and what is settled | `docs/port/28-skill-system.md` |
 | how the game works: the owner's rules and the evidence for them | `docs/game-rules.md` |
 | every other source, its local copy, and which question goes to which | `docs/research-sources.md`, `research/` |

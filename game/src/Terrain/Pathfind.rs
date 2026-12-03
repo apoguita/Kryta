@@ -1553,6 +1553,44 @@ impl PathGraphs {
         }
     }
 
+    /// Walk the straight line from `from` toward `to` until the first wall, for a click the finder
+    /// refused (`directional::trace_to_wall`). The line's exact length is walked: no slack is added,
+    /// because a click names its end point. An empty `Found` is a body already standing against the
+    /// wall on that line.
+    pub fn walk_straight(&self, map_id: i32, from: Pos, to: Pos) -> Walk {
+        let offset = (to.x - from.x, to.y - from.y);
+        let settings = crate::terrain::pathfind::directional::DirectionalSettings {
+            distance_slack: 0.0,
+            ..Default::default()
+        };
+        match self.with_finder(map_id, |finder| {
+            crate::terrain::pathfind::directional::trace_to_wall(finder, from, offset, settings)
+        }) {
+            Some(Some(points)) => Walk::Found(points),
+            Some(None) => Walk::NoPath,
+            None => Walk::NoGraph,
+        }
+    }
+
+    /// A world holding one graph, bound to `map_id`: for tests that walk a body over a graph they build.
+    #[cfg(test)]
+    pub(crate) fn holding(map_id: i32, data: PathStaticData) -> PathGraphs {
+        let graphs = PathGraphs::empty();
+        graphs
+            .0
+            .data
+            .lock()
+            .unwrap_or_else(|err| err.into_inner())
+            .insert(0, std::sync::Arc::new(data));
+        graphs
+            .0
+            .bound
+            .lock()
+            .unwrap_or_else(|err| err.into_inner())
+            .insert(map_id, 0);
+        graphs
+    }
+
     /// Find a route to a point on an unspecified plane. Manual movement uses `walk_direction`: choosing
     /// a destination plane globally can send a player off a bridge to reach that point.
     pub fn walk_any_plane(&self, map_id: i32, from: Pos, to: (f32, f32)) -> Walk {
@@ -1728,9 +1766,63 @@ pub enum Walk {
     NoGraph,
 }
 
+/// A ledge and an island, one plane: ground from y 0 to 5 (x 0 to 10), and a second piece from y 20 to
+/// 30 that nothing joins to it, split by a y-node at y = 10. A click on the island from the ledge has
+/// no path, and the straight line toward it ends at the ledge's top edge, y = 5.
+#[cfg(test)]
+pub(crate) fn a_ledge_and_an_island() -> PathStaticData {
+    use crate::terrain::map_data::{NodeRef, Plane, SinkNode, YNode};
+    let piece = |trap_id: u32, yb: f32, yt: f32| Trapezoid {
+        trap_id,
+        yt,
+        yb,
+        xtl: 0.0,
+        xtr: 10.0,
+        xbl: 0.0,
+        xbr: 10.0,
+        portal_left: u16::MAX,
+        portal_right: u16::MAX,
+        ..Trapezoid::default()
+    };
+    let plane = Plane {
+        plane_id: 0,
+        trapezoids: vec![piece(0, 0.0, 5.0), piece(1, 20.0, 30.0)],
+        ynodes: vec![YNode {
+            pos: Vec2f { x: 0.0, y: 10.0 },
+            above: Some(NodeRef::Sink(1)),
+            bellow: Some(NodeRef::Sink(0)),
+        }],
+        sink_nodes: vec![SinkNode { trap: 0 }, SinkNode { trap: 1 }],
+        root_node: Some(NodeRef::Y(0)),
+        ..Plane::default()
+    };
+    PathStaticData {
+        planes: vec![plane],
+        traps_count: 2,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A click the finder refuses is traced straight to the first wall: from inside the ledge the
+    /// trace ends on its top edge, on the line to the click; from the edge itself it is empty.
+    #[test]
+    fn a_straight_trace_stops_at_the_first_wall_and_is_empty_at_the_wall() {
+        let graphs = PathGraphs::holding(7, a_ledge_and_an_island());
+        assert!(matches!(graphs.walk(7, pos(5.0, 2.0), pos(5.0, 25.0)), Walk::NoPath));
+        let Walk::Found(points) = graphs.walk_straight(7, pos(5.0, 2.0), pos(5.0, 25.0)) else {
+            panic!("the ledge is walked");
+        };
+        assert_eq!(points.len(), 1, "one leg, no slide: {points:?}");
+        assert!((points[0].pos.x - 5.0).abs() < 1e-4 && (points[0].pos.y - 5.0).abs() < 1e-4);
+        let Walk::Found(points) = graphs.walk_straight(7, pos(5.0, 5.0), pos(5.0, 25.0)) else {
+            panic!("standing at the edge is still on the graph");
+        };
+        assert!(points.is_empty(), "nothing to walk: {points:?}");
+        assert!(matches!(graphs.walk_straight(8, pos(5.0, 2.0), pos(5.0, 25.0)), Walk::NoGraph));
+    }
 
     /// Two stacked trapezoids, one plane: the lower from y 0 to 5, the upper from 5 to 10, x 0 to 10,
     /// each naming the other as its top/bottom neighbour, and a y-node at y = 5 whose two halves are

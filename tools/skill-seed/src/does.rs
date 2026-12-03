@@ -16,22 +16,30 @@
 //! its group, with the phrase kept beside it. A phrase that is in no group stops the run: every
 //! word a skill uses is a term of the pack (`game/src/Skills/Terms.rs`). What a term carries
 //! (`with`) is the text after the phrase's colon ("apply condition: Bleeding"), and for damage, its
-//! type ("deal fire damage"). A skill the census did not
-//! read keeps no `does` section.
+//! type ("deal fire damage"). A skill the census did not read keeps no `does` section.
+//!
+//! A skill states only what it is and does (owner, 2026-12-02). What the census read about where and
+//! when the world puts a skill in force is the map's setup, as the reference keeps it in
+//! `spell_area` apart from the spell, and is not written into the skill: the places, modes, quests,
+//! festivals and PvP formats a skill holds in (`applies_when`), which row of a page it is
+//! (`variant`), who grants a lasting effect and what changes it from outside (`granted_by`,
+//! `changed_by`), the clauses a map's events start or that hold only in a place, mission event or
+//! mode, and the rules of where a skill may be had or used and by whom. Those are written, skill by
+//! skill, to `skill-census/world-placement.json`, for the map setup to take; their terms are not
+//! terms of the pack, so a skill that names one is refused.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use game::skills::catalog::{folder_id, SKILL_FILE};
 use game::skills::terms::{FIELDS, TERMS_FILE};
-use game::skills::{Change, Clause, Does, Lasting, Part, PartKind, Rule, Skill, Source, Term, Variant};
+use game::skills::{Change, Clause, Does, Lasting, Part, PartKind, Rule, Skill, Source, Term};
 use serde_json::{json, Map, Value};
 
 /// For each field of `terms.json`, the census's file of groups for it.
-const CENSUS_FIELD: [(&str, &str); 12] = [
+const CENSUS_FIELD: [(&str, &str); 11] = [
     ("kind", "kind"),
     ("aim", "targets"),
-    ("applies_when", "applies_when"),
     ("rule", "self_rule"),
     ("when", "when"),
     ("if", "if"),
@@ -42,6 +50,27 @@ const CENSUS_FIELD: [(&str, &str); 12] = [
     ("change", "change"),
     ("ends", "ends"),
 ];
+
+/// The terms that are the world's, not the skill's: what starts a clause, what a clause or a change
+/// holds in, and the rules of a skill's use.
+const WORLD_WHEN: [&str; 3] = ["scripted_event", "shrine_bonus", "blessing_bonus_or_rank"];
+const WORLD_IF: [&str; 3] = ["game_mode", "in_location", "during_event"];
+const WORLD_RULE: [&str; 5] = ["pve_only", "availability", "acquisition", "codex_restricted", "user_restriction"];
+
+/// Whether a term of a census field is the world's.
+fn is_world(census: &str, name: &str) -> bool {
+    match census {
+        "applies_when" => true,
+        "when" => WORLD_WHEN.contains(&name),
+        "if" => WORLD_IF.contains(&name),
+        "self_rule" => WORLD_RULE.contains(&name),
+        _ => false,
+    }
+}
+
+fn worldly(conditions: &[Term]) -> bool {
+    conditions.iter().any(|term| WORLD_IF.contains(&term.is.as_str()))
+}
 
 const NOTE_LISTS: [&str; 5] =
     ["page_disagrees", "heroai_disagrees", "ai_usage", "versions", "unused_client_amounts"];
@@ -99,7 +128,8 @@ impl Groups {
     fn read(evidence: &Path) -> Result<Self, String> {
         let mut of_phrase = BTreeMap::new();
         let mut entries = BTreeMap::new();
-        for (_, census) in CENSUS_FIELD {
+        // `applies_when` is read for the world's list only; it is no field of a skill.
+        for census in CENSUS_FIELD.iter().map(|(_, census)| *census).chain(["applies_when"]) {
             let path = evidence.join("skill-census/merged").join(format!("{census}.json"));
             let mut phrases = BTreeMap::new();
             let groups = read_json(&path)?["groups"].as_array().cloned().unwrap_or_default();
@@ -166,8 +196,8 @@ fn replaces(value: &Value, at: &str) -> Result<bool, String> {
     }
 }
 
-/// One skill of the census, written in terms.
-fn does(skill: &Value, groups: &Groups) -> Result<Does, String> {
+/// One skill of the census, written in terms: what the skill does, and what of it is the world's.
+fn does(skill: &Value, groups: &Groups) -> Result<(Does, Option<Value>), String> {
     let at = format!("skill {}", skill["id"]);
     let at = at.as_str();
     let mut rules = Vec::new();
@@ -213,8 +243,6 @@ fn does(skill: &Value, groups: &Groups) -> Result<Does, String> {
             renews: optional(&item["renews"]),
             removable: optional(&item["removable"]),
             stacking: optional(&item["stacking"]),
-            granted_by: optional(&item["granted_by"]),
-            changed_by: texts(&item["changed_by"]),
             note: optional(&item["note"]),
         });
     }
@@ -238,9 +266,65 @@ fn does(skill: &Value, groups: &Groups) -> Result<Does, String> {
             uncertain: optional(&clause["uncertain"]),
         });
     }
-    let variant = match &skill["variant"] {
-        Value::Object(_) => Some(Variant { is: text(&skill["variant"]["is"]), matched_by: text(&skill["variant"]["matched_by"]) }),
-        _ => None,
+    // What is the world's is taken out: the rules and clauses it names, a clause that changes one of
+    // those, and the standing changes that hold only in a place, event or mode.
+    let (world_rules, rules): (Vec<Rule>, Vec<Rule>) =
+        rules.into_iter().partition(|rule| WORLD_RULE.contains(&rule.rule.is.as_str()) || worldly(&rule.conditions));
+    let (mut world_clauses, mut clauses): (Vec<Clause>, Vec<Clause>) = clauses
+        .into_iter()
+        .partition(|clause| WORLD_WHEN.contains(&clause.when.is.as_str()) || worldly(&clause.conditions));
+    loop {
+        let gone: Vec<u32> = world_clauses.iter().map(|clause| clause.n).collect();
+        let (more, kept): (Vec<Clause>, Vec<Clause>) =
+            clauses.into_iter().partition(|clause| clause.modifies.is_some_and(|n| gone.contains(&n)));
+        clauses = kept;
+        if more.is_empty() {
+            break;
+        }
+        world_clauses.extend(more);
+    }
+    let mut world_lasting = Vec::new();
+    for (item, census) in lasting.iter_mut().zip(list(&skill["lasting"])) {
+        let (moved, kept): (Vec<Change>, Vec<Change>) =
+            std::mem::take(&mut item.changes).into_iter().partition(|change| worldly(&change.conditions));
+        item.changes = kept;
+        let granted_by = optional(&census["granted_by"]);
+        let changed_by = texts(&census["changed_by"]);
+        if granted_by.is_some() || !changed_by.is_empty() || !moved.is_empty() {
+            let changes = Does {
+                lasting: vec![Lasting { changes: moved, ..item.clone() }],
+                ..Does::default()
+            }
+            .to_json()["lasting"][0]["changes"]
+                .clone();
+            let mut entry = Map::new();
+            entry.insert("name".to_owned(), json!(item.name));
+            for (key, value) in [("granted_by", json!(granted_by)), ("changed_by", json!(changed_by)), ("changes", changes)] {
+                if !value.is_null() && value != json!([]) {
+                    entry.insert(key.to_owned(), value);
+                }
+            }
+            world_lasting.push(Value::Object(entry));
+        }
+    }
+    let applies_when = groups.terms("applies_when", &skill["applies_when"], at)?;
+    let mut world = Does { rules: world_rules, clauses: world_clauses, ..Does::default() }.to_json();
+    let place = world.as_object_mut().expect("an object");
+    if !applies_when.is_empty() {
+        place.insert("applies_when".to_owned(), Value::Array(applies_when.iter().map(|t| json!({ "is": t.is, "says": t.says })).collect()));
+    }
+    if skill["variant"].is_object() {
+        place.insert("variant".to_owned(), skill["variant"].clone());
+    }
+    if !world_lasting.is_empty() {
+        place.insert("lasting".to_owned(), Value::Array(world_lasting));
+    }
+    let world = if place.is_empty() {
+        None
+    } else {
+        place.insert("id".to_owned(), skill["id"].clone());
+        place.insert("name".to_owned(), skill["name"].clone());
+        Some(world)
     };
     let mut notes = Map::new();
     for key in NOTE_LISTS {
@@ -252,17 +336,16 @@ fn does(skill: &Value, groups: &Groups) -> Result<Does, String> {
     if let Some(unusual) = optional(&skill["unusual"]) {
         notes.insert("unusual".to_owned(), json!(unusual));
     }
-    Ok(Does {
+    let stated = Does {
         kind: groups.optional_term("kind", &skill["kind"], at)?,
         aim: groups.optional_term("targets", &skill["targets"], at)?,
         costs: texts(&skill["costs"]),
-        variant,
-        applies_when: groups.terms("applies_when", &skill["applies_when"], at)?,
         rules,
         clauses,
         lasting,
         notes,
-    })
+    };
+    Ok((stated, world))
 }
 
 /// The pack's `terms.json`: every group, by field, with its place in the reference's model.
@@ -277,6 +360,9 @@ fn terms_file(groups: &Groups, evidence: &Path) -> Result<String, String> {
         let mut terms = Vec::new();
         for group in &groups.entries[census] {
             let name = text(&group["name"]);
+            if is_world(census, &name) {
+                continue;
+            }
             let Some(place) = placed.get(&(census.to_owned(), name.clone())) else {
                 return Err(format!("the {census} group `{name}` is not in mapping.json"));
             };
@@ -333,10 +419,13 @@ fn run() -> Result<(), String> {
         .collect();
     blocks.sort();
     let mut written = BTreeMap::new();
+    let mut world = Vec::new();
     for block in blocks {
         for skill in list(&read_json(&block)?["skills"]) {
             let Some(id) = skill["id"].as_u64().and_then(|id| u32::try_from(id).ok()) else { continue };
-            written.insert(id, does(skill, &groups)?);
+            let (stated, placed) = does(skill, &groups)?;
+            written.insert(id, stated);
+            world.extend(placed);
         }
     }
 
@@ -347,7 +436,12 @@ fn run() -> Result<(), String> {
             continue;
         };
         let old = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-        let mut skill = Skill::from_json(&old).map_err(|e| format!("{}: {e}", path.display()))?;
+        // The old `does` is replaced whole, so it is not read: it may be in an older form.
+        let mut value: Value = serde_json::from_str(&old).map_err(|e| format!("{}: {e}", path.display()))?;
+        if let Some(object) = value.as_object_mut() {
+            object.remove("does");
+        }
+        let mut skill = Skill::from_json(&value.to_string()).map_err(|e| format!("{}: {e}", path.display()))?;
         // The census's own reading is checked by the reader before it is written.
         let checked = Does::from_json(&stated.to_json()).map_err(|e| format!("skill {id}: {e}"))?;
         skill.does = Some(checked);
@@ -358,7 +452,14 @@ fn run() -> Result<(), String> {
         }
     }
     std::fs::write(arguments.skills.join(TERMS_FILE), terms).map_err(|e| e.to_string())?;
-    println!("{changed} skill files written; terms.json written");
+    let report = json!({
+        "about": "What the skill census read about where and when the world puts each skill in force. It is the map setup's, not the skill's, and is not in the skill files (kryta-skill-does, owner 2026-12-02).",
+        "skills": world,
+    });
+    let path = arguments.evidence.join("skill-census/world-placement.json");
+    let body = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())? + "\n";
+    std::fs::write(&path, body).map_err(|e| format!("{}: {e}", path.display()))?;
+    println!("{changed} skill files written; terms.json written; {} skills have a world part", world.len());
     if !missing.is_empty() {
         println!("{} census skills have no skill file: {missing:?}", missing.len());
     }

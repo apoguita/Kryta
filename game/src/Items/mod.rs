@@ -10,4 +10,8 @@
 #[path = "Rules.rs"]
 pub mod rules;
 
-pub use rules::{DisplayModeChanged, Dropped, ItemsChanged};
+#[path = "Settings.rs"]
+pub mod settings;
+
+pub use rules::{DisplayModeChanged, Dropped, ItemTold, ItemsChanged, PickedUp};
+pub use settings::{ITEMS_FILE, ItemSettings};

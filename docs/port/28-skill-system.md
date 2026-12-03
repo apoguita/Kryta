@@ -1,6 +1,10 @@
 # The skill system: what a skill needs, and where each part comes from
 
-**Status (2026-12-01):** the skill factory is built and nothing uses a skill yet. A skill is a
+**Status (2026-12-03):** the skill factory is built, and a player can use a skill of its own bar:
+the checks, the cast's steps and the recharge are retail's (`game/src/Skills/Spell.rs`;
+`docs/port/09-parity-audit.md`, 4.4a), and a skill's lasting effect is applied where the pack's
+`effects.json` holds a row for it. The bar is the load's, which is empty, so a live client is refused
+until a character's bar is held. Attack skills are not used. A skill is a
 JSON file, read and checked at start-up, with the client's record, HeroAI's record as typed values
 and the whole of its wiki page (`game/src/Skills/`, `config/flavors/Vanilla/World/skills/`,
 `tools/skill-seed/`; "Where the work stands"). `Combat/mod.rs` and `Behaviour/mod.rs` are stubs.
@@ -689,7 +693,7 @@ distinct labels) were not repeated and are not carried here.
 | 4 | **Projectile speeds.** | the flight time on the wire is distance over speed |
 | 5 | **Range in units.** The record has two bits. | every cast checks it |
 | 6 | **How many skills a set of labels covers.** Rurik reaches 350 of 1,333 with 15 labels. | it is the number the design rests on |
-| 7 | **The owner has no recording of a cast.** The sequences here were recorded on builds 38797 to 38974 by other projects. `docs/port/27-recording-checklist.md` has no skill, combat or enemy test. | Rule 0: a recording on this build settles it |
+| 7 | **The owner's recordings of a cast cover two skills and three attack skills** (`recordings/client/feature/isle/own-skill.jsonl`, `practice-target.jsonl`, `master-of-damage.jsonl`, 2026-12-02). A refusal, a cancel, an interrupt and a maintained enchantment are still recorded only on builds 38797 to 38974 by other projects. | Rule 0: a recording on this build settles it |
 
 ## What was not read
 
@@ -725,7 +729,7 @@ against it.
 | 3. HeroAI's records, carried over | done: 1,360 skills carry HeroAI's record. Its files hold 1,362 records: one names a skill no name list holds (`Ebon_Battle_Standard_of_Power`) and was not placed, and one skill is recorded twice, where the later record is the one kept, as it is in HeroAI |
 | 4. what each skill does, filled in | written (2026-12-02): the `does` section of 3,051 skill files states it in the terms of the mechanics model (`docs/port/31-mechanics-model.md`, "How a skill states what it does"), from the skill census, by `kryta-skill-does`; the terms are the pack's `terms.json`. What each term carries is stated for some uses and kept in words for the rest. The wiki's own data stays whole in `wiki` and `effect` |
 | 5. what the record lacks | not begun; it is the mechanics model's to say what a skill needs beyond its record |
-| 6. the skill factory | built as far as it was asked for: a skill is defined in JSON, read and checked at start-up, its amounts at a rank and its kind of cast are worked out from the record, and HeroAI's record is typed: its 29 types, 44 targets and 28 natures as values, its 58 conditions as fields with HeroAI's defaults (`game/src/Skills/`). What a skill does is defined against the mechanics model, which is designed first (owner, 2026-12-01; issue 64); the wiki data it will be filled from is whole in each file. Nothing in the game uses a skill yet. Health and energy, the skill bar, casting, combat and interrupts are not designed and not built; an attempt at them on 2026-12-01 was taken back out at the owner's word |
+| 6. the skill factory | built as far as it was asked for: a skill is defined in JSON, read and checked at start-up, its amounts at a rank and its kind of cast are worked out from the record, and HeroAI's record is typed: its 29 types, 44 targets and 28 natures as values, its 58 conditions as fields with HeroAI's defaults (`game/src/Skills/`). What a skill does is defined against the mechanics model, which is designed first (owner, 2026-12-01; issue 64); the wiki data it will be filled from is whole in each file. A player's own use of a skill is built from the retail recordings of 2026-12-02 (`Spell.rs`, `SpellHandler.rs`; 2026-12-03): the checks against the bar, the recharge, the Energy and a living target, the order, landing, aftercast and recharge messages, and the lasting effect of a skill `effects.json` names (Putrid Bile, Seven Weapon Stance). Not built: a character's own bar and attribute ranks (the load sends neither), refusal messages (none recorded on this build), attack skills and adrenaline, damage, the skill clauses other than a lasting effect, interrupts |
 | 7. the client's side | not begun |
 | 8. categories | done (2026-12-02): HeroAI's three fields were judged not enough by the owner, so the skill census found the questions the data holds (`docs/port/30-skill-census.md`). 23 questions, from what puts a skill into play to whether its lasting effect helps or hurts its carrier, are stated in the pack's `categories.json` and answered in the `categories` section of 3,050 skill files by `kryta-skill-categorise`; a skill naming a question or answer the pack lacks stops the load (`game/src/Skills/Categories.rs`). HeroAI's record stays beside them in `usage` |
 
