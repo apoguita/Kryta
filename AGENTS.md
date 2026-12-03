@@ -286,6 +286,7 @@ the client is the judge rather than a test.
 | the recordings the ledger is waiting for: a checklist of directed tests | `docs/port/27-recording-checklist.md` |
 | the game's mechanics: an inventory of what each reads, changes and acts on, from the wiki; the first step toward the mechanics model | `docs/port/29-mechanics-inventory.md`, `docs/evidence/mechanics-inventory/` |
 | what the game's skills do: a census of 3,051 skills written as clauses, merged by meaning, and the 23 questions they are categorised by | `docs/port/30-skill-census.md`, `docs/evidence/skill-census/` |
+| the world simulation: where it stands, how its work is done, and the plan to resume from | `docs/port/34-world-simulation.md` |
 | the Isle of the Nameless, the first map with NPCs: what is on it, what the sources show of its wire, the build order, and the recordings it needs | `docs/port/33-isle-of-the-nameless.md`, `docs/evidence/isle-of-the-nameless/` |
 | what happens in a running map besides combat - quests, drops, progress, death, a copy's life - read from the wiki and placed | `docs/port/32-world-inventory.md`, `docs/evidence/world-inventory/` |
 | the skill system: the three layers of a skill, the client's skill record, the messages a cast sends, each source's model, and what is settled | `docs/port/28-skill-system.md` |
