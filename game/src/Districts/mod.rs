@@ -22,18 +22,22 @@ pub mod instances;
 #[path = "Peers.rs"]
 pub mod peers;
 
+#[path = "Running.rs"]
+pub mod running;
+
 pub use instances::{DatabaseInstances, InstanceRow};
 pub use peers::{PeerView, Peers, Standing, farewell, introduction};
+pub use running::RunningCopy;
 
 use common::logging::{Log, LogLevel};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use crate::world::map_kind::OUTPOST;
 use crate::world::MapEntry;
 
-/// One running copy of a map: which map, which district number, who is inside, and what the world
-/// database holds about it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// One copy of a map as the directory keeps it: which map, which district number, how many have
+/// entered, what the world database holds about it, and the running copy itself.
+#[derive(Clone)]
 struct Copy {
     map_id: u32,
     district: u32,
@@ -42,6 +46,8 @@ struct Copy {
     db_id: Option<i64>,
     /// When the last member left, in unix seconds; `None` while somebody is inside (R37).
     empty_since: Option<u64>,
+    /// The copy that runs: its players and its clock (`Running.rs`).
+    running: Arc<Mutex<RunningCopy>>,
 }
 
 /// The live copies, and the district numbers they hold.
@@ -170,7 +176,7 @@ impl Districts {
                 .empty_since
                 .is_some_and(|since| now.saturating_sub(since) >= hold);
             if !expired {
-                kept.push(*copy);
+                kept.push(copy.clone());
                 continue;
             }
             if let (Some(store), Some(db_id)) = (self.store.as_ref(), copy.db_id)
@@ -211,6 +217,25 @@ impl Districts {
             .collect()
     }
 
+    /// The running copy of one map's district, when it is open.
+    pub fn copy(&self, map_id: u32, district: u32) -> Option<Arc<Mutex<RunningCopy>>> {
+        self.copies
+            .iter()
+            .find(|copy| copy.map_id == map_id && copy.district == district)
+            .map(|copy| Arc::clone(&copy.running))
+    }
+
+    /// Every copy somebody is inside: the ones the world's update steps (`MapMgr::Update`,
+    /// `Maps/MapMgr.cpp:251`). A copy nobody is inside is not stepped: most copies of an instanced world
+    /// are empty or idle, and one that is must cost nothing.
+    pub fn occupied(&self) -> Vec<Arc<Mutex<RunningCopy>>> {
+        self.copies
+            .iter()
+            .filter(|copy| copy.running.lock().is_ok_and(|running| !running.is_empty()))
+            .map(|copy| Arc::clone(&copy.running))
+            .collect()
+    }
+
     /// Open a copy, and write the row that records it.
     fn open_copy(&mut self, map: &MapEntry, district: u32, language: u32) {
         let db_id = match self.store.as_ref() {
@@ -232,6 +257,7 @@ impl Districts {
             members: 1,
             db_id,
             empty_since: None,
+            running: Arc::new(Mutex::new(RunningCopy::new(map.id, district))),
         });
     }
 

@@ -19,6 +19,10 @@ pub mod packets;
 pub mod protocol;
 #[path = "WorldSession.rs"]
 pub mod world_session;
+#[path = "WorldSessionMgr.rs"]
+pub mod world_session_mgr;
+#[path = "WorldSocket.rs"]
+pub mod world_socket;
 #[path = "WorldSocketMgr.rs"]
 pub mod world_socket_mgr;
 

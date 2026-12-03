@@ -11,8 +11,6 @@
 //! Each handler is an `impl WorldSession` method the session's dispatch calls by header.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::agents::player::{PLAYER_TEAM_TOKEN, UNLOCKED_MAP_ZEROS};
 use crate::server::packets::{character_packets, item_packets, misc_packets, title_packets};
@@ -21,31 +19,26 @@ use crate::server::world_session::{Connection, MapLoad, WorldSession};
 impl WorldSession {
     /// The items ask: the inventory stream and the map's record, measured in one block. The manifest
     /// pair that ends it names the map in its second form.
-    pub(crate) async fn answer_load_request_items(
+    pub(crate) fn answer_load_request_items(
         &self,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
-        load: &MapLoad<'_>,
+        load: &MapLoad,
     ) {
-        let frames = load.state.items_answer(&load.inventory, load.map);
-        self.send(io, peer, crypt, &frames, "the inventory and the map's record")
-            .await;
+        let frames = load.state.items_answer(&load.inventory, &load.map);
+        self.send(peer, &frames, "the inventory and the map's record");
     }
 
     /// The spawn request: the entry point chosen before the first ask - a point of this map's own
     /// list, scattered (R13), a doorway's landing or the saved position.
     ///
     /// Answers whether the connection goes on: a map that cannot be entered ends it.
-    pub(crate) async fn answer_load_request_spawn(
+    pub(crate) fn answer_load_request_spawn(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
-        load: &MapLoad<'_>,
+        load: &MapLoad,
     ) -> bool {
-        let map = load.map;
+        let map = &load.map;
         let player = &load.state;
         let point = load.entry;
         let frames = match point {
@@ -92,7 +85,7 @@ impl WorldSession {
         // (`ASURA/crates/asura-world/src/map.rs:13-20`), and the simulation's ticks
         // come from the ticker, not from this answer: a `0x001E` appended here would
         // be one message the working implementation never sends.
-        self.send(io, peer, crypt, &frames, "the entry position").await;
+        self.send(peer, &frames, "the entry position");
         true
     }
 
@@ -103,16 +96,14 @@ impl WorldSession {
     /// token, the skills and the progress record, the visibility and player flags, the player and the
     /// agent it is drawn as, the agent's own properties and look, the party, and the message that
     /// ends the load.
-    pub(crate) async fn answer_load_request_players(
+    pub(crate) fn answer_load_request_players(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
-        load: &MapLoad<'_>,
+        load: &MapLoad,
     ) {
-        let map = load.map;
-        let sheet = load.sheet;
+        let map = &load.map;
+        let sheet = &load.sheet;
         let inventory = &load.inventory;
         let told = &load.state;
         let (agent, player) = (told.agent, told.player);
@@ -202,12 +193,17 @@ impl WorldSession {
             map_id: map.id,
             district: state.district(),
         };
-        let (sending, receiving) = std::sync::mpsc::channel();
-        let others = match self.world.peers().lock() {
-            Ok(mut peers) => peers.join(me.clone(), sending),
-            Err(_) => Vec::new(),
+        // The player enters the running copy of the map it loaded (`Map::AddPlayerToMap`): it is
+        // answered with everyone already inside, which is who it has to be told about, and from here
+        // its movement is handled by that copy's update.
+        let others = match self.my_copy(state) {
+            Some(copy) => match copy.lock() {
+                Ok(mut copy) => copy.join(me.clone(), std::sync::Arc::clone(&self.queues)),
+                Err(_) => Vec::new(),
+            },
+            None => Vec::new(),
         };
-        state.open_outbox(receiving);
+        state.in_world = true;
         let mut frames = Vec::with_capacity(40);
         for peer in &others {
             frames.extend(crate::districts::introduction(
@@ -258,8 +254,7 @@ impl WorldSession {
                 }),
         );
         let count = frames.len();
-        self.send(io, peer, crypt, &frames, "the players and the load's last message")
-            .await;
+        self.send(peer, &frames, "the players and the load's last message");
         self.say(
             LogLevel::Debug,
             format!(
@@ -291,8 +286,10 @@ impl WorldSession {
         if me.displayed_rank != 0 {
             mine.push(title_packets::rank_display(player as u16, me.displayed_rank));
         }
-        if let Ok(peers) = self.world.peers().lock() {
-            peers.broadcast(player, map.id, state.district(), &mine);
+        if let Some(copy) = self.my_copy(state)
+            && let Ok(copy) = copy.lock()
+        {
+            copy.broadcast(player, &mine);
         }
     }
 }

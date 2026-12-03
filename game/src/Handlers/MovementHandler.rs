@@ -14,8 +14,6 @@
 //! Each handler is an `impl WorldSession` method the session's dispatch calls by header.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::server::packets::agent_packets;
 use crate::server::world_session::{Connection, WorldSession};
@@ -28,13 +26,11 @@ impl WorldSession {
     /// checks `0 < agent->waypoints.len`), and the answer is the finder's first waypoint -
     /// not the client's destination - because the client predicts a straight line and a straight line
     /// through a wall is what this message corrects.
-    pub(crate) async fn answer_move_to_coord(
+    pub(crate) fn answer_move_to_coord(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
     ) {
         let body = &message[2..];
         if body.len() < 12 {
@@ -89,10 +85,12 @@ impl WorldSession {
                     // same message (`ASURA/crates/asura-world/src/agent.rs:849-855`,
                     // `GameSrv_BroadcastAgentMoveToPoint`), and a client that is not told keeps drawing
                     // the walker where it last stood.
-                    if let Ok(peers) = self.world.peers().lock() {
-                        peers.broadcast(state.player_id(), state.map_id(), state.district(), &reply);
+                    if let Some(copy) = self.my_copy(state)
+                        && let Ok(copy) = copy.lock()
+                    {
+                        copy.broadcast(state.player_id(), &reply);
                     }
-                    self.send_quiet(io, peer, crypt, &reply, "the walk").await;
+                    self.send_quiet(peer, &reply, "the walk");
                 }
             }
             crate::terrain::Walk::NoPath | crate::terrain::Walk::NoGraph => {
@@ -115,13 +113,11 @@ impl WorldSession {
     /// connected cells (`walk_direction`), and the answer is the direction, the movement type and the
     /// destination - the live capture's own order (`agent.rs:1000-1029`). A report that is not finite,
     /// or whose type is outside 1-8, is dropped exactly as it is there (`agent.rs:923-929`).
-    pub(crate) async fn answer_position_update(
+    pub(crate) fn answer_position_update(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
     ) {
         let body = &message[2..];
         if body.len() < 24 {
@@ -199,11 +195,12 @@ impl WorldSession {
         if !reply.is_empty() {
             // Everyone else is told what this report made the agent do, before the walker itself is
             // (`ASURA/crates/asura-world/src/agent.rs:1041-1042`: `instance.broadcast`, then `send`).
-            if let Ok(peers) = self.world.peers().lock() {
-                peers.broadcast(state.player_id(), state.map_id(), state.district(), &reply);
+            if let Some(copy) = self.my_copy(state)
+                && let Ok(copy) = copy.lock()
+            {
+                copy.broadcast(state.player_id(), &reply);
             }
-            self.send_quiet(io, peer, crypt, &reply, "the walk the report asked for")
-                .await;
+            self.send_quiet(peer, &reply, "the walk the report asked for");
         }
     }
 
@@ -213,12 +210,10 @@ impl WorldSession {
     /// cancelled - destination to where it stands, speed to zero - and every client is told it stopped
     /// with `0x0028`. Cancelling is the load-bearing half: without it the server keeps advancing its
     /// copy along the abandoned path and answers the next click from a position the client left behind.
-    pub(crate) async fn answer_cancel_movement(
+    pub(crate) fn answer_cancel_movement(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
     ) {
         let Some((stop, was_walking)) = self.with_agent(state, |agent| {
             let was_walking = 0.0 < agent.motion.speed;
@@ -240,15 +235,12 @@ impl WorldSession {
         );
         // Every client is told it stopped, before the walker itself is
         // (`ASURA/crates/asura-world/src/agent.rs:1103-1104`).
-        if let Ok(peers) = self.world.peers().lock() {
-            peers.broadcast(
-                state.player_id(),
-                state.map_id(),
-                state.district(),
-                std::slice::from_ref(&stop.1),
-            );
+        if let Some(copy) = self.my_copy(state)
+            && let Ok(copy) = copy.lock()
+        {
+            copy.broadcast(state.player_id(), std::slice::from_ref(&stop.1));
         }
-        self.send_quiet(io, peer, crypt, &[stop.1], "the stop").await;
+        self.send_quiet(peer, &[stop.1], "the stop");
     }
 
     /// `GAME_CMSG_LAST_POS_BEFORE_MOVE_CANCELED` (`0x8047`): the stopping point a cancel carries.
@@ -259,13 +251,11 @@ impl WorldSession {
     /// sends **nothing at all**, because the only position it could name is the server's own stale
     /// guess, and the client obeys that message - measured live as one refusal ordering a client 196.7
     /// units backwards (`agent.rs:1108-1116`). The server's own copy stops walking either way.
-    pub(crate) async fn answer_last_position(
+    pub(crate) fn answer_last_position(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
     ) {
         let body = &message[2..];
         if body.len() < 12 {
@@ -319,10 +309,12 @@ impl WorldSession {
         }
         if !reply.is_empty() {
             let reply: Vec<Vec<u8>> = reply.into_iter().map(|(_, frame)| frame).collect();
-            if let Ok(peers) = self.world.peers().lock() {
-                peers.broadcast(state.player_id(), state.map_id(), state.district(), &reply);
+            if let Some(copy) = self.my_copy(state)
+                && let Ok(copy) = copy.lock()
+            {
+                copy.broadcast(state.player_id(), &reply);
             }
-            self.send_quiet(io, peer, crypt, &reply, "the stopping point").await;
+            self.send_quiet(peer, &reply, "the stopping point");
         }
     }
 }

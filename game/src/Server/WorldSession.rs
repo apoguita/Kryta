@@ -28,7 +28,6 @@ use crate::server::packets::{
 };
 use crate::server::protocol::tables::game::{GAME_CMSG_TITLE_DISPLAY, GAME_CMSG_TITLE_HIDE};
 use crate::server::protocol::GameVersion;
-use crate::server::protocol::FrameError;
 use crate::handlers::character::Creation;
 use crate::world::World;
 
@@ -77,8 +76,6 @@ const CHAR_CREATION_CONFIRM: u16 = 0x808B;
 /// `GAME_CMSG_ITEM_UPDATE_EQUIPPED_COLOR` (`0x8084`): `{u8 slot, u8 colour}`, the creation screen
 /// colouring one equipped slot.
 const CHAR_CREATION_ITEM_COLOR: u16 = 0x8084;
-/// `GAME_CMSG_PING_REQUEST`: two bytes on the gameplay connection.
-const GAME_PING: u16 = 0x800D;
 
 /// Where a claimed travel said to stand: the receiving map's arrival, and the facing it states.
 ///
@@ -113,11 +110,11 @@ pub(crate) struct PortalStep {
 /// The entry position, the load block and the player record all have to name the same place and the
 /// same body, so they are decided once (`WorldSession::load_map`) and handed to the handlers
 /// (`game/Handlers/InstanceHandler.rs`) as one value.
-pub(crate) struct MapLoad<'a> {
+pub(crate) struct MapLoad {
     /// The map being loaded.
-    pub(crate) map: &'a crate::world::MapEntry,
+    pub(crate) map: crate::world::MapEntry,
     /// The character's own row.
-    pub(crate) sheet: &'a CharacterSheet,
+    pub(crate) sheet: CharacterSheet,
     /// What the character holds: the items ask draws it, and the players answer what is worn.
     pub(crate) inventory: crate::creation::Inventory,
     /// Where the character stands - the point, its plane and its facing - or `None` when the map
@@ -132,24 +129,48 @@ pub(crate) struct MapLoad<'a> {
 /// Where a gameplay connection is in its conversation, which decides what a message means.
 ///
 /// A connection for the creation instance stays on the creation screen. A connection for a map is
-/// loading until the players ask is answered, and loaded from then on: only a loaded map is ticked,
-/// is written what other sessions push at it, and answers a title display.
-#[derive(Clone, Copy)]
-pub(crate) enum Phase<'a> {
+/// loading until the players ask is answered, and loaded from then on: only a loaded map is ticked
+/// and answers a title display.
+pub(crate) enum Phase {
+    /// The handshake is done and the world has not taken the session yet.
+    Arriving,
     /// The creation screen, and the version message its confirm writes a character for.
-    Creation(&'a GameVersion),
-    /// A map whose load is being answered.
-    Loading(&'a MapLoad<'a>),
-    /// A map the client has finished loading.
-    Loaded(&'a MapLoad<'a>),
+    Creation(GameVersion),
+    /// A map: its load, and whether the client has finished loading it.
+    Map { load: Box<MapLoad>, loaded: bool },
 }
 
 /// The map's clock, as one connection keeps it: the period, the absolute deadline of the next tick
 /// and the instant the last one went out.
-struct MapClock {
+pub(crate) struct MapClock {
     period: std::time::Duration,
     next_tick: std::time::Instant,
     last_tick: std::time::Instant,
+}
+
+/// What the handshake decided, for the world to act on when it takes the session: the version message,
+/// and the map, district and language the travel claim (or the version message) names.
+pub(crate) struct Arrival {
+    version: GameVersion,
+    map_id: u32,
+    district: u32,
+    language: u8,
+}
+
+/// What one session is doing, which only the world's update touches once the handshake is over.
+pub(crate) struct Live {
+    /// The address the connection came from, for every line about it.
+    pub(crate) peer: String,
+    /// The conversation's own state.
+    pub(crate) state: Connection,
+    /// Where the conversation is.
+    pub(crate) phase: Phase,
+    /// The creation screen's own state; only that phase reads it.
+    pub(crate) creation: Creation,
+    /// The map's clock, once a map is loading.
+    pub(crate) clock: Option<MapClock>,
+    /// What the handshake decided, until the world takes the session.
+    pub(crate) arrival: Option<Arrival>,
 }
 
 /// `GAME_CMSG_ITEM_MOVE` (`0x8072`): a drag in the inventory - the item, the bag and the slot.
@@ -198,6 +219,54 @@ const CLIENT_TRAVEL_INIT: u16 = 0x80C1;
 /// `ASURA/docs/reference/client-protocol.md:920-926`).
 const CLIENT_CHAT_MESSAGE: u16 = 0x8064;
 
+/// Where each message this world answers is handled: the column the reference's opcode table gives
+/// every handler (`Opcodes.cpp`, `ProcessingPlace`), read by the two filters (`Server/WorldSessionMgr.rs`).
+/// Each row follows the reference's row for the same kind of message:
+///
+/// - the four movement messages are `PROCESS_THREADSAFE`, as `MSG_MOVE_START_FORWARD`, `MSG_MOVE_STOP`
+///   and `MSG_MOVE_HEARTBEAT` are (`Opcodes.cpp:312,314,369`): a player in a map has them handled by
+///   that map's update;
+/// - chat is `PROCESS_THREADUNSAFE`, as `CMSG_MESSAGECHAT` is (`Opcodes.cpp:280`);
+/// - a travel is `PROCESS_THREADUNSAFE`, as `CMSG_WORLD_TELEPORT` is (`Opcodes.cpp:139`), and the touch
+///   of a travel object is `PROCESS_INPLACE`, as `CMSG_AREATRIGGER` is (`Opcodes.cpp:311`);
+/// - leaving is `PROCESS_THREADUNSAFE`, as `CMSG_LOGOUT_REQUEST` is (`Opcodes.cpp:206`);
+/// - the three asks of a load and the creation screen's messages are `PROCESS_THREADUNSAFE`, as
+///   `CMSG_PLAYER_LOGIN` and `CMSG_CHAR_CREATE` are (`Opcodes.cpp:192,185`);
+/// - the items, the display modes and the title are `PROCESS_INPLACE`, as `CMSG_SWAP_ITEM`,
+///   `CMSG_AUTOEQUIP_ITEM`, `CMSG_DESTROYITEM`, `CMSG_SHOWING_HELM` and `CMSG_SET_TITLE` are
+///   (`Opcodes.cpp:399,397,404,828,1015`);
+/// - the stored preferences are `PROCESS_THREADUNSAFE`, as `CMSG_UPDATE_ACCOUNT_DATA` is
+///   (`Opcodes.cpp:654`);
+/// - the ping reply and the heartbeat are `PROCESS_INPLACE`: the reference answers its own ping and
+///   keep-alive in the socket (`WorldSocket.cpp:418-460`), and this world discards both.
+///
+/// A message with no handler is `PROCESS_INPLACE`: all that happens to it is the line that names it.
+pub(crate) fn processing_place(header: u16) -> crate::server::world_session_mgr::ProcessingPlace {
+    use crate::server::world_session_mgr::ProcessingPlace::{InPlace, ThreadSafe, ThreadUnsafe};
+    match header {
+        CLIENT_MOVE_TO_COORD
+        | CLIENT_MOVE_TO_COORD_WITH_DIR
+        | CLIENT_CANCEL_MOVEMENT
+        | CLIENT_LAST_POS_BEFORE_MOVE_CANCELED => ThreadSafe,
+        CLIENT_CHAT_MESSAGE | CLIENT_PARTY_TRAVEL | CLIENT_DISCONNECT | CLIENT_STORE_PREFERENCES => {
+            ThreadUnsafe
+        }
+        instance_packets::CLIENT_LOAD_REQUEST_ITEMS
+        | instance_packets::CLIENT_LOAD_REQUEST_SPAWN
+        | instance_packets::CLIENT_LOAD_REQUEST_PLAYERS => ThreadUnsafe,
+        CHAR_CREATION_REQUEST_PLAYER
+        | CHAR_CREATION_REQUEST_ARMORS
+        | CHAR_CREATION_CHANGE_PROF
+        | CHAR_CREATION_CONFIRM
+        | CHAR_CREATION_ITEM_COLOR => ThreadUnsafe,
+        _ => InPlace,
+    }
+}
+
+/// The most messages one update handles for one session; the rest wait for the next
+/// (`MAX_PROCESSED_PACKETS_IN_SAME_WORLDSESSION_UPDATE`, `WorldSession.cpp:412`).
+const MAX_PROCESSED_PACKETS_IN_SAME_WORLDSESSION_UPDATE: u32 = 150;
+
 // The simulation's tick period is a setting (R33): `World.SimulationTickMs` (default 105 - the
 // reference sent one `0x001E` every 90-110 ms, average 105 ms over 1780 ticks,
 // `recordings/asura/feature/travel/first-crossing-20261031.jsonl`; the client's world time is this
@@ -210,9 +279,9 @@ const CLIENT_CHAT_MESSAGE: u16 = 0x8064;
 /// message to the end of the connection.
 ///
 /// One task owns a connection, so this is plain data: [`WorldSession::run`] creates it and hands it,
-/// as `&mut`, to the loop, the dispatch and the handlers. Other sessions never reach it - they reach
-/// a connection through the peer registry and the channel whose receiving end is `outbox`
-/// (`game/Districts/Peers.rs`), and the listener through the closing flag the session holds.
+/// as `&mut`, to the dispatch and the handlers, all of which run in the world's update. Other sessions
+/// never reach it - they reach a connection through the running copy its player is in, which writes into
+/// the connection's outgoing queue (`game/Districts/Running.rs`, `Server/WorldSocket.rs`).
 pub(crate) struct Connection {
     /// The account the version message named, kept for the travel hand-off a redirect writes: the
     /// login database's travel row is keyed by account and player token.
@@ -238,9 +307,10 @@ pub(crate) struct Connection {
     /// The player's own agent: where the client says it is. The client moves it; the world keeps
     /// what it reports, which is what a later load or a second client would be told.
     agent: Option<crate::agents::Agent>,
-    /// The frames other sessions pushed to this one, which it scrambles with its own cipher and writes
-    /// when it next looks. A session that has not loaded a map has no channel at all.
-    outbox: Option<std::sync::mpsc::Receiver<Vec<u8>>>,
+    /// Whether the player is inside its running copy (`Player::IsInWorld`): from the players answer, which
+    /// enters it, to the end of the connection. It decides which update handles a message
+    /// (`Server/WorldSessionMgr.rs`, the two filters).
+    pub(crate) in_world: bool,
     /// The id this connection's player and agent are known by, drawn the moment a map load begins.
     ///
     /// One number for both, as every message in this tree already treats them: the load draws the body
@@ -275,7 +345,7 @@ impl Connection {
             portal: PortalStep::default(),
             entered: None,
             agent: None,
-            outbox: None,
+            in_world: false,
             id: None,
             unanswered: std::collections::BTreeMap::new(),
             login: 0,
@@ -290,7 +360,7 @@ impl Connection {
     }
 
     /// The district this connection entered, when it has entered one: the number a copy is known by
-    /// (`game/Districts/`), and the half a peer registry keys on. Zero before a place is entered.
+    /// (`game/Districts/`), and the half a running copy is found by. Zero before a place is entered.
     pub(crate) fn district(&self) -> u32 {
         self.entered.map(|(_, district)| district).unwrap_or(0)
     }
@@ -329,12 +399,6 @@ impl Connection {
     pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent) {
         self.agent = Some(placed);
     }
-
-    /// Keep the receiving end of the channel other sessions push this one's frames into, once the
-    /// peer registry holds the sending end.
-    pub(crate) fn open_outbox(&mut self, receiving: std::sync::mpsc::Receiver<Vec<u8>>) {
-        self.outbox = Some(receiving);
-    }
 }
 
 /// One gameplay connection: what it is for its whole life, and nothing it is doing.
@@ -361,6 +425,9 @@ pub struct WorldSession {
     /// written. Reference: `sWorldSessionMgr->KickAll()` (`WorldSessionMgr.cpp:220`), the first
     /// thing the reference's shutdown does (`Main.cpp:372`). `None` in a session a test builds.
     closing: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
+    /// The queues between this session and its socket (`Server/WorldSocket.rs`): what the client sent,
+    /// and what the session sends.
+    pub(crate) queues: std::sync::Arc<crate::server::world_socket::SessionQueues>,
 }
 
 impl WorldSession {
@@ -374,6 +441,7 @@ impl WorldSession {
             login: None,
             master: None,
             closing: None,
+            queues: std::sync::Arc::new(crate::server::world_socket::SessionQueues::new()),
         }
     }
 
@@ -511,7 +579,11 @@ impl WorldSession {
     }
 
     /// The whole conversation, as far as it goes.
-    async fn converse(&self, state: &mut Connection, io: &mut SessionIo) {
+    async fn converse(
+        &self,
+        state: &mut Connection,
+        io: &mut SessionIo,
+    ) -> Option<(String, AuthCrypt, Arrival, bool)> {
         let peer = io
             .peer()
             .map(|address| address.to_string())
@@ -525,7 +597,7 @@ impl WorldSession {
                 format!("Gameplay connection from {peer} ended inside its version message: {error}"),
             );
             let _ = io.close().await;
-            return;
+            return None;
         }
 
         let version = match GameVersion::decode(&message) {
@@ -536,7 +608,7 @@ impl WorldSession {
                     format!("Gameplay connection from {peer}: {error}; closing it."),
                 );
                 let _ = io.close().await;
-                return;
+                return None;
             }
         };
 
@@ -561,7 +633,7 @@ impl WorldSession {
                 ),
             );
             let _ = io.close().await;
-            return;
+            return None;
         }
 
         // 2. The seed exchange, the same as the login's.
@@ -572,7 +644,7 @@ impl WorldSession {
                 format!("Gameplay connection from {peer} ended inside its seed: {error}"),
             );
             let _ = io.close().await;
-            return;
+            return None;
         }
         let header = u16::from_le_bytes([seed[0], seed[1]]);
         if header != CLIENT_SEED_HEADER {
@@ -583,7 +655,7 @@ impl WorldSession {
                 ),
             );
             let _ = io.close().await;
-            return;
+            return None;
         }
 
         let shared = match handshake::shared_secret(&seed[2..]) {
@@ -594,7 +666,7 @@ impl WorldSession {
                     format!("Gameplay connection from {peer}: the exchange cannot proceed: {error}"),
                 );
                 let _ = io.close().await;
-                return;
+                return None;
             }
         };
 
@@ -621,10 +693,10 @@ impl WorldSession {
                 format!("Gameplay connection from {peer} could not be answered: {error}"),
             );
             let _ = io.close().await;
-            return;
+            return None;
         }
 
-        let mut crypt = AuthCrypt::new(&handshake::derive_key(&master));
+        let crypt = AuthCrypt::new(&handshake::derive_key(&master));
         self.say(
             LogLevel::Debug,
             format!(
@@ -728,6 +800,41 @@ impl WorldSession {
             })
             .unwrap_or(0);
 
+        // The world takes it from here: the block it sends unasked, and the asks after it, are the world's
+        // update's (`Server/WorldSessionMgr.rs`, `enter_world`). The socket only needs to know whether this
+        // is the creation screen, whose lines it words its own way.
+        let creation = self
+            .world
+            .maps()
+            .iter()
+            .find(|map| map.id == map_id)
+            .is_some_and(|map| map.is_creation());
+        Some((
+            peer,
+            crypt,
+            Arrival {
+                version,
+                map_id,
+                district: travel.map(|travel| travel.district).unwrap_or(0),
+                language,
+            },
+            creation,
+        ))
+    }
+
+    /// The world takes a session whose handshake is done (`WorldSessionMgr::AddSession_`), and does what
+    /// a login does with it: the block the world sends unasked. For the character-creation instance that
+    /// is two messages - the load head and the creation start. For a map the district is entered first,
+    /// then the load head, the player-data start, the character's name and the instance's record,
+    /// followed by the ping pair; the client's asks are answered after it, in the order a working server
+    /// measured (`recordings/gwps/world/load-stream.log`).
+    pub(crate) fn enter_world(&self, live: &mut Live) {
+        let Some(arrival) = live.arrival.take() else {
+            return;
+        };
+        let peer = live.peer.clone();
+        let map_id = arrival.map_id;
+        let language = arrival.language;
         // 4. The block the world sends unasked, once the connection is scrambled.
         let Some(map) = self.world.maps().iter().find(|map| map.id == map_id) else {
             self.say(
@@ -737,7 +844,7 @@ impl WorldSession {
                     self.world.maps().len()
                 ),
             );
-            let _ = io.close().await;
+            self.queues.kick();
             return;
         };
 
@@ -762,7 +869,7 @@ impl WorldSession {
             let entered = match self.world.districts().lock() {
                 Ok(mut districts) => districts.enter(
                     map,
-                    travel.map(|travel| travel.district).unwrap_or(0),
+                    arrival.district,
                     u32::from(language),
                     self.world.settings().district_allotment,
                 ),
@@ -777,11 +884,11 @@ impl WorldSession {
                             "Gameplay connection from {peer}: {refusal}; the connection is closed, because the refusal's own wire shape is not captured (R58)."
                         ),
                     );
-                    let _ = io.close().await;
+                    self.queues.kick();
                     return;
                 }
             };
-            state.entered = Some((map.id, district));
+            live.state.entered = Some((map.id, district));
 
             // R14: the outpost the character is now in is its last outpost, so a later load - or the
             // login's list - places it there. **Only an outpost**: an explorable must not overwrite it
@@ -795,7 +902,7 @@ impl WorldSession {
                     self.log.clone(),
                 );
                 if let Err(error) = characters.set_last_outpost(
-                    &crate::characters::uuid_text(&version.character),
+                    &crate::characters::uuid_text(&arrival.version.character),
                     map.id as u16,
                 ) {
                     self.say(
@@ -809,77 +916,41 @@ impl WorldSession {
 
             // The load itself: the block the world sends unasked, and then what the client asks
             // next - the items, where it stands, and then its own body and the end of the load.
-            self.load_map(state, io, &peer, map, &version, district, language, &mut crypt)
-                .await;
+            self.load_map(live, map, &arrival.version, district, language);
             return;
         }
 
-        let mut block = creation_load_block();
-        crypt.encrypt(&mut block);
-        match io.write_all(&block).await {
-            Ok(()) => self.say(
-                LogLevel::Debug,
-                format!(
-                    "Gameplay connection from {peer}: the character-creation instance is opened, {} bytes (load head and creation start).",
-                    block.len()
-                ),
+        let block = creation_load_block();
+        self.queues.send(std::slice::from_ref(&block));
+        self.say(
+            LogLevel::Debug,
+            format!(
+                "Gameplay connection from {peer}: the character-creation instance is opened, {} bytes (load head and creation start).",
+                block.len()
             ),
-            Err(error) => {
-                self.say(
-                    LogLevel::Warn,
-                    format!("Gameplay connection from {peer} could not be sent its load block: {error}"),
-                );
-                let _ = io.close().await;
-                return;
-            }
-        }
+        );
 
         // From here the client asks what it needs for the creation screen, and what it asks for is
         // answered in the reference's order: the player-data block, the PvP half, a profession
         // change, and the confirm.
-        self.serve(state, io, &peer, &mut crypt, Phase::Creation(&version), None)
-            .await;
+        live.phase = Phase::Creation(arrival.version);
     }
 
-    /// The connection's one message loop, from the first scrambled ask to the end of the connection.
+    /// Handle the messages `filter` takes, oldest first (`WorldSession::Update`, `WorldSession.cpp:385-640`).
     ///
-    /// Every turn does the same things in the same order: the closing flag is read, what other
-    /// sessions pushed at a loaded map is written, every whole message already unscrambled is framed
-    /// and handed to [`Self::dispatch`], and then the connection waits - for the client's next bytes,
-    /// and on a map for the map's clock as well. `phase` says where the connection is and `clock` is
-    /// the map's, `None` on the creation screen.
-    ///
-    /// What a phase keeps to itself is the log it had before the loops were one: the inbound trace
-    /// lines and the line for a closed connection are the creation screen's, and each phase words a
-    /// message that cannot be framed its own way.
-    #[allow(clippy::too_many_arguments)]
-    async fn serve(
-        &self,
-        state: &mut Connection,
-        io: &mut SessionIo,
-        peer: &str,
-        crypt: &mut AuthCrypt,
-        mut phase: Phase<'_>,
-        mut clock: Option<MapClock>,
-    ) {
-        // The creation screen's own state; only that phase's arms read it.
-        let mut creation = Creation::start();
-        let mut pending: Vec<u8> = Vec::new();
-        let mut buffer = vec![0u8; 1024];
-        // A message that never finishes framing is otherwise invisible: the client sends one, this
-        // world waits for bytes that are not coming, and all the client can say is its own connection
-        // error. It happens when a header's row disagrees with the client's own packing, so a wait
-        // longer than a client tolerates is said out loud, once.
-        let mut stalled: Option<(u16, usize, std::time::Instant)> = None;
-        loop {
-            // The world is going down: the listener set this before it stopped, and a session that
-            // keeps turning would answer a client that is being kicked (`KickAll`). Ending here is
-            // what lets the session finish through its own tail instead of being dropped mid-future.
+    /// A message the filter leaves stops the pass, so the order the client sent them in is the order they
+    /// are handled in; at most `MAX_PROCESSED_PACKETS_IN_SAME_WORLDSESSION_UPDATE` are handled, and the
+    /// rest wait for the next update. Only the world's pass decides whether the session is still wanted:
+    /// a world that is closing, or a later login on the same account, closes it.
+    pub(crate) fn update(&self, live: &mut Live, filter: crate::server::world_session_mgr::PacketFilter) {
+        if filter == crate::server::world_session_mgr::PacketFilter::World {
             if self.closing() {
+                self.queues.kick();
                 return;
             }
             // Only one login per account: a later login took this connection's account, so it ends.
-            if state
+            if live
+                .state
                 .displaced
                 .as_ref()
                 .is_some_and(crate::accounts::logins::displaced)
@@ -887,184 +958,91 @@ impl WorldSession {
                 self.say(
                     LogLevel::Info,
                     format!(
-                        "Gameplay connection from {peer} is closed: its account logged in again elsewhere."
+                        "Gameplay connection from {} is closed: its account logged in again elsewhere.",
+                        live.peer
                     ),
                 );
+                self.queues.kick();
                 return;
             }
-            // Whatever other sessions pushed at this one - an introduction, a farewell, a move - is
-            // written before anything else is read: it travels plaintext and is scrambled here, with
-            // this connection's own cipher (`game/Districts/Peers.rs`).
-            if matches!(phase, Phase::Loaded(_)) {
-                self.flush_outbox(state, io, peer, crypt).await;
-            }
-            // Everything already unscrambled and not yet answered, before any more is read.
-            while let Some(bytes) = pending.first_chunk::<2>() {
-                let header = u16::from_le_bytes(*bytes);
-                // The table decides where the message ends: a counted field carries its own count, so
-                // the walk is exact for every header the protocol has, not just the ones answered here.
-                let used = match crate::server::protocol::decode_game_message(&pending, true) {
-                    Ok((frame, used)) => {
-                        if matches!(phase, Phase::Creation(_)) {
-                            self.log.out(
-                                LogLevel::Debug,
-                                "network.trace",
-                                format!(
-                                    "trace {peer} game in  {} bytes, {}",
-                                    used,
-                                    crate::server::protocol::label(frame.header())
-                                ),
-                            );
-                        }
-                        used
-                    }
-                    Err(FrameError::Incomplete { needed }) => {
-                        let now = std::time::Instant::now();
-                        let held = pending.len();
-                        match stalled {
-                            Some((seen, seen_len, since))
-                                if seen == header && seen_len == held =>
-                            {
-                                if now.duration_since(since) >= std::time::Duration::from_millis(900)
-                                {
-                                    self.say(
-                                        LogLevel::Warn,
-                                        format!(
-                                            "Gameplay connection from {peer}: a message with header 0x{header:04X} has been waiting {held} byte(s) for {} ms, and the row needs at least {needed}; the client is not sending the rest. The bytes so far are {}.",
-                                            now.duration_since(since).as_millis(),
-                                            shared::network::socket::hex(&pending[..pending.len().min(64)])
-                                        ),
-                                    );
-                                    stalled = None;
-                                }
-                            }
-                            _ => stalled = Some((header, held, now)),
-                        }
-                        break;
-                    }
-                    Err(error) => {
-                        let said = match phase {
-                            Phase::Creation(_) => format!(
-                                "Gameplay connection from {peer}: a message with header 0x{header:04X} cannot be framed ({error}), so the stream cannot be split any further. The bytes so far are {}.",
-                                shared::network::socket::hex(&pending[..pending.len().min(64)])
-                            ),
-                            Phase::Loading(_) | Phase::Loaded(_) => format!(
-                                "Gameplay connection from {peer}: a message could not be framed ({error}); the load stops here."
-                            ),
-                        };
-                        self.say(LogLevel::Warn, said);
-                        let _ = io.close().await;
-                        return;
-                    }
-                };
-                let message: Vec<u8> = pending.drain(..used).collect();
-
-                // One complete incoming frame: the capture records the wire layer, after ARC4 came off.
-                crate::server::capture::record("CToS", header, &message);
-
-                if matches!(phase, Phase::Creation(_)) {
-                    self.log.out(
-                        LogLevel::Debug,
-                        "network.trace",
-                        format!(
-                            "trace {peer} game in  {} bytes: {}",
-                            message.len(),
-                            shared::network::socket::hex(&message[..message.len().min(64)])
-                        ),
-                    );
-                }
-
-                if !self
-                    .dispatch(state, io, peer, crypt, header, &message, &mut phase, &mut creation)
-                    .await
-                {
-                    return;
-                }
-            }
-
-            // The two things this connection waits on, and neither is a poll: the client's next bytes,
-            // and - on a map - the map's clock. `ASURA/crates/asura-world/src/connection.rs:494-548`
-            // races the same two, and the clock's moment does not move because traffic arrived.
-            let read = match clock.as_ref() {
-                Some(clock) => {
-                    let wait = clock
-                        .next_tick
-                        .saturating_duration_since(std::time::Instant::now());
-                    io.read_timeout(&mut buffer, wait).await
-                }
-                None => io.read(&mut buffer).await.map(|count| match count {
-                    0 => shared::network::socket::ReadOutcome::Closed,
-                    count => shared::network::socket::ReadOutcome::Read(count),
-                }),
+        }
+        if matches!(live.phase, Phase::Arriving) || self.queues.is_kicked() {
+            return;
+        }
+        let mut processed = 0;
+        loop {
+            let in_world = live.state.in_world;
+            let Some((header, message)) = self
+                .queues
+                .next(|header| filter.accepts(processing_place(header), in_world))
+            else {
+                break;
             };
-            match read {
-                Ok(shared::network::socket::ReadOutcome::TimedOut) => {
-                    let Some(clock) = clock.as_mut() else {
-                        continue;
-                    };
-                    // Cadence, not drift: the next deadline moves by one period from the one that
-                    // fired, the way `tokio::time::interval` does in `Instance::run`
-                    // (`ASURA/crates/asura-world/src/instance.rs:394-403`). Measuring the period from
-                    // "now" instead would add the tick's own work to every interval, and the map would
-                    // run a few percent slow for as long as it runs. A missed deadline is caught up one
-                    // tick at a time, which is that interval's own default.
-                    clock.next_tick += clock.period;
-                    if let Phase::Loaded(load) = phase {
-                        // **How long it has been since the last tick**, not a counter: the client advances
-                        // its simulation - and its sync copy of every agent - by this number
-                        // (`ASURA/crates/asura-world/src/instance.rs:369`, `world_simulation_tick`); a
-                        // counter here makes everything the client draws run at the wrong speed.
-                        let now = std::time::Instant::now();
-                        let elapsed = now.duration_since(clock.last_tick);
-                        clock.last_tick = now;
-                        // The map's clock advances every agent by the elapsed time, and **the doorway is
-                        // decided on the segment the advance walked** - not on a report's - because that is
-                        // the copy this server believes and the one the client is drawn from
-                        // (`ASURA/crates/asura-world/src/instance.rs:290-308`). A crossing found here is
-                        // pushed to the connection and served before anything else, as `portal_inbox` is in
-                        // `connection.rs:498-502`.
-                        let (crossed, walk) = self.step_map(state, elapsed);
-                        let mut frames = vec![misc_packets::world_simulation_tick(
-                            u32::try_from(elapsed.as_millis()).unwrap_or(u32::MAX),
-                        )];
-                        if let Some(walk) = walk {
-                            frames.push(walk);
-                        }
-                        // The tick is periodic, so its report is routine: a `Trace` line, because one
-                        // line per connection per `World.SimulationTickMs` would be the whole of the log.
-                        self.send_quiet(io, peer, crypt, &frames, "a tick").await;
-                        if let Some((from, to)) = crossed {
-                            // The travelling body leaves the map it is in: the clock that crossed it has
-                            // already been announced, then the transfer is served.
-                            self.cross_portal(state, io, peer, crypt, load.sheet, from, to)
-                                .await;
-                            return;
-                        }
-                    }
-                }
-                Ok(shared::network::socket::ReadOutcome::Closed) => {
-                    if matches!(phase, Phase::Creation(_)) {
-                        self.say(
-                            LogLevel::Debug,
-                            format!("Gameplay connection from {peer} closed."),
-                        );
-                    }
-                    return;
-                }
-                Ok(shared::network::socket::ReadOutcome::Read(count)) => {
-                    // The asks after the seed are scrambled with the key both sides derive.
-                    let mut plain = buffer[..count].to_vec();
-                    crypt.decrypt(&mut plain);
-                    pending.extend_from_slice(&plain);
-                }
-                Err(error) => {
-                    self.say(
-                        LogLevel::Warn,
-                        format!("Gameplay connection from {peer} could not be read: {error}"),
-                    );
-                    return;
-                }
+            if !self.dispatch(live, header, &message) {
+                self.queues.kick();
+                break;
             }
+            processed += 1;
+            if processed > MAX_PROCESSED_PACKETS_IN_SAME_WORLDSESSION_UPDATE {
+                break;
+            }
+        }
+    }
+
+    /// One update of the player's body, from the update of the map it is in (`Player::Update`,
+    /// `Map.cpp:489`): when the map's clock is due, the body is advanced by the time since its last
+    /// tick and the client is told that time.
+    ///
+    /// Cadence, not drift: the next deadline moves by one period from the one that fired, the way
+    /// `tokio::time::interval` does in `Instance::run` (`ASURA/crates/asura-world/src/instance.rs:394-403`).
+    /// Measuring the period from "now" instead would add the tick's own work to every interval, and the
+    /// map would run a few percent slow for as long as it runs.
+    pub(crate) fn update_player(&self, live: &mut Live) {
+        if self.queues.is_kicked() {
+            return;
+        }
+        let Live {
+            peer,
+            state,
+            phase,
+            clock,
+            ..
+        } = live;
+        let Some(clock) = clock.as_mut() else {
+            return;
+        };
+        let now = std::time::Instant::now();
+        if now < clock.next_tick {
+            return;
+        }
+        clock.next_tick += clock.period;
+        let Phase::Map { load, loaded: true } = phase else {
+            return;
+        };
+        // **How long it has been since the last tick**, not a counter: the client advances its
+        // simulation - and its sync copy of every agent - by this number
+        // (`ASURA/crates/asura-world/src/instance.rs:369`, `world_simulation_tick`); a counter here makes
+        // everything the client draws run at the wrong speed.
+        let elapsed = now.duration_since(clock.last_tick);
+        clock.last_tick = now;
+        // The map's clock advances every agent by the elapsed time, and **the doorway is decided on the
+        // segment the advance walked** - not on a report's - because that is the copy this server
+        // believes and the one the client is drawn from (`ASURA/crates/asura-world/src/instance.rs:290-308`).
+        let (crossed, walk) = self.step_map(state, elapsed);
+        let mut frames = vec![misc_packets::world_simulation_tick(
+            u32::try_from(elapsed.as_millis()).unwrap_or(u32::MAX),
+        )];
+        if let Some(walk) = walk {
+            frames.push(walk);
+        }
+        // The tick is periodic, so its report is routine: a `Trace` line, because one line per connection
+        // per `World.SimulationTickMs` would be the whole of the log.
+        self.send_quiet(peer, &frames, "a tick");
+        if let Some((from, to)) = crossed {
+            // The travelling body leaves the map it is in: the clock that crossed it has already been
+            // announced, then the transfer is served, and the connection ends.
+            self.cross_portal(state, peer, &load.sheet, from, to);
+            self.queues.kick();
         }
     }
 
@@ -1076,160 +1054,130 @@ impl WorldSession {
     /// once per header. Each arm is one call into `game/Handlers/`.
     ///
     /// Answers whether the connection goes on.
-    #[allow(clippy::too_many_arguments)]
-    async fn dispatch(
-        &self,
-        state: &mut Connection,
-        io: &mut SessionIo,
-        peer: &str,
-        crypt: &mut AuthCrypt,
-        header: u16,
-        message: &[u8],
-        phase: &mut Phase<'_>,
-        creation: &mut Creation,
-    ) -> bool {
-        match (header, *phase) {
+    fn dispatch(&self, live: &mut Live, header: u16, message: &[u8]) -> bool {
+        let Live {
+            peer,
+            state,
+            phase,
+            creation,
+            ..
+        } = live;
+        let peer: &str = peer;
+        match (header, &mut *phase) {
             // The four creation messages, in the order ASURA dispatches them
             // (`ASURA/crates/asura-world/src/dispatch.rs:88-103`), each answered by its own
             // `creation.rs` handler in `game/Handlers/CharacterHandler.rs`.
             (CHAR_CREATION_REQUEST_PLAYER, Phase::Creation(_)) => {
-                self.answer_creation_request_player(io, peer, message, creation, crypt)
-                    .await;
+                self.answer_creation_request_player(peer, message, creation);
             }
             (CHAR_CREATION_REQUEST_ARMORS, Phase::Creation(_)) => {
-                self.answer_creation_request_armors(io, peer, crypt).await;
+                self.answer_creation_request_armors(peer);
             }
             (CHAR_CREATION_CHANGE_PROF, Phase::Creation(_)) => {
-                self.answer_creation_change_prof(state, io, peer, message, creation, crypt)
-                    .await;
+                self.answer_creation_change_prof(state, peer, message, creation);
             }
             (CHAR_CREATION_ITEM_COLOR, Phase::Creation(_)) => {
-                self.answer_creation_item_color(io, peer, message, creation, crypt)
-                    .await;
+                self.answer_creation_item_color(peer, message, creation);
             }
             (CHAR_CREATION_CONFIRM, Phase::Creation(version)) => {
                 // The confirm carries the name as a counted string and then the packed
                 // appearance word; the reference reads exactly those and writes the rows.
-                self.confirm_creation(io, peer, message, creation, version, crypt)
-                    .await;
+                self.confirm_creation(peer, message, creation, version);
             }
             // The client is going away (GAME_CMSG_DISCONNECT, 0x8008, two bytes): the working
             // implementation's dispatch ends the connection on it, in every phase
             // (ASURA/crates/asura-world/src/dispatch.rs:86).
             (CLIENT_DISCONNECT, _) => return false,
-            // `GAME_CMSG_PING_REQUEST` (`0x800D`): the client asks to be pinged back, and the answer is
-            // the ping reply - `0x000D` and the value this world runs with, **not** the request echoed.
-            // The working implementation has one handler for the connection's whole life
-            // (`ASURA/crates/asura-world/src/connection.rs:579-587`, `handle_ping_request`).
-            (GAME_PING, _) => {
-                self.send(
-                    io,
-                    peer,
-                    crypt,
-                    &[misc_packets::ping_reply(self.world.settings().ping_value)],
-                    "the ping reply",
-                )
-                .await;
-            }
             // The three asks of a map load (`game/Handlers/InstanceHandler.rs`): the items, the
             // entry point - a map that cannot be entered ends the connection - and the players,
             // whose answer ends the load.
             (
                 instance_packets::CLIENT_LOAD_REQUEST_ITEMS,
-                Phase::Loading(load) | Phase::Loaded(load),
+                Phase::Map { load, .. },
             ) => {
-                self.answer_load_request_items(io, peer, crypt, load).await;
+                self.answer_load_request_items(peer, load);
             }
             (
                 instance_packets::CLIENT_LOAD_REQUEST_SPAWN,
-                Phase::Loading(load) | Phase::Loaded(load),
+                Phase::Map { load, .. },
             ) => {
                 return self
-                    .answer_load_request_spawn(state, io, peer, crypt, load)
-                    .await;
+                    .answer_load_request_spawn(state, peer, load);
             }
             (
                 instance_packets::CLIENT_LOAD_REQUEST_PLAYERS,
-                Phase::Loading(load) | Phase::Loaded(load),
+                Phase::Map { load, loaded },
             ) => {
-                self.answer_load_request_players(state, io, peer, crypt, load)
-                    .await;
-                *phase = Phase::Loaded(load);
+                self.answer_load_request_players(state, peer, load);
+                *loaded = true;
             }
             // The title the player displays or hides, on a loaded map only
             // (`game/Handlers/TitleHandler.rs`).
-            (GAME_CMSG_TITLE_DISPLAY | GAME_CMSG_TITLE_HIDE, Phase::Loaded(load)) => {
-                self.answer_title_display(state, io, peer, header, message, crypt, load)
-                    .await;
+            (GAME_CMSG_TITLE_DISPLAY | GAME_CMSG_TITLE_HIDE, Phase::Map { load, loaded: true }) => {
+                self.answer_title_display(state, peer, header, message, load);
             }
             // A drag in the inventory: where the item goes is a row, the rules are ASURA's, and
             // the client is told the placement back. `0x8072` is the client's own `9` bytes - the
             // item, the bag and the slot - and `0x013E` is the placement.
-            (CLIENT_ITEM_MOVE, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_item_move(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
+            (CLIENT_ITEM_MOVE, Phase::Map { load, .. }) => {
+                self.answer_item_move(state, peer, message, &load.sheet, &load.map);
             }
             // The display mode of the cape, the headgear or a costume slot: the choice is kept,
             // echoed in `0x00EF`, and the body's hidden or shown piece follows in `0x006F`
             // (`recordings/client/raw/creation-armor-in-game-setting-unfiltered.jsonl` seq 482-490).
-            (CLIENT_EQUIP_VISIBILITY, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_equip_visibility(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
+            (CLIENT_EQUIP_VISIBILITY, Phase::Map { load, .. }) => {
+                self.answer_equip_visibility(state, peer, message, &load.sheet, &load.map);
             }
             // `GAME_CMSG_PING_REPLY` (`0x8009`, 10 bytes) and `GAME_CMSG_HEARTBEAT` (`0x800C`,
             // 2 bytes): the working implementation names both and discards both
             // (`ASURA/crates/asura-world/src/dispatch.rs:116-122`), because the reference does.
-            (CLIENT_PING_REPLY | CLIENT_HEARTBEAT, Phase::Loading(_) | Phase::Loaded(_)) => {}
+            (CLIENT_PING_REPLY | CLIENT_HEARTBEAT, Phase::Map { .. }) => {}
             // The client's movement. Four messages, four handlers, ported from the working
             // implementation's own (`ASURA/crates/asura-world/src/agent.rs`): `0x803E` asks for
             // a walk, `0x803D` reports where the client is and the direction it is walking in,
             // `0x8028` cancels, and `0x8047` is the stopping point a cancel carries.
-            (CLIENT_MOVE_TO_COORD, Phase::Loading(_) | Phase::Loaded(_)) => {
-                self.answer_move_to_coord(state, io, peer, message, crypt).await;
+            (CLIENT_MOVE_TO_COORD, Phase::Map { .. }) => {
+                self.answer_move_to_coord(state, peer, message);
             }
-            (CLIENT_MOVE_TO_COORD_WITH_DIR, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_position_update(state, io, peer, message, crypt).await;
+            (CLIENT_MOVE_TO_COORD_WITH_DIR, Phase::Map { load, .. }) => {
+                self.answer_position_update(state, peer, message);
                 // The step the report moved the agent along, checked against the map's own
                 // walls (`ASURA/crates/asura-world/src/dispatch.rs:44-54`).
                 if let Some((from, to)) = state.take_portal_step() {
-                    self.cross_portal(state, io, peer, crypt, load.sheet, from, to)
-                        .await;
+                    self.cross_portal(state, peer, &load.sheet, from, to);
                 }
             }
-            (CLIENT_CANCEL_MOVEMENT, Phase::Loading(_) | Phase::Loaded(_)) => {
-                self.answer_cancel_movement(state, io, peer, crypt).await;
+            (CLIENT_CANCEL_MOVEMENT, Phase::Map { .. }) => {
+                self.answer_cancel_movement(state, peer);
             }
             (
                 CLIENT_LAST_POS_BEFORE_MOVE_CANCELED,
-                Phase::Loading(load) | Phase::Loaded(load),
+                Phase::Map { load, .. },
             ) => {
-                self.answer_last_position(state, io, peer, message, crypt).await;
+                self.answer_last_position(state, peer, message);
                 // A correction the server accepted is a movement the reports lagged behind, so
                 // it is checked for a doorway the same way a walk is
                 // (`ASURA/crates/asura-world/src/dispatch.rs:60-68`).
                 if let Some((from, to)) = state.take_portal_step() {
-                    self.cross_portal(state, io, peer, crypt, load.sheet, from, to)
-                        .await;
+                    self.cross_portal(state, peer, &load.sheet, from, to);
                 }
             }
             // The client's own in-game travel request. `ASURA/crates/asura-world/src/travel.rs`
             // answers it with the same cycle `/tp` ends in: a map this world hosts goes to
             // `begin_transfer`, and one it cannot serve is refused in the log.
-            (CLIENT_PARTY_TRAVEL, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_party_travel(state, io, peer, message, crypt, load.sheet)
-                    .await;
+            (CLIENT_PARTY_TRAVEL, Phase::Map { load, .. }) => {
+                self.answer_party_travel(state, peer, message, &load.sheet);
             }
             // The client touched a travel object (`0x80C1`): named in the log and nothing more,
             // because a crossing is decided from the player's own step, not from the touch
             // (`ASURA/crates/asura-world/src/travel.rs:132-169`).
-            (CLIENT_TRAVEL_INIT, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_travel_init(state, peer, message, load.sheet).await;
+            (CLIENT_TRAVEL_INIT, Phase::Map { load, .. }) => {
+                self.answer_travel_init(state, peer, message, &load.sheet);
             }
             // The client speaks: a line on a channel, or one of the reference's commands
             // (`ASURA/crates/asura-world/src/chat.rs`).
-            (CLIENT_CHAT_MESSAGE, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_chat_message(state, io, peer, message, crypt, load.sheet)
-                    .await;
+            (CLIENT_CHAT_MESSAGE, Phase::Map { load, .. }) => {
+                self.answer_chat_message(state, peer, message, &load.sheet);
             }
             // The client drops `count` of an item (`GAME_CMSG_DROP_ITEM`, `0x802C`: the item as a
             // dword and the count as a byte). The working implementation's `drop_item`
@@ -1239,14 +1187,14 @@ impl WorldSession {
             // (`0x0020`, `AgentType_Item`) crashed with that message as the log's last line -
             // and neither appears in any capture (`item.rs:236-246`). So the stack is the state
             // and silence is the answer.
-            (CLIENT_DROP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_drop_item(peer, message, load.sheet);
+            (CLIENT_DROP_ITEM, Phase::Map { load, .. }) => {
+                self.answer_drop_item(peer, message, &load.sheet);
             }
             // `GAME_CMSG_UNEQUIP_ITEM` (`0x804F`): the working implementation answers it by
             // saying what it cannot do - the message carries no item id and no capture shows
             // what it means, and dragging the item out of the equipped bag works instead
             // (`ASURA/crates/asura-world/src/item.rs:555`).
-            (CLIENT_UNEQUIP_ITEM, Phase::Loading(_) | Phase::Loaded(_)) => {
+            (CLIENT_UNEQUIP_ITEM, Phase::Map { .. }) => {
                 self.answer_unequip_item(peer);
             }
             // The client's per-character preferences changed (a weapon set was ticked, say): the
@@ -1254,25 +1202,24 @@ impl WorldSession {
             // retail server only world updates follow the upload
             // (`recordings/client/feature/preferences/weapon-sets-toggle-20261124.jsonl` seq 476-483). The next load
             // hands the blob back in `0x00B5` (`Player::load_block`).
-            (CLIENT_STORE_PREFERENCES, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_store_preferences(peer, message, load.sheet);
+            (CLIENT_STORE_PREFERENCES, Phase::Map { load, .. }) => {
+                self.answer_store_preferences(peer, message, &load.sheet);
             }
             // The client wears one of its items: the slot its kind is worn in, in the equipped
             // bag, with whatever was worn there taken off to the first free carrying slot - and
             // the agent's worn items sent again, which is the one thing the client cannot work
             // out for itself (`ASURA/crates/asura-world/src/item.rs:314-436`).
-            (CLIENT_EQUIP_ITEM, Phase::Loading(load) | Phase::Loaded(load)) => {
-                self.answer_equip_item(state, io, peer, message, crypt, load.sheet, load.map)
-                    .await;
+            (CLIENT_EQUIP_ITEM, Phase::Map { load, .. }) => {
+                self.answer_equip_item(state, peer, message, &load.sheet, &load.map);
             }
             // A message this world does not answer, or one that arrived in a phase it has no
             // meaning in: said once per header, repeats are a count, and the connection stays
             // (`WorldSession::report_unanswered`). A map names the header by the protocol's own
             // name for it; the creation screen by its number.
             (other, _) => {
-                let what = match *phase {
+                let what = match phase {
                     Phase::Creation(_) => format!("0x{other:04X}"),
-                    Phase::Loading(_) | Phase::Loaded(_) => crate::server::protocol::label(other),
+                    Phase::Map { .. } | Phase::Arriving => crate::server::protocol::label(other),
                 };
                 self.report_unanswered(state, peer, other, &what, message.len());
             }
@@ -1307,34 +1254,15 @@ impl WorldSession {
     }
 
     /// Whether the world has told this session to stop.
-    fn closing(&self) -> bool {
+    pub(crate) fn closing(&self) -> bool {
         self.closing
             .as_ref()
             .is_some_and(|closing| closing.load(std::sync::atomic::Ordering::Relaxed))
     }
 
-    /// Write everything other sessions have pushed at this one, and nothing when they pushed nothing.
-    async fn flush_outbox(
-        &self,
-        state: &mut Connection,
-        io: &mut SessionIo,
-        peer: &str,
-        crypt: &mut AuthCrypt,
-    ) {
-        let mut frames: Vec<Vec<u8>> = Vec::new();
-        if let Some(receiver) = state.outbox.as_ref() {
-            while let Ok(frame) = receiver.try_recv() {
-                frames.push(frame);
-            }
-        }
-        if !frames.is_empty() {
-            self.send(io, peer, crypt, &frames, "what another session announced").await;
-        }
-    }
-
     /// Run something against this connection's own agent, when it has one.
     ///
-    /// Every message that moves a body goes through here, so this is also where the peer registry learns
+    /// Every message that moves a body goes through here, so this is also where its running copy learns
     /// where the body stands: an introduction names the point a player is at **now**, not the one it
     /// entered at (`ASURA/crates/asura-world/src/instance.rs:249-255`, `standing`, and `PeerView::from`,
     /// which reads the live agent).
@@ -1346,8 +1274,11 @@ impl WorldSession {
         let player_id = state.player_id();
         let agent = state.agent.as_mut()?;
         let answer = work(agent);
-        if let Ok(mut peers) = self.world.peers().lock() {
-            peers.moved(
+        let standing_copy = state.entered.and_then(|(map_id, district)| self.world.copy(map_id, district));
+        if let Some(copy) = standing_copy
+            && let Ok(mut copy) = copy.lock()
+        {
+            copy.moved(
                 player_id,
                 crate::districts::Standing {
                     position: agent.position,
@@ -1359,12 +1290,23 @@ impl WorldSession {
         Some(answer)
     }
 
+    /// The running copy this connection's player is in, once the load has entered one.
+    pub(crate) fn my_copy(
+        &self,
+        state: &Connection,
+    ) -> Option<std::sync::Arc<std::sync::Mutex<crate::districts::RunningCopy>>> {
+        let (map_id, district) = state.entered?;
+        self.world.copy(map_id, district)
+    }
+
     /// Draw this connection's id, once. A connection that already has one keeps it.
     fn draw_player_id(&self, state: &mut Connection) {
         if state.id.is_none()
             && let Ok(mut peers) = self.world.peers().lock()
         {
-            state.id = Some(peers.allocate());
+            let id = peers.allocate();
+            state.id = Some(id);
+            self.queues.set_player(id);
         }
     }
 
@@ -1390,18 +1332,17 @@ impl WorldSession {
     /// over, not from the entry-point answer. The player's own four party frames are part of the
     /// players answer; what is not sent is named here rather than implied: the map's other agents
     /// (the agent stream of step 6), and the PvP halves carry the empty values a fresh character has.
-    #[allow(clippy::too_many_arguments)]
-    async fn load_map(
+    fn load_map(
         &self,
-        state: &mut Connection,
-        io: &mut SessionIo,
-        peer: &str,
+        live: &mut Live,
         map: &crate::world::MapEntry,
         version: &GameVersion,
         district: u32,
         language: u8,
-        crypt: &mut AuthCrypt,
     ) {
+        let peer = live.peer.clone();
+        let peer = peer.as_str();
+        let state = &mut live.state;
         let sheet = self.character_sheet(version);
         state.character = Some(sheet.uuid);
         // 1 for every load: the reference hardcodes it (`ASURA/crates/asura-world/src/map.rs:34-42`).
@@ -1437,44 +1378,28 @@ impl WorldSession {
             );
         }
         frames.extend(table.frames());
-        let mut block = Vec::new();
-        for frame in &frames {
-            block.extend_from_slice(frame);
-        }
-        crypt.encrypt(&mut block);
-        match io.write_all(&block).await {
-            Ok(()) => self.say(
+        let bytes: usize = frames.iter().map(Vec::len).sum();
+        self.queues.send(&frames);
+        self.say(
                 LogLevel::Debug,
                 format!(
                     "Gameplay connection from {peer}: {} is loading - {} message(s), {} bytes: the load head, the player-data start, the name '{}', the instance's record (district {district}, language {language}), the exploration grid ({} x {}, nothing explored) and the instance table ({} pair(s)).",
                     map.label(),
                     frames.len(),
-                    block.len(),
+                    bytes,
                     sheet.name,
                     crate::maps::cartography::grid_for(map.id).0,
                     crate::maps::cartography::grid_for(map.id).1,
                     table.pairs.len()
                 ),
-            ),
-            Err(error) => {
-                self.say(
-                    LogLevel::Warn,
-                    format!("Gameplay connection from {peer} could not be sent its load block: {error}"),
-                );
-                let _ = io.close().await;
-                return;
-            }
-        }
+            );
 
         // The unasked pair the measured load follows the head block with.
         self.send(
-            io,
             peer,
-            crypt,
             &[misc_packets::ping_request(), misc_packets::ping_reply(0x14)],
             "the ping pair",
-        )
-        .await;
+        );
 
         // This connection's own id, drawn before anything names it: the load block, the entry point and
         // every message after them carry the same number (`Peers::allocate`).
@@ -1568,8 +1493,8 @@ impl WorldSession {
         let next_tick = std::time::Instant::now() + period;
 
         let load = MapLoad {
-            map,
-            sheet: &sheet,
+            map: map.clone(),
+            sheet,
             inventory,
             entry,
             load_started,
@@ -1580,8 +1505,11 @@ impl WorldSession {
             next_tick,
             last_tick,
         };
-        self.serve(state, io, peer, crypt, Phase::Loading(&load), Some(clock))
-            .await;
+        live.phase = Phase::Map {
+            load: Box::new(load),
+            loaded: false,
+        };
+        live.clock = Some(clock);
     }
 
 
@@ -1690,45 +1618,33 @@ impl WorldSession {
     }
 
 
-    /// Scramble and send whole frames, and say so.
+    /// Queue whole frames for this connection's socket, and say so (`WorldSession::SendPacket`: the socket
+    /// scrambles and writes them, `Server/WorldSocket.rs`).
     ///
     /// The report is `Debug`: a batch this world was asked for is an event. A periodic frame is not - the
     /// simulation tick goes through [`WorldSession::send_quiet`] instead, because here it would write one
     /// line every `World.SimulationTickMs` for every connection (`docs/port/03-tracing.md`, which reports
     /// the tick by its effect rather than by a line).
-    pub(crate) async fn send(
-        &self,
-        io: &mut SessionIo,
-        peer: &str,
-        crypt: &mut AuthCrypt,
-        frames: &[Vec<u8>],
-        what: &str,
-    ) -> bool {
-        self.send_with(LogLevel::Debug, io, peer, crypt, frames, what).await
+    ///
+    /// Answers whether the socket is still there to write them.
+    pub(crate) fn send(&self, peer: &str, frames: &[Vec<u8>], what: &str) -> bool {
+        self.send_with(LogLevel::Debug, peer, frames, what)
     }
 
     /// Send a batch whose report is routine: a periodic frame, which is a `Trace` line - below both
     /// the console (`Info`) and the default log file (`Debug`), so it appears only when asked for.
-    pub(crate) async fn send_quiet(
-        &self,
-        io: &mut SessionIo,
-        peer: &str,
-        crypt: &mut AuthCrypt,
-        frames: &[Vec<u8>],
-        what: &str,
-    ) -> bool {
-        self.send_with(LogLevel::Trace, io, peer, crypt, frames, what).await
+    pub(crate) fn send_quiet(&self, peer: &str, frames: &[Vec<u8>], what: &str) -> bool {
+        self.send_with(LogLevel::Trace, peer, frames, what)
     }
 
-    async fn send_with(
-        &self,
-        level: LogLevel,
-        io: &mut SessionIo,
-        peer: &str,
-        crypt: &mut AuthCrypt,
-        frames: &[Vec<u8>],
-        what: &str,
-    ) -> bool {
+    fn send_with(&self, level: LogLevel, peer: &str, frames: &[Vec<u8>], what: &str) -> bool {
+        if self.queues.is_closed() {
+            self.say(
+                LogLevel::Warn,
+                format!("Gameplay connection from {peer} could not be answered: its socket has closed."),
+            );
+            return false;
+        }
         // The capture records the wire layer: the plaintext frame, header first, before ARC4
         // (`game/Server/Capture.rs`, and `docs/port/02-wire.md` for why the layer is stated).
         for frame in frames {
@@ -1736,44 +1652,16 @@ impl WorldSession {
                 crate::server::capture::record("StoC", u16::from_le_bytes([frame[0], frame[1]]), frame);
             }
         }
-        let mut answer = Vec::new();
-        for frame in frames {
-            answer.extend_from_slice(frame);
-        }
-        crypt.encrypt(&mut answer);
-        match io.write_all(&answer).await {
-            Ok(()) => {
-                // The batch the client has just been handed is evidence the moment it is sent: put it
-                // on the disk now, so a program killed moments later still holds its last messages
-                // (`server/Capture.rs`, FLUSH_EVERY is the bound for everything else).
-                crate::server::capture::flush();
-                self.log.out(
-                    LogLevel::Debug,
-                    "network.trace",
-                    format!(
-                        "trace {peer} game out {} bytes: {}",
-                        answer.len(),
-                        shared::network::socket::hex(&answer[..answer.len().min(64)])
-                    ),
-                );
-                self.say(
-                    level,
-                    format!(
-                        "Gameplay connection from {peer}: {what} answered with {} message(s), {} bytes.",
-                        frames.len(),
-                        answer.len()
-                    ),
-                );
-                true
-            }
-            Err(error) => {
-                self.say(
-                    LogLevel::Warn,
-                    format!("Gameplay connection from {peer} could not be answered: {error}"),
-                );
-                false
-            }
-        }
+        self.queues.send(frames);
+        self.say(
+            level,
+            format!(
+                "Gameplay connection from {peer}: {what} answered with {} message(s), {} bytes.",
+                frames.len(),
+                frames.iter().map(Vec::len).sum::<usize>()
+            ),
+        );
+        true
     }
 }
 
@@ -1786,15 +1674,36 @@ fn unix_now() -> u64 {
 }
 
 impl Session for WorldSession {
+    /// The socket's side of the connection (`WorldSocket`): the handshake, then the session is handed to
+    /// the world (`WorldSessionMgr::AddSession`), and the socket reads, queues and writes until the
+    /// connection ends. The world unloads the session once the socket has gone
+    /// (`WorldSessionMgr::UpdateSessions`): its place in the district is given back and its position is
+    /// written there, in `WorldSession::logout`.
     fn run(self: Box<Self>, mut io: SessionIo) -> SessionFuture {
         Box::pin(async move {
-            // What this connection is doing lives here, owned by the one task that serves it.
             let mut state = Connection::new();
-            self.converse(&mut state, &mut io).await;
-            // The connection ended, whatever ended it: its place in the district is given back. The
-            // copy itself stays open - R37 holds an outpost for 15 minutes of inactivity and R40
-            // disposes exactly as the lifecycle says - so this only keeps the count honest.
-            self.leave_district(&mut state);
+            let Some((peer, mut crypt, arrival, creation)) =
+                self.converse(&mut state, &mut io).await
+            else {
+                crate::server::capture::flush();
+                return;
+            };
+            let queues = std::sync::Arc::clone(&self.queues);
+            let world = std::sync::Arc::clone(&self.world);
+            let live = std::sync::Arc::new(crate::server::world_session_mgr::LiveSession {
+                session: *self,
+                live: std::sync::Mutex::new(Live {
+                    peer: peer.clone(),
+                    state,
+                    phase: Phase::Arriving,
+                    creation: Creation::start(),
+                    clock: None,
+                    arrival: Some(arrival),
+                }),
+            });
+            world.sessions().add_session(std::sync::Arc::clone(&live));
+            crate::server::world_socket::run(&live.session, &queues, &mut io, &peer, &mut crypt, creation)
+                .await;
             // The last frames of a connection are the ones a diagnostic capture exists for, and a
             // session that ends quietly would leave them in the capture's buffer until the process is
             // killed (`server/Capture.rs`, FLUSH_EVERY). Flush them here, where the connection ends.
@@ -1816,15 +1725,18 @@ async fn read_exactly(io: &mut SessionIo, out: &mut [u8]) -> Result<(), String> 
 }
 
 impl WorldSession {
-    /// The connection ended: its place in the district is given back.
+    /// The socket has gone, and the world unloads the session (`WorldSession::LogoutPlayer`, from
+    /// `WorldSessionMgr::UpdateSessions`): its place in the district is given back.
     ///
     /// The copy itself stays open - R37 holds an outpost for 15 minutes of inactivity and R40
-    /// disposes exactly as the lifecycle says - so this only keeps the count honest; the lifecycle
-    /// that acts on an empty copy arrives with the instance table.
-    fn leave_district(&self, state: &mut Connection) {
+    /// disposes exactly as the lifecycle says - so this only keeps the count honest.
+    pub(crate) fn logout(&self, live: &mut Live) {
+        let state = &mut live.state;
+        state.in_world = false;
         // The position the character leaves at is written before the place is given back: after the
         // take below this connection no longer knows which map it was in.
         self.save_position(state);
+        let copy = self.my_copy(state);
         if let Some((map_id, district)) = state.entered.take()
             && let Ok(mut districts) = self.world.districts().lock()
         {
@@ -1832,11 +1744,12 @@ impl WorldSession {
         }
         // And the body is taken back out of everyone else's world: the player destroyed, then its agent
         // removed, in that order (`ASURA/crates/asura-world/src/instance.rs:466-473`, `farewell`).
-        if let Ok(mut peers) = self.world.peers().lock()
-            && let Some(peer) = peers.leave(state.player_id())
+        if let Some(copy) = copy
+            && let Ok(mut copy) = copy.lock()
+            && let Some(peer) = copy.leave(state.player_id())
         {
             let frames = crate::districts::farewell(peer.player_id, peer.agent_id);
-            peers.broadcast(peer.player_id, peer.map_id, peer.district, &frames);
+            copy.broadcast(peer.player_id, &frames);
         }
     }
 
@@ -1988,6 +1901,44 @@ mod tests {
             Box::new(WorldSession::new(log.clone(), &world).with_master(master)) as Box<dyn Session>
         })
     }
+    /// The world's loop while a test runs: `World::update` on a thread of its own, every millisecond, as
+    /// the program's `WorldUpdateLoop` calls it (`worldserver/src/main.rs`). Every message a session
+    /// handles is handled there, so a test with sessions needs it running.
+    struct Updating {
+        stop: Arc<std::sync::atomic::AtomicBool>,
+        thread: Option<std::thread::JoinHandle<()>>,
+    }
+
+    fn updating(world: &Arc<World>) -> Updating {
+        let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let thread = {
+            let world = Arc::clone(world);
+            let stop = Arc::clone(&stop);
+            std::thread::spawn(move || {
+                let mut previous = std::time::Instant::now();
+                while !stop.load(std::sync::atomic::Ordering::Relaxed) {
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                    let now = std::time::Instant::now();
+                    world.update(now.duration_since(previous));
+                    previous = now;
+                }
+            })
+        };
+        Updating {
+            stop,
+            thread: Some(thread),
+        }
+    }
+
+    impl Drop for Updating {
+        fn drop(&mut self) {
+            self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
+            if let Some(thread) = self.thread.take() {
+                let _ = thread.join();
+            }
+        }
+    }
+
     /// A session the listener has told the world is closing answers nothing and ends (`KickAll`,
     /// `WorldSessionMgr.cpp:220`): its next turn is its last, which is what lets its tail give the
     /// district place back and write the position instead of being dropped mid-future.
@@ -1995,6 +1946,7 @@ mod tests {
     fn a_session_told_the_world_is_closing_ends_without_answering() {
         let log = Log::new();
         let world = Arc::new(world());
+        let _updating = updating(&world);
         let closing = Arc::new(std::sync::atomic::AtomicBool::new(true));
         let factory: shared::network::socket::SessionFactory = {
             let log = log.clone();
@@ -2217,7 +2169,7 @@ mod tests {
                         }
                     }
                 }
-                Err(FrameError::Incomplete { needed }) => {
+                Err(crate::server::protocol::FrameError::Incomplete { needed }) => {
                     // Leave the next frame, and its ciphertext, for the next read.
                     let present = pending.len();
                     pending.resize(needed, 0);
@@ -2237,6 +2189,7 @@ mod tests {
         // what a client would read.
         let log = Log::new();
         let world = Arc::new(world());
+        let _updating = updating(&world);
         let master = [0x5Au8; MASTER_SECRET_LEN];
 
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory(
@@ -2497,6 +2450,7 @@ mod tests {
     fn a_world_that_is_not_this_one_is_closed() {
         let log = Log::new();
         let world = Arc::new(world());
+        let _updating = updating(&world);
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory(
             log.clone(),
             Arc::clone(&world),
@@ -2564,6 +2518,7 @@ Logger.root = 6,Console
         expected_ids.sort_unstable();
         configured.load_titles(titles_path, &log).unwrap();
         let world = Arc::new(configured);
+        let _updating = updating(&world);
         let master = [0x5Au8; MASTER_SECRET_LEN];
         let factory = factory(log.clone(), Arc::clone(&world), master);
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory);
@@ -2949,6 +2904,7 @@ Logger.root = 6,Console
             .join("../config/flavors/Vanilla/World/titles.json");
         configured.load_titles(catalog, &log).unwrap();
         let world = Arc::new(configured);
+        let _updating = updating(&world);
         let master = [0x5Au8; MASTER_SECRET_LEN];
         let factory = factory(log.clone(), Arc::clone(&world), master);
         let mut manager = shared::network::socket_mgr::SocketMgr::new(factory);
@@ -3130,6 +3086,7 @@ Logger.root = 6,Console
             .write_starting_items(&character_text, &starting, prepared_world.templates())
             .expect("the character's items are written");
         let world = Arc::new(prepared_world);
+        let _updating = updating(&world);
         let master = [0x33u8; MASTER_SECRET_LEN];
         let factory: shared::network::socket::SessionFactory = {
             let log = log.clone();
@@ -3551,6 +3508,7 @@ Logger.root = 6,Console
         });
         prepared.set_maps(maps, spawns);
         let world = Arc::new(prepared);
+        let _updating = updating(&world);
 
         let master = [0x44u8; MASTER_SECRET_LEN];
         let factory: shared::network::socket::SessionFactory = {
@@ -3713,6 +3671,7 @@ Logger.root = 6,Console
         let pool = Arc::new(std::sync::Mutex::new(pool));
 
         let world = Arc::new(world());
+        let _updating = updating(&world);
         let master = [0x77u8; MASTER_SECRET_LEN];
         let factory: shared::network::socket::SessionFactory = {
             let log = log.clone();

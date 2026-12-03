@@ -145,6 +145,9 @@ pub struct World {
     /// place other players can be in, and a connection is told about them (`game/Districts/Peers.rs`,
     /// `ASURA/crates/asura-world/src/instance.rs:406-473`).
     peers: Arc<Mutex<crate::districts::Peers>>,
+    /// Every gameplay session the world holds, whose messages its update runs
+    /// (`game/Server/WorldSessionMgr.rs`, the reference's `sWorldSessionMgr`).
+    sessions: crate::server::world_session_mgr::WorldSessionMgr,
     /// The login each account is being served for: one login per account, so a later login closes
     /// the gameplay connections of the earlier one (`game/Accounts/Logins.rs`).
     logins: crate::accounts::logins::AccountLogins,
@@ -246,6 +249,7 @@ impl World {
             graphs: std::sync::Arc::new(crate::terrain::pathfind::PathGraphs::empty()),
             portals: std::sync::Arc::new(crate::maps::Portals::empty()),
             peers: Arc::new(Mutex::new(crate::districts::Peers::new())),
+            sessions: crate::server::world_session_mgr::WorldSessionMgr::new(),
             logins: crate::accounts::logins::AccountLogins::new(),
             scripts: Arc::new(Mutex::new(crate::scripting::ScriptMgr::new())),
             sweep_elapsed: Mutex::new(std::time::Duration::ZERO),
@@ -387,11 +391,12 @@ impl World {
         &self.logins
     }
 
-    /// The players loaded in this world's running copies.
-    ///
-    /// `ASURA/crates/asura-world/src/instance.rs:474-499`: the working implementation keeps one
-    /// `Instance` per map and every session shares it. This tree's copy of a map is a district
-    /// (`game/Districts/`), and the population is the same kind of shared state, so it lives beside it.
+    /// Every gameplay session the world holds.
+    pub fn sessions(&self) -> &crate::server::world_session_mgr::WorldSessionMgr {
+        &self.sessions
+    }
+
+    /// The player ids this world hands out. Who is inside a copy is the copy's own (`copy`).
     pub fn peers(&self) -> Arc<Mutex<crate::districts::Peers>> {
         Arc::clone(&self.peers)
     }
@@ -404,6 +409,11 @@ impl World {
     /// The numbers this world runs by.
     pub fn settings(&self) -> &world_config::WorldConfig {
         &self.settings
+    }
+
+    /// The running copy of one map's district: the place a player is in, its players and its clock.
+    pub fn copy(&self, map_id: u32, district: u32) -> Option<Arc<Mutex<crate::districts::RunningCopy>>> {
+        self.districts.lock().ok()?.copy(map_id, district)
     }
 
     /// The running district copies, shared by every session.
@@ -469,6 +479,10 @@ impl World {
         if let Ok(mut scripts) = self.scripts.lock() {
             scripts.on_world_update(diff);
         }
+        // The sessions first, with the world's filter (`World::Update` -> `UpdateSessions`,
+        // `World.cpp:1227`), then the maps (`MapMgr::Update`, `World.cpp:1254`).
+        self.sessions.update_sessions();
+        self.update_maps(diff);
         if !self.settings.instance_tick {
             return Vec::new();
         }
@@ -492,6 +506,39 @@ impl World {
         match self.districts.lock() {
             Ok(mut districts) => districts.sweep(now_unix(), hold),
             Err(_) => Vec::new(),
+        }
+    }
+
+    /// Every copy somebody is inside, one after another (`MapMgr::Update` with no map threads,
+    /// `MapMgr.cpp:250-262`), in `Map::Update`'s order (`Map.cpp:436-538`): each player's session
+    /// handles the messages the map's filter takes (`Map.cpp:442-456`), then each player is updated
+    /// (`Map.cpp:489`), then the copy itself advances. No lock is held while a session runs: a handler
+    /// reaches the copy itself.
+    fn update_maps(&self, diff: std::time::Duration) {
+        let occupied = match self.districts.lock() {
+            Ok(districts) => districts.occupied(),
+            Err(_) => return,
+        };
+        for copy in occupied {
+            let players = match copy.lock() {
+                Ok(copy) => copy.player_ids(),
+                Err(_) => continue,
+            };
+            let sessions: Vec<_> = players
+                .iter()
+                .filter_map(|player| self.sessions.by_player(*player))
+                .collect();
+            for session in &sessions {
+                session.update(crate::server::world_session_mgr::PacketFilter::Map);
+            }
+            for session in &sessions {
+                session.update_player();
+            }
+            if self.settings.instance_tick
+                && let Ok(mut copy) = copy.lock()
+            {
+                copy.step(diff);
+            }
         }
     }
 

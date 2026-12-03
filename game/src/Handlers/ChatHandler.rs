@@ -17,8 +17,6 @@
 //! records why the guessed table this family carried before is wrong.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::server::packets::chat_packets;
 use crate::server::world_session::{CharacterSheet, Connection, WorldSession};
@@ -31,13 +29,11 @@ impl WorldSession {
     /// bytes in - and the **first unit of the text is the channel**: `!` all, `#` group, `$` trade,
     /// `/` a command, `@`/`%`/`"` dropped as GWPS drops them, and anything else refused
     /// (`GmChat.c:193-207`).
-    pub(crate) async fn answer_chat_message(
+    pub(crate) fn answer_chat_message(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
     ) {
         let body = &message[2..];
@@ -98,10 +94,12 @@ impl WorldSession {
                 // Everyone in the map and district, the speaker included: GWPS broadcasts the
                 // body and the tag (`GmChat.c:176-177`, `GameSrv_BroadcastChatMessage*`), and the
                 // speaker's own client shows nothing unless it is told.
-                if let Ok(peers) = self.world.peers().lock() {
-                    peers.broadcast(state.player_id(), state.map_id(), state.district(), &frames);
+                if let Some(copy) = self.my_copy(state)
+                    && let Ok(copy) = copy.lock()
+                {
+                    copy.broadcast(state.player_id(), &frames);
                 }
-                self.send(io, peer, crypt, &frames, "a spoken line").await;
+                self.send(peer, &frames, "a spoken line");
                 self.say(
                     LogLevel::Debug,
                     format!(
@@ -122,7 +120,7 @@ impl WorldSession {
                     // `GameSrv_SendInvalidCommand`: GWPS's text is "Unknown command"
                     // (`GmChat.c:130-140`). A command asked with the wrong shape is this answer too:
                     // GWPS checks `argument.is_empty()` per command (`GmCommand_ToAscii`).
-                    self.answer_line(state, io, peer, crypt, "Unknown command").await;
+                    self.answer_line(state, peer, "Unknown command");
                     return;
                 };
                 let Some(tag) = self.player_tag(state, peer) else {
@@ -136,7 +134,7 @@ impl WorldSession {
                 ) {
                     Ok(invocation) => invocation,
                     Err(refusal) => {
-                        self.answer_line(state, io, peer, crypt, &refusal.message).await;
+                        self.answer_line(state, peer, &refusal.message);
                         return;
                     }
                 };
@@ -146,7 +144,7 @@ impl WorldSession {
                 let outcome = match registry.invoke(&invocation, &self.world, agent.as_ref()) {
                     Ok(outcome) => outcome,
                     Err(refusal) => {
-                        self.answer_line(state, io, peer, crypt, &refusal.message).await;
+                        self.answer_line(state, peer, &refusal.message);
                         return;
                     }
                 };
@@ -155,18 +153,17 @@ impl WorldSession {
                     // outputs for `/maps` (`chat.rs:288-324`).
                     crate::chat::operations::Outcome::Text { wire, log } => {
                         for line in &wire {
-                            self.answer_line(state, io, peer, crypt, line).await;
+                            self.answer_line(state, peer, line);
                         }
                         for line in &log {
                             self.say(LogLevel::Debug, format!("Gameplay connection from {peer}: {line}"));
                         }
                     }
                     crate::chat::operations::Outcome::Frames(frames) => {
-                        self.send(io, peer, crypt, &frames, "an operation's frames").await;
+                        self.send(peer, &frames, "an operation's frames");
                     }
                     crate::chat::operations::Outcome::Transfer { argument } => {
-                        self.answer_teleport_command(state, io, peer, crypt, sheet, &argument)
-                            .await;
+                        self.answer_teleport_command(state, peer, sheet, &argument);
                     }
                 }
             }
@@ -199,12 +196,10 @@ impl WorldSession {
     /// connection but sends the tag to the asker alone, which leaves an orphaned body in every other
     /// client's buffer; both frames go to the asker here, because an unanswered body is what the client
     /// silently holds (`Rurik/studies/chat/FINDINGS.md:49-50`).
-    pub(crate) async fn answer_line(
+    pub(crate) fn answer_line(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
         text: &str,
     ) {
         let Some(player) = self.player_tag(state, peer) else {
@@ -215,7 +210,7 @@ impl WorldSession {
             player,
             chat_packets::CHANNEL_GLOBAL,
         ));
-        self.send(io, peer, crypt, &frames, "an answer").await;
+        self.send(peer, &frames, "an answer");
         self.say(LogLevel::Debug, format!("Gameplay connection from {peer}: {text}"));
     }
 

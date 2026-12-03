@@ -33,6 +33,8 @@ pub struct WorldSocketMgr {
     /// Reference: `sWorldSessionMgr->KickAll()` (`WorldSessionMgr.cpp:220`, "save and kick all
     /// players"), the first thing the reference's shutdown does (`Main.cpp:372`).
     closing: Arc<std::sync::atomic::AtomicBool>,
+    /// The world whose sessions the shutdown kicks and unloads.
+    world: Arc<World>,
 }
 
 impl WorldSocketMgr {
@@ -83,7 +85,11 @@ impl WorldSocketMgr {
             .start_network(bind_ip, port, network_threads)
             .map_err(|error| format!("Failed to initialize network: {error}"))?;
 
-        Ok(Self { sockets, closing })
+        Ok(Self {
+            sockets,
+            closing,
+            world,
+        })
     }
 
     /// The port the listener bound.
@@ -110,13 +116,15 @@ impl WorldSocketMgr {
     ///
     /// Reference: the shutdown guard in `Main.cpp:370-374` - `sWorldSessionMgr->KickAll()` (save and
     /// kick all players), `UpdateSessions(1)` (the pass that unloads them), then
-    /// `sWorldSocketMgr.StopNetwork()`. Here the kick is the flag every session reads on its next
-    /// turn, so its own tail runs - the district place is given back and the position is written -
-    /// and this waits (bounded) for them to finish before the runtime stops under them. A session
-    /// that does not turn in time is dropped with the runtime, as before.
+    /// `sWorldSocketMgr.StopNetwork()`. Here the kick wakes every socket, which writes what its session
+    /// queued and closes; a socket still in its handshake reads the closing flag. This waits (bounded)
+    /// for the sockets to close, and the pass that follows unloads their sessions - the district place
+    /// is given back and the position is written. A socket that does not close in time is dropped with
+    /// the runtime, as before.
     pub fn stop(mut self) {
         self.closing
             .store(true, std::sync::atomic::Ordering::Relaxed);
+        self.world.sessions().kick_all();
         let live = self.sockets.live_handle();
         let deadline = std::time::Instant::now() + KICK_WAIT;
         while live.load(std::sync::atomic::Ordering::Relaxed) > 0
@@ -124,6 +132,7 @@ impl WorldSocketMgr {
         {
             std::thread::sleep(std::time::Duration::from_millis(10));
         }
+        self.world.sessions().update_sessions();
         self.sockets.stop_network();
     }
 }

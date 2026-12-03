@@ -77,8 +77,14 @@ the client is the judge, not a test.
    conversation. **This is the first stage whose bytes a client reads**, and Tyria's protocol -
    not the reference's - is what goes on the wire, and the four places below are where the
    reference keeps it.
-6. **`game/Server/`** - `WorldSocket`, `WorldSession`, `WorldSocketMgr`. The world program's
-   listener, inside the game library, exactly as the reference arranges it.
+6. **`game/Server/`** - `WorldSocket`, `WorldSession`, `WorldSessionMgr`, `WorldSocketMgr`. The world
+   program's listener, inside the game library, exactly as the reference arranges it. A socket does the
+   handshake, then only reads, frames and queues messages and writes what its session queued
+   (`WorldSocket.rs`); every handler runs in the world's update - `WorldSessionMgr::UpdateSessions`
+   with the world's filter, then each occupied running copy with the map's filter, its players' bodies
+   and its own clock (`World::update`, the reference's `World::Update` -> `MapMgr::Update` ->
+   `Map::Update`). Which message runs where is the reference's `ProcessingPlace` column
+   (`WorldSession.rs`, `processing_place`).
 7. **`scripts/`** - the two loader calls the program hands the game library's script manager (`game/Scripting/`), then `Initialize`; the world raises `OnStartup` when it is ready and `OnShutdown` on the way down, and every world tick raises `OnWorldUpdate(diff)`.
 8. **`game/` nouns** - one directory at a time, each its own commit.
 9. **`modules/`** - the first `mod-*` crate, and the cargo member line that names it.

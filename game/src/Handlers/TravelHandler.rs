@@ -12,8 +12,6 @@
 //! this file.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::server::world_session::CharacterSheet;
 use crate::server::packets::{
@@ -30,12 +28,10 @@ impl WorldSession {
     /// wall, an arch that names no destination does nothing and says so, and the receiving map's
     /// arrival decides where the traveller stands. It ends in the same `begin_transfer` every other
     /// trigger ends in, because GWPS has one cycle and not one per trigger.
-    pub(crate) async fn cross_portal(
+    pub(crate) fn cross_portal(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
         from: (f32, f32),
         to: (f32, f32),
@@ -100,8 +96,7 @@ impl WorldSession {
             );
             return;
         };
-        self.begin_transfer(state, io, peer, crypt, sheet, &destination, landing)
-            .await;
+        self.begin_transfer(state, peer, sheet, &destination, landing);
     }
 
     /// `GAME_CMSG_PARTY_TRAVEL` (`0x80B1`, nine bytes): the client asks for an instance from the
@@ -111,13 +106,11 @@ impl WorldSession {
     /// instance it wants; a map this world does not host is refused by saying so, and a map it hosts goes
     /// to `begin_transfer`. The nine bytes are the client's own frame - `B1 80 | 94 00 | 02 | 00 00 | 0...`
     /// in the working implementation's log - of which only the instance is read here, exactly as there.
-    pub(crate) async fn answer_party_travel(
+    pub(crate) fn answer_party_travel(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
     ) {
         let body = &message[2..];
@@ -150,7 +143,7 @@ impl WorldSession {
             );
             return;
         };
-        self.begin_transfer(state, io, peer, crypt, sheet, &destination, None).await;
+        self.begin_transfer(state, peer, sheet, &destination, None);
     }
 
     /// The frames a travel puts on the wire, in the working implementation's own order
@@ -158,12 +151,10 @@ impl WorldSession {
     /// its walk stops, the redirect names where to reconnect and with what token, the map update follows
     /// in its twelve-byte form, and the travelling body is withdrawn from the map it is leaving - the party
     /// size, the party, the player and the agent.
-    async fn begin_transfer(
+    fn begin_transfer(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
         destination: &crate::world::MapEntry,
         landing: Option<(f32, f32)>,
@@ -289,7 +280,7 @@ impl WorldSession {
             character_packets::player_destroy(player).1,
             agent_packets::world_remove_agent(agent).1,
         ];
-        self.send(io, peer, crypt, &frames, "the redirect").await;
+        self.send(peer, &frames, "the redirect");
         self.say(
             LogLevel::Debug,
             format!(
@@ -316,7 +307,7 @@ impl WorldSession {
     /// only because a row says so. The doorway crossing itself is decided from the player's own step
     /// (`travel.rs:319-388`, `portal_crossed`), not from this message, so this arm starts no transfer -
     /// which is exactly what it does in the working implementation.
-    pub(crate) async fn answer_travel_init(
+    pub(crate) fn answer_travel_init(
         &self,
         state: &mut Connection,
         peer: &str,
@@ -359,19 +350,17 @@ impl WorldSession {
     /// What is not here, and is named rather than hidden: the working implementation also loads a
     /// destination on demand (`--on-demand`, `travel.rs:216-247`); this world has no such switch, so a
     /// map it has no row for is refused instead of loaded.
-    pub(crate) async fn answer_teleport_command(
+    pub(crate) fn answer_teleport_command(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
         argument: &str,
     ) {
         if crate::chat::alias_key(argument).is_empty() {
             // `GmCommand_ToAscii` refuses an empty argument, and the answer is the invalid-command line
             // (`GmChat.c:130-140`), which is the one server-composed sentence GWPS sends.
-            self.answer_line(state, io, peer, crypt, "Unknown command").await;
+            self.answer_line(state, peer, "Unknown command");
             return;
         }
         // The alias table, not the map names: GWPS accepts `lakeside` as well as
@@ -400,8 +389,7 @@ impl WorldSession {
                 None => {
                     // `GmCommands.c:172-177`: "Unknown map name. Type /maps." - GWPS's own
                     // sentence, sent on the answer channel (`GmChat.c:116-143`).
-                    self.answer_line(state, io, peer, crypt, "Unknown map name. Type /maps.")
-                        .await;
+                    self.answer_line(state, peer, "Unknown map name. Type /maps.");
                     return;
                 }
             },
@@ -429,9 +417,9 @@ impl WorldSession {
             // client has already decided and a second opinion is a gate. A typed alias that names the
             // instance the character stands in is GWPS's "You are already here." and nothing
             // more.
-            self.answer_line(state, io, peer, crypt, "You are already here.").await;
+            self.answer_line(state, peer, "You are already here.");
             return;
         }
-        self.begin_transfer(state, io, peer, crypt, sheet, &destination, None).await;
+        self.begin_transfer(state, peer, sheet, &destination, None);
     }
 }

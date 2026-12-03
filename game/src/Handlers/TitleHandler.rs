@@ -6,8 +6,6 @@
 //! `impl WorldSession` method the session's dispatch calls by header, on a loaded map only.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::server::packets::title_packets;
 use crate::server::protocol::tables::game::GAME_CMSG_TITLE_HIDE;
@@ -20,17 +18,14 @@ impl WorldSession {
     /// ASURA crates/asura-protocol/src/packets.rs:422-423,772 supplies the layouts.
     /// Retail login-unfiltered-9292 seq 659-661 replies with the selected rank.
     /// Preforged packets-1360-15821281.jsonl:36252 shows rank zero for no title.
-    pub(crate) async fn answer_title_display(
+    pub(crate) fn answer_title_display(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         header: u16,
         message: &[u8],
-        crypt: &mut AuthCrypt,
-        load: &MapLoad<'_>,
+        load: &MapLoad,
     ) {
-        let map = load.map;
         let player = load.state.player;
         let rank = if header == GAME_CMSG_TITLE_HIDE {
             Some(0)
@@ -49,12 +44,13 @@ impl WorldSession {
         };
         if let Some(rank) = rank {
             let reply = [title_packets::rank_display(player as u16, rank)];
-            if let Ok(mut peers) = self.world.peers().lock() {
-                peers.set_displayed_rank(player, rank);
-                peers.broadcast(player, map.id, state.district(), &reply);
+            if let Some(copy) = self.my_copy(state)
+                && let Ok(mut copy) = copy.lock()
+            {
+                copy.set_displayed_rank(player, rank);
+                copy.broadcast(player, &reply);
             }
-            self.send(io, peer, crypt, &reply, "the displayed title")
-                .await;
+            self.send(peer, &reply, "the displayed title");
         }
     }
 }

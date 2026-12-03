@@ -17,8 +17,6 @@
 //! Each handler is an `impl WorldSession` method the session's dispatch calls by header.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::server::packets::{character_packets, item_packets, misc_packets};
 use crate::server::protocol::GameVersion;
@@ -148,13 +146,11 @@ impl WorldSession {
     /// kind of map changed. A request the drop-down cannot send is refused with nothing sent.
     /// The byte is kept on the character row, so the next load states it.
     #[allow(clippy::too_many_arguments)]
-    pub(crate) async fn answer_equip_visibility(
+    pub(crate) fn answer_equip_visibility(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
         sheet: &crate::characters::CharacterSheet,
         map: &crate::world::MapEntry,
     ) {
@@ -201,7 +197,7 @@ impl WorldSession {
             ));
         }
         let writes = frames.len() - 1;
-        self.send(io, peer, crypt, &frames, "the display mode").await;
+        self.send(peer, &frames, "the display mode");
 
         let kept = match characters.map(|characters| characters.record_visibility_flags(&uuid, new)) {
             Some(Ok(true)) => "stored".to_string(),
@@ -243,13 +239,11 @@ impl WorldSession {
     /// `ASURA/crates/asura-world/src/creation.rs:190-255` (`handle_request_player`): the body is
     /// the two bytes of the client's current choice - a campaign and a profession - the screen
     /// sets, and the block is rebuilt from that choice.
-    pub(crate) async fn answer_creation_request_player(
+    pub(crate) fn answer_creation_request_player(
         &self,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
         creation: &mut Creation,
-        crypt: &mut AuthCrypt,
     ) {
         // The body is the two bytes of the client's current choice, which is a campaign and
         // a profession; GWPS reads them and re-draws from that choice.
@@ -258,39 +252,33 @@ impl WorldSession {
             creation.profession = message[3];
         }
         let frames = creation_player_block(Some(self.world.creation()), creation);
-        self.send(io, peer, crypt, &frames, "the creation screen's player data")
-            .await;
+        self.send(peer, &frames, "the creation screen's player data");
     }
 
     /// The creation screen's PvP half: `ASURA/crates/asura-world/src/creation.rs:259-271`
     /// (`handle_request_armors`) - the unlocked skills and heroes, both empty, and the item
     /// stream's end.
-    pub(crate) async fn answer_creation_request_armors(
+    pub(crate) fn answer_creation_request_armors(
         &self,
-        io: &mut SessionIo,
         peer: &str,
-        crypt: &mut AuthCrypt,
     ) {
         let frames = vec![
             misc_packets::pvp_update_unlocked_skills(&[]),
             misc_packets::pvp_update_unlocked_heroes(&[]),
             misc_packets::pvp_item_stream_end(),
         ];
-        self.send(io, peer, crypt, &frames, "the creation screen's PvP half")
-            .await;
+        self.send(peer, &frames, "the creation screen's PvP half");
     }
 
     /// A chosen profession: `ASURA/crates/asura-world/src/creation.rs:275-341`
     /// (`handle_change_profession`), in GWPS's order - the previous set off the client,
     /// the profession, then the new set created and placed.
-    pub(crate) async fn answer_creation_change_prof(
+    pub(crate) fn answer_creation_change_prof(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
         creation: &mut Creation,
-        crypt: &mut AuthCrypt,
     ) {
         let previous = *creation;
         if message.len() >= 4 {
@@ -363,8 +351,7 @@ impl WorldSession {
                 ));
             }
         }
-        self.send(io, peer, crypt, &frames, "the new profession")
-            .await;
+        self.send(peer, &frames, "the new profession");
     }
 
     /// `0x8084` on the creation screen: the client coloured one equipped slot, and the item in it is
@@ -383,13 +370,11 @@ impl WorldSession {
     ///
     /// A client left without this answer shows no colour change and never enables its Create button
     /// (the owner, 2026-11-24, against this tree).
-    pub(crate) async fn answer_creation_item_color(
+    pub(crate) fn answer_creation_item_color(
         &self,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
         creation: &mut Creation,
-        crypt: &mut AuthCrypt,
     ) {
         let (Some(&slot), Some(&color)) = (message.get(2), message.get(3)) else {
             self.say(
@@ -434,8 +419,7 @@ impl WorldSession {
                 item.id
             ),
         );
-        self.send(io, peer, crypt, &frames, "the item's new colour")
-            .await;
+        self.send(peer, &frames, "the item's new colour");
     }
 
     /// The creation screen's confirm: write the character, and say whether it was written.
@@ -451,14 +435,12 @@ impl WorldSession {
     /// field holds up to twenty units, then the packed appearance word (`ASURA`,
     /// `crates/asura-protocol/src/packets.rs`, the `0x808B` row: header, `String16` of twenty, then
     /// the body's dword).
-    pub(crate) async fn confirm_creation(
+    pub(crate) fn confirm_creation(
         &self,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
         creation: &Creation,
         version: &GameVersion,
-        crypt: &mut AuthCrypt,
     ) {
         let Some(count) = message.get(2..4).map(|b| u16::from_le_bytes([b[0], b[1]]) as usize) else {
             return;
@@ -474,7 +456,7 @@ impl WorldSession {
                     end + 4
                 ),
             );
-            let _ = io.close().await;
+            self.queues.kick();
             return;
         }
         let units: Vec<u16> = (0..count)
@@ -501,7 +483,7 @@ impl WorldSession {
             let refusal = character_packets::char_creation_error(
                 character_packets::GM_ERROR_CHARACTER_NAME_ALREADY_EXIST,
             );
-            let _ = self.send(io, peer, crypt, &[refusal], "the refusal").await;
+            let _ = self.send(peer, &[refusal], "the refusal");
             return;
         };
 
@@ -542,7 +524,7 @@ impl WorldSession {
                 let refusal = character_packets::char_creation_error(
                     character_packets::GM_ERROR_CHARACTER_NAME_ALREADY_EXIST,
                 );
-                let _ = self.send(io, peer, crypt, &[refusal], "the refusal").await;
+                let _ = self.send(peer, &[refusal], "the refusal");
             }
             Ok(true) => {
                 self.say(
@@ -668,8 +650,7 @@ impl WorldSession {
                     ),
                 }
                 let _ = self
-                    .send(io, peer, crypt, &answer, "the character creation")
-                    .await;
+                    .send(peer, &answer, "the character creation");
             }
             Err(error) => {
                 self.say(
@@ -681,7 +662,7 @@ impl WorldSession {
                 let refusal = character_packets::char_creation_error(
                     character_packets::GM_ERROR_CHARACTER_NAME_ALREADY_EXIST,
                 );
-                let _ = self.send(io, peer, crypt, &[refusal], "the refusal").await;
+                let _ = self.send(peer, &[refusal], "the refusal");
             }
 
         }

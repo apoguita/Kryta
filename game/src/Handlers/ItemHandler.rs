@@ -12,8 +12,6 @@
 //! method the session's dispatch calls by header.
 
 use common::logging::LogLevel;
-use shared::cryptography::AuthCrypt;
-use shared::network::socket::SessionIo;
 
 use crate::characters::{DatabaseCharacters, MoveOutcome};
 use crate::server::packets::{item_packets, misc_packets};
@@ -27,13 +25,11 @@ impl WorldSession {
     /// is** - the client moved it in its own model before asking - and the agent's worn items are sent
     /// again when the equipped set changed, because that is the one thing the client cannot work out
     /// for itself.
-    pub(crate) async fn answer_item_move(
+    pub(crate) fn answer_item_move(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
         map: &crate::world::MapEntry,
     ) {
@@ -109,7 +105,7 @@ impl WorldSession {
             ));
         }
         if !frames.is_empty() {
-            self.send(io, peer, crypt, &frames, "the item's new place").await;
+            self.send(peer, &frames, "the item's new place");
         }
     }
 
@@ -119,13 +115,11 @@ impl WorldSession {
     /// character's, its kind must be one that is worn, the equipped bag must exist, whatever is in that
     /// slot comes off to the first free carrying slot first (and with nowhere to put it, nothing is
     /// worn), and the agent's worn items are sent again when the set changed.
-    pub(crate) async fn answer_equip_item(
+    pub(crate) fn answer_equip_item(
         &self,
         state: &mut Connection,
-        io: &mut SessionIo,
         peer: &str,
         message: &[u8],
-        crypt: &mut AuthCrypt,
         sheet: &CharacterSheet,
         map: &crate::world::MapEntry,
     ) {
@@ -295,7 +289,7 @@ impl WorldSession {
             ));
         }
         if !frames.is_empty() {
-            self.send(io, peer, crypt, &frames, "the item's new place").await;
+            self.send(peer, &frames, "the item's new place");
         }
     }
 }

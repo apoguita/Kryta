@@ -1,0 +1,189 @@
+//! One running copy of a map: the players inside it and its own clock.
+//!
+//! The reference's `Map` (`src/server/game/Maps/Map.h`): a map owns the players in it
+//! (`Map::AddPlayerToMap`, `Map::RemovePlayerFromMap`, `Maps/Map.cpp`) and is advanced by the time
+//! the world hands it (`Map::Update(const uint32 t_diff)`), from the world's own update
+//! (`MapMgr::Update`, `Maps/MapMgr.cpp:251`). Guild Wars instances every map, so a copy here is one
+//! outpost district or one party's explorable (R3, R4), opened and disposed by `Districts`.
+//!
+//! The players and their messages are what the world-wide registry held before
+//! (`ASURA/crates/asura-world/src/instance.rs:249-276`: `others`, `standing`, `broadcast`), now held by
+//! the copy they are in, so a copy only ever reaches its own players. Frames travel **plaintext**: every
+//! session scrambles what it writes with its own cipher.
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
+use std::time::Duration;
+
+use super::peers::{PeerView, Standing};
+use crate::server::world_socket::SessionQueues;
+
+/// One player inside the copy: the view others are told, and its session's outgoing queue.
+struct Member {
+    view: PeerView,
+    outbox: Arc<SessionQueues>,
+}
+
+/// A running copy of a map.
+pub struct RunningCopy {
+    map_id: u32,
+    district: u32,
+    members: BTreeMap<u32, Member>,
+    /// How long this copy has run: the sum of every step the world handed it.
+    elapsed: Duration,
+}
+
+impl RunningCopy {
+    /// A copy with nobody inside and no time run.
+    pub fn new(map_id: u32, district: u32) -> Self {
+        Self {
+            map_id,
+            district,
+            members: BTreeMap::new(),
+            elapsed: Duration::ZERO,
+        }
+    }
+
+    /// Which map this is a copy of.
+    pub fn map_id(&self) -> u32 {
+        self.map_id
+    }
+
+    /// Which district of the map it is.
+    pub fn district(&self) -> u32 {
+        self.district
+    }
+
+    /// One step of the copy's clock, by the time the world hands it (`Map::Update`).
+    pub fn step(&mut self, diff: Duration) {
+        self.elapsed += diff;
+    }
+
+    /// How long this copy has run.
+    pub fn elapsed(&self) -> Duration {
+        self.elapsed
+    }
+
+    /// A loaded player enters, and is answered with everyone already inside, in player order, which is
+    /// who it has to be told about (`ASURA/crates/asura-world/src/instance.rs:257-264`, `others`).
+    pub fn join(&mut self, view: PeerView, outbox: Arc<SessionQueues>) -> Vec<PeerView> {
+        let others = self.others(view.player_id);
+        self.members.insert(view.player_id, Member { view, outbox });
+        others
+    }
+
+    /// The ids of the players inside, in player order: whose sessions the copy's update reaches
+    /// (`Map::Update`, `Map.cpp:442-456`).
+    pub fn player_ids(&self) -> Vec<u32> {
+        self.members.keys().copied().collect()
+    }
+
+    /// Everyone inside except one player.
+    pub fn others(&self, player_id: u32) -> Vec<PeerView> {
+        self.members
+            .values()
+            .filter(|member| member.view.player_id != player_id)
+            .map(|member| member.view.clone())
+            .collect()
+    }
+
+    /// A player leaves, answering its view when it was inside.
+    pub fn leave(&mut self, player_id: u32) -> Option<PeerView> {
+        self.members.remove(&player_id).map(|member| member.view)
+    }
+
+    /// Record where a player's body stands now, so a later introduction is the truth
+    /// (`ASURA/crates/asura-world/src/instance.rs:249-255`, `standing`).
+    pub fn moved(&mut self, player_id: u32, standing: Standing) {
+        if let Some(member) = self.members.get_mut(&player_id) {
+            member.view.standing = standing;
+        }
+    }
+
+    /// Remember a new displayed title for players who enter later.
+    pub fn set_displayed_rank(&mut self, player_id: u32, rank: u32) {
+        if let Some(member) = self.members.get_mut(&player_id) {
+            member.view.displayed_rank = rank;
+        }
+    }
+
+    /// Push frames to everyone inside except one player
+    /// (`ASURA/crates/asura-world/src/instance.rs:266-276`, `broadcast`). A closed channel is a session
+    /// that has gone is unloaded by the world's next update, so a send to it is not an error here.
+    pub fn broadcast(&self, except: u32, frames: &[Vec<u8>]) {
+        for member in self.members.values().filter(|member| member.view.player_id != except) {
+            member.outbox.send(frames);
+        }
+    }
+
+    /// How many players are inside.
+    pub fn len(&self) -> usize {
+        self.members.len()
+    }
+
+    /// Whether nobody is inside: such a copy is not stepped.
+    pub fn is_empty(&self) -> bool {
+        self.members.is_empty()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn view(player_id: u32) -> PeerView {
+        PeerView {
+            player_id,
+            agent_id: player_id,
+            name: format!("player {player_id}"),
+            standing: Standing {
+                position: (1.0, 2.0),
+                plane: 0,
+                direction: (0.0, 1.0),
+            },
+            equipped: [0u32; 9],
+            displayed_rank: 0,
+            map_id: 148,
+            district: 1,
+        }
+    }
+
+    #[test]
+    fn a_join_answers_everyone_already_inside() {
+        let mut copy = RunningCopy::new(148, 1);
+        let queues = Arc::new(SessionQueues::new());
+        assert!(copy.join(view(1), Arc::clone(&queues)).is_empty(), "the first player has nobody to meet");
+        assert_eq!(copy.join(view(3), queues), vec![view(1)], "the second meets the first");
+        assert_eq!(copy.player_ids(), vec![1, 3]);
+        assert_eq!(copy.len(), 2);
+    }
+
+    #[test]
+    fn a_leave_names_what_left_and_takes_it_out() {
+        let mut copy = RunningCopy::new(148, 1);
+        copy.join(view(7), Arc::new(SessionQueues::new()));
+        assert_eq!(copy.leave(7).map(|peer| peer.player_id), Some(7));
+        assert!(copy.is_empty());
+        assert_eq!(copy.leave(7), None, "leaving twice is not an error, and not a second farewell");
+    }
+
+    #[test]
+    fn a_broadcast_reaches_the_others_and_never_the_sender() {
+        let mut copy = RunningCopy::new(148, 1);
+        let first = Arc::new(SessionQueues::new());
+        let second = Arc::new(SessionQueues::new());
+        copy.join(view(1), Arc::clone(&first));
+        copy.join(view(2), Arc::clone(&second));
+        copy.broadcast(1, &[vec![0x3C, 0x00]]);
+        assert!(first.take_outgoing().is_empty(), "the sender is not told its own news");
+        assert_eq!(second.take_outgoing(), vec![vec![0x3C, 0x00]], "the other player is");
+    }
+
+    #[test]
+    fn a_step_advances_the_copy_s_own_clock() {
+        let mut copy = RunningCopy::new(148, 1);
+        copy.step(Duration::from_millis(100));
+        copy.step(Duration::from_millis(50));
+        assert_eq!(copy.elapsed(), Duration::from_millis(150));
+    }
+}
