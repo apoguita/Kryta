@@ -220,8 +220,11 @@ One block, in this order, ported from the working implementation's own
 - The appearance word is the character's own from its row, or `World.Appearance` when the row has
   none - `0x03100000`, profession 1 and hair style 3, which is what every capture carries because it
   is the reference's own default (E74 packs the word's fields).
-- The agent's numbers are settings (`AgentHealth`, `AgentEnergy`, `AgentEnergyRegen`, `AgentSpeed`),
-  read from the world's file and logged at start-up.
+- The agent's walking speed is a setting (`AgentSpeed`), read from the world's file and logged at
+  start-up. Its health and energy are the body's own, set from the flavor's `health-rules.json` and
+  `energy-rules.json` for its level (`Unit::init_stats_for_level`) and told in retail's order: `0x9F`
+  41 maximum energy, `0xA2` 43 energy rate, `0x9F` 42 maximum health
+  (`recordings/client/feature/isle/arrive-and-tour.jsonl` seq 1083-1085).
 
 - **The party is four frames and the order is the party object.** `0x01D3` creates it, `0x01CC` adds
   the player, `0x01D4` ends the member stream, and only then does `0x01B3` say which party the

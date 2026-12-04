@@ -97,7 +97,7 @@ impl WorldSession {
         }
         if characters.equipped_item_ids(&uuid, &bags).unwrap_or(before) != before {
             frames.push(equipment_frame(
-                state.player_id(),
+                state.agent_id(),
                 &uuid,
                 &bags,
                 &characters,
@@ -281,7 +281,7 @@ impl WorldSession {
 
         if characters.equipped_item_ids(&uuid, &bags).unwrap_or(before) != before {
             frames.push(equipment_frame(
-                state.player_id(),
+                state.agent_id(),
                 &uuid,
                 &bags,
                 &characters,

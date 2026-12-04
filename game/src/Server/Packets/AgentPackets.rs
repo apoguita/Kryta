@@ -55,8 +55,23 @@ pub const AGENT_PROPERTY_VALUE64: u32 = 64;
 /// own property 36 as `PublicLevel` and the client stores it in its agent record
 /// (`crates/asura-world/src/player.rs`, `AGENT_PROPERTY_PUBLIC_LEVEL`).
 pub const AGENT_PROPERTY_PUBLIC_LEVEL: u32 = 36;
-/// The property an agent's energy regeneration is reported through, as a float.
+/// The property an agent's energy regeneration is reported through, as a float: a fraction of maximum
+/// energy per second. Retail: 0.033 for 2 pips at maximum 20 and 0.01375 at maximum 24
+/// (`recordings/client/feature/character_creation/creation-armor-color-20261124.jsonl` seq 654,
+/// `recordings/client/feature/isle/arrive-and-tour.jsonl` seq 1084); Preforged's
+/// `energy_regeneration_2022` sends pips / (3 x maximum) (`research/preforged-source/src/runtime/gw_vitals.h`).
 pub const AGENT_PROPERTY_ENERGY_REGEN: u32 = 43;
+/// The property an agent's health regeneration is reported through, as a float: net pips x 2 / maximum
+/// health per second (`docs/evidence/recordings-2026-12-02/isle-conditions-torches-death.md`, the rate
+/// arithmetic; `recordings/client/feature/maps/pre-searing-load-3.jsonl` seq 520 sends it for an NPC).
+pub const AGENT_PROPERTY_HEALTH_REGEN: u32 = 44;
+/// The property that sets an agent's current energy, as a float fraction of its maximum: Preforged's
+/// `packets_2022`, `0xA2` 33 (`research/preforged-source/src/runtime/gw_vitals.h`).
+pub const AGENT_PROPERTY_ENERGY_FRACTION: u32 = 33;
+/// The property that sets an agent's current health, as a float fraction of its maximum: Preforged's
+/// `packets_2022`, `0xA2` 34; retail sends it for NPCs (`recordings/client/feature/isle/torches.jsonl`
+/// seq 561).
+pub const AGENT_PROPERTY_HEALTH_FRACTION: u32 = 34;
 /// The model word a player agent is drawn with: this base or'd with the player's id.
 ///
 /// Evidence: `ASURA/crates/asura-world/src/player.rs` (`CHAR_CLASS_PLAYER_BASE`), and the reference's

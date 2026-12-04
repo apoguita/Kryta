@@ -115,6 +115,8 @@ pub struct World {
     /// flavor's command table laid over them (AzerothCore's `COMMAND_MAP`, `ChatCommand.cpp:69`;
     /// `docs/decisions/0011-the-command-surface-is-content.md`).
     commands: crate::chat::chat_commands::CommandMap,
+    /// The permission list every account's permissions are calculated from (`sAccountMgr`).
+    account_mgr: crate::accounts::account_mgr::AccountMgr,
     /// The bags, items and profession sets a character-creation screen is built from.
     creation: crate::creation::Tables,
     /// Captured vanilla title metadata read from this world's pack.
@@ -141,10 +143,6 @@ pub struct World {
     /// The doorways this world judges a step against, one arch list per map, and the arrivals a
     /// crossing lands on (game/Maps/Portals.rs, ASURA/crates/asura-world/src/portals.rs).
     portals: std::sync::Arc<crate::maps::Portals>,
-    /// The players loaded in this world's running copies, shared by every session: a copy of a map is a
-    /// place other players can be in, and a connection is told about them (`game/Districts/Peers.rs`,
-    /// `ASURA/crates/asura-world/src/instance.rs:406-473`).
-    peers: Arc<Mutex<crate::districts::Peers>>,
     /// Every gameplay session the world holds, whose messages its update runs
     /// (`game/Server/WorldSessionMgr.rs`, the reference's `sWorldSessionMgr`).
     sessions: crate::server::world_session_mgr::WorldSessionMgr,
@@ -270,6 +268,7 @@ impl World {
             realm,
             maps: Vec::new(),
             commands: crate::chat::chat_commands::CommandMap::empty(),
+            account_mgr: crate::accounts::account_mgr::AccountMgr::new(),
             creation: crate::creation::Tables::default(),
             titles: crate::characters::titles::VanillaTitles::default(),
             body_rules: crate::globals::object_mgr::BodyRules::default(),
@@ -280,7 +279,6 @@ impl World {
             templates: Vec::new(),
             graphs: std::sync::Arc::new(crate::terrain::pathfind::PathGraphs::empty()),
             portals: std::sync::Arc::new(crate::maps::Portals::empty()),
-            peers: Arc::new(Mutex::new(crate::districts::Peers::new())),
             sessions: crate::server::world_session_mgr::WorldSessionMgr::new(),
             logins: crate::accounts::logins::AccountLogins::new(),
             scripts: Arc::new(Mutex::new(crate::scripting::ScriptMgr::new())),
@@ -327,6 +325,26 @@ impl World {
     /// The maps this world hosts.
     pub fn maps(&self) -> &[MapEntry] {
         &self.maps
+    }
+
+    /// The permission list (`sAccountMgr`'s `_permissions` and `_defaultPermissions`).
+    pub fn account_mgr(&self) -> &crate::accounts::account_mgr::AccountMgr {
+        &self.account_mgr
+    }
+
+    /// Read the permission list from the login database: AzerothCore's `sAccountMgr->LoadRBAC()` in
+    /// `World::SetInitialWorldSettings` (`World.cpp:479`). A table that cannot be read stops the world.
+    pub fn load_rbac(
+        &mut self,
+        login: &crate::accounts::account_mgr::LoginSecurity,
+    ) -> Result<(), String> {
+        let realm = self.realm as i32;
+        self.account_mgr.load_rbac(login, realm)
+    }
+
+    /// Give the world its permission list directly: what a test does.
+    pub fn set_account_mgr(&mut self, account_mgr: crate::accounts::account_mgr::AccountMgr) {
+        self.account_mgr = account_mgr;
     }
 
     /// The command tree: what chat, the console and the control endpoint run a line through.
@@ -419,11 +437,6 @@ impl World {
     /// Every gameplay session the world holds.
     pub fn sessions(&self) -> &crate::server::world_session_mgr::WorldSessionMgr {
         &self.sessions
-    }
-
-    /// The player ids this world hands out. Who is inside a copy is the copy's own (`copy`).
-    pub fn peers(&self) -> Arc<Mutex<crate::districts::Peers>> {
-        Arc::clone(&self.peers)
     }
 
     /// Set the item templates, after the program built them from the world pack's item definitions.
@@ -545,13 +558,13 @@ impl World {
             Err(_) => return,
         };
         for copy in occupied {
-            let players = match copy.lock() {
-                Ok(copy) => copy.player_ids(),
+            let outboxes = match copy.lock() {
+                Ok(copy) => copy.outboxes(),
                 Err(_) => continue,
             };
-            let sessions: Vec<_> = players
+            let sessions: Vec<_> = outboxes
                 .iter()
-                .filter_map(|player| self.sessions.by_player(*player))
+                .filter_map(|outbox| self.sessions.by_outbox(outbox))
                 .collect();
             for session in &sessions {
                 session.update(crate::server::world_session_mgr::PacketFilter::Map);

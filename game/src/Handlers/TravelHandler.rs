@@ -258,7 +258,7 @@ impl WorldSession {
         // position - a travel does not preserve where a character was, only a disconnect does.
         self.place_for_travel(destination, landing, sheet);
 
-        let agent = state.player_id();
+        let agent = state.agent_id();
         let player = state.player_id();
         let is_explorable = self.world.settings().travel_explorable.flag(destination.kind.unwrap_or(0));
         let frames = vec![

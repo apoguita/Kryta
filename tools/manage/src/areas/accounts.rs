@@ -22,6 +22,7 @@ pub fn routes() -> Vec<Route<Manage>> {
         post("/api/v1/accounts/{id}/update", update),
         post("/api/v1/accounts/{id}/active", set_active),
         post("/api/v1/accounts/{id}/eula", set_eula),
+        post("/api/v1/accounts/{id}/security", set_security),
         post("/api/v1/accounts/{id}/delete", delete),
     ]
 }
@@ -96,10 +97,68 @@ fn detail(manage: &Manage, call: &Call) -> Reply {
             .collect::<Vec<Value>>()
     });
     let count = players.as_ref().map_or(0, Vec::len);
+    // Every level row the account has (`account_access`); none is a player on every world.
+    let access = manage
+        .security()
+        .account_access(account.id as u32)
+        .map_err(table_error)?
+        .into_iter()
+        .map(|(level, realm)| json!({ "level": level, "realm": realm }))
+        .collect::<Vec<Value>>();
     Ok(json!({
         "account": account_json(&account, count),
+        "access": access,
         "players": players,
     }))
+}
+
+/// `POST /api/v1/accounts/{id}/security`: set the account's security level on one world or on every
+/// world (`realm` -1).
+///
+/// AzerothCore: `account set gmlevel` (`HandleAccountSetGmLevelCommand`, `cs_account.cpp:925-1015`)
+/// run from the console, whose own level is `SEC_CONSOLE`: a level above it is a bad value, a level
+/// that is not below it and a target that holds it are refused as low security, and a realm below -1 is
+/// refused; then `AccountMgr::UpdateAccountAccess`. A world already playing the account reads the new
+/// level at the account's next connection to it, which every map change makes.
+fn set_security(manage: &Manage, call: &Call) -> Reply {
+    use common::common::AccountTypes;
+    use game::chat::language;
+    let id = call.id(0)?;
+    let account = find(manage, id)?;
+    let level = call
+        .text("level")
+        .trim()
+        .parse::<u32>()
+        .map_err(|_| bad(language::LANG_BAD_VALUE))?;
+    let realm = match call.text("realm").trim() {
+        "" => -1,
+        stated => stated
+            .parse::<i32>()
+            .map_err(|_| bad(language::LANG_BAD_VALUE))?,
+    };
+    let console = AccountTypes::Console.level();
+    if level > console {
+        return Err(bad(language::LANG_BAD_VALUE));
+    }
+    let target = manage
+        .security()
+        .get_security_by_realm(account.id as u32, realm);
+    if target >= console || level >= console {
+        return Err(bad(language::LANG_YOURS_SECURITY_IS_LOW));
+    }
+    if realm < -1 {
+        return Err(bad(language::LANG_INVALID_REALMID));
+    }
+    manage
+        .security()
+        .write_account_access(account.id as u32, level as u8, realm)
+        .map_err(table_error)?;
+    let said = language::format(
+        language::LANG_YOU_CHANGE_SECURITY,
+        &[&account.username, &level],
+    );
+    manage.say(format!("account {id}: {said} (realm {realm})"));
+    Ok(json!({ "id": id, "level": level, "realm": realm, "message": said }))
 }
 
 /// `GET /api/v1/accounts/{id}/token`: the portal token in clear, when the operator asks for it.
@@ -114,7 +173,13 @@ fn create(manage: &Manage, call: &Call) -> Reply {
     if username.is_empty() {
         return Err(bad("An account needs a login name."));
     }
-    let or_generated = |value: String| if value.is_empty() { generated_id() } else { value };
+    let or_generated = |value: String| {
+        if value.is_empty() {
+            generated_id()
+        } else {
+            value
+        }
+    };
     let user_id = or_generated(call.text("user_id"));
     let token = or_generated(call.text("token"));
     match manage.accounts().create(&username, &user_id, &token) {
@@ -127,7 +192,9 @@ fn create(manage: &Manage, call: &Call) -> Reply {
                 .ok_or_else(|| broken("The account was created and could not be read back."))?;
             Ok(json!({ "account": account_json(&created, 0) }))
         }
-        Ok(false) => Err(conflict(format!("An account is already called {username}."))),
+        Ok(false) => Err(conflict(format!(
+            "An account is already called {username}."
+        ))),
         Err(error) => Err(table_error(error)),
     }
 }
@@ -159,7 +226,11 @@ fn update(manage: &Manage, call: &Call) -> Reply {
         .parse::<u16>()
         .ok()
         .filter(|slots| (least..=most).contains(slots))
-        .ok_or_else(|| bad(format!("Character slots are a number from {least} to {most}.")))?;
+        .ok_or_else(|| {
+            bad(format!(
+                "Character slots are a number from {least} to {most}."
+            ))
+        })?;
     match manage.accounts().update(id, &username, &user_id, &token) {
         Ok(true) => {
             match manage.accounts().set_character_slots(id, slots) {

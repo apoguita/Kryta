@@ -37,7 +37,7 @@ config/flavors/<flavor>/         everything one server setup defines; Vanilla is
   World/                         what a world contains: the world pack
   Server/                        the command table (commands.json)
   Client/                        what a patched client's DLL is given (offsets/titles.json, files.json and maps.json today)
-data/sql/, data/path-graphs.bin  the archive's and the database's: schema (no rows), extracted graphs
+data/sql/, data/path-graphs.bin  the archive's and the database's: schema (no rows but RBAC's), extracted graphs
 ```
 
 `worldserver` reads `Console.Enable` (default `true`): when enabled and standard input is an
@@ -183,7 +183,8 @@ warns, so a pruned file that is too small fails loudly rather than silently.
 
 The file check's bytes, the account settings block and the accounts are not settings and are not in this
 list: the first two are constants in `authserver/src/Server/file_check.rs` and `account_settings.rs`, and
-the accounts are rows in `kryta_login`'s `account` table. `Config` - the type a program's file is read
+the accounts are rows in `kryta_login`'s `account` table, with their security levels and permissions in
+AzerothCore's `account_access` and `rbac_*` tables (`docs/decisions/0021-account-security-is-the-database.md`). `Config` - the type a program's file is read
 into - has no method that answers bytes, so a payload cannot be read through the configuration reader at
 all; bytes are decoded by `common::utilities::hex_bytes`.
 
@@ -214,7 +215,7 @@ not state keeps the table's value.
 | where a travel request is placed: the map id that is the creation instance (`CreationMap`, 0), and the outpost a character with no map anywhere enters (`FallbackOutpost`, 148) | `authserver.json`, read by `game/src/Maps/Placement.rs` through the login session |
 | the world loop's floor: how long may pass before the loop does not bother to update (`MinWorldUpdateTime`, 1 ms - the reference's own key of the same name in `worldserver.conf`, its `WorldUpdateLoop` sleeping the remainder at `Main.cpp:586-616`) | `worldserver.json`, top level |
 | the world's numbers, every one a game rule with a default (`docs/game-rules.md`): a district's allotment (R5), a party's cap (R15), the spawn scatter (R13), whether instances tick (R33), the simulation tick's interval (R33, 100 ms by default, ASURA's own `intervals.json`), how often the instance table is swept (R33/R40, 1 s by default), the compass range (R34), the disconnect hold (R37), the mission button (R56), the number a ping reply carries (20, the value GWPS's own trace carries) | `worldserver.json`, the `World` section |
-| the agent a load creates: its health (`AgentHealth`, 400), energy (`AgentEnergy`, 25), energy regeneration (`AgentEnergyRegen`, 0.0) and walking speed (`AgentSpeed`, 288) - and the appearance a character with no bits of its own is drawn with (`Appearance`, `0x03100000`: profession 1, hair style 3) | `worldserver.json`, the `World` section |
+| the agent a load creates: its walking speed (`AgentSpeed`, 288; its health and energy are the flavor's `health-rules.json` and `energy-rules.json`) - and the appearance a character with no bits of its own is drawn with (`Appearance`, `0x03100000`: profession 1, hair style 3) | `worldserver.json`, the `World` section |
 | how far a client may place itself when it cancels a walk and still be believed (`MaxAllowedCorrection`, 250 units - GWPS's `MAXIMUM_ALLOWED_CORRECTION`, through ASURA's `config/Server/movement.json`) | `worldserver.json`, the `World` section |
 | what a redirect's `is_explorable` carries (`TravelExplorable`: `0` for every travel by default, `1` for every travel, or `auto` for the destination's own kind); ASURA reads the same three words from `ASURA_TRAVEL_EXPLORABLE` and defaults to `0` because that is the value an explorable's load completes at (`ASURA/crates/asura-world/src/travel.rs:21-69`) | `worldserver.json`, the `World` section |
 | the outpost a fresh character starts in and has unlocked (`StartingOutpost`, 148 - the one unlock of R12, and the same fact the login's `FallbackOutpost` names) | `worldserver.json`, the `World` section |
@@ -259,7 +260,7 @@ Two consequences of taking that seriously, both now in the code:
 | **what one machine chooses for itself** | the first game account | JSON files in `config/Server/` |
 | **what a patched client is given** | where its DLL finds the client's functions | JSON files in the flavor, `config/flavors/<flavor>/Client/` |
 | **a program's settings** | ports, database addresses, logging, and today the game's numbers too | that program's JSON file in the flavor, `config/flavors/<flavor>/worldserver.json` and `authserver.json`, with `config/machine.json` over it for what one machine alone knows |
-| **what happens while the server runs** | accounts, characters, the items they carry, open instances, unlocks | database rows |
+| **what happens while the server runs** | accounts and their security levels, characters, the items they carry, open instances, unlocks | database rows |
 | **what the game client dictates** | packet sizes and layouts, the file check's bytes, the account settings block | named constant tables in the code, each citing its recording |
 
 A flavor is one folder and it is the whole server setup: both programs' settings, its world pack,
@@ -284,7 +285,7 @@ flavor is loaded per start, and its name is what the server tells its clients.
 
 | what is checked | the test or code that fails when it is broken |
 |---|---|
-| a SQL file only creates tables | `worldserver/tests/schema_has_no_content.rs` fails on a SQL file that writes a row |
+| a SQL file only creates tables | `worldserver/tests/schema_has_no_content.rs` fails on a SQL file that writes a row, except the three it names: `rbac_permissions.sql`, `rbac_linked_permissions.sql` and `rbac_default_permissions.sql`, AzerothCore's permission list (`docs/decisions/0021-account-security-is-the-database.md`) |
 | a connection reads no file | `worldserver/tests/content_is_held.rs` fails on a module that serves a connection and reads a file |
 | a missing file stops the program | `Creation::load` fails on a missing inventory, equipment or worn-slot file; `Pack::load` fails on a pack with no `maps/` |
 | every value is stated | every reader requires its keys (`number`, `float`, `required`), and a `null` reaches the caller as `None` |

@@ -50,13 +50,16 @@ repositories; their APIs, session invalidation and targeted disconnect remain to
 
 - `World::load_commands` builds AzerothCore's command tree (`game/src/Chat/ChatCommands/ChatCommand.rs`)
   at start-up from the command scripts of `scripts/src/Commands/` (`cs_misc`: `commands`, `help`,
-  `stuck`; `cs_modify`: `modify hp`, `modify energy`; `cs_server`: `server info`, `exit`, `restart`;
+  `stuck`; `cs_modify`: `modify health`, `modify health max`, `modify energy`, `modify energy max`; `cs_server`: `server info`, `exit`, `restart`;
   `cs_tele`: `tp`, `teleport`, `maps`) with `config/flavors/Vanilla/Server/commands.json` laid over it.
   Every caller - the chat line after `/`, the console, the control endpoint - runs a command line
   through that tree with a `ChatHandler` (`game/src/Chat/Chat.rs`), the console and the endpoint as
   AzerothCore's `CliHandler`, on the world's update thread. A level is AzerothCore's `AccountTypes`
-  (`common/src/Common.rs`); every in-game account is `SEC_PLAYER` until accounts carry a level, so the
-  level-2 `modify` commands are not visible in game, and the console sees only `Console::Yes` commands.
+  (`common/src/Common.rs`); an in-game account's level is its `account_access` row for the world and
+  its permissions are AzerothCore's RBAC (`docs/decisions/0021-account-security-is-the-database.md`), a
+  required value below 200 is checked as a level and 200 or above as a permission, so with today's
+  `commands.json` rows the `modify` commands need a game master (level 2), and the console sees only
+  `Console::Yes` commands.
   Proved against the running world through `kryta-cli`; a `/` command has not yet been seen on a client
   since the tree replaced the earlier operation registry.
 - `tools/supervisor/src/main.rs` starts and watches services, answers a loopback control channel
@@ -104,7 +107,7 @@ configuration reader and asset readers without duplicating any of them.
 |---|---|---|
 | Operator API | landed: the loopback `/v1/commands` endpoint runs a command line through the world's command tree | it is not yet a remote public API or an authorization system |
 | Standalone CLI | landed: `kryta-cli <command line>` uses the world endpoint and command tree | it does not own world commands |
-| In-game CLI | landed: a `/` line runs through the same command tree; not yet seen on a client since the tree replaced the earlier operation registry | every account is `SEC_PLAYER`, so level-2 and higher commands are not usable in game; GM authorization is not implemented |
+| In-game CLI | landed: a `/` line runs through the same command tree; not yet seen on a client since the tree replaced the earlier operation registry | an account's level and RBAC permissions are checked (`0021`); a game master's command has not been seen on a client, and AzerothCore's `rbac` and `account` security commands are not carried |
 | Configuration Manager | the layered panel in `tools/manage` (2026-11 rebuild): the Accounts -> Players -> player-data hierarchy, finished account and player writes, Services/Console/World status as async adapters, world content read from the pack, worlds/settings/schema read-only | monitoring (logs), configuration edits, generic JSON asset edits, remote access, and a supervisor start verb remain separate work; a destination without a function is not in the rail |
 
 The Configuration Manager delivery order is binding:
@@ -164,7 +167,8 @@ the line to the world, which runs it as `CliHandler`; the endpoint answers what 
 `authentication_failed`, `unknown_endpoint`, `request_failed`, `unavailable` or `unknown_completion`.
 
 Still to design, in the items below: the game's argument types (a player, an item, a skill), a selected
-target, progress for long operations, and where an account's security level comes from.
+target, and progress for long operations. Where an account's security level comes from is settled
+(`docs/decisions/0021-account-security-is-the-database.md`).
 
 The contract must specify, before implementation:
 
@@ -179,8 +183,8 @@ The contract must specify, before implementation:
   instances; do not treat instances as separate worlds. **Part landed**: a line is run with a handler
   supplied by the door - a player's session for chat, `CliHandler` for the console and the endpoint -
   never by the caller's own words, and a command's security level is checked against the handler's
-  (`common/src/Common.rs`). Every in-game account is `SEC_PLAYER` until accounts carry a level, and no
-  target is recorded, so a command's selected player is the speaker.
+  (`common/src/Common.rs`) or, at 200 and above, its RBAC permission against the account's
+  (`game/src/Accounts/`, `0021`). No target is recorded, so a command's selected player is the speaker.
 - Results and errors in a form callers can use and display; client frames and existing text remain
   subject to Rule 0. Define how progress and completion are reported for longer operations. **Part
   landed**: what the command printed, and whether it answered an error, which is what the console
@@ -229,7 +233,9 @@ accounts, change passwords and remove access. An administrator links a game acco
 identity to use in-game operator features; only authorized operators may use them. The default password
 must be changed before remote access is enabled. The hash algorithm and its crate, sessions, recovery and
 account linking still need design (`0013` names what it leaves open). ASURA does not establish a new GM
-permission policy; `account_access` and RBAC are reference research, not an adopted schema. Do not invent
+permission policy; a game account's level and permissions are AzerothCore's `account_access` and RBAC
+tables (`docs/decisions/0021-account-security-is-the-database.md`), which are not the administrator
+identity (`0013`). Do not invent
 new client-visible refusals under Rule 0.
 
 Access by third-party tools is required. Remote browser access to the manager is required; direct remote
@@ -707,8 +713,9 @@ blocking the API and settings manager on playback or a map renderer.
   `admin` / `admin` and full operator access are the owner's direction. Finer privileges are future work.
 - **Console and standalone CLI: landed**: the embedded console over the one command tree (`0011`),
   the standalone `kryta-cli <command line>` with `--help` for its usage, the supervisor's control
-  channel, and the exit-code contract. Still open: account security levels (every account is
-  `SEC_PLAYER`), and target selection for commands on players, maps, districts and instances.
+  channel, and the exit-code contract. Still open: target selection for commands on players, maps,
+  districts and instances, and the parts of account security not yet carried
+  (`docs/port/20-open-issues.md`, issue 68).
 - Configuration Manager monitoring is next: service failures and the existing service logs need a
   read-only view. Server-settings editing, generic JSON asset management, and their acceptance workflow
   follow. Remote browser hosting and access remain a separate design question; the existing portal is

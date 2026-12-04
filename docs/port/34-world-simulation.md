@@ -24,7 +24,11 @@ reference's contracts, with **no mechanics at all**.
 
 What a running copy is today (`game/src/Districts/Running.rs`): one outpost district or one party's
 explorable (R3, R4), opened and disposed by `Districts`. It holds its players, their bodies, each
-player's outgoing queue, and its own clock. It broadcasts to its own players only. It holds nothing else:
+player's outgoing queue, its own clock, and its own two counters: player numbers and agent ids, each
+from 1 (`RunningCopy::allocate_player`, `allocate_agent`; AzerothCore's per-map `_guidGenerators`,
+`Maps/Map.h:691-698`). The client keeps a player array and an agent array per instance, and retail's
+numbers are per map (`recordings/client/feature/vitals/retail-map-change.jsonl` seq 953, 938; 2267,
+2252). The world finds a player's session by the queue its copy holds, never by the number. It broadcasts to its own players only. It holds nothing else:
 no NPCs, no objects, no health, no effects.
 
 ## The reference's contract, and how ours matches it
@@ -85,21 +89,38 @@ Binding on the design work:
       `Unit::SetPower`, `SetMaxPower`, `ModifyPower` (`Unit.cpp:12041`, `:12092`, `:10783`), with the
       Guild Wars rules where they differ (current follows a change of maximum; maximum health never
       below 1; energy may go below 0);
-   3. the maxima from the rules: health from level (`Creature::SelectLevel`, `Creature.cpp:1512`),
-      energy from the base, with what a body states on itself added;
-   4. regeneration in each body's update, as AzerothCore's `Player::RegenerateAll` runs
-      `Regenerate(power)` and `RegenerateHealth` (`Player.cpp:1801`, `:1884`, `:2031`): pips summed,
-      capped, applied over the time passed; natural health regeneration's clock;
-   5. what the client is told, from the recordings: maximum health `0x9F` 42, maximum energy `0x9F`
-      41, health rate `0xA2` 44, energy rate `0xA2` 43;
+   3. **done:** the maxima from the rules (`Unit::init_stats_for_level`, AzerothCore's
+      `Player::InitStatsForLevel`): at the entry point the body takes maximum health for its level from
+      `health-rules.json` and maximum energy and its pips from `energy-rules.json`, full. What a body
+      states on itself (armor, attributes) is added by those subjects when they arrive. The world
+      settings `AgentHealth`, `AgentEnergy` and `AgentEnergyRegen` are gone;
+   4. **done:** regeneration in each player's update (`Unit::regenerate_all`, run from the
+      connection's tick, `WorldSession::update_player`, as AzerothCore's `Player::Update` runs
+      `Player::RegenerateAll`): pips summed, capped, applied over the time passed with the part below a
+      whole point carried; natural health regeneration starts 5 seconds after health was last lost and
+      climbs one pip every 2 seconds to 7, only while the other pips come to +0 or better and the body is
+      below full. No effect gives pips yet;
+   5. **done:** what the client is told (`Agent::vitals_load_frames`, `Agent::take_vitals_update`,
+      `docs/port/09-parity-audit.md` rows `0x009F` and `0x00A2`): at the load, retail's reset pair
+      41 = 1 and 42 = 1 after the skill bar, morale (`0x009C`) directly after it, then 41, 43, 42 in retail's order, after the attributes and
+      before the agent is created, where retail sends them; afterwards, on the next tick, whatever changed - a maximum (41, 42), a current value set by a
+      command (33, 34 as fractions) and a rate (43, 44). Regeneration itself is not sent: the client
+      runs the rate, and the rate is told on a full bar too: retail sends it at the load and never again
+      while energy is spent and refills (`recordings/client/feature/vitals/retail-map-change.jsonl` seq
+      888, the skill at 1131). Told to the body's own player only. The live arch test reads the load's three
+      frames off the real program (`a_step_through_ascalon_citys_arch_crosses_to_lakeside_county`).
+      **Not yet seen on a client**;
    6. hard mode as the difficulty of a party and of the copy it plays in (AzerothCore's
       `Group::SetDungeonDifficulty`, instances kept per map and difficulty); the switch waits for a
       retail recording of it.
    Beside them, the way to operate them: AzerothCore's command tree, ported
    (`docs/decisions/0011-the-command-surface-is-content.md`). Chat, the console and the control
-   endpoint run one tree; `modify hp` and `modify energy` (`scripts/src/Commands/cs_modify.rs`) set a
-   body's numbers through the functions of step 2. They are level 2, and every account is a player
-   until accounts carry a security level - the next piece of the command system.
+   endpoint run one tree; `modify health`, `modify health max`, `modify energy` and `modify energy max`
+   (`scripts/src/Commands/cs_modify.rs`) set a body's numbers through the functions of step 2. An account's level comes from its `account_access`
+   row and its permissions from AzerothCore's RBAC tables
+   (`docs/decisions/0021-account-security-is-the-database.md`); by the command table's rows all four need
+   level 2, a game master. Seen on a client (owner, 2026-12-03): the commands answer in game; the
+   bars did not move then, before step 5. With step 5 the bars are told; that is not yet seen.
 3. Then, each on its own: whatever the owner names next. The research for later subjects is already
    gathered and is read, not adopted: `docs/port/29-mechanics-inventory.md`,
    `docs/port/32-world-inventory.md`, `docs/port/30-skill-census.md`, `docs/port/28-skill-system.md`,
@@ -109,6 +130,11 @@ Binding on the design work:
 
 ## Open items
 
+- **Health and energy on the wire, against retail.** Retail's energy rate is 0.33 per pip (0.033 at 2
+  pips and maximum 20); the flavor's 1 energy per 3 seconds gives 1/3, which is what is sent. Retail's
+  level-20 character shows maximum health 460, not the wiki's 480 (`isle-conditions-torches-death.md`).
+  Other players in a copy are not told a body's numbers. The 54 and 55 properties (energy callout,
+  additive health change) and the death and revive sequences are not sent.
 - **Two failing tests, not caused by this work:** `a_travel_record_decides_the_map_and_the_district`
   (database) expects the load to write a starting unlock it does not write, at `0420507d` as well; and
   `an_end_to_end_creation_and_load_against_the_live_program` needs the account `user1@example.com`,

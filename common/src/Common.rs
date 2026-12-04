@@ -29,4 +29,18 @@ impl AccountTypes {
     pub fn level(self) -> u32 {
         self as u32
     }
+
+    /// The level a stored number names (`AccountTypes(gmlevel)`, `WorldSocket.cpp:390`). AzerothCore's
+    /// cast keeps any number; a Rust enum cannot hold one above `SEC_CONSOLE`, so such a number is
+    /// `None` and its caller says what it does with it.
+    pub fn from_level(level: u32) -> Option<Self> {
+        match level {
+            0 => Some(Self::Player),
+            1 => Some(Self::Moderator),
+            2 => Some(Self::GameMaster),
+            3 => Some(Self::Administrator),
+            4 => Some(Self::Console),
+            _ => None,
+        }
+    }
 }

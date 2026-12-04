@@ -109,6 +109,7 @@ impl Player {
         unlocked: &[u32],
         titles: &crate::characters::titles::VanillaTitles,
         preferences: Option<&[u8]>,
+        vitals: &[Vec<u8>],
     ) -> Vec<Vec<u8>> {
         let agent = self.agent;
         let player = self.player;
@@ -166,6 +167,25 @@ impl Player {
         frames.push(character_packets::skillbar_update(
             agent, &[0u32; 8], &[0u32; 8], 1,
         ));
+        // Maximum energy 1 and maximum health 1, directly after the skill bar: every retail load sends
+        // this pair there before the body's real numbers come later in the block
+        // (`recordings/client/feature/isle/arrive-and-tour.jsonl` seq 927-929;
+        // `recordings/client/feature/character_creation/creation-armor-color-20261124.jsonl` seq 645-646
+        // and, on that session's next map, seq 2378-2379).
+        frames.push(agent_packets::agent_property_update_int(
+            agent_packets::AGENT_PROPERTY_ENERGY,
+            agent,
+            1,
+        ));
+        frames.push(agent_packets::agent_property_update_int(
+            agent_packets::AGENT_PROPERTY_HEALTH,
+            agent,
+            1,
+        ));
+        // Morale directly after the pair, before the body's real numbers, as retail sends it on every
+        // load (`recordings/client/feature/vitals/retail-map-change.jsonl` seq 829 and 2035,
+        // `arrive-and-tour.jsonl` seq 930).
+        frames.push(agent_packets::agent_update_morale(agent, MORALE_FULL));
         // The character's own preferences, when it has uploaded some (`0x8045`), directly before
         // the unlocked skills: that is where the retail server sends them on every load
         // (`recordings/client/session/login-to-spawn-20261124-180308.jsonl` seq 1253, between the
@@ -194,6 +214,12 @@ impl Player {
         // definitions follow 0x00E9, 0x00EF and 0x003C, before load finish.
         frames.extend(crate::characters::titles::load_frames(titles));
         frames.push(agent_packets::agent_update_attributes(agent, &[0u32; 42]));
+        // The body's health and energy, from its own numbers (`Agent::vitals_load_frames`), where retail
+        // sends them: after the attributes and before the agent is created
+        // (`recordings/client/feature/isle/arrive-and-tour.jsonl` seq 1082 `0x003A`, 1083-1085, then
+        // `0x001F` at 1087 and `0x0020` at 1088; `creation-armor-color-20261124.jsonl` seq 2423-2425
+        // before `0x001F`).
+        frames.extend(vitals.iter().cloned());
         frames.push(misc_packets::world_update_load_time(load_ms));
         frames.push(instance_packets::player_create(
             player, agent, appearance, &self.name,
@@ -204,6 +230,15 @@ impl Player {
             0,
             0,
         ));
+        // The public level and the initial effects come before the agent is created, as retail sends them
+        // (`recordings/client/feature/vitals/retail-map-change.jsonl` seq 923, 926, then `0x0020` at 927;
+        // seq 2245, 2248, 2249 on the next map).
+        frames.push(agent_packets::agent_property_update_int(
+            agent_packets::AGENT_PROPERTY_PUBLIC_LEVEL,
+            agent,
+            u32::from(self.level),
+        ));
+        frames.push(agent_packets::agent_initial_effects(agent, 0));
         frames.push(agent_packets::world_create_agent(
             &agent_packets::CreateAgent {
                 agent_id: agent,
@@ -219,28 +254,6 @@ impl Player {
                 player_team_token: PLAYER_TEAM_TOKEN,
             },
         ));
-        frames.push(agent_packets::agent_update_morale(agent, MORALE_FULL));
-        frames.push(agent_packets::agent_property_update_int(
-            agent_packets::AGENT_PROPERTY_ENERGY,
-            agent,
-            settings.agent_energy,
-        ));
-        frames.push(agent_packets::agent_property_update_int(
-            agent_packets::AGENT_PROPERTY_HEALTH,
-            agent,
-            settings.agent_health,
-        ));
-        frames.push(agent_packets::agent_property_update_float(
-            agent_packets::AGENT_PROPERTY_ENERGY_REGEN,
-            agent,
-            settings.agent_energy_regen,
-        ));
-        frames.push(agent_packets::agent_property_update_int(
-            agent_packets::AGENT_PROPERTY_PUBLIC_LEVEL,
-            agent,
-            u32::from(self.level),
-        ));
-        frames.push(agent_packets::agent_initial_effects(agent, 0));
         frames.push(misc_packets::update_agent_visual_equipment(agent, equipped));
         frames.push(misc_packets::agent_display_cape(agent, 1));
         frames.push(agent_packets::world_update_controlled_agent(agent, 3));
@@ -305,7 +318,7 @@ mod tests {
         )
         .expect("the titles file");
         let blob = [0x05u8, 0x00, 0x66, 0x11];
-        let with = player().load_block(&settings, 0, &[], &titles, Some(&blob));
+        let with = player().load_block(&settings, 0, &[], &titles, Some(&blob), &[]);
         let sent = headers(&with);
         let at = sent
             .iter()
@@ -315,7 +328,7 @@ mod tests {
         assert_eq!(with[at], character_packets::preferences_blob(&blob));
 
         // A character that never uploaded is sent the block without it, and nothing else moves.
-        let without = player().load_block(&settings, 0, &[], &titles, None);
+        let without = player().load_block(&settings, 0, &[], &titles, None, &[]);
         assert!(!headers(&without).contains(&character_packets::PREFERENCES_BLOB));
         let mut expected = with.clone();
         expected.remove(at);

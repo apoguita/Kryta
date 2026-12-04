@@ -9,8 +9,12 @@
 //! is why the EULA version is a column (`data/sql/base/db_auth/account_eula.sql`) and not a key in a
 //! file.
 
+#[path = "AccountMgr.rs"]
+pub mod account_mgr;
 #[path = "Logins.rs"]
 pub mod logins;
+#[path = "RBAC.rs"]
+pub mod rbac;
 
 use std::sync::{Arc, Mutex};
 

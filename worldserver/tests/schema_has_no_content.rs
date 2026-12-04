@@ -26,6 +26,15 @@ const HISTORY: [&str; 7] = [
     "0012-map-content.sql",
 ];
 
+/// The files that ship AzerothCore's own rows: its permissions, their links and the role each security
+/// level is given. Account security is a database subject as it is in AzerothCore, and these rows are
+/// its definition, not a server's content (`docs/decisions/0021-account-security-is-the-database.md`).
+const AZEROTHCORE_ROWS: [&str; 3] = [
+    "rbac_default_permissions.sql",
+    "rbac_linked_permissions.sql",
+    "rbac_permissions.sql",
+];
+
 /// A statement a schema file may still make: the updater's own version record, and removing content
 /// rows that an earlier migration seeded (`0013-content-is-the-pack.sql`). Content is never written.
 fn allowed(statement: &str) -> bool {
@@ -54,7 +63,8 @@ fn allowed(statement: &str) -> bool {
 fn no_schema_file_seeds_content() {
     let mut seeding = Vec::new();
     for file in sql_files(Path::new("../data/sql")) {
-        if HISTORY.contains(&file.file_name().and_then(|name| name.to_str()).unwrap_or("")) {
+        let name = file.file_name().and_then(|name| name.to_str()).unwrap_or("");
+        if HISTORY.contains(&name) || AZEROTHCORE_ROWS.contains(&name) {
             continue;
         }
         let text = std::fs::read_to_string(&file).expect("a schema file reads");

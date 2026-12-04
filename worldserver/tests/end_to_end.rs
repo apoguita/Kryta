@@ -276,6 +276,58 @@ fn read_frames(
     }
 }
 
+/// The body's health and energy in a load's players answer, in retail's order: maximum energy 1 and
+/// maximum health 1 after the skill bar (`arrive-and-tour.jsonl` seq 928-929), then, from the flavor's
+/// rules, maximum energy, energy rate, maximum health (`recordings/client/feature/isle/arrive-and-tour.jsonl`
+/// seq 1083-1085). A new character is level 1: `health-rules.json` gives 100, and `energy-rules.json`
+/// 20 energy.
+fn assert_load_vitals(players: &[(u16, Vec<u8>)]) {
+    let vitals: Vec<(u16, u32, f32)> = players
+        .iter()
+        .filter(|(header, bytes)| (*header == 0x009F || *header == 0x00A2) && bytes.len() == 14)
+        .map(|(header, bytes)| {
+            let kind = u32::from_le_bytes([bytes[2], bytes[3], bytes[4], bytes[5]]);
+            let value = [bytes[10], bytes[11], bytes[12], bytes[13]];
+            let value = if *header == 0x00A2 {
+                f32::from_le_bytes(value)
+            } else {
+                u32::from_le_bytes(value) as f32
+            };
+            (*header, kind, value)
+        })
+        .filter(|(_, kind, _)| [41, 42, 43].contains(kind))
+        .collect();
+    println!("the load's health and energy: {vitals:?}");
+    assert_eq!(vitals.len(), 5, "the reset pair, then maximum energy, its rate and maximum health");
+    assert_eq!((vitals[0].0, vitals[0].1, vitals[0].2), (0x009F, 41, 1.0));
+    assert_eq!((vitals[1].0, vitals[1].1, vitals[1].2), (0x009F, 42, 1.0));
+    assert_eq!((vitals[2].0, vitals[2].1, vitals[2].2), (0x009F, 41, 20.0));
+    assert_eq!((vitals[3].0, vitals[3].1), (0x00A2, 43));
+    assert!((vitals[3].2 - 2.0 / 3.0 / 20.0).abs() < 1e-6, "the rate, on a full bar too");
+    assert_eq!((vitals[4].0, vitals[4].1, vitals[4].2), (0x009F, 42, 100.0));
+    // Retail tells the numbers before the agent is created (`arrive-and-tour.jsonl` seq 1085, then
+    // `0x0020` at 1088).
+    let last_vital = players
+        .iter()
+        .rposition(|(header, bytes)| *header == 0x009F && bytes.len() == 14 && bytes[2] == 42)
+        .expect("maximum health is told");
+    let create = players
+        .iter()
+        .rposition(|(header, _)| *header == 0x0020)
+        .expect("the agent is created");
+    assert!(last_vital < create, "the numbers come before the agent is created");
+    // Morale directly after the reset pair, and the public level and the initial effects directly
+    // before the create (`recordings/client/feature/vitals/retail-map-change.jsonl` seq 827-829, 923-927).
+    let pair = players
+        .iter()
+        .position(|(header, bytes)| *header == 0x009F && bytes.len() == 14 && bytes[2] == 42)
+        .expect("the reset pair");
+    assert_eq!(players[pair + 1].0, 0x009C, "morale follows the reset pair");
+    assert_eq!(players[create - 2].0, 0x009F, "the public level before the create");
+    assert_eq!(players[create - 2].1[2], 36);
+    assert_eq!(players[create - 1].0, 0x00F0, "the initial effects before the create");
+}
+
 /// The version message and the key exchange, answering the cipher each direction reads with.
 fn open_connection(
     port: u16,
@@ -1789,6 +1841,7 @@ fn a_step_through_ascalon_citys_arch_crosses_to_lakeside_county() {
             Some(0x018E),
             "the load is over"
         );
+        assert_load_vitals(&players);
 
         // A position report is 26 bytes: the header, the point, the plane, the offset and the movement
         // type - and a type outside 1..=8 is dropped, exactly as `ASURA`'s own handler drops it
@@ -1999,6 +2052,8 @@ fn a_step_through_ascalon_citys_arch_crosses_to_lakeside_county() {
             Some(0x018E),
             "the arrival's load is over"
         );
+        // The arrival is told the body's numbers as the first load was.
+        assert_load_vitals(&players);
 
         // And the arrival unlocked the map it reached (R12, `player.rs:442-462`).
         let repository =

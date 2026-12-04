@@ -47,6 +47,10 @@ pub const LANG_CMD_AMBIGUOUS: &str = "Command '{}' is ambiguous:";
 pub const LANG_CMD_HELP_GENERIC: &str = "### USAGE: /{} ...";
 /// `LANG_CMD_NO_HELP_AVAILABLE` (196), naming this server where the row names AzerothCore.
 pub const LANG_CMD_NO_HELP_AVAILABLE: &str = "There is no detailed usage information associated with '{}'.\nThis should never occur for stock Kryta commands - if it does, report this as a bug.";
+/// `LANG_YOU_CHANGE_SECURITY` (401).
+pub const LANG_YOU_CHANGE_SECURITY: &str = "You change security level of account {} to {}.";
+/// `LANG_YOURS_SECURITY_CHANGED` (402).
+pub const LANG_YOURS_SECURITY_CHANGED: &str = "{} changed your security level to {}.";
 /// `LANG_YOURS_SECURITY_IS_LOW` (403).
 pub const LANG_YOURS_SECURITY_IS_LOW: &str = "You have low security level for this.";
 /// `LANG_CMDPARSER_EITHER` (1500).
@@ -55,6 +59,9 @@ pub const LANG_CMDPARSER_EITHER: &str = "Either:";
 pub const LANG_CMDPARSER_OR: &str = "Or:    ";
 /// `LANG_CMDPARSER_STRING_VALUE_INVALID` (1502).
 pub const LANG_CMDPARSER_STRING_VALUE_INVALID: &str = "Value '{}' is not valid for type {}.";
+
+/// `LANG_INVALID_REALMID` (11001).
+pub const LANG_INVALID_REALMID: &str = "You have not chosen -1 or the current realmID that you are on.";
 
 /// Fill a text's `{}` placeholders in order, as `Acore::StringFormat` does for these rows.
 ///

@@ -191,7 +191,7 @@ impl WorldSession {
         let mut frames = vec![misc_packets::char_visibility_flags(value, mask)];
         for (slot, item) in visibility::slot_changes(old, new, worn, explorable) {
             frames.push(misc_packets::update_agent_visual_equipment_slot(
-                state.player_id(),
+                state.agent_id(),
                 slot,
                 item,
             ));
@@ -316,7 +316,7 @@ impl WorldSession {
             frames.push(item_packets::item_remove(item_packets::ITEM_STREAM, item.id));
         }
         frames.push(character_packets::player_update_profession(
-            state.player_id(),
+            state.agent_id(),
             creation.profession,
             0,
             0,

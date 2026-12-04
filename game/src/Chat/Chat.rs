@@ -37,6 +37,9 @@ use crate::world::World;
 pub trait ChatSession {
     /// The account's security level (`WorldSession::GetSecurity`).
     fn security(&self) -> AccountTypes;
+    /// Whether the account holds a permission (`WorldSession::HasPermission`, `WorldSession.cpp:1693-1702`),
+    /// its permissions loaded on the first question.
+    fn has_permission(&self, permission_id: u32) -> bool;
     /// The speaking player's name, for the texts that name them.
     fn player_name(&self) -> String;
     /// Send one system line to this session's client.
@@ -105,8 +108,15 @@ impl<'a> ChatHandler<'a> {
         }
     }
 
-    /// Whether the speaker holds `level`: the console always does (`ChatHandler::IsAvailable`,
-    /// `Chat.cpp:52-56`).
+    /// `HasPermission` (`Chat.cpp:58-63`): the console holds every permission, a session its own.
+    pub fn has_permission(&self, permission_id: u32) -> bool {
+        match &self.speaker {
+            Speaker::Console(_) => true,
+            Speaker::Session(session) => session.has_permission(permission_id),
+        }
+    }
+
+    /// `IsAvailable` (`Chat.cpp:52-56`): the console has every level, a session its own.
     pub fn is_available(&self, level: u32) -> bool {
         match &self.speaker {
             Speaker::Console(_) => true,
@@ -262,6 +272,7 @@ pub(crate) mod tests {
     /// A session a test drives: a body, the lines it was sent, and a level.
     pub(crate) struct TestSession {
         pub security: AccountTypes,
+        pub permissions: std::collections::BTreeSet<u32>,
         pub agent: Option<Agent>,
         pub lines: Vec<String>,
         pub frames: Vec<Vec<u8>>,
@@ -273,6 +284,7 @@ pub(crate) mod tests {
         pub(crate) fn new(security: AccountTypes, agent: Option<Agent>) -> Self {
             Self {
                 security,
+                permissions: std::collections::BTreeSet::new(),
                 agent,
                 lines: Vec::new(),
                 frames: Vec::new(),
@@ -285,6 +297,9 @@ pub(crate) mod tests {
     impl ChatSession for TestSession {
         fn security(&self) -> AccountTypes {
             self.security
+        }
+        fn has_permission(&self, permission_id: u32) -> bool {
+            self.permissions.contains(&permission_id)
         }
         fn player_name(&self) -> String {
             "Tester".into()

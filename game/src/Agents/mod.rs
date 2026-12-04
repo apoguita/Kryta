@@ -22,10 +22,12 @@ pub(crate) use player::Player;
 
 #[path = "Unit.rs"]
 pub mod unit;
-pub use unit::Unit;
+pub use unit::{Unit, UnitChanges};
 
 use std::time::{Duration, Instant};
 
+use crate::globals::object_mgr::BodyRules;
+use crate::server::packets::agent_packets;
 use crate::terrain::pathfind::{Pos, Waypoint};
 
 /// How far over its speed budget a client's position report may travel, in game units
@@ -120,6 +122,116 @@ impl Agent {
             move_direction: (0.0, 0.0),
             unit: Unit::default(),
         }
+    }
+
+    /// What a load tells the client of this body's health and energy, in retail's order: maximum
+    /// energy, energy regeneration, maximum health (`recordings/client/feature/isle/arrive-and-tour.jsonl`
+    /// seq 1083-1085), then health regeneration when it is not zero (retail's load has none). The body is
+    /// full at a load, so no current value is sent: the client takes a new body as full.
+    pub fn vitals_load_frames(&self, rules: &BodyRules) -> Vec<Vec<u8>> {
+        let mut frames = vec![
+            agent_packets::agent_property_update_int(
+                agent_packets::AGENT_PROPERTY_ENERGY,
+                self.agent_id,
+                self.unit.max_energy() as u32,
+            ),
+            agent_packets::agent_property_update_float(
+                agent_packets::AGENT_PROPERTY_ENERGY_REGEN,
+                self.agent_id,
+                self.energy_rate(rules),
+            ),
+            agent_packets::agent_property_update_int(
+                agent_packets::AGENT_PROPERTY_HEALTH,
+                self.agent_id,
+                self.unit.max_health(),
+            ),
+        ];
+        if self.unit.health_regeneration_pips() != 0 {
+            frames.push(agent_packets::agent_property_update_float(
+                agent_packets::AGENT_PROPERTY_HEALTH_REGEN,
+                self.agent_id,
+                self.health_rate(rules),
+            ));
+        }
+        frames
+    }
+
+    /// What changed on this body since it was last told, as messages: AzerothCore's values update,
+    /// built from the update mask the map's update sends (`Object::BuildValuesUpdate`). The order is
+    /// Preforged's `packets_2022` - maximum energy, maximum health, energy fraction, health fraction -
+    /// with the energy rate after the capacity, as `energy_regeneration_2022` says ("Send after capacity
+    /// updates"), and the health rate after it (`research/preforged-source/src/runtime/gw_vitals.h`). A
+    /// rate depends on its maximum, so a new maximum sends its rate again.
+    pub fn take_vitals_update(&mut self, rules: &BodyRules) -> Vec<Vec<u8>> {
+        let changes = self.unit.take_changes();
+        let mut frames = Vec::new();
+        if changes.is_empty() {
+            return frames;
+        }
+        let agent = self.agent_id;
+        if changes.contains(UnitChanges::MAX_ENERGY) {
+            frames.push(agent_packets::agent_property_update_int(
+                agent_packets::AGENT_PROPERTY_ENERGY,
+                agent,
+                self.unit.max_energy() as u32,
+            ));
+        }
+        if changes.contains(UnitChanges::MAX_HEALTH) {
+            frames.push(agent_packets::agent_property_update_int(
+                agent_packets::AGENT_PROPERTY_HEALTH,
+                agent,
+                self.unit.max_health(),
+            ));
+        }
+        if changes.contains(UnitChanges::ENERGY) || changes.contains(UnitChanges::MAX_ENERGY) {
+            let max = self.unit.max_energy();
+            let fraction = if max > 0 { self.unit.energy() as f32 / max as f32 } else { 0.0 };
+            frames.push(agent_packets::agent_property_update_float(
+                agent_packets::AGENT_PROPERTY_ENERGY_FRACTION,
+                agent,
+                fraction,
+            ));
+        }
+        if changes.contains(UnitChanges::HEALTH) || changes.contains(UnitChanges::MAX_HEALTH) {
+            frames.push(agent_packets::agent_property_update_float(
+                agent_packets::AGENT_PROPERTY_HEALTH_FRACTION,
+                agent,
+                self.unit.health() as f32 / self.unit.max_health() as f32,
+            ));
+        }
+        if changes.contains(UnitChanges::ENERGY_RATE) || changes.contains(UnitChanges::MAX_ENERGY) {
+            frames.push(agent_packets::agent_property_update_float(
+                agent_packets::AGENT_PROPERTY_ENERGY_REGEN,
+                agent,
+                self.energy_rate(rules),
+            ));
+        }
+        if changes.contains(UnitChanges::HEALTH_RATE) || changes.contains(UnitChanges::MAX_HEALTH) {
+            frames.push(agent_packets::agent_property_update_float(
+                agent_packets::AGENT_PROPERTY_HEALTH_REGEN,
+                agent,
+                self.health_rate(rules),
+            ));
+        }
+        frames
+    }
+
+    /// Energy regeneration as the client takes it: a fraction of maximum energy per second
+    /// (`AGENT_PROPERTY_ENERGY_REGEN`).
+    fn energy_rate(&self, rules: &BodyRules) -> f32 {
+        let max = self.unit.max_energy();
+        if max <= 0 {
+            return 0.0;
+        }
+        self.unit.energy_regeneration_pips() as f32 * rules.energy.regeneration.per_pip_per_second
+            / max as f32
+    }
+
+    /// Health regeneration as the client takes it: a fraction of maximum health per second
+    /// (`AGENT_PROPERTY_HEALTH_REGEN`).
+    fn health_rate(&self, rules: &BodyRules) -> f32 {
+        self.unit.health_regeneration_pips() as f32 * rules.health.regeneration.per_pip_per_second
+            / self.unit.max_health() as f32
     }
 
     /// The agent's position as a point on the map's graph (`agent.rs:151`).
@@ -556,5 +668,46 @@ mod tests {
         assert!(!agent.adopt_correction((1000.0, 0.0), 0, 250.0));
         assert_eq!(agent.position, (100.0, 0.0), "the refused one changed nothing");
         assert!(!agent.adopt_correction((100.0, 0.0), 3, 250.0), "another plane");
+    }
+
+    fn rules() -> BodyRules {
+        BodyRules::load("../config/flavors/Vanilla/World").expect("the Vanilla rules read")
+    }
+
+    /// Retail's load order: 41, 43, 42 (`arrive-and-tour.jsonl` seq 1083-1085). The energy rate is told on
+    /// a full bar: pips x per-pip rate / maximum, 2 x (1/3) / 20.
+    #[test]
+    fn a_load_tells_maximum_energy_its_rate_and_maximum_health() {
+        let rules = rules();
+        let mut body = Agent::new(7, (0.0, 0.0), 0, (1.0, 0.0), 288.0);
+        body.unit.init_stats_for_level(20, &rules);
+        let frames = body.vitals_load_frames(&rules);
+        assert_eq!(frames.len(), 3);
+        assert_eq!(frames[0], agent_packets::agent_property_update_int(41, 7, 20));
+        assert_eq!(frames[1], agent_packets::agent_property_update_float(43, 7, 2.0 / 3.0 / 20.0));
+        assert_eq!(frames[2], agent_packets::agent_property_update_int(42, 7, 480));
+    }
+
+    #[test]
+    fn a_change_is_told_once_in_preforged_s_order() {
+        let rules = rules();
+        let mut body = Agent::new(7, (0.0, 0.0), 0, (1.0, 0.0), 288.0);
+        body.unit.init_stats_for_level(20, &rules);
+        body.unit.take_changes();
+        body.unit.set_health(240);
+        assert_eq!(
+            body.take_vitals_update(&rules),
+            vec![agent_packets::agent_property_update_float(34, 7, 0.5)]
+        );
+        assert!(body.take_vitals_update(&rules).is_empty(), "told once");
+        body.unit.set_max_health(500);
+        assert_eq!(
+            body.take_vitals_update(&rules),
+            vec![
+                agent_packets::agent_property_update_int(42, 7, 500),
+                agent_packets::agent_property_update_float(34, 7, 260.0 / 500.0),
+                agent_packets::agent_property_update_float(44, 7, 0.0),
+            ]
+        );
     }
 }

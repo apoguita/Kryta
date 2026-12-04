@@ -50,8 +50,8 @@ impl WorldSession {
                         point.0, point.1, point.2, map.id
                     ),
                 );
-                state.place_agent(crate::agents::Agent::new(
-                    state.player_id(),
+                let mut body = crate::agents::Agent::new(
+                    state.agent_id(),
                     (point.0, point.1),
                     point.2,
                     // A doorway crossing hands its arrival's facing over, and
@@ -60,7 +60,20 @@ impl WorldSession {
                     // with no angle keeps `(1, 0)`, `map_spawns.rs:44-53`).
                     point.3,
                     self.world.settings().agent_speed,
-                ));
+                );
+                // The body's numbers for its level, full, from the flavor's rules
+                // (`Player::InitStatsForLevel`, `Unit::init_stats_for_level`).
+                let level = u32::from(player.level);
+                if !body.unit.init_stats_for_level(level, self.world.body_rules()) {
+                    self.say(
+                        LogLevel::Warn,
+                        format!(
+                            "Gameplay connection from {peer}: health-rules.json states no maximum health for level {level}; the body keeps a maximum of {}.",
+                            body.unit.max_health()
+                        ),
+                    );
+                }
+                state.place_agent(body);
                 state.start_portal_position((point.0, point.1));
                 vec![player.spawn_answer(map)]
             }
@@ -193,6 +206,17 @@ impl WorldSession {
             map_id: map.id,
             district: state.district(),
         };
+        // What the load tells of the body's health and energy, read before the copy takes the body: the
+        // numbers `answer_load_request_spawn` set from the rules, and the marks they left cleared, since
+        // the load is what tells them.
+        let rules = self.world.body_rules();
+        let vitals = state
+            .agent_mut()
+            .map(|body| {
+                body.unit.take_changes();
+                body.vitals_load_frames(rules)
+            })
+            .unwrap_or_default();
         // The player enters the running copy of the map it loaded with its body (`Map::AddPlayerToMap`):
         // it is answered with everyone already inside, which is who it has to be told about, and from
         // here the copy holds its body and its movement is handled by that copy's update.
@@ -243,6 +267,7 @@ impl WorldSession {
             &unlocked,
             self.world.titles(),
             preferences.as_deref(),
+            &vitals,
         ));
         // Send peer selections after this load has defined the corresponding ranks.
         frames.extend(

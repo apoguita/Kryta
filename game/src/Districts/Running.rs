@@ -51,6 +51,10 @@ pub struct RunningCopy {
     members: BTreeMap<u32, Member>,
     /// How long this copy has run: the sum of every step the world handed it.
     elapsed: Duration,
+    /// The last player number this copy handed out.
+    last_player: u32,
+    /// The last agent id this copy handed out.
+    last_agent: u32,
 }
 
 impl RunningCopy {
@@ -61,7 +65,30 @@ impl RunningCopy {
             district,
             members: BTreeMap::new(),
             elapsed: Duration::ZERO,
+            last_player: 0,
+            last_agent: 0,
         }
+    }
+
+    /// The next player number in this copy, counted from 1.
+    ///
+    /// Every id is the copy's own: AzerothCore's map keeps one generator per kind of object
+    /// (`Map::GenerateLowGuid`, `_guidGenerators`, `Maps/Map.h:530`, `:691-698`), and the client keeps
+    /// its lists per instance - the agent array is a slot per agent id, the world context's player
+    /// array a slot per player number (`Py4GW_Stealth/py4gw/context/agent_array.py`,
+    /// `AgentArrayStruct`; `world_context.py`, `PlayerStruct`). Retail's numbers are per instance:
+    /// player 1 on one map and 3 on the next, agents `0x1F` and `0x5C`
+    /// (`recordings/client/feature/vitals/retail-map-change.jsonl` seq 953, 938; 2267, 2252).
+    pub fn allocate_player(&mut self) -> u32 {
+        self.last_player += 1;
+        self.last_player
+    }
+
+    /// The next agent id in this copy, counted from 1, apart from the player numbers
+    /// (`allocate_player`).
+    pub fn allocate_agent(&mut self) -> u32 {
+        self.last_agent += 1;
+        self.last_agent
     }
 
     /// Which map this is a copy of.
@@ -100,10 +127,16 @@ impl RunningCopy {
         others
     }
 
-    /// The ids of the players inside, in player order: whose sessions the copy's update reaches
-    /// (`Map::Update`, `Map.cpp:442-456`).
+    /// The ids of the players inside, in player order.
     pub fn player_ids(&self) -> Vec<u32> {
         self.members.keys().copied().collect()
+    }
+
+    /// The outgoing queues of the players inside, in player order: whose sessions the copy's update
+    /// reaches (`Map::Update`, `Map.cpp:442-456`). A player number is the copy's own, so a session is
+    /// found by its queue, never by the number.
+    pub fn outboxes(&self) -> Vec<Arc<SessionQueues>> {
+        self.members.values().map(|member| Arc::clone(&member.outbox)).collect()
     }
 
     /// Everyone inside except one player.
@@ -186,6 +219,17 @@ mod tests {
         assert_eq!(copy.join(view(3), queues, None), vec![view(1)], "the second meets the first");
         assert_eq!(copy.player_ids(), vec![1, 3]);
         assert_eq!(copy.len(), 2);
+    }
+
+    #[test]
+    fn every_copy_counts_its_own_players_and_agents_from_one() {
+        let mut first = RunningCopy::new(148, 1);
+        let mut second = RunningCopy::new(146, 1);
+        assert_eq!((first.allocate_player(), first.allocate_agent()), (1, 1));
+        assert_eq!((first.allocate_player(), first.allocate_agent()), (2, 2));
+        assert_eq!(first.allocate_agent(), 3, "agents are counted apart from players");
+        assert_eq!(first.allocate_player(), 3);
+        assert_eq!((second.allocate_player(), second.allocate_agent()), (1, 1), "another copy starts again");
     }
 
     #[test]

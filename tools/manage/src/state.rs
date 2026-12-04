@@ -29,6 +29,8 @@ pub struct DatabaseSchema {
 pub struct Manage {
     /// The login database's account table.
     pub(crate) accounts: Arc<game::accounts::DatabaseAccounts>,
+    /// The login database's security tables (`account_access`, `rbac_*`).
+    pub(crate) security: Arc<game::accounts::account_mgr::LoginSecurity>,
     /// The character database, when the tool opened one.
     pub(crate) characters: Option<Arc<game::characters::DatabaseCharacters>>,
     /// The instance table, when the world database is open.
@@ -59,6 +61,11 @@ impl Manage {
     /// The login database's account table.
     pub fn accounts(&self) -> &game::accounts::DatabaseAccounts {
         &self.accounts
+    }
+
+    /// The login database's security tables.
+    pub fn security(&self) -> &game::accounts::account_mgr::LoginSecurity {
+        &self.security
     }
 
     /// The character database, or the 503 that says none is configured.

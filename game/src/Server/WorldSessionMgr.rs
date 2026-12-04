@@ -133,15 +133,16 @@ impl WorldSessionMgr {
         }
     }
 
-    /// The session of a player, by the id it drew (`player->GetSession()`).
-    pub(crate) fn by_player(&self, player: u32) -> Option<Arc<LiveSession>> {
-        if player == 0 {
-            return None;
-        }
+    /// The session of a player in a copy, by the queue the copy holds for it (`player->GetSession()`).
+    /// Not by its player number: that number is its copy's own, and another copy has the same one.
+    pub(crate) fn by_outbox(
+        &self,
+        outbox: &Arc<crate::server::world_socket::SessionQueues>,
+    ) -> Option<Arc<LiveSession>> {
         let sessions = self.sessions.lock().ok()?;
         sessions
             .iter()
-            .find(|session| session.session.queues.player() == player)
+            .find(|session| Arc::ptr_eq(&session.session.queues, outbox))
             .map(Arc::clone)
     }
 

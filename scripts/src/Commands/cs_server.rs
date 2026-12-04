@@ -11,6 +11,7 @@
 //! other server commands (`shutdown`, `idlerestart`, `idleshutdown`, `cancel`, `set`, `motd`,
 //! `corpses`, `debug`) are not here.
 
+use game::accounts::rbac;
 use game::chat::chat_commands::{ChatCommandBuilder, ChatCommandTable, Console};
 use game::chat::chat_handler::ChatHandler;
 use game::scripting::{CommandScript, ScriptMgr, ScriptObject};
@@ -26,9 +27,24 @@ impl ScriptObject for ServerCommandscript {
 impl CommandScript for ServerCommandscript {
     fn get_commands(&self) -> ChatCommandTable {
         let server_command_table = vec![
-            ChatCommandBuilder::command("info", handle_server_info_command, 0, Console::Yes),
-            ChatCommandBuilder::command("exit", handle_server_exit_command, 4, Console::Yes),
-            ChatCommandBuilder::command("restart", handle_server_restart_command, 3, Console::Yes),
+            ChatCommandBuilder::command(
+                "info",
+                handle_server_info_command,
+                rbac::RBAC_PERM_COMMAND_SERVER_INFO,
+                Console::Yes,
+            ),
+            ChatCommandBuilder::command(
+                "exit",
+                handle_server_exit_command,
+                rbac::RBAC_PERM_COMMAND_SERVER_EXIT,
+                Console::Yes,
+            ),
+            ChatCommandBuilder::command(
+                "restart",
+                handle_server_restart_command,
+                rbac::RBAC_PERM_COMMAND_SERVER_RESTART,
+                Console::Yes,
+            ),
         ];
         vec![ChatCommandBuilder::table("server", server_command_table)]
     }

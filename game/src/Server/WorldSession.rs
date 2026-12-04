@@ -312,15 +312,15 @@ pub(crate) struct Connection {
     /// enters it, to the end of the connection. It decides which update handles a message
     /// (`Server/WorldSessionMgr.rs`, the two filters).
     pub(crate) in_world: bool,
-    /// The id this connection's player and agent are known by, drawn the moment a map load begins.
+    /// The player number and the agent id this connection is known by in the copy it loads, drawn from
+    /// that copy the moment the load begins (`RunningCopy::allocate_player`, `allocate_agent`).
     ///
-    /// One number for both, as every message in this tree already treats them: the load draws the body
-    /// as `CHAR_CLASS_PLAYER_BASE | player`, the party records name the player, and the agent messages
-    /// name the agent. It is **drawn per connection** (`Peers::allocate`), not a constant, because two
-    /// players in one map are two players: a second connection that carried the first one's id would be
-    /// the same body to every client. `None` until a real map is loaded - the creation instance has no
+    /// Two numbers, each the copy's own: the client keeps a player array by player number and an agent
+    /// array by agent id, per instance, and retail counts each per map (player 1, agent `0x1F` on one
+    /// map; player 3, agent `0x5C` on the next - `recordings/client/feature/vitals/retail-map-change.jsonl`
+    /// seq 953, 938; 2267, 2252). `None` until a real map is loaded - the creation instance has no
     /// population to be told apart in.
-    id: Option<u32>,
+    id: Option<(u32, u32)>,
     /// How many times this connection has sent a message this world does not answer, per header.
     ///
     /// A client retries an ask it got no answer to, so a line per arrival is one line per retry, per
@@ -333,6 +333,15 @@ pub(crate) struct Connection {
     /// Turns true when a later login took this connection's account: only one login per account is
     /// permitted, and the connection then ends (`game/Accounts/Logins.rs`).
     displaced: Option<crate::accounts::logins::Displaced>,
+    /// The account's row id, name and security level on this world, read when the version message
+    /// names the account (`WorldSession`'s `_accountId`, `_accountName` and `_security`). An
+    /// account with no level, or a connection with no login database, is a player.
+    pub(crate) account_id: u32,
+    pub(crate) account_name: String,
+    pub(crate) security: common::common::AccountTypes,
+    /// The account's permissions, loaded on the first question (`WorldSession::_RBACData`, which
+    /// `HasPermission` loads when it is missing, `WorldSession.cpp:1693-1702`).
+    pub(crate) rbac: std::cell::OnceCell<crate::accounts::rbac::RBACData>,
 }
 
 impl Connection {
@@ -340,6 +349,10 @@ impl Connection {
     pub(crate) fn new() -> Self {
         Self {
             account: [0u8; 16],
+            account_id: 0,
+            account_name: String::new(),
+            security: common::common::AccountTypes::Player,
+            rbac: std::cell::OnceCell::new(),
             moved: false,
             character: None,
             landing: None,
@@ -354,10 +367,16 @@ impl Connection {
         }
     }
 
-    /// The id this connection's player and agent are known by: drawn once, when a map load begins, and
-    /// the first id until then (the creation instance's own body).
+    /// This connection's player number in its copy: drawn once, when a map load begins, and the first
+    /// number until then (the creation instance's own body).
     pub(crate) fn player_id(&self) -> u32 {
-        self.id.unwrap_or(CREATION_AGENT)
+        self.id.map(|(player, _)| player).unwrap_or(CREATION_AGENT)
+    }
+
+    /// The agent id of this connection's body in its copy: drawn with the player number, and the
+    /// creation instance's own body until then.
+    pub(crate) fn agent_id(&self) -> u32 {
+        self.id.map(|(_, agent)| agent).unwrap_or(CREATION_AGENT)
     }
 
     /// The district this connection entered, when it has entered one: the number a copy is known by
@@ -399,6 +418,11 @@ impl Connection {
     /// character on.
     pub(crate) fn place_agent(&mut self, placed: crate::agents::Agent) {
         self.agent = Some(placed);
+    }
+
+    /// The agent while it is still this connection's, before the running copy takes it.
+    pub(crate) fn agent_mut(&mut self) -> Option<&mut crate::agents::Agent> {
+        self.agent.as_mut()
     }
 
     /// Hand the agent over to the running copy the player enters, which holds it from then on.
@@ -543,6 +567,40 @@ impl WorldSession {
                 self.log.clone(),
             )
         })
+    }
+
+    /// `WorldSession::LoadPermissions` (`WorldSession.cpp:1667-1677`): the account's permissions on this
+    /// world, from its own rows and its level's role. With no login database they are only its
+    /// level's role, which needs the database too, so they are empty.
+    pub(crate) fn load_permissions(&self, state: &Connection) -> crate::accounts::rbac::RBACData {
+        let realm = self.world.realm() as i32;
+        let sec_level = state.security.level() as u8;
+        self.say(
+            LogLevel::Debug,
+            format!(
+                "WorldSession::LoadPermissions [AccountId: {}, Name: {}, realmId: {realm}, secLevel: {sec_level}]",
+                state.account_id, state.account_name
+            ),
+        );
+        let mut rbac = crate::accounts::rbac::RBACData::new(
+            state.account_id,
+            state.account_name.clone(),
+            realm,
+            sec_level,
+        );
+        if let Some(login) = self.login.as_ref() {
+            let store = crate::accounts::account_mgr::LoginSecurity::new(
+                std::sync::Arc::clone(login),
+                self.log.clone(),
+            );
+            if let Err(error) = rbac.load_from_db(self.world.account_mgr(), &store) {
+                self.say(
+                    LogLevel::Error,
+                    format!("WorldSession::LoadPermissions: the account's permissions could not be read: {error}"),
+                );
+            }
+        }
+        rbac
     }
 
     pub(crate) fn say(&self, level: LogLevel, text: impl Into<String>) {
@@ -709,6 +767,45 @@ impl WorldSession {
                 "Gameplay connection from {peer}: the exchange is answered. Everything after it is scrambled."
             ),
         );
+
+        // The account's security level on this world: `WorldSocket::HandleAuthSession` reads it with the
+        // account (`WorldSocket.cpp:363-390`, `LOGIN_SEL_ACCOUNT_INFO_BY_NAME`) and the session holds it.
+        // Its permissions wait for the first question (`WorldSession::HasPermission`).
+        if let Some(login) = self.login.as_ref() {
+            let security = crate::accounts::account_mgr::LoginSecurity::new(
+                std::sync::Arc::clone(login),
+                self.log.clone(),
+            );
+            let user_id = crate::characters::uuid_text(&version.account);
+            match security.account_security(&user_id, self.world.realm()) {
+                Ok(Some(account)) => {
+                    self.say(
+                        LogLevel::Debug,
+                        format!(
+                            "Gameplay connection from {peer}: account {} ({}) holds security level {}.",
+                            account.id,
+                            account.name,
+                            account.security.level()
+                        ),
+                    );
+                    state.account_id = account.id;
+                    state.account_name = account.name;
+                    state.security = account.security;
+                }
+                Ok(None) => self.say(
+                    LogLevel::Warn,
+                    format!(
+                        "Gameplay connection from {peer}: no account has the identifier {user_id}; it is a player."
+                    ),
+                ),
+                Err(error) => self.say(
+                    LogLevel::Warn,
+                    format!(
+                        "Gameplay connection from {peer}: the account's security level could not be read ({error}); it is a player."
+                    ),
+                ),
+            }
+        }
 
         // 3. The travel record. The login wrote one when it answered the client's request for a map
         // (`0x8029`), and this connection presents the same world, account and token; claiming it is
@@ -1041,6 +1138,17 @@ impl WorldSession {
         if let Some(walk) = walk {
             frames.push(walk);
         }
+        // The body regenerates over the same time (`Player::Update` -> `Player::RegenerateAll`,
+        // `Player.cpp:1801`), and whatever changed on it - by regeneration or by a command since the last
+        // tick - is told (`Object::BuildValuesUpdate`, sent by the map's update). Only the player itself
+        // is told for now.
+        let rules = self.world.body_rules();
+        if let Some(vitals) = self.with_agent(state, |agent| {
+            agent.unit.regenerate_all(elapsed, rules);
+            agent.take_vitals_update(rules)
+        }) {
+            frames.extend(vitals);
+        }
         // The tick is periodic, so its report is routine: a `Trace` line, because one line per connection
         // per `World.SimulationTickMs` would be the whole of the log.
         self.send_quiet(peer, &frames, "a tick");
@@ -1293,14 +1401,25 @@ impl WorldSession {
         self.world.copy(map_id, district)
     }
 
-    /// Draw this connection's id, once. A connection that already has one keeps it.
-    fn draw_player_id(&self, state: &mut Connection) {
-        if state.id.is_none()
-            && let Ok(mut peers) = self.world.peers().lock()
-        {
-            let id = peers.allocate();
-            state.id = Some(id);
-            self.queues.set_player(id);
+    /// Draw this connection's player number and agent id from the copy it loads, once. A connection
+    /// that already has them keeps them. A copy that cannot be reached leaves them undrawn, and the
+    /// load names the creation instance's numbers, which the log says.
+    fn draw_ids(&self, state: &mut Connection, map_id: u32, district: u32) {
+        if state.id.is_some() {
+            return;
+        }
+        let drawn = self.world.copy(map_id, district).and_then(|copy| {
+            let mut copy = copy.lock().ok()?;
+            Some((copy.allocate_player(), copy.allocate_agent()))
+        });
+        match drawn {
+            Some(ids) => state.id = Some(ids),
+            None => self.say(
+                LogLevel::Warn,
+                format!(
+                    "map {map_id} district {district} has no running copy to draw this connection's numbers from"
+                ),
+            ),
         }
     }
 
@@ -1339,6 +1458,13 @@ impl WorldSession {
         let state = &mut live.state;
         let sheet = self.character_sheet(version);
         state.character = Some(sheet.uuid);
+        // This connection's own numbers, drawn from its copy before anything names them. The first
+        // message that names it is the instance's record below: its first field is the player number,
+        // the same number the load's party frames carry - retail's is 1 on one map and 3 on the next,
+        // in `0x019A` and in `0x01CC` alike (`recordings/client/feature/vitals/retail-map-change.jsonl`
+        // seq 71 and 953, 1274 and 2267). Drawn after it, the record said 1 on every load while every
+        // later message named the drawn id (`kryta-map-change.jsonl` seq 974 and 1696).
+        self.draw_ids(state, map.id, district);
         // 1 for every load: the reference hardcodes it (`ASURA/crates/asura-world/src/map.rs:34-42`).
         let is_explorable = 1;
         let mut frames = vec![
@@ -1395,9 +1521,6 @@ impl WorldSession {
             "the ping pair",
         );
 
-        // This connection's own id, drawn before anything names it: the load block, the entry point and
-        // every message after them carry the same number (`Peers::allocate`).
-        self.draw_player_id(state);
         let inventory = self.load_inventory(&sheet);
         // The instant the last tick went out, so the next one carries how long it really has been.
         let last_tick = std::time::Instant::now();
@@ -1411,7 +1534,7 @@ impl WorldSession {
         // The character as the load is told it: the two ids it is named by, where it stands, what it
         // wears. Everything here is decided once, before the first ask, because the entry position,
         // the block and the player record all have to name the same place.
-        let agent = state.player_id();
+        let agent = state.agent_id();
         let player = state.player_id();
         let position = entry
             .map(|point| (point.0, point.1))

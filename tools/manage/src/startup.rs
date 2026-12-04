@@ -122,6 +122,10 @@ fn open(config: &mut Config, guard: Guard, log: &Log) -> Result<Manage, String> 
             Arc::clone(&login),
             log.clone(),
         )),
+        security: Arc::new(game::accounts::account_mgr::LoginSecurity::new(
+            Arc::clone(&login),
+            log.clone(),
+        )),
         characters: character_pool.as_ref().map(|pool| {
             Arc::new(game::characters::DatabaseCharacters::new(
                 Arc::clone(pool),

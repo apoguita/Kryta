@@ -10,7 +10,8 @@
 //! (`GmAgent.c:60`) takes one back out when it leaves.
 //!
 //! Who is inside which copy is the copy's own (`Running.rs`); what stays here is what every copy
-//! shares: a player's view, the player ids the world hands out, and the two sequences.
+//! shares: a player's view and the two sequences. The ids are the copy's own
+//! (`RunningCopy::allocate_player`, `RunningCopy::allocate_agent`).
 
 use crate::server::packets::{agent_packets, character_packets};
 
@@ -44,29 +45,6 @@ pub struct PeerView {
     pub map_id: u32,
     /// Which district of it.
     pub district: u32,
-}
-
-/// The player ids this world hands out. Who is inside a copy is the copy's (`RunningCopy`); the
-/// number a connection is known by is the world's, so two sessions can never name each other's player.
-#[derive(Default)]
-pub struct Peers {
-    /// The last id handed out. The reference allocates one per connection from a pool of its own; this
-    /// world counts from the first id.
-    next: u32,
-}
-
-impl Peers {
-    /// No id handed out yet.
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    /// The next player id, for a connection that has just opened: the first is `CREATION_AGENT`'s
-    /// number and every connection after it gets the next.
-    pub fn allocate(&mut self) -> u32 {
-        self.next += 1;
-        self.next
-    }
 }
 
 /// The frames that introduce one player to another: `GameSrv_SendWorldAgents`'s order for a player

@@ -10,6 +10,7 @@
 //! `summon`, `appear`, `gps`, `save`, `combatstop` and the others) is not here; `die`, `revive` and
 //! `damage` wait for death (`docs/port/34-world-simulation.md`).
 
+use game::accounts::rbac;
 use game::chat::chat_commands::{ChatCommandBuilder, ChatCommandTable, Console, Tail};
 use game::chat::chat_handler::ChatHandler;
 use game::scripting::{CommandScript, ScriptMgr, ScriptObject};
@@ -25,8 +26,18 @@ impl ScriptObject for MiscCommandscript {
 impl CommandScript for MiscCommandscript {
     fn get_commands(&self) -> ChatCommandTable {
         vec![
-            ChatCommandBuilder::command("commands", handle_commands_command, 0, Console::Yes),
-            ChatCommandBuilder::command("help", handle_help_command, 0, Console::Yes),
+            ChatCommandBuilder::command(
+                "commands",
+                handle_commands_command,
+                rbac::RBAC_PERM_COMMAND_COMMANDS,
+                Console::Yes,
+            ),
+            ChatCommandBuilder::command(
+                "help",
+                handle_help_command,
+                rbac::RBAC_PERM_COMMAND_HELP,
+                Console::Yes,
+            ),
             ChatCommandBuilder::command("stuck", handle_stuck_command, 0, Console::No),
         ]
     }

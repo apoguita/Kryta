@@ -100,6 +100,35 @@
       }
     });
 
+    // Security levels: AzerothCore's AccountTypes. The console's own level (4) is not given from here.
+    var levels = [
+      { value: "0", label: "0 - Player" },
+      { value: "1", label: "1 - Moderator" },
+      { value: "2", label: "2 - Game master" },
+      { value: "3", label: "3 - Administrator" }
+    ];
+    function levelName(level) {
+      var found = levels.filter(function (item) { return item.value === String(level); })[0];
+      return found ? found.label : String(level);
+    }
+    function realmName(realm) { return realm === -1 ? "every world" : "world " + realm; }
+    var access = data.access.length
+      ? ui.kv(data.access.map(function (row) { return [realmName(row.realm), levelName(row.level)]; }))
+      : h("p", { class: "muted", text: "No level row: a player on every world." });
+    var security = ui.form({
+      submit: "Set level",
+      fields: [
+        { name: "level", label: "Security level", type: "select", options: levels, value: "0" },
+        { name: "realm", label: "World (-1 for every world)", type: "number", value: -1,
+          hint: "A world playing this account reads the new level at its next connection, which every map change makes." }
+      ],
+      onSubmit: async function (values) {
+        var answer = await api.post(base + "/security", values);
+        ui.toast(answer.message);
+        view.reload();
+      }
+    });
+
     async function toggle(path, body, done) {
       if (await ui.act(function () { return api.post(base + path, body); }, done)) view.reload();
     }
@@ -139,6 +168,7 @@
             ui.button(account.eula ? "Ask the client again" : "Record acceptance", function () {
               toggle("/eula", { accepted: !account.eula }, account.eula ? "The EULA version was cleared." : "EULA acceptance recorded.");
             }))]),
+        ui.card("Security", [access, h("br"), security]),
         ui.card("Remove", [
           h("p", { class: "muted", text: "Removes this login account only. Its player records are kept and can be removed from their own pages." }),
           h("div", { class: "form-foot" }, ui.button("Remove account", async function () {

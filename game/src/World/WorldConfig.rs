@@ -52,13 +52,6 @@ pub struct WorldConfig {
     pub explorable_disconnect_hold: u32,
     /// Whether an outpost that offers a mission presents the "Enter Mission" button (R56).
     pub mission_button: bool,
-    /// The health a player agent is created with, sent as agent int-property 42 at load.
-    pub agent_health: u32,
-    /// The energy a player agent is created with, sent as agent int-property 41 at load.
-    pub agent_energy: u32,
-    /// The energy regeneration a player agent is created with, sent as agent float-property 43. Zero is
-    /// what the reference's own capture shows for a fresh agent.
-    pub agent_energy_regen: f32,
     /// How fast a player agent walks, sent in its create message and used by the simulation.
     pub agent_speed: f32,
     /// The packed appearance a character with no bits of its own is drawn with.
@@ -122,9 +115,6 @@ impl Default for WorldConfig {
             compass_range: 10_000.0,
             explorable_disconnect_hold: 15 * 60,
             mission_button: true,
-            agent_health: 400,
-            agent_energy: 25,
-            agent_energy_regen: 0.0,
             agent_speed: 288.0,
             appearance: 0x0310_0000,
             max_allowed_correction: 250.0,
@@ -220,9 +210,6 @@ impl WorldConfig {
         // The agent a load creates, and the look of a character with no bits of its own. The numbers
         // are the pack's (`ASURA/config/World/Vanilla/agent_defaults.json`, `character_defaults.json`):
         // health 400, energy 25, regeneration 0, speed 288, profession 1 with hair style 3.
-        settings.agent_health = small(config, "AgentHealth", settings.agent_health)?;
-        settings.agent_energy = small(config, "AgentEnergy", settings.agent_energy)?;
-        settings.agent_energy_regen = number(config, "AgentEnergyRegen", settings.agent_energy_regen)?;
         settings.agent_speed = number(config, "AgentSpeed", settings.agent_speed)?;
         settings.appearance = small(config, "Appearance", settings.appearance)?;
         settings.max_allowed_correction =
@@ -269,10 +256,7 @@ impl WorldConfig {
             settings.starting_outpost,
         ));
         notes.push(format!(
-            "World: a player agent is created with {} health, {} energy, {:.1} energy a second and a walking speed of {:.0}; a character with no appearance of its own is drawn as 0x{:08X}.",
-            settings.agent_health,
-            settings.agent_energy,
-            settings.agent_energy_regen,
+            "World: a player agent walks at a speed of {:.0}; a character with no appearance of its own is drawn as 0x{:08X}.",
             settings.agent_speed,
             settings.appearance,
         ));

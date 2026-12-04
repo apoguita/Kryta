@@ -153,8 +153,13 @@ pub fn instance_load_player_name(name: &str) -> Vec<u8> {
     frame(INSTANCE_LOAD_PLAYER_NAME, &body)
 }
 
-/// `0x019A`: the agent the client controls, the map it is in, whether the client runs an explorable's
-/// load, the district, the language and two bytes.
+/// `0x019A`: the player number, the map it is in, whether the client runs an explorable's load, the
+/// district, the language and two bytes.
+///
+/// The first field is the **player number**, not the agent: retail's is 1 on one map and 3 on the next,
+/// the number its `0x01CC` party frame names, while its controlled agents are `0x1F` and `0x5C`
+/// (`recordings/client/feature/vitals/retail-map-change.jsonl` seq 71, 953, 938; 1274, 2267, 2252).
+/// The parameter keeps the reference's name, `agent`.
 ///
 /// The explorable byte is **1 for every load**, which is what the reference sends: it hardcodes 1 with
 /// the comment `// what to put here?` (`ASURA/crates/asura-protocol/src/game/mod.rs:530-534`,

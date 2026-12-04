@@ -265,6 +265,10 @@ impl ChatCommandNode {
         if who.is_console() {
             return permission.allow_console == Console::Yes;
         }
+        // "RBAC permissions start at 200, SEC_* levels are 0-4" (`ChatCommand.cpp:519-521`).
+        if permission.required_level >= crate::accounts::rbac::RBAC_PERM_COMMAND_RBAC {
+            return who.has_permission(permission.required_level);
+        }
         who.is_available(permission.required_level)
     }
 
@@ -673,8 +677,8 @@ mod tests {
         true
     }
 
-    /// A tree shaped like the scripts': `modify hp` and `modify mana` at level 2, `maps` and `mail`
-    /// at 0, and `server info` for the console.
+    /// A tree shaped like the scripts': `modify hp` and `modify mana` at level 2, `modify energy` at
+    /// its permission, `maps` and `mail` at 0, and `server info` for the console.
     fn tree(rows: &[CommandRow]) -> CommandMap {
         let tables = vec![
             vec![ChatCommandBuilder::table(
@@ -682,6 +686,12 @@ mod tests {
                 vec![
                     ChatCommandBuilder::command("hp", set_hp, 2, Console::No),
                     ChatCommandBuilder::command("mana", ok, 2, Console::No),
+                    ChatCommandBuilder::command(
+                        "energy",
+                        ok,
+                        crate::accounts::rbac::RBAC_PERM_COMMAND_MODIFY_ENERGY,
+                        Console::No,
+                    ),
                 ],
             )],
             vec![
@@ -777,6 +787,22 @@ mod tests {
     }
 
     #[test]
+    fn a_command_at_a_permission_is_for_who_holds_it_until_a_row_gives_it_a_level() {
+        use crate::accounts::rbac::RBAC_PERM_COMMAND_MODIFY_ENERGY;
+        let world = world(&[]);
+        // An administrator's level does not reach a permission: only holding it does.
+        let mut session = TestSession::new(AccountTypes::Administrator, Some(agent()));
+        assert_ne!(say(&world, &mut session, "modify energy"), ["ok"]);
+        session.permissions.insert(RBAC_PERM_COMMAND_MODIFY_ENERGY);
+        assert_eq!(say(&world, &mut session, "modify energy"), ["ok"]);
+        // The command table's level replaces the permission, as AzerothCore's rows do.
+        let world =
+            super::tests::world(&[row("modify energy", 0, "Syntax: /modify energy #energy")]);
+        let mut player = TestSession::new(AccountTypes::Player, Some(agent()));
+        assert_eq!(say(&world, &mut player, "modify energy"), ["ok"]);
+    }
+
+    #[test]
     fn a_command_with_no_help_row_says_so() {
         let world = world(&[]);
         let mut session = TestSession::new(AccountTypes::GameMaster, Some(agent()));
@@ -823,7 +849,14 @@ mod tests {
         let map = tree(&[row("nothing here", 0, "x")]);
         assert_eq!(
             map.names(),
-            ["mail", "maps", "modify hp", "modify mana", "server info"]
+            [
+                "mail",
+                "maps",
+                "modify energy",
+                "modify hp",
+                "modify mana",
+                "server info"
+            ]
         );
         let blank = vec![vec![ChatCommandBuilder::command("", ok, 0, Console::No)]];
         assert!(CommandMap::load(&blank, &[], &Log::new()).is_err());

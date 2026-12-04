@@ -26,7 +26,7 @@ pub mod peers;
 pub mod running;
 
 pub use instances::{DatabaseInstances, InstanceRow};
-pub use peers::{PeerView, Peers, Standing, farewell, introduction};
+pub use peers::{PeerView, Standing, farewell, introduction};
 pub use running::RunningCopy;
 
 use common::logging::{Log, LogLevel};

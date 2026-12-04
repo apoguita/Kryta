@@ -452,6 +452,7 @@ fn load_world(
     // that raises its moments.
     world.set_scripts(scripts);
 
+    load_rbac(&databases.login, log, &mut world)?;
     let (pack, hostable) = load_maps(config, log, &mut world)?;
     let files = read_content_files(config)?;
     load_commands(&files, log, &mut world)?;
@@ -554,6 +555,22 @@ fn read_content_files(config: &Config) -> Result<ContentFiles, String> {
         worn_slots,
         commands,
     })
+}
+
+/// Read the permission list every account's permissions are calculated from.
+///
+/// AzerothCore: `sAccountMgr->LoadRBAC()` in `World::SetInitialWorldSettings` (`World.cpp:479`),
+/// before the command tree. The tables are the login database's
+/// (`docs/decisions/0021-account-security-is-the-database.md`).
+fn load_rbac(
+    login: &Arc<Mutex<database::database::DatabaseWorkerPool>>,
+    log: &Log,
+    world: &mut game::world::World,
+) -> Result<(), String> {
+    let security = game::accounts::account_mgr::LoginSecurity::new(Arc::clone(login), log.clone());
+    world
+        .load_rbac(&security)
+        .map_err(|error| format!("the account security tables could not be read: {error}"))
 }
 
 /// Build the command tree: the command scripts registered at stage 5, with the flavor's command

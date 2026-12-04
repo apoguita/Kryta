@@ -14,7 +14,7 @@
 
 use std::collections::VecDeque;
 use std::future::Future;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 use std::task::Poll;
 
@@ -47,9 +47,6 @@ pub struct SessionQueues {
     /// The session asked the socket to close once what is queued has been written
     /// (`WorldSession::KickPlayer`).
     kicked: AtomicBool,
-    /// The player id the session drew, zero before: how a running copy finds the session of a player
-    /// inside it (the reference reaches it as `player->GetSession()`).
-    player: AtomicU32,
 }
 
 impl SessionQueues {
@@ -113,16 +110,6 @@ impl SessionQueues {
     /// Whether the socket has gone.
     pub(crate) fn is_closed(&self) -> bool {
         self.closed.load(Ordering::Acquire)
-    }
-
-    /// Remember the player id the session drew.
-    pub(crate) fn set_player(&self, player: u32) {
-        self.player.store(player, Ordering::Release);
-    }
-
-    /// The player id the session drew, zero before.
-    pub(crate) fn player(&self) -> u32 {
-        self.player.load(Ordering::Acquire)
     }
 }
 

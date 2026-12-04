@@ -73,6 +73,12 @@ and, where it differs, its level. Lua is not required for a command
 - **The command table is content; the commands are scripts.** Help texts and levels are rows; the
   handlers, the travel target alias table and the `/maps` text remain in Rust. Any relocation must
   preserve the client-visible behaviour already ported.
+- **An account's security is AzerothCore's, in the login database**
+  (`docs/decisions/0021-account-security-is-the-database.md`). A level per account and world is an
+  `account_access` row (none is `SEC_PLAYER`); RBAC's permissions, links and per-level defaults are
+  AzerothCore's seeded rows, and an account's own grants and denials are `rbac_account_permissions`
+  rows. A gameplay connection reads its account's level for its world, and the command tree checks a
+  required value below 200 as a level and 200 or above as a permission (`ChatCommand.cpp:505-524`).
 - **The text is sent** (`docs/decisions/0012-chat-text-is-sent.md`). A line is one or more `0x005D`
   bodies carrying a coded string, then exactly one commit tag - `0x0061 [u16 player, u8 channel]` for a
   player's line, `0x005E [u16 player, u8 channel]` for one the server composed. Answers go out on
@@ -145,10 +151,10 @@ Guild Wars client does not execute Lua. It sends chat; the server recognizes a c
 server-side handler and returns a result. **Both forms are now settled by measurement**: the input is
 one sigil unit then the text (`!` all, `#` group, `$` trade, `/` a command, `GmChat.c:193-207`), and the
 output is one or more `0x005D` coded bodies followed by one commit tag, which a live client rendered
-(`docs/decisions/0012-chat-text-is-sent.md`). What is **not** settled, and has no source anywhere, is
-where the sender's level comes from: neither ASURA nor `GmChat.c` checks an authority before answering a
-command; this tree's command tree checks AzerothCore's security levels, but the account rows carry no
-access column, so every account is `SEC_PLAYER`.
+(`docs/decisions/0012-chat-text-is-sent.md`). Where the sender's level comes from is settled by the
+owner as AzerothCore's answer (`docs/decisions/0021-account-security-is-the-database.md`), since neither
+ASURA nor `GmChat.c` checks an authority before answering a command: the account's `account_access` row
+for the world gives its level, and its RBAC permissions are loaded on the first question.
 
 Rust owns authoritative state and provides validated services; Lua defines behaviour and calls
 available services. A GM command is a Rust command script whose handler acts directly.
@@ -271,10 +277,6 @@ those interfaces are designed.
   script fails or content changes?
 - What events and world operations can scripts use, and what ordering and transactional guarantees
   do they have?
-- Where does an account's security level come from? The command tree checks AzerothCore's levels
-  (`common/src/Common.rs`), but this tree's accounts carry no access column, so every account is
-  `SEC_PLAYER` and the schema remains open; AzerothCore's `account_access` is a reference, not an adopted
-  design (`docs/port/20-open-issues.md`).
 - How do profile selection, storage isolation, distribution and compatibility work in Kryta?
 - How do quest state, party state, phasing, instance state and spawn selection interact? See the
   unresolved world-model questions in `docs/game-rules.md`.
@@ -290,7 +292,9 @@ client - the server's answers and a player's own line, before the command tree r
 operation registry; a `/` command has not been seen on a client since. The commands are the command
 scripts of `scripts/src/Commands/`, with their help and levels in
 `config/flavors/Vanilla/Server/commands.json`, and the chat line, the console and the control endpoint
-run a line through the one tree (`game/src/Chat/ChatCommands/`); the alias table and the `/maps` text
+run a line through the one tree (`game/src/Chat/ChatCommands/`), against the account's level and RBAC
+permissions from the login database (`game/src/Accounts/{AccountMgr,RBAC}.rs`; a game master's command
+has not been seen on a client); the alias table and the `/maps` text
 are still Rust, which is where a rule belongs until this document's scripting layer takes it. A Lua
 runtime, content loading, world APIs and a module crate remain future work. No conclusion about client
 acceptance follows from this design: a live client is the only judge, and the check is named in 0012.

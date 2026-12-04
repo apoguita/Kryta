@@ -123,9 +123,9 @@ mod tests {
     #[test]
     fn a_command_the_console_may_not_run_is_not_there() {
         let world = world();
-        // `tp` and `modify hp` are `Console::No`.
+        // `tp` and `modify health` are `Console::No`.
         assert_eq!(execute(&world, "tp ascalon"), (false, "Command 'tp ascalon' does not exist".into()));
-        assert!(!execute(&world, "modify hp 500").0);
+        assert!(!execute(&world, "modify health 500").0);
     }
 
     #[test]

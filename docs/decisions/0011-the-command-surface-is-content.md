@@ -26,32 +26,38 @@ Commands are AzerothCore's `ChatCommands` system (`src/server/game/Chat/ChatComm
   `CliHandler`, on the world's update thread. `kryta-cli` and the panel's Console page send a command
   line to the endpoint. A token may be any unique prefix; an ambiguous one lists the candidates; a
   handler that fails without a message is answered with its help.
-- **Who may run what is a security level**, AzerothCore's `AccountTypes` (`common/src/Common.rs`). The
-  console sees `Console::Yes` commands only, whatever their level.
+- **Who may run what is a security level**, AzerothCore's `AccountTypes` (`common/src/Common.rs`), or,
+  for a required value of 200 or more, an RBAC permission (`ChatCommand.cpp:505-524`). An account's level
+  is its `account_access` row for the world (none is `SEC_PLAYER`) and its permissions are AzerothCore's
+  RBAC (`docs/decisions/0021-account-security-is-the-database.md`); by the command table's rows
+  `modify health`, `modify health max`, `modify energy` and `modify energy max` need level 2, a game master. The console sees `Console::Yes` commands
+  only, whatever their level.
 
 ## What this tree does differently, and why
 
 - The command marker in game is `/`, the Guild Wars client's, not AzerothCore's `.` or `!`; the
   console takes a line with or without any of them. The help texts say `/`.
-- Accounts have no security level yet, so every player is `SEC_PLAYER` (AzerothCore's level for an
-  account with no `account_access` row). Commands at level 2 and above (`modify hp`, `modify energy`)
-  are not visible in game until accounts carry a level; that is the next subject.
 - No target is recorded, so a command's selected player is the speaker - AzerothCore's own answer when
   nothing is selected.
-- No RBAC, no command hooks, no `.reload command`, no `readline` completion on the console (the tree
+- No command hooks (`OnBeforeIsInvokerVisible` among them), no `.reload command`, no `readline` completion on the console (the tree
   answers completions for the day it has a line editor). The control endpoint authenticates the one
   service credential, not an administrator account as SOAP does.
 - The texts are AzerothCore's `acore_string` rows (`game/src/Chat/Language.rs`), in code until a
   flavor's strings file is placed (`docs/port/20-open-issues.md`). A line no command matches answers
   AzerothCore's "Command '...' does not exist" (`LANG_CMD_INVALID`) where GWPS answered "Unknown
   command", and `/tp` with no name answers its help.
+- Health and energy are each set by the same two commands, the owner's (2026-12-03, 2026-12-04):
+  `/modify health 480` sets current health and `/modify health max 480` sets maximum health, and
+  `/modify energy` and `/modify energy max` do the same for energy, where AzerothCore's `modify hp` and
+  `modify energy` each set both to one value (`scripts/src/Commands/cs_modify.rs`). The commands are one
+  cohesive set: a number that can be set has both commands.
 - GWPS's commands (`tp`, `teleport`, `maps`, `stuck`) keep GWPS's behaviour inside command scripts
   (`cs_tele`, `cs_misc`), at level 0.
 
 ## What proves it
 
 The tree's own tests (`game/src/Chat/ChatCommands/ChatCommand.rs`: prefixes, ambiguity, levels, the
-flavor's override, help on failure, a game master's `modify hp` changing a body), the console's
+flavor's override, help on failure, a game master's `modify hp` changing a body, in the tree's own test table), the console's
 (`worldserver/src/CommandLine/mod.rs`) and the endpoint's (`worldserver/src/RemoteAccess/mod.rs`), and
 the running world answering `kryta-cli server info`, `commands`, `help server info` and `ser inf`.
 **Not yet seen on a client:** a `/` command in game since this change.

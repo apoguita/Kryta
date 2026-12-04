@@ -184,10 +184,29 @@ struct ChatLine<'s> {
 }
 
 impl crate::chat::chat_handler::ChatSession for ChatLine<'_> {
-    /// Every account is `SEC_PLAYER`: the account has no security level yet, and `SEC_PLAYER` is
-    /// AzerothCore's level for an account with no `account_access` row (`AccountMgr::GetSecurity`).
+    /// The level the connection was made with (`WorldSession::GetSecurity`).
     fn security(&self) -> common::common::AccountTypes {
-        common::common::AccountTypes::Player
+        self.state.security
+    }
+
+    /// `WorldSession::HasPermission` (`WorldSession.cpp:1693-1702`): the permissions are loaded on the
+    /// first question and kept for the connection.
+    fn has_permission(&self, permission_id: u32) -> bool {
+        let rbac = self
+            .state
+            .rbac
+            .get_or_init(|| self.session.load_permissions(self.state));
+        let has_permission = rbac.has_permission(permission_id);
+        self.session.say(
+            LogLevel::Debug,
+            format!(
+                "WorldSession::HasPermission [AccountId: {}, Name: {}, realmId: {}]",
+                rbac.id(),
+                rbac.name(),
+                rbac.realm_id()
+            ),
+        );
+        has_permission
     }
 
     fn player_name(&self) -> String {
@@ -229,7 +248,7 @@ impl crate::chat::chat_handler::ChatSession for ChatLine<'_> {
 impl WorldSession {
     /// This connection's player id as the chat tag carries it: `0x0061` and `0x005E` hold a `u16`
     /// (`research/OpenTyria/code/OpenTyria/GameMsg.h:591-595`, `msgdefs.info` `GAME_SMSG_0097`), and the
-    /// ids this world allocates start at one and climb per map (`Districts/Peers.rs`, `allocate`), so the
+    /// ids each copy allocates start at one (`Districts/Running.rs`, `allocate_player`), so the
     /// bound holds. A connection that ever outgrew it is refused rather than truncated.
     fn player_tag(&self, state: &Connection, peer: &str) -> Option<u16> {
         let id = state.player_id();
