@@ -87,6 +87,17 @@ pub trait WorldScript: ScriptObject + Send {
     fn on_shutdown(&mut self) {}
 }
 
+/// A script that declares commands.
+///
+/// Reference: `class CommandScript : public ScriptObject` (`ScriptDefines/CommandScript.h:24-32`): one
+/// method, `GetCommands`, answering a table that the command tree loads at start-up
+/// (`ScriptMgr::GetChatCommands`, `CommandScript.cpp:22-33`). The two `AllCommandScript` hooks are not
+/// here yet (`Chat/ChatCommands/ChatCommand.rs`).
+pub trait CommandScript: ScriptObject + Send {
+    /// The commands this script declares.
+    fn get_commands(&self) -> crate::chat::chat_commands::ChatCommandTable;
+}
+
 /// One registered script: what the reference keeps in `ScriptPointerList` plus its enabled hooks.
 ///
 /// The box is dropped when the manager is, which is the reference's `ScriptMgr::Unload`
@@ -110,8 +121,10 @@ impl std::fmt::Debug for Registered {
 /// The reference is a singleton (`sScriptMgr`) because of the `game` <-> `scripts` cycle; here the
 /// manager is a value the caller owns, which is the same choice this tree makes for the log and the
 /// configuration, and no script has to reach for a global to be called.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct ScriptMgr {
+    /// The command scripts, in the order they were registered (`ScriptRegistry<CommandScript>`).
+    command_scripts: Vec<Box<dyn CommandScript>>,
     loader: Option<ScriptLoader>,
     modules_loader: Option<ScriptLoader>,
     /// The registered scripts, in the order they were registered: the index is the id the reference
@@ -121,6 +134,19 @@ pub struct ScriptMgr {
     ids: BTreeMap<String, u32>,
     /// Whether `initialize` has run: a program that loads scripts twice would answer every hook twice.
     initialized: bool,
+}
+
+impl std::fmt::Debug for ScriptMgr {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ScriptMgr")
+            .field("scripts", &self.scripts)
+            .field(
+                "command_scripts",
+                &self.command_scripts.iter().map(|script| script.name().to_string()).collect::<Vec<_>>(),
+            )
+            .field("initialized", &self.initialized)
+            .finish()
+    }
 }
 
 impl ScriptMgr {
@@ -168,6 +194,28 @@ impl ScriptMgr {
         Ok(id)
     }
 
+    /// Register one command script.
+    ///
+    /// Reference: `CommandScript::CommandScript(name)` registering itself in
+    /// `ScriptRegistry<CommandScript>` (`CommandScript.cpp:35-39`). The name shares the world scripts'
+    /// namespace, as the reference's ids do, and is refused twice.
+    pub fn add_command_script(&mut self, script: Box<dyn CommandScript>) -> Result<u32, String> {
+        let name = script.name().to_string();
+        if self.ids.contains_key(&name) {
+            return Err(format!("'{name}' is registered twice"));
+        }
+        let id = (self.scripts.len() + self.command_scripts.len()) as u32;
+        self.ids.insert(name, id);
+        self.command_scripts.push(script);
+        Ok(id)
+    }
+
+    /// Every command script's table, in registration order (`ScriptMgr::GetChatCommands`,
+    /// `CommandScript.cpp:22-33`).
+    pub fn get_chat_commands(&self) -> Vec<crate::chat::chat_commands::ChatCommandTable> {
+        self.command_scripts.iter().map(|script| script.get_commands()).collect()
+    }
+
     /// Run the loaders, once, and answer what they registered.
     ///
     /// Reference: `ScriptMgr::Initialize` (`ScriptMgr.cpp:124`) - the script loader, then the modules
@@ -188,7 +236,7 @@ impl ScriptMgr {
     /// What is registered now.
     pub fn summary(&self) -> Summary {
         Summary {
-            scripts: self.scripts.len(),
+            scripts: self.scripts.len() + self.command_scripts.len(),
             hooks: self.scripts.iter().map(|entry| entry.hooks.len()).sum(),
         }
     }
@@ -200,7 +248,7 @@ impl ScriptMgr {
 
     /// How many scripts are registered (`ScriptMgr::GetScriptCount`, `ScriptMgr.h:123`).
     pub fn script_count(&self) -> u32 {
-        self.scripts.len() as u32
+        (self.scripts.len() + self.command_scripts.len()) as u32
     }
 
     /// The world is started (`ScriptMgr::OnStartup`, `WorldScript.cpp:62`).

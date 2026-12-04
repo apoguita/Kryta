@@ -1,55 +1,70 @@
 {
-  "note": "commands.json - the chat command surface: the names a player may type, what each takes, and the registered operation it runs.",
+  "note": "commands.json - this flavor's command table: AzerothCore's `command` table (name, security, help; data/sql/base/db_world/command.sql). The commands themselves are declared by the command scripts in scripts/src/Commands/; a row gives one of them its help text and, where its security differs from the script's, the level this flavor requires (0 player, 1 moderator, 2 game master, 3 administrator, 4 console). A row naming no command is logged and skipped. Commands are typed after / in game, and on the console with or without it. The world reads this file at start-up and stops if it is missing or broken.",
   "commands": [
     {
-      "command": "tp",
-      "also": [
-        "teleport"
-      ],
-      "operation": "chat.transfer",
-      "parameters": [
-        "destination"
-      ],
-      "doc": "a server transfer to the map the argument names, or one of the reference's refusals (unknown map, no config, already here)"
+      "name": "commands",
+      "security": 0,
+      "help": "Syntax: /commands\r\n\r\nDisplay a list of available commands for your account level."
     },
     {
-      "command": "maps",
-      "operation": "chat.maps",
-      "parameters": [],
-      "doc": "the alias table: the chat half is sent to the player, the table is logged for the operator"
+      "name": "help",
+      "security": 0,
+      "help": "Syntax: /help [$command]\r\n\r\nDisplay usage instructions for the given $command. If no $command provided show list available commands."
     },
     {
-      "command": "stuck",
-      "operation": "chat.stuck",
-      "parameters": [],
-      "doc": "broadcast where this agent stands - a position, not AGENT_STOP_MOVING"
+      "name": "maps",
+      "security": 0,
+      "help": "Syntax: /maps\r\n\r\nList the names /tp takes. In game the list is the chat half and the table goes to the server log; on the console the table is the answer."
     },
     {
-      "command": "server info",
-      "operation": "world.status",
-      "parameters": [],
-      "surfaces": [
-        "console"
-      ],
-      "doc": "what this world is running, answered on the console and to an operator client; the reference's own console name for it (cs_server.cpp:92), and it needs no player session"
+      "name": "modify",
+      "security": 2,
+      "help": "Syntax: /modify $subcommand\nType /modify to see the list of possible subcommands or /help modify $subcommand to see info on subcommands"
     },
     {
-      "command": "server exit",
-      "operation": "world.exit",
-      "parameters": [],
-      "surfaces": [
-        "console"
-      ],
-      "doc": "stop the world; the reference's own console name (cs_server.cpp:89), and the process exits with the reference's code 0 (Main.cpp:434-439)"
+      "name": "modify energy",
+      "security": 2,
+      "help": "Syntax: /modify energy #energy\r\n\r\nModify the energy of the selected player. If no player is selected, modify your energy."
     },
     {
-      "command": "server restart",
-      "operation": "world.restart",
-      "parameters": [],
-      "surfaces": [
-        "console"
-      ],
-      "doc": "stop the world so a supervisor starts it again; the reference's own console name (cs_server.cpp:68), and the process exits with the reference's code 2, which its main documents for a restarter (Main.cpp:434-439)"
+      "name": "modify hp",
+      "security": 2,
+      "help": "Syntax: /modify hp #newhp\r\n\r\nModify the hp of the selected player. If no player is selected, modify your hp."
+    },
+    {
+      "name": "server",
+      "security": 3,
+      "help": "Syntax: /server $subcommand\nType /server to see the list of possible subcommands or /help server $subcommand to see info on subcommands"
+    },
+    {
+      "name": "server exit",
+      "security": 4,
+      "help": "Syntax: /server exit\r\n\r\nStop the world now. Exit code 0."
+    },
+    {
+      "name": "server info",
+      "security": 0,
+      "help": "Syntax: /server info\r\n\r\nDisplay which world this is and how many maps it has loaded."
+    },
+    {
+      "name": "server restart",
+      "security": 3,
+      "help": "Syntax: /server restart\r\n\r\nStop the world now with exit code 2, so the supervisor starts it again."
+    },
+    {
+      "name": "stuck",
+      "security": 0,
+      "help": "Syntax: /stuck\r\n\r\nSend your client the position your character stands at on the server."
+    },
+    {
+      "name": "teleport",
+      "security": 0,
+      "help": "Syntax: /teleport $name\r\n\r\nThe same as /tp."
+    },
+    {
+      "name": "tp",
+      "security": 0,
+      "help": "Syntax: /tp $name\r\n\r\nTravel to the map $name stands for. /maps lists the names."
     }
   ]
 }

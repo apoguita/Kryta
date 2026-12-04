@@ -2,14 +2,15 @@
 //!
 //! Reference: the world's local control endpoint is the reference's own arrangement for a separate
 //! operator process (`ACSoap.cpp:81-140`: authenticate, queue the command, wait for the world thread).
-//! This is the command a person types. **It holds no command of its own**: it names a registered
-//! operation and the world decides what that means, so a new operation is a registration in the world
-//! and nothing here (`docs/port/14-operator-surfaces.md`).
+//! This is the command a person types. **It holds no command of its own**: the words after the options
+//! are one command line, sent to the world and run through its command tree as the console runs it
+//! (`CliHandler`), so a new command is a command script in the world and nothing here
+//! (`docs/port/14-operator-surfaces.md`).
 //!
 //! ```text
-//! kryta-cli help                                    this usage
-//! kryta-cli list                                    the operations the running world registers
-//! kryta-cli <operation> [--arg name=value]...       call one
+//! kryta-cli --help                                  this usage
+//! kryta-cli <command line>                          run one, e.g. `kryta-cli server info`
+//! kryta-cli commands                                the commands the console may run
 //! kryta-cli init-credential <file>                  create the service credential, restricted
 //! ```
 //!
@@ -18,7 +19,6 @@
 //! the machine's own values laid over it (`config/machine.json`) - so an operator types no plumbing.
 //! `--config`, `--port` and `--credential-file` override each of them.
 
-use std::collections::BTreeMap;
 use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::process::ExitCode;
@@ -47,13 +47,11 @@ enum Mode {
     Help,
     /// Create a restricted service credential.
     InitCredential(std::path::PathBuf),
-    /// Ask the world which operations it registers.
-    List,
-    /// Call one operation.
+    /// Run one command line.
     Call(Call),
 }
 
-/// One operation to call.
+/// One command line to run.
 #[derive(Debug, PartialEq, Eq)]
 struct Call {
     /// The world program's settings file, for the port and the credential.
@@ -62,20 +60,19 @@ struct Call {
     port: Option<u16>,
     /// An explicit credential file, when the caller wants one.
     credential_file: Option<std::path::PathBuf>,
-    /// The registered operation's name.
-    operation: String,
-    /// Its values, by name, in the order they were typed.
-    arguments: BTreeMap<String, String>,
+    /// The command line, its words joined by one space.
+    command: String,
 }
 
 fn usage() -> String {
     [
-        "kryta-cli - ask a running world for one of its operations",
+        "kryta-cli - run a command line on a running world, as its console would",
         "",
         "usage:",
-        "  kryta-cli help                                  this text",
-        "  kryta-cli list                                  the operations the world registers",
-        "  kryta-cli <operation> [--arg name=value]...      call one",
+        "  kryta-cli --help                                this text",
+        "  kryta-cli <command line>                        run one, e.g. kryta-cli server info",
+        "  kryta-cli commands                              the commands the console may run",
+        "  kryta-cli help <command>                        a command's own help",
         "  kryta-cli init-credential <file>                create the service credential, restricted",
         "",
         "options for a call:",
@@ -83,8 +80,8 @@ fn usage() -> String {
         "  --port <n>                the control port, instead of Control.Port in that file",
         "  --credential-file <file>  the service credential, instead of Control.CredentialFile",
         "",
-        "The world must be running with Control.Enable and a credential file. The answer is the",
-        "operation's own text; a refusal prints its reason and exits 1.",
+        "The world must be running with Control.Enable and a credential file. The answer is what the",
+        "command printed; a command that answered an error prints it and exits 1.",
     ]
     .join("\n")
 }
@@ -95,58 +92,35 @@ fn parse(args: &[String]) -> Result<Mode, String> {
     let mut port = None;
     let mut credential_file = None;
     let mut words: Vec<String> = Vec::new();
-    let mut arguments: BTreeMap<String, String> = BTreeMap::new();
     let mut rest = args.iter();
     while let Some(argument) = rest.next() {
         match argument.as_str() {
-            "-h" | "--help" | "help" => return Ok(Mode::Help),
-            "-c" | "--config" => {
+            "-h" | "--help" if words.is_empty() => return Ok(Mode::Help),
+            "-c" | "--config" if words.is_empty() => {
                 let value = rest.next().ok_or("--config needs a path")?;
                 config = std::path::PathBuf::from(value);
             }
-            "-p" | "--port" => {
+            "-p" | "--port" if words.is_empty() => {
                 let value = rest.next().ok_or("--port needs a number")?;
                 port = Some(value.parse::<u16>().map_err(|_| "--port must be a number")?);
             }
-            "--credential-file" => {
+            "--credential-file" if words.is_empty() => {
                 let value = rest.next().ok_or("--credential-file needs a path")?;
                 credential_file = Some(std::path::PathBuf::from(value));
             }
-            "--arg" => {
-                let value = rest.next().ok_or("--arg needs name=value")?;
-                let Some((name, value)) = value.split_once('=') else {
-                    return Err(format!("--arg {value:?} is not name=value"));
-                };
-                if arguments.insert(name.to_string(), value.to_string()).is_some() {
-                    return Err(format!("--arg {name} is given twice"));
-                }
+            other if other.starts_with("--") && words.is_empty() => {
+                return Err(format!("unknown option: {other}"));
             }
-            other if other.starts_with("--") => return Err(format!("unknown option: {other}")),
             other => words.push(other.to_string()),
         }
     }
     match words.as_slice() {
-        [] => Err("no operation named; `kryta-cli help` lists the usage".into()),
+        [] => Err("no command given; `kryta-cli --help` lists the usage".into()),
         [only] if only == "init-credential" => {
             Err("init-credential needs the file to create".into())
         }
-        [only] if only == "list" => Ok(Mode::List),
         [only, path] if only == "init-credential" => Ok(Mode::InitCredential(std::path::PathBuf::from(path))),
-        [operation, ..] => {
-            if words.len() > 1 {
-                return Err(format!(
-                    "{} is not an option; values are given as --arg name=value",
-                    words[1]
-                ));
-            }
-            Ok(Mode::Call(Call {
-                config,
-                port,
-                credential_file,
-                operation: operation.clone(),
-                arguments,
-            }))
-        }
+        _ => Ok(Mode::Call(Call { config, port, credential_file, command: words.join(" ") })),
     }
 }
 
@@ -188,22 +162,16 @@ fn target(config_path: &std::path::Path, port: Option<u16>, credential_file: Opt
     Ok((port, credential))
 }
 
-/// Ask the running world for one operation, and answer what it said.
-fn call(port: u16, credential: &str, operation: &str, arguments: &BTreeMap<String, String>) -> Result<String, String> {
-    let arguments = serde_json::Value::Object(
-        arguments
-            .iter()
-            .map(|(name, value)| (name.clone(), serde_json::Value::String(value.clone())))
-            .collect(),
-    );
-    let body = serde_json::json!({"request_id": "cli", "operation": operation, "arguments": arguments}).to_string();
+/// Run one command line on the running world, and answer what it printed.
+fn call(port: u16, credential: &str, command: &str) -> Result<String, String> {
+    let body = serde_json::json!({"request_id": "cli", "command": command}).to_string();
     let mut stream = TcpStream::connect((std::net::Ipv4Addr::LOCALHOST, port))
         .map_err(|error| format!("no world control is listening on 127.0.0.1:{port}: {error}"))?;
     stream
         .set_read_timeout(Some(Duration::from_secs(30)))
         .map_err(|error| error.to_string())?;
     let request = format!(
-        "POST /v1/operations HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {credential}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        "POST /v1/commands HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {credential}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
         body.len()
     );
     stream
@@ -219,12 +187,11 @@ fn call(port: u16, credential: &str, operation: &str, arguments: &BTreeMap<Strin
     let value: serde_json::Value = serde_json::from_str(body)
         .map_err(|_| "the world answered with something that is not JSON")?;
     if value.get("ok").and_then(|ok| ok.as_bool()) != Some(true) {
-        let code = value.pointer("/error/code").and_then(|code| code.as_str()).unwrap_or("refused");
         let message = value
             .pointer("/error/message")
             .and_then(|message| message.as_str())
-            .unwrap_or("the world refused the operation");
-        return Err(format!("{message} ({code})"));
+            .unwrap_or("the world refused the command");
+        return Err(message.to_string());
     }
     Ok(value
         .get("result")
@@ -241,19 +208,13 @@ fn run() -> Result<(), String> {
             Ok(())
         }
         Mode::InitCredential(path) => init_credential(&path),
-        Mode::List => {
-            let (port, credential) = target(&default_config(), None, None)?;
-            let answer = call(port, &credential, "world.operations", &BTreeMap::new())?;
-            println!("{answer}");
-            Ok(())
-        }
         Mode::Call(call_options) => {
             let (port, credential) = target(
                 &call_options.config,
                 call_options.port,
                 call_options.credential_file.as_deref(),
             )?;
-            let answer = call(port, &credential, &call_options.operation, &call_options.arguments)?;
+            let answer = call(port, &credential, &call_options.command)?;
             println!("{answer}");
             Ok(())
         }
@@ -303,25 +264,30 @@ mod tests {
     }
 
     #[test]
-    fn help_needs_no_operation_and_names_the_ones_that_exist() {
-        for words in [&["help"][..], &["-h"], &["--help"]] {
+    fn the_usage_is_an_option_and_help_is_the_worlds_command() {
+        for words in [&["-h"][..], &["--help"]] {
             assert_eq!(parse(&args(words)).unwrap(), Mode::Help);
         }
-        let text = usage();
-        assert!(text.contains("kryta-cli list"), "{text}");
-        assert!(text.contains("--arg name=value"), "{text}");
+        match parse(&args(&["help", "server"])).unwrap() {
+            Mode::Call(call) => assert_eq!(call.command, "help server"),
+            other => panic!("a call, not {other:?}"),
+        }
+        assert!(usage().contains("kryta-cli <command line>"));
     }
 
     #[test]
-    fn a_call_takes_the_operation_and_its_values_by_name() {
-        let mode = parse(&args(&["world.status", "--arg", "destination=ascalon"])).unwrap();
-        match mode {
+    fn the_words_after_the_options_are_one_command_line() {
+        match parse(&args(&["server", "info"])).unwrap() {
             Mode::Call(call) => {
-                assert_eq!(call.operation, "world.status");
-                assert_eq!(call.arguments.get("destination").map(String::as_str), Some("ascalon"));
+                assert_eq!(call.command, "server info");
                 assert_eq!(call.config, default_config());
                 assert_eq!(call.port, None);
             }
+            other => panic!("a call, not {other:?}"),
+        }
+        // Once the line has started, a word that looks like an option is the line's.
+        match parse(&args(&["tp", "--x"])).unwrap() {
+            Mode::Call(call) => assert_eq!(call.command, "tp --x"),
             other => panic!("a call, not {other:?}"),
         }
     }
@@ -329,7 +295,7 @@ mod tests {
     #[test]
     fn the_port_and_the_credential_file_can_be_named() {
         let mode = parse(&args(&[
-            "--config", "somewhere.json", "--port", "7878", "--credential-file", "cred", "world.status",
+            "--config", "somewhere.json", "--port", "7878", "--credential-file", "cred", "server", "info",
         ]))
         .unwrap();
         match mode {
@@ -337,6 +303,7 @@ mod tests {
                 assert_eq!(call.config, std::path::PathBuf::from("somewhere.json"));
                 assert_eq!(call.port, Some(7878));
                 assert_eq!(call.credential_file, Some(std::path::PathBuf::from("cred")));
+                assert_eq!(call.command, "server info");
             }
             other => panic!("a call, not {other:?}"),
         }
@@ -345,23 +312,18 @@ mod tests {
     #[test]
     fn what_is_not_a_command_line_is_refused_with_a_reason() {
         for (words, expected) in [
-            (&[][..], "no operation named"),
-            (&["--port", "x", "world.status"], "--port must be a number"),
-            (&["world.status", "--arg", "half"], "is not name=value"),
-            (&["world.status", "--nonsense"], "unknown option"),
-            (&["world.status", "extra"], "values are given as --arg"),
+            (&[][..], "no command given"),
+            (&["--port", "x", "server"], "--port must be a number"),
+            (&["--nonsense", "server"], "unknown option"),
             (&["init-credential"], "needs the file"),
         ] {
             let error = parse(&args(words)).unwrap_err();
             assert!(error.contains(expected), "{words:?}: {error}");
         }
-        let twice = parse(&args(&["world.status", "--arg", "a=1", "--arg", "a=2"])).unwrap_err();
-        assert!(twice.contains("given twice"), "{twice}");
     }
 
     #[test]
-    fn list_and_init_credential_are_their_own_modes() {
-        assert_eq!(parse(&args(&["list"])).unwrap(), Mode::List);
+    fn init_credential_is_its_own_mode() {
         assert_eq!(
             parse(&args(&["init-credential", "worldserver/control.credential"])).unwrap(),
             Mode::InitCredential(std::path::PathBuf::from("worldserver/control.credential"))

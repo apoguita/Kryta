@@ -30,7 +30,7 @@ config/
     Vanilla/
       authserver.json      the login program's settings for this flavor
       worldserver.json     the world program's settings for this flavor
-      Server/              the command surface
+      Server/              the command table (commands.json)
       World/               maps, creation, titles: the world pack of 0014
       Client/              what a patched client's DLL is given
     <another flavor>/

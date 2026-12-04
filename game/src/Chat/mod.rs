@@ -7,17 +7,21 @@
 //! `ASURA/crates/asura-world/src/chat.rs:193-353`). The connection reads that frame; this module holds
 //! the alias rule and the answer `/maps` prints.
 //!
-//! **The command surface is a file, not this module.** Which names exist, what each takes and which
-//! operation it runs are rows in `config/flavors/Vanilla/Server/commands.json`, read by [`commands::Table`]; GWPS's own
-//! two dispatch points - `GameSrv_TryHandleGmCommand` (`GmCommands.c`, which owns `/tp`, `/teleport` and
-//! `/maps`) and `GameSrv_HandleChatCommand` (`GmChat.c`, which owns `/stuck`) - are that file's rows, and
-//! Rust keeps only the operations they name (`docs/decisions/0011-the-command-surface-is-content.md`).
+//! **Commands are AzerothCore's tree.** A command is declared by a command script in
+//! `scripts/src/Commands/` (AzerothCore's `cs_*.cpp`), loaded into one tree
+//! ([`chat_commands::CommandMap`], AzerothCore's `ChatCommand.cpp`), and given its help text and
+//! security level by `config/flavors/<flavor>/Server/commands.json` (AzerothCore's `command` table).
+//! Chat, the console and the control endpoint all run a line through the same tree with a
+//! [`chat_handler::ChatHandler`] (`docs/decisions/0011-the-command-surface-is-content.md`).
 
-#[path = "Commands.rs"]
-pub mod commands;
+#[path = "Chat.rs"]
+pub mod chat_handler;
 
-#[path = "Operations.rs"]
-pub mod operations;
+#[path = "ChatCommands/mod.rs"]
+pub mod chat_commands;
+
+#[path = "Language.rs"]
+pub mod language;
 
 use crate::maps::travel_targets::{TRAVEL_TARGETS, TravelTarget};
 use crate::world::MapEntry;

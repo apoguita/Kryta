@@ -1,140 +1,73 @@
-//! Console: the operations the running world registers, run through its own control endpoint.
+//! Console: command lines run on the running world, through its own control endpoint.
 //!
-//! It is an adapter, never a dispatcher: the world validates the operation and its arguments,
-//! queues it, executes it on its update thread and answers. The list of registrations is the
-//! world's answer to `world.operations`.
-
-use std::collections::BTreeMap;
+//! It is an adapter, never a dispatcher: the world runs the line through its command tree as its
+//! console would (`worldserver/src/CommandLine/mod.rs`, AzerothCore's `CliHandler`) and answers what
+//! the command printed. The list of commands is the world's answer to `commands`.
 
 use serde_json::{Value, json};
 
-use crate::api::{Call, Failure, Reply, Route, bad, fail, get, post};
+use crate::api::{Call, Reply, Route, bad, fail, get, post};
 use crate::state::Manage;
 
 /// The console area's routes.
 pub fn routes() -> Vec<Route<Manage>> {
     vec![
-        get("/api/v1/console/operations", operations),
+        get("/api/v1/console/commands", commands),
         get("/api/v1/console/status", status),
         post("/api/v1/console/run", run),
     ]
 }
 
-/// The column widths `world.operations` prints its rows with: the name padded to 18, the help to
-/// 44, then the argument names (`worldserver/src/CommandLine/mod.rs`, `list_operations`).
-const NAME_WIDTH: usize = 18;
-const HELP_WIDTH: usize = 44;
-
-/// One line of the world's `world.operations` answer, as a row a form can be built from.
-///
-/// `arguments` is the list of names when the line keeps the columns, and `null` when a long name or
-/// help text pushed them out of place; the page then offers the free `name=value` area instead of
-/// guessing.
-pub fn parse_operation(line: &str) -> Option<Value> {
-    let name = line.split_whitespace().next()?;
-    let help_end = NAME_WIDTH + 1 + HELP_WIDTH;
-    let columns = line.is_ascii()
-        && name.len() <= NAME_WIDTH
-        && line.len() > help_end + 1
-        && line.as_bytes()[NAME_WIDTH] == b' '
-        && line.as_bytes()[help_end] == b' ';
-    if !columns {
-        let help = line[name.len()..].trim();
-        return Some(json!({ "name": name, "help": help, "arguments": Value::Null }));
-    }
-    let help = line[NAME_WIDTH + 1..help_end].trim();
-    let values = line[help_end + 1..].trim();
-    let arguments: Vec<&str> = if values == "no values" {
-        Vec::new()
-    } else {
-        values.split(',').map(str::trim).filter(|value| !value.is_empty()).collect()
+/// One line of the world's `commands` answer, as a row: AzerothCore's list entries, `|- name` for a
+/// command and `|- name ...` for one with sub-commands (`LANG_SUBCMDS_LIST_ENTRY` and
+/// `LANG_SUBCMDS_LIST_ENTRY_ELLIPSIS`). Any other line - the header - is not a row.
+pub fn parse_command(line: &str) -> Option<Value> {
+    let entry = line.trim().strip_prefix("|- ")?;
+    let (name, sub_commands) = match entry.strip_suffix(" ...") {
+        Some(name) => (name, true),
+        None => (entry, false),
     };
-    Some(json!({ "name": name, "help": help, "arguments": arguments }))
+    let name = name.trim();
+    if name.is_empty() {
+        return None;
+    }
+    Some(json!({ "name": name, "sub_commands": sub_commands }))
 }
 
-/// `GET /api/v1/console/operations`: the world's own list. A world that does not answer is a state
+/// `GET /api/v1/console/commands`: the world's own list. A world that does not answer is a state
 /// the page shows.
-fn operations(manage: &Manage, _: &Call) -> Reply {
-    Ok(match manage.world_operation("world.operations", &BTreeMap::new()) {
+fn commands(manage: &Manage, _: &Call) -> Reply {
+    Ok(match manage.world_command("commands") {
         Ok(answer) => json!({
             "available": true,
-            "operations": answer.lines().filter_map(parse_operation).collect::<Vec<Value>>(),
+            "commands": answer.lines().filter_map(parse_command).collect::<Vec<Value>>(),
             "raw": answer,
         }),
-        Err(error) => json!({ "available": false, "operations": [], "error": error }),
+        Err(error) => json!({ "available": false, "commands": [], "error": error }),
     })
 }
 
-/// `GET /api/v1/console/status`: the running world's answer to `world.status`. Three states an
+/// `GET /api/v1/console/status`: the running world's answer to `server info`. Three states an
 /// operator must tell apart: not configured, did not answer, answered.
 fn status(manage: &Manage, _: &Call) -> Reply {
     let configured = manage.control_configured();
-    Ok(match manage.world_operation("world.status", &BTreeMap::new()) {
+    Ok(match manage.world_command("server info") {
         Ok(answer) => json!({ "configured": configured, "available": true, "result": answer }),
         Err(error) => json!({ "configured": configured, "available": false, "error": error }),
     })
 }
 
-/// The free argument area: one `name=value` assignment per line, the same named values the world
-/// endpoint accepts. The endpoint still decides whether the names and count are valid.
-pub fn operation_arguments(text: &str) -> Result<BTreeMap<String, String>, String> {
-    let mut arguments = BTreeMap::new();
-    for line in text.lines().map(str::trim).filter(|line| !line.is_empty()) {
-        let Some((name, value)) = line.split_once('=') else {
-            return Err(format!("An argument must be name=value: {line}"));
-        };
-        insert_argument(&mut arguments, name.trim(), value.trim())?;
-    }
-    Ok(arguments)
-}
-
-fn insert_argument(
-    arguments: &mut BTreeMap<String, String>,
-    name: &str,
-    value: &str,
-) -> Result<(), String> {
-    let well_formed = !name.is_empty()
-        && name
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_');
-    if !well_formed {
-        return Err(format!(
-            "An argument name is letters, digits, or underscore: {name}"
-        ));
-    }
-    if arguments.insert(name.to_string(), value.to_string()).is_some() {
-        return Err(format!("An argument is named twice: {name}"));
-    }
-    Ok(())
-}
-
-/// The arguments of a run: the form's named fields (`arguments`, an object) and the free area
-/// (`arguments_text`), together.
-fn read_arguments(call: &Call) -> Result<BTreeMap<String, String>, Failure> {
-    let mut arguments = operation_arguments(&call.text("arguments_text")).map_err(bad)?;
-    if let Some(Value::Object(fields)) = call.body.get("arguments") {
-        for (name, value) in fields {
-            let value = match value {
-                Value::String(text) => text.trim().to_string(),
-                other => other.to_string(),
-            };
-            insert_argument(&mut arguments, name, &value).map_err(bad)?;
-        }
-    }
-    Ok(arguments)
-}
-
-/// `POST /api/v1/console/run`: hand one operation and its named values to the world.
+/// `POST /api/v1/console/run`: hand one command line to the world.
 fn run(manage: &Manage, call: &Call) -> Reply {
-    let operation = call.text("operation");
-    if operation.is_empty() {
-        return Err(bad("An operation name is required."));
+    let command = call.text("command");
+    let command = command.trim();
+    if command.is_empty() {
+        return Err(bad("A command line is required."));
     }
-    let arguments = read_arguments(call)?;
-    manage.say(format!("console: {operation}"));
-    match manage.world_operation(&operation, &arguments) {
-        Ok(result) => Ok(json!({ "operation": operation, "result": result })),
-        // The world refused, or is not there: its own sentence is the answer.
+    manage.say(format!("console: {command}"));
+    match manage.world_command(command) {
+        Ok(result) => Ok(json!({ "command": command, "result": result })),
+        // The command answered an error, or the world is not there: its own words are the answer.
         Err(error) => Err(fail(502, error)),
     }
 }
@@ -144,39 +77,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn console_arguments_are_named_once_and_left_for_the_world_to_validate() {
-        let arguments =
-            operation_arguments("destination=ascalon\nmode=hard").expect("arguments parse");
-        assert_eq!(arguments.get("destination"), Some(&"ascalon".to_string()));
-        assert_eq!(arguments.get("mode"), Some(&"hard".to_string()));
-        assert!(operation_arguments("destination=ascalon\ndestination=kryta").is_err());
-        assert!(operation_arguments("not an assignment").is_err());
-        assert!(operation_arguments("bad name=1").is_err());
-    }
-
-    #[test]
-    fn an_operation_line_becomes_a_form_row() {
-        let line = format!("{:<18} {:<44} {}", "world.status", "what this world is running", "no values");
+    fn a_list_entry_becomes_a_row_and_the_header_does_not() {
         assert_eq!(
-            parse_operation(&line),
-            Some(json!({"name": "world.status", "help": "what this world is running", "arguments": []}))
+            parse_command("|- maps"),
+            Some(json!({"name": "maps", "sub_commands": false}))
         );
-        let line = format!("{:<18} {:<44} {}", "chat.teleport", "move a character", "destination, mode");
         assert_eq!(
-            parse_operation(&line).expect("a row")["arguments"],
-            json!(["destination", "mode"])
+            parse_command("|- server ..."),
+            Some(json!({"name": "server", "sub_commands": true}))
         );
-    }
-
-    #[test]
-    fn a_line_that_lost_its_columns_offers_no_guessed_arguments() {
-        let line = format!(
-            "{:<18} {:<44} {}",
-            "an.operation.with.a.very.long.name", "help", "no values"
-        );
-        let row = parse_operation(&line).expect("a row");
-        assert_eq!(row["name"], "an.operation.with.a.very.long.name");
-        assert_eq!(row["arguments"], Value::Null);
-        assert_eq!(parse_operation("   "), None);
+        assert_eq!(parse_command("Commands available to you:"), None);
+        assert_eq!(parse_command("|- "), None);
     }
 }

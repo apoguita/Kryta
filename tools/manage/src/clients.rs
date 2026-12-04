@@ -4,14 +4,13 @@
 //! The panel is a client of both. It starts no process, keeps no second service list and runs no
 //! second command language (`docs/port/14-operator-surfaces.md`).
 
-use std::collections::BTreeMap;
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::time::Duration;
 
 use crate::state::Manage;
 
-/// Where the running world answers operator operations: `worldserver`'s loopback control endpoint.
+/// Where the running world answers operator command lines: `worldserver`'s loopback control endpoint.
 pub struct Control {
     /// The loopback port the world program listens on (`Control.Port` in its own settings).
     pub(crate) port: u16,
@@ -35,13 +34,9 @@ impl Manage {
         self.control.is_some()
     }
 
-    /// Call one registered operation through the same endpoint as `kryta-cli`. The world keeps
-    /// argument validation, queue ownership and execution; this is only an adapter.
-    pub fn world_operation(
-        &self,
-        operation: &str,
-        arguments: &BTreeMap<String, String>,
-    ) -> Result<String, String> {
+    /// Run one command line on the world, through the same endpoint as `kryta-cli`. The world runs it
+    /// through its command tree as its console would; this is only an adapter.
+    pub fn world_command(&self, command: &str) -> Result<String, String> {
         let Some(control) = self.control.as_ref() else {
             return Err(
                 "no world control endpoint is configured: set ControlPort and ControlCredentialFile \
@@ -49,18 +44,13 @@ impl Manage {
                     .into(),
             );
         };
-        let arguments: serde_json::Map<String, serde_json::Value> = arguments
-            .iter()
-            .map(|(name, value)| (name.clone(), serde_json::Value::String(value.clone())))
-            .collect();
         let body = serde_json::json!({
             "request_id": "manage-console",
-            "operation": operation,
-            "arguments": arguments
+            "command": command
         })
         .to_string();
         let request = format!(
-            "POST /v1/operations HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\n\
+            "POST /v1/commands HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\n\
              Content-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
             control.credential,
             body.len()
@@ -68,7 +58,7 @@ impl Manage {
         let address = SocketAddr::from(([127, 0, 0, 1], control.port));
         let response = exchange(address, control.timeout, request.as_bytes())
             .map_err(|error| format!("the world control endpoint at {address}: {error}"))?;
-        read_operation_answer(&response)
+        read_command_answer(&response)
     }
 
     /// Ask the running supervisor for the state or one of its documented lifecycle verbs.
@@ -113,7 +103,7 @@ fn exchange(address: SocketAddr, timeout: Duration, request: &[u8]) -> Result<St
 }
 
 /// The world's answer to one operation: its result, or the sentence it refused with.
-fn read_operation_answer(response: &str) -> Result<String, String> {
+fn read_command_answer(response: &str) -> Result<String, String> {
     let (_, body) = response
         .split_once("\r\n\r\n")
         .ok_or("the world answered with something that is not an HTTP response")?;
@@ -130,7 +120,7 @@ fn read_operation_answer(response: &str) -> Result<String, String> {
         .get("error")
         .and_then(|error| error.get("message"))
         .and_then(serde_json::Value::as_str)
-        .unwrap_or("the world refused the operation")
+        .unwrap_or("the world refused the command")
         .to_string())
 }
 
@@ -170,9 +160,9 @@ mod tests {
     #[test]
     fn the_worlds_answer_is_its_result_or_its_refusal() {
         let ok = "HTTP/1.1 200 OK\r\n\r\n{\"ok\":true,\"result\":\"World 2\"}";
-        assert_eq!(read_operation_answer(ok), Ok("World 2".to_string()));
+        assert_eq!(read_command_answer(ok), Ok("World 2".to_string()));
         let refused = "HTTP/1.1 400 Bad\r\n\r\n{\"ok\":false,\"error\":{\"message\":\"no such operation\"}}";
-        assert_eq!(read_operation_answer(refused), Err("no such operation".to_string()));
-        assert!(read_operation_answer("garbage").is_err());
+        assert_eq!(read_command_answer(refused), Err("no such operation".to_string()));
+        assert!(read_command_answer("garbage").is_err());
     }
 }

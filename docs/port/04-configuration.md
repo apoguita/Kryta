@@ -35,7 +35,7 @@ config/flavors/<flavor>/         everything one server setup defines; Vanilla is
   worldserver.json               the game program's settings
   authserver.json                the login program's settings
   World/                         what a world contains: the world pack
-  Server/                        the chat command surface (commands.json)
+  Server/                        the command table (commands.json)
   Client/                        what a patched client's DLL is given (offsets/titles.json, files.json and maps.json today)
 data/sql/, data/path-graphs.bin  the archive's and the database's: schema (no rows), extracted graphs
 ```
@@ -229,7 +229,8 @@ not state keeps the table's value.
 | vanilla title IDs and custom definitions | `config/flavors/Vanilla/World/titles.json` under the configured `WorldPack` |
 | captured vanilla title test states, rank thresholds, and encoded progress and hover references | `config/flavors/Vanilla/World/vanilla-title-wire.json`, read with the title catalog |
 | which slot of the client's equipped bag each kind of item is worn in | `worldserver.json`, `EquippedSlotsFile`, naming `config/flavors/Vanilla/World/creation/worn_slots.json`. The index is the client's own (its nine-slot equipped array, the placement inside the equipped bag, the agent's worn list), so it is content and not a table compiled in - a wrong one draws the character without the piece (`docs/game-rules.md` E234) |
-| the chat command surface: the names a player may type, what each takes, and which operation it runs | `worldserver.json`, `CommandsFile`, naming `config/flavors/Vanilla/Server/commands.json`. The surface is **content**, so the setting is only where the file is; the rows themselves are data (`docs/decisions/0011-the-command-surface-is-content.md`) |
+| the command table: each command's help text and, where it differs from its command script's, the security level this flavor requires - AzerothCore's `command` table (`name`, `security`, `help`). The commands themselves are declared by the command scripts in `scripts/src/Commands/`; a row naming no command is logged and skipped | `worldserver.json`, `CommandsFile`, naming `config/flavors/Vanilla/Server/commands.json`. The setting is only where the file is; the rows are data, and the world stops if the file is missing or broken (`docs/decisions/0011-the-command-surface-is-content.md`) |
+| the texts commands answer with | not a file yet: AzerothCore's `acore_string` rows are kept in `game/src/Chat/Language.rs` until a flavor's strings file is placed (`docs/port/20-open-issues.md`) |
 | the first game account: the login name the client types and the token the portal hands it | `config/Server/admin.json`, the file the login program reads at every start (`AdminAccountFile`) and uses to insert one `account` row only when the table states none. It is a client's account, and a row like every other user's |
 | the administrator: the one operator identity, held in a file so the database can never lock it out | not built. `docs/decisions/0013-the-admin-identity-is-a-file.md` decides it: a file the manager reads, never an `account` row; `admin.json` above is not it |
 | the extracted graphs a serving world answers movement from | `worldserver.json`, `PathGraphs`, defaulting to `data/path-graphs.bin`. It is a portable `ASURAPG1` cache; it may omit maps, but the serving process never reads `Gw.dat` (`docs/decisions/0015-headless-navigation-assets.md`) |
@@ -254,7 +255,7 @@ Two consequences of taking that seriously, both now in the code:
 | what it is | examples | where it lives |
 |---|---|---|
 | **the world** | maps, spawn points, doorways, starting items, titles | JSON files in the world pack, `config/flavors/<flavor>/World/` |
-| **the server's own content** | the chat commands | JSON files in the flavor, `config/flavors/<flavor>/Server/` |
+| **the server's own content** | the command table: each command's help text and level | JSON files in the flavor, `config/flavors/<flavor>/Server/` |
 | **what one machine chooses for itself** | the first game account | JSON files in `config/Server/` |
 | **what a patched client is given** | where its DLL finds the client's functions | JSON files in the flavor, `config/flavors/<flavor>/Client/` |
 | **a program's settings** | ports, database addresses, logging, and today the game's numbers too | that program's JSON file in the flavor, `config/flavors/<flavor>/worldserver.json` and `authserver.json`, with `config/machine.json` over it for what one machine alone knows |
@@ -262,7 +263,7 @@ Two consequences of taking that seriously, both now in the code:
 | **what the game client dictates** | packet sizes and layouts, the file check's bytes, the account settings block | named constant tables in the code, each citing its recording |
 
 A flavor is one folder and it is the whole server setup: both programs' settings, its world pack,
-its command surface and what its clients' DLL is given (`config/flavors/README.md`,
+its command table and what its clients' DLL is given (`config/flavors/README.md`,
 `docs/decisions/0016-a-server-is-a-flavor.md`). To make a different server, copy `Vanilla` under
 another name and name it in `config/flavor.json`: its settings and its paths come with it. One
 flavor is loaded per start, and its name is what the server tells its clients.
@@ -270,7 +271,7 @@ flavor is loaded per start, and its name is what the server tells its clients.
 ## How the files are read
 
 - **Once, at start-up.** The world reads the pack (`game/src/Maps/Pack.rs`), the creation tables
-  (`Creation::Tables`) and the command table (`commands::Table`), keeps them in memory, and answers
+  (`Creation::Tables`) and the command table (`World::load_commands`, which lays it over the command scripts' tree), keeps them in memory, and answers
   every player from memory. A connection reads no file.
 - **Each file is parsed once.** `common/src/Configuration/Json.rs` holds the parsed documents
   (`Store::document`), and the start-up log says how many it read (`Store::held`).

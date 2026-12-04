@@ -9,6 +9,8 @@
 //!
 //! The engine never names a quest, a district or a boss; content does, here and in `modules/`.
 
+#[path = "Commands/mod.rs"]
+mod commands;
 #[path = "AddScripts.rs"]
 mod add_scripts;
 #[path = "AddModulesScripts.rs"]

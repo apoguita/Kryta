@@ -12,6 +12,8 @@
 //! The directory names are the reference's; the module identifiers are snake_case and
 //! the two are joined by an explicit `#[path]`.
 
+#[path = "Common.rs"]
+pub mod common;
 #[path = "Configuration/mod.rs"]
 pub mod configuration;
 #[path = "Cryptography/mod.rs"]

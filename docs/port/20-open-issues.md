@@ -22,6 +22,7 @@ Written on 2026-11-23, after the documentation was read and corrected in full.
 | 6 | **The game's numbers are in a file that cannot be shared.** Spawn scatter, tick interval, party cap, movement limits and the rest of the `World` section are in `worldserver.json`, beside the machine's database password and ports. ASURA kept them in separate files under `config/Server/` (`spawns.json`, `movement.json`, `intervals.json`, `portals.json`), and rule R13 names `config/Server/spawns.json`. | `docs/port/04-configuration.md`; `docs/port/08-rules-coverage.md`, R13 |
 | 7 | **Values a person could want to change are still in the code.** Two known ones: the twenty `/tp` travel aliases (`game/src/Maps/TravelTargets.rs`) and the `/maps` text. The code has not been searched for the rest. | `docs/port/04-configuration.md` |
 | 8 | **Some settings have a default in the code**, for example `Console.Enable` and `Control.Port`. Whether a setting may fall back to a code default is not decided. | `docs/port/04-configuration.md` |
+| 67 | **Where a flavor's strings file goes.** The texts commands answer with are AzerothCore's `acore_string` rows, kept in `game/src/Chat/Language.rs` until the owner places them; rule 7 wants them in a JSON file a person can edit. Not placed. | `docs/decisions/0011-the-command-surface-is-content.md`; `docs/port/04-configuration.md` |
 ## Protocol and content
 
 | # | issue | where it is recorded |
@@ -37,6 +38,7 @@ Written on 2026-11-23, after the documentation was read and corrected in full.
 | 14 | **The placement rule lacks one fact.** The login does not know the kind of the map a client asks for, so the outpost rule is ported but not in force. Three ways to supply it: the login reads the world's content, the character row carries the map's kind, or the rule is applied in the world. | `docs/port/09-parity-audit.md`, section 7a |
 | 15 | **Profession change.** On `0x8060` this tree omits GWPS's `0x015A` and `0x014B`, as ASURA does. Adopting them is open. | `docs/port/02-wire.md`, "The creation screen's conversation" |
 | 16 | **Smaller items the audit lists:** the unread `createFlags` in the creation confirm, the creation error code the client has no text for, the seven armour-colour messages nobody reads, the missing reference client, and three unported ASURA tests. | `docs/port/09-parity-audit.md`, section 8 |
+| 68 | **Account security levels.** The command tree checks AzerothCore's levels (`common/src/Common.rs`), but accounts carry none, so every account is `SEC_PLAYER` until it carries a level administered from the control manager. Commands at level 2 and above (`modify hp`, `modify energy`) are not usable in game. | `docs/decisions/0011-the-command-surface-is-content.md`; `docs/port/14-operator-surfaces.md` |
 
 ## Flavors: a later phase
 
@@ -88,5 +90,5 @@ Not fixed; the documents were the subject.
 | 32 | The fallback character sheet has campaign 0, which is a PvP character; its test names and asserts it as Prophecies. | `game/src/Characters/Sheet.rs`, `CharacterSheet::missing` |
 | 33 | `World.MaxAllowedCorrection` defaults to 250 and cites OpenTyria's `MAXIMUM_ALLOWED_CORRECTION`, which is 100 in `research/OpenTyria` (`GmAgent.c:4`). Which value is right has not been checked against GWPS or ASURA. | `game/src/World/WorldConfig.rs` |
 | 34 | The supervisor starts the old binary when a build fails: only the file's existence is checked. | `tools/supervisor/src/main.rs`, `ensure_built` |
-| 35 | Text the programs print that is wrong: "the first administrator" for the first game account; "until the map_arch table is readable" though doorways come from the pack; "needs 16" where the check is 14 bytes; the `/stuck` help says it broadcasts. | `authserver/src/main.rs`; `worldserver/src/main.rs`; `game/src/Handlers/MovementHandler.rs`; `game/src/Chat/Operations.rs` |
+| 35 | Text the programs print that is wrong: "the first administrator" for the first game account; "until the map_arch table is readable" though doorways come from the pack; "needs 16" where the check is 14 bytes. | `authserver/src/main.rs`; `worldserver/src/main.rs`; `game/src/Handlers/MovementHandler.rs` |
 | 36 | The EULA version 26 is a literal in the panel (a named constant since the rebuild), where the login program takes it from the client. | `tools/manage/src/areas/accounts.rs` |

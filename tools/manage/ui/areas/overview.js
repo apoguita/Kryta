@@ -27,7 +27,7 @@
     return api.get("/console/status").then(function (data) {
       Kryta.clear(target);
       if (data.available) {
-        target.appendChild(ui.check(ui.badge("answering", "ok", "live"), "The world answered world.status"));
+        target.appendChild(ui.check(ui.badge("answering", "ok", "live"), "The world answered server info"));
         target.appendChild(ui.log(data.result || "(the world answered, and its result is empty)"));
       } else {
         target.appendChild(ui.check(ui.badge(data.configured ? "no answer" : "not configured", data.configured ? "bad" : "plain", true),

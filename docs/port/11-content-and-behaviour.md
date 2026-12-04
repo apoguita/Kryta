@@ -19,10 +19,10 @@ remain to be designed.
 World content is JSON under `config/`, read on every start; nothing imports it into rows and nothing
 seeds a database (`AGENTS.md`, rule 7). Database rows hold what a server writes while it runs: player
 state, open instances, unlocks. Lua authors world behaviour and calls Rust operations. Rust owns
-authoritative state and executes those operations. A GM command mapped in JSON to a Rust API function
-calls that function directly; Lua is not a required intermediary. Lua can also call the same operation
-when the runtime and bindings exist. The shared operator API, CLI and manager already use one operation
-registry; their current scope is in `docs/port/14-operator-surfaces.md`.
+authoritative state and executes those operations. A GM command is declared by a Rust command script
+and its handler acts directly; Lua is not a required intermediary. The chat line, the operator API,
+CLI and manager already run commands through one command tree (AzerothCore's, `0011`); their current
+scope is in `docs/port/14-operator-surfaces.md`.
 
 | Subject | Behaviour authored in content | Mechanics supplied by the server |
 |---|---|---|
@@ -63,14 +63,16 @@ The local WowWarband checkout provides these concrete references:
 
 ## Chat is the server's command line, and its text now reaches the client
 
-Chat carries player conversation and server commands. Command names and aliases are content:
-`config/flavors/Vanilla/Server/commands.json` maps a name to an operation, and the current reader resolves that operation through
-the shared registry (`game/src/Chat/Commands.rs`, `game/src/Chat/Operations.rs`). A mapped GM command
-calls the registered Rust function; Lua is not required for that call
+Chat carries player conversation and server commands. Commands are AzerothCore's command tree: each
+is declared by a command script in `scripts/src/Commands/` (AzerothCore's `cs_*.cpp`) with its handler,
+typed arguments, security level and whether the console may run it, and
+`config/flavors/Vanilla/Server/commands.json`, AzerothCore's `command` table, gives each its help text
+and, where it differs, its level. Lua is not required for a command
 (`docs/decisions/0011-the-command-surface-is-content.md`).
 
-- **The command mapping is content.** Names and arguments are rows; the travel target alias table
-  and `/maps` text remain in Rust. Any relocation must preserve the client-visible behaviour already ported.
+- **The command table is content; the commands are scripts.** Help texts and levels are rows; the
+  handlers, the travel target alias table and the `/maps` text remain in Rust. Any relocation must
+  preserve the client-visible behaviour already ported.
 - **The text is sent** (`docs/decisions/0012-chat-text-is-sent.md`). A line is one or more `0x005D`
   bodies carrying a coded string, then exactly one commit tag - `0x0061 [u16 player, u8 channel]` for a
   player's line, `0x005E [u16 player, u8 channel]` for one the server composed. Answers go out on
@@ -144,11 +146,12 @@ server-side handler and returns a result. **Both forms are now settled by measur
 one sigil unit then the text (`!` all, `#` group, `$` trade, `/` a command, `GmChat.c:193-207`), and the
 output is one or more `0x005D` coded bodies followed by one commit tag, which a live client rendered
 (`docs/decisions/0012-chat-text-is-sent.md`). What is **not** settled, and has no source anywhere, is
-the sender's permissions: neither ASURA nor `GmChat.c` checks an authority before answering a command,
-and this tree's account rows carry no access column.
+where the sender's level comes from: neither ASURA nor `GmChat.c` checks an authority before answering a
+command; this tree's command tree checks AzerothCore's security levels, but the account rows carry no
+access column, so every account is `SEC_PLAYER`.
 
 Rust owns authoritative state and provides validated services; Lua defines behaviour and calls
-available services. A JSON-mapped GM command calls its registered Rust API function directly.
+available services. A GM command is a Rust command script whose handler acts directly.
 Script-defined commands and Lua handlers remain a separate open design. Neither a Lua runtime nor a command handler
 supplies game mechanics that have not been implemented. Preserve the client-facing behaviour already ported,
 and follow Rule 0, the parity audit and the recordings when developing client-visible paths.
@@ -164,9 +167,9 @@ and follow Rule 0, the parity audit and the recordings when developing client-vi
    quest and administration. Define validation, state ownership and error results. Mark operations
    dependent on absent mechanics as future work rather than presenting them as available.
 4. **Chat commands.** Done for the wire: the input and output forms are measured, ported and named
-   above, and the command surface's home is decided (`0011`). What remains is the half this plan owns -
-   registration, parsing, feedback and audit logging for a command a script defines - designed against
-   AzerothCore's command system and ALE's `PLAYER_EVENT_ON_COMMAND` hook
+   above, and the commands are AzerothCore's command tree, declared by Rust command scripts (`0011`).
+   What remains is the half this plan owns - registration, parsing, feedback and audit logging for a
+   command a Lua script defines - designed against that tree and ALE's `PLAYER_EVENT_ON_COMMAND` hook
    (`modules/mod-ale/src/LuaEngine/hooks/PlayerHooks.cpp:42`, `Hooks.h:209`). Permissions stay open and
    are the one part with no counterpart to port (see above).
 5. **First end-to-end slice.** Select a Lua-defined command that reads an existing server fact and
@@ -268,24 +271,27 @@ those interfaces are designed.
   script fails or content changes?
 - What events and world operations can scripts use, and what ordering and transactional guarantees
   do they have?
-- What decides who may run a command? Neither ASURA nor GWPS checks an authority and this tree's accounts carry
-  no access column, so the permission model and any schema remain open; AzerothCore's `account_access` is a reference,
-  not an adopted design.
+- Where does an account's security level come from? The command tree checks AzerothCore's levels
+  (`common/src/Common.rs`), but this tree's accounts carry no access column, so every account is
+  `SEC_PLAYER` and the schema remains open; AzerothCore's `account_access` is a reference, not an adopted
+  design (`docs/port/20-open-issues.md`).
 - How do profile selection, storage isolation, distribution and compatibility work in Kryta?
 - How do quest state, party state, phasing, instance state and spawn selection interact? See the
   unresolved world-model questions in `docs/game-rules.md`.
 
 ## Status and evidence
 
-`game/src/Scripting/` owns the script manager. Three world lifecycle hooks are wired, and their
+`game/src/Scripting/` owns the script manager. Three world lifecycle hooks and AzerothCore's
+`CommandScript` are wired, and the hooks'
 current limits and proof are in `docs/port/10-separation-guide.md`. Chat works: the input rule, the three
 text frames, the answer path and the broadcast are in, its frames come from measurement rather than
 ASURA's table (`docs/decisions/0012-chat-text-is-sent.md`), and both halves were read on the owner's live
-client - the server's answers and a player's own line. The command rows and their arguments are in
-`config/flavors/Vanilla/Server/commands.json`, and every row names a registered operation
-(`game/src/Chat/Operations.rs`), so the chat line, the console and the control endpoint are one
-execution path; the alias table and the `/maps` text are still Rust, which is where a rule belongs until
-this document's scripting layer takes it. A Lua runtime, content loading, world APIs, a command
-registration a script can reach and a module crate remain future work. No conclusion about client
+client - the server's answers and a player's own line, before the command tree replaced the earlier
+operation registry; a `/` command has not been seen on a client since. The commands are the command
+scripts of `scripts/src/Commands/`, with their help and levels in
+`config/flavors/Vanilla/Server/commands.json`, and the chat line, the console and the control endpoint
+run a line through the one tree (`game/src/Chat/ChatCommands/`); the alias table and the `/maps` text
+are still Rust, which is where a rule belongs until this document's scripting layer takes it. A Lua
+runtime, content loading, world APIs and a module crate remain future work. No conclusion about client
 acceptance follows from this design: a live client is the only judge, and the check is named in 0012.
 `docs/port/06-world-plan.md` maps world subjects to their nouns.

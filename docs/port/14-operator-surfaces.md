@@ -7,13 +7,15 @@ ported from a source under Rule 0. Those repository rules are not displaced by t
 
 ## 1. Settled direction
 
-One registered Rust API function performs each operation. `config/flavors/Vanilla/Server/commands.json` maps a GM command and
-its aliases to that function: `tp` -> teleport, for example. The embedded server console, standalone
-CLI, authorized in-game chat, management application and Lua
-when it is available can call the same function, with the same execution. A command mapping to a Rust
-function does not require Lua. Adding an alias for an existing function changes data; adding a function
-requires its registration and any engine work it needs, without modifying the dispatcher or other
-functions. The function performs validation and returns its result through the shared contract.
+Commands are AzerothCore's command tree (`docs/decisions/0011-the-command-surface-is-content.md`): a
+command script in `scripts/src/Commands/` declares each command - its name, a handler with typed
+arguments, its security level and whether the console may run it - and
+`config/flavors/Vanilla/Server/commands.json`, AzerothCore's `command` table, gives each its help text
+and, where it differs, its level. The embedded server console, standalone CLI, authorized in-game chat,
+management application and Lua when it is available run the same command, with the same execution. A
+command does not require Lua. Adding a command is a command script and any engine work it needs, without
+modifying the dispatcher or other commands. The handler performs validation and answers through the
+handler it is run with.
 
 The API is intended for consumption by Kryta tools and third-party tools. Remote browser access to the
 web manager is required; direct remote API or CLI access is desirable but not required for the first
@@ -46,13 +48,17 @@ the one port `manage.json` names (`Port`, 6602); a stack started while it is alr
 to it (`docs/port/05-tooling.md`). Account and character routes still use the panel's
 repositories; their APIs, session invalidation and targeted disconnect remain to be implemented.
 
-- `game/src/Chat/Commands.rs` reads command rows and resolves each row's `operation` through the
-  registry in `game/src/Chat/Operations.rs`; there is no enum of commands and no match on one. Every
-  surface - the chat line, the console, the control endpoint - resolves the same rows and invokes the
-  same registered function; the chat line performs the answer a function returns (`Text`, `Frames`, or
-  a `Transfer`), which is why `/maps` and the console's map list are one implementation and `/stuck`'s
-  frame and `/tp`'s transfer are the engine's own. The frames were proved byte-identical across that
-  move by capturing the same session before and after it.
+- `World::load_commands` builds AzerothCore's command tree (`game/src/Chat/ChatCommands/ChatCommand.rs`)
+  at start-up from the command scripts of `scripts/src/Commands/` (`cs_misc`: `commands`, `help`,
+  `stuck`; `cs_modify`: `modify hp`, `modify energy`; `cs_server`: `server info`, `exit`, `restart`;
+  `cs_tele`: `tp`, `teleport`, `maps`) with `config/flavors/Vanilla/Server/commands.json` laid over it.
+  Every caller - the chat line after `/`, the console, the control endpoint - runs a command line
+  through that tree with a `ChatHandler` (`game/src/Chat/Chat.rs`), the console and the endpoint as
+  AzerothCore's `CliHandler`, on the world's update thread. A level is AzerothCore's `AccountTypes`
+  (`common/src/Common.rs`); every in-game account is `SEC_PLAYER` until accounts carry a level, so the
+  level-2 `modify` commands are not visible in game, and the console sees only `Console::Yes` commands.
+  Proved against the running world through `kryta-cli`; a `/` command has not yet been seen on a client
+  since the tree replaced the earlier operation registry.
 - `tools/supervisor/src/main.rs` starts and watches services, answers a loopback control channel
   (`status`, `stop [service]`, `restart <service>`, `quit`), reads the world's exit code `2` and starts
   the service again. Before a service starts it looks at that service's port: an instance of the
@@ -60,7 +66,7 @@ repositories; their APIs, session invalidation and targeted disconnect remain to
   other process holding the port is named and the stack refuses to start, so a stranger is never
   silently killed; `restart <service>` replaces an attached instance with one the stack runs
   (`running_instance`, `take_port`). `worldserver` has an embedded interactive console, a standalone
-  `kryta-cli`, and the local control endpoint; its two lifecycle rows, `server exit` and `server
+  `kryta-cli`, and the local control endpoint; its two lifecycle commands, `server exit` and `server
   restart`, ask the world to stop and set the exit code the supervisor reads.
 - `tools/manage` is the panel's implementation, rebuilt on 2026-11-23
   (`docs/port/23-control-panel.md`): the service answers JSON under `/api/v1/` and serves its own
@@ -79,7 +85,7 @@ repositories; their APIs, session invalidation and targeted disconnect remain to
   selected map in it from the configured `MapArchiveFile` (`POST /api/v1/navigation/dump`). The
   Recordings area builds the capture command an operator runs by hand and manages the files under
   `recordings/`. `GET /health` answers `ok`. A page never waits for another process: the supervisor's
-  status, the world's registered operations and the world's own status are asked for after the page
+  status, the world's list of commands and the world's own status are asked for after the page
   is drawn.
 - Lua integration, API bindings and script-defined commands are planned, not implemented. Existing
   command wire behaviour and the live-client status are recorded in `0012` and `09-parity-audit.md`.
@@ -94,18 +100,18 @@ administration command catalog. The Configuration Manager is the operator's fron
 configuration-file editor: it owns navigation and will connect the existing supervisor, operator API,
 configuration reader and asset readers without duplicating any of them.
 
-| surface | actual state at `7679ba1` | boundary |
+| surface | actual state | boundary |
 |---|---|---|
-| Operator API | landed: the loopback `/v1/operations` endpoint invokes the shared registry | it is not yet a remote public API or an authorization system |
-| Standalone CLI | landed: `kryta-cli` uses the world endpoint and registry | it does not own world operations |
-| In-game CLI | landed for the existing chat command rows and live-client proof | GM authorization and new client-visible commands are not implemented |
+| Operator API | landed: the loopback `/v1/commands` endpoint runs a command line through the world's command tree | it is not yet a remote public API or an authorization system |
+| Standalone CLI | landed: `kryta-cli <command line>` uses the world endpoint and command tree | it does not own world commands |
+| In-game CLI | landed: a `/` line runs through the same command tree; not yet seen on a client since the tree replaced the earlier operation registry | every account is `SEC_PLAYER`, so level-2 and higher commands are not usable in game; GM authorization is not implemented |
 | Configuration Manager | the layered panel in `tools/manage` (2026-11 rebuild): the Accounts -> Players -> player-data hierarchy, finished account and player writes, Services/Console/World status as async adapters, world content read from the pack, worlds/settings/schema read-only | monitoring (logs), configuration edits, generic JSON asset edits, remote access, and a supervisor start verb remain separate work; a destination without a function is not in the rail |
 
 The Configuration Manager delivery order is binding:
 
 1. **Management application foundation:** application structure, launch mechanism, and navigation for the working destinations; a destination appears when it works, and the configuration, assets and logs destinations join when their own steps land.
 2. **Supervisor integration:** start, stop, restart, connect to an already-running stack, and report service state and failures through the existing supervisor.
-3. **Integrated console:** use the existing operator API and shared command registry; no parallel command system.
+3. **Integrated console:** use the existing operator API and shared command tree; no parallel command system.
 4. **Monitoring:** show service state, server logs, and errors from their existing owners.
 5. **Server configuration management:** read, edit, validate, and safely persist server settings through the programs' existing configuration rules; distinguish saved from effective values and restart requirements.
 6. **JSON asset management:** generically browse, edit, validate, and persist existing JSON game assets; specialized editors are out of scope.
@@ -132,8 +138,8 @@ The Services page reads the existing `control_port` from `SupervisorStackFile` a
 running supervisor's documented `status`, `stop`, `stop <service>`, and `restart <service>` verbs. It
 cannot start a stack because the current supervisor exposes no start verb once it is absent; asking the
 manager to spawn one would make it a second process owner. The Console page asks the live world for
-`world.operations`, then sends the selected operation and its named arguments to the existing
-`/v1/operations` endpoint. The world remains responsible for validation, queueing, execution, and its
+its `commands` answer, then sends the command line the operator types to the existing `/v1/commands`
+endpoint. The world remains responsible for validation, queueing, execution, and its
 answer. Both report an unavailable owner in the page rather than simulating success or delaying the
 page.
 
@@ -144,58 +150,60 @@ through the API. It was not proved against a running supervisor or a running wor
 
 ## 3. The API contract: what has landed and what is still to design
 
-**The contract exists.** `game/src/Chat/Operations.rs` registers an operation as a name, a help
-line and its declared positional values; a call is an `Invocation` (`operation`, `Arguments`, `Caller`
-with its kind and vouched-for name) and an answer is the operation's text or a `Refusal` carrying a
-stable code (`unknown_operation`, `invalid_arguments`, `refused`) and the message a person reads. The
-registry refuses a duplicate name, checks the value count against the declaration before the world is
-touched, and every `config/flavors/Vanilla/Server/commands.json` row binds a typed name to a registration by its
-`operation` key - the chat operations (`chat.transfer`, `chat.maps`, `chat.stuck`) are registrations
-like any other - with `surfaces` deciding who may type it. A door never holds
-a command: the console resolves a line through the rows and the control endpoint resolves JSON through
-the registration (`docs/port/05-tooling.md` records the live proof of each refusal code).
+**The contract exists, and it is AzerothCore's** (`docs/decisions/0011-the-command-surface-is-content.md`).
+A command script declares each command with `ChatCommandBuilder` - a name, a handler whose typed
+arguments are filled from the line (`game/src/Chat/ChatCommands/ChatCommandArgs.rs`), a security level
+and whether the console may run it - and the tree (`game/src/Chat/ChatCommands/ChatCommand.rs`) is built
+once at start-up with the flavor's `commands.json` laid over it. A command line is run with a
+`ChatHandler` (`game/src/Chat/Chat.rs`): a token may be any unique prefix, an ambiguous one lists the
+candidates, a handler that fails without a message is answered with its help, and a line no command
+matches answers "Command '...' does not exist". The texts are AzerothCore's `acore_string` rows
+(`game/src/Chat/Language.rs`). A door never holds a command: the console and the control endpoint hand
+the line to the world, which runs it as `CliHandler`; the endpoint answers what the command printed, as
+`{ok:true,result}`, or `{ok:false,error:{code,message}}` with `command_failed`, `empty_command`,
+`authentication_failed`, `unknown_endpoint`, `request_failed`, `unavailable` or `unknown_completion`.
 
-Still to design, in the items below: input types richer than one string, target context (a player, a
-map, a district), progress for long operations, and the caller identity of a player-facing surface.
-
-Define one registry binding stable function names to implementations. A JSON command name or alias
-resolves to a registered name; missing or duplicate registrations and invalid mappings are reported.
-A function can be called directly by a supported caller without inventing a second implementation.
+Still to design, in the items below: the game's argument types (a player, an item, a skill), a selected
+target, progress for long operations, and where an account's security level comes from.
 
 The contract must specify, before implementation:
 
 - Inputs, types, parsing, argument validation and help metadata, including multi-argument operations.
   Preserve the parsing and refusals of existing client commands as they were ported. **Part
-  landed**: values are positional strings, validated against the registration, with the help line
-  stored on the registration; richer types are still to design.
+  landed**: AzerothCore's typed arguments, ported thin - numbers, one word, the rest of the line and
+  `Option` of each - with the help text from the flavor's `commands.json`; the game lookups (players,
+  items, skills) arrive with the first command that takes one.
 - Caller identity, permissions and target context: the running world, a map, a specific instance or
   district, a player or agent, as appropriate to the function. State what each function requires and
   return a clear failure when it is missing. The intended deployment is one game world with many map
-  instances; do not treat instances as separate worlds. **Part landed**: every call carries a
-  `Caller` (kind and name) supplied by the adapter, never by the caller's own words; permissions and
-  target context are still to design.
+  instances; do not treat instances as separate worlds. **Part landed**: a line is run with a handler
+  supplied by the door - a player's session for chat, `CliHandler` for the console and the endpoint -
+  never by the caller's own words, and a command's security level is checked against the handler's
+  (`common/src/Common.rs`). Every in-game account is `SEC_PLAYER` until accounts carry a level, and no
+  target is recorded, so a command's selected player is the speaker.
 - Results and errors in a form callers can use and display; client frames and existing text remain
   subject to Rule 0. Define how progress and completion are reported for longer operations. **Part
-  landed**: a success text and a coded refusal, which is what the console prints and the endpoint
-  returns as JSON; progress for long operations is still to design.
+  landed**: what the command printed, and whether it answered an error, which is what the console
+  prints and the endpoint returns as JSON; progress for long operations is still to design.
 - World-thread ownership, queue bounds, timeouts and shutdown behaviour; avoid blocking the world tick
   on long I/O. A request accepted into a queue is not necessarily completed. **Landed**: the queue is
   bounded by `Console.QueueCapacity`, a full queue answers `unavailable`, and a timeout answers
   `unknown_completion` because it is not proof of refusal.
 - Registration lifecycle and collision rules; adding an operation must not require modifying the
   dispatcher, another function or every caller. The underlying mechanic may still require engine work.
-  **Landed**: a duplicate or empty name is refused; there is no dispatcher arm to edit.
+  **Landed**: a command is a command script registered on the script manager, and a script name
+  registered twice is refused; there is no dispatcher arm to edit.
 - Invocation from another process: `tools/manage` and the running world do not share memory. Specify
   a control path to the world and a response path, distinct from the supervisor's own process control.
   External tools must be supported. Transport and authentication remain to be designed; direct remote
   API access is desirable but optional for the first delivery. Section 8 evaluates the portal and the
   reference's remote access interface and proposes the host and process boundaries. **Landed**: a
-  loopback JSON endpoint with a service credential, `POST /v1/operations`; the supervisor's process
-  control is a separate loopback channel (`tools/supervisor/src/Control.rs`).
+  loopback JSON endpoint with a service credential, `POST /v1/commands` (AzerothCore's SOAP
+  `executeCommand`); the supervisor's process control is a separate loopback channel
+  (`tools/supervisor/src/Control.rs`).
 
-The `commands.json` reader resolves each row to a registration; values are positional strings checked
-against that registration, and richer input types remain to design. Whether every API function has a command
-name, and how non-command callers discover functions, are design questions rather than enforced rules.
+Callers discover commands through the tree itself: `commands` lists what the caller may run and `help`
+gives a command's own help.
 
 ## 4. CLI, GM commands and access
 
@@ -205,7 +213,7 @@ the design must account for target context and report when an operation cannot b
 ASURA's existing client-facing command behavior under Rule 0. The local world console is informed by
 AzerothCore's `CliRunnable`, `CliHandler` and world command queue. The supervisor's process control is
 a separate responsibility. The embedded console starts only on an interactive terminal. The standalone
-`kryta-cli` calls the world's `POST /v1/operations` endpoint.
+`kryta-cli` sends a command line to the world's `POST /v1/commands` endpoint.
 
 A command's availability to a caller and the caller's authorization are distinct facts. The plan must
 not reject a row merely because it is console-enabled and also has a chat permission. Decide the
@@ -536,12 +544,14 @@ stored by the game creation handler (the `0x808B` audit row).
 
 ## 8. Technical design and first implementation slice
 
-This section is the design of the first slice. **The first slice and its contract have landed**: the
-operation registry with declared values and a coded refusal, the world queue, the embedded console
-adapter, the loopback control endpoint, the standalone CLI, and the manager's world-status view, with
-`tools/manage` a supervised stack service; `docs/port/01-structure.md` and `docs/port/05-tooling.md`
-carry the status and the live proofs. What this section still describes ahead of the code is
-administrator authentication.
+This section is the design of the first slice. **The first slice has landed**: the world queue, the
+embedded console adapter, the loopback control endpoint, the standalone CLI, and the manager's
+world-status view, with `tools/manage` a supervised stack service; `docs/port/01-structure.md` and
+`docs/port/05-tooling.md` carry the status and the live proofs. The slice was built on an operation
+registry (`world.status`, `POST /v1/operations`); on 2026-12-03 that registry was replaced by
+AzerothCore's command tree, and the endpoint became `POST /v1/commands`, which takes a command line
+(`docs/decisions/0011-the-command-surface-is-content.md`, section 3 above). What this section still
+describes ahead of the code is administrator authentication.
 
 ### Reference and existing boundaries
 
@@ -565,24 +575,16 @@ administrator authentication.
   `tools/manage` is the web-facing component of the stack and the supervisor starts it as a configured
   service. World and supervisor control endpoints remain owned by their respective processes.
 
-### Operation contract
+### Command contract
 
-The game library owns a registry of named operations and their metadata; worldserver constructs it
-and the world owns execution. Each registration supplies one implementation, stable name, help,
-input specification and required context. Command names and aliases in `config/flavors/Vanilla/Server/commands.json` resolve
-to those registrations; reject duplicate names and unknown mappings during validation. Add an operation
-by registering its implementation, without adding a dispatcher match arm or changing other callers.
-The command adapter owns command-line parsing; API calls carry structured input. Neither changes the
-existing client command parser or frames until that subject is ported from its source.
+The game library owns AzerothCore's command tree; the command scripts of `scripts/src/Commands/`
+declare the commands, the world builds the tree at start-up and owns execution, and every caller hands
+it a command line (section 3, `docs/decisions/0011-the-command-surface-is-content.md`). Identity is
+supplied by a trusted adapter - the handler a line is run with - never accepted as an unverified claim
+from a browser. Command-specific targets and game behavior belong to the relevant game subject, not
+this contract.
 
-An invocation contains an operation name, structured arguments, authenticated caller identity and
-caller type, plus any context required by the operation. Identity is supplied by a trusted adapter,
-never accepted as an unverified claim from a browser. An operation validates its own inputs and
-context and returns structured success data or an error code and safe message. The adapter renders
-the result for its surface. Missing context, unknown operation and invalid input are distinct errors.
-Operation-specific targets and game behavior belong to the relevant game subject, not this contract.
-
-For a world operation, a bounded queue carries the invocation and a response channel to the world
+For a world command, a bounded queue carries the command line and a response channel to the world
 update. The world executes it and completes the response. Queue full, world unavailable and shutdown
 are explicit errors; a timeout is an unknown completion state, not proof that a mutation failed.
 The initial status operation is read-only, so a retry has no game side effect. Queue sizes, timeouts,
@@ -653,23 +655,24 @@ Each subject below needs its own implementation scope and appropriate commits. O
 based, not permission to implement. Research features remain part of the requested panel, without
 blocking the API and settings manager on playback or a map renderer.
 
-1. **Local status slice.** **Landed.** The registry, world queue, local control interface and manager
-   status page exist; the manager reaches the running world and receives a real result, and the failure
-   paths - unknown operation, invalid arguments, refused credential, full queue, no answer - are proven
+1. **Local status slice.** **Landed.** The world queue, local control interface and manager status
+   page exist; the manager reaches the running world and receives a real result (today the answer to
+   `server info`), and the failure paths - a command that answered an error, an empty command, refused
+   credential, full queue, no answer - are pinned by `cargo test -p worldserver`
    (`docs/port/05-tooling.md`). No client-facing change was made.
-2. **Shared execution.** **Landed.** Every surface - the chat line, the console, the control endpoint -
-   resolves the same rows in `config/flavors/Vanilla/Server/commands.json`, and every row names a registration; there is no enum
-   of commands and no match on one. The chat operations answer with `Text`, `Frames` or a `Transfer` and
-   the surface performs it, so `/maps` and the console's map list are one function, and `/stuck`'s frame
-   and `/tp`'s transfer stay the engine's own. Proof: the console and API tests invoke the same
-   registrations; the chat frames are byte-identical across the move (captured before and after, then
-   read with `tools/capture/read.py`), and `docs/port/05-tooling.md` records it.
+2. **Shared execution.** **Landed, as AzerothCore's command tree** (`0011`). Every caller - the chat
+   line, the console, the control endpoint - runs a command line through the one tree built from the
+   command scripts of `scripts/src/Commands/`, with `config/flavors/Vanilla/Server/commands.json` giving
+   each command its help and level; there is no enum of commands and no match on one. Proof: the tree's,
+   the console's and the endpoint's tests, and the running world answering `kryta-cli server info`,
+   `commands`, `help server info` and `ser inf`. **Not yet seen on a client:** a `/` command in game
+   since the tree replaced the earlier operation registry.
 3. **Service control and CLI.** **Landed.** The supervisor's loopback control channel answers `status`,
    `stop [service]`, `restart <service>` and `quit`; the world ports the reference's exit-code contract
-   (`0`, `1`, `2`, `Main.cpp:434-439`) and carries it out through the rows `server exit` and
+   (`0`, `1`, `2`, `Main.cpp:434-439`) and carries it out through the commands `server exit` and
    `server restart`; the supervisor restarts a service that exits `2`, bounded to five requests, and
    `console_service` gives the terminal to one service only. Proof observed on this machine: `status`
-   listed every service; `restart world` replaced its process; `world.restart` through the world's own
+   listed every service; `restart world` replaced its process; `world.restart` (now `server restart`) through the world's own
    control endpoint produced "asked to restart (exit 2), request 1 of 5", a new world process, the
    stack still up with one world in it, and the restarted world answering again; `quit` stopped
    everything and left no process behind.
@@ -681,8 +684,8 @@ blocking the API and settings manager on playback or a map renderer.
    administration tool".
 5. **Supervisor integration and integrated console.** **Implemented against current owners.** Services
    reads the supervisor's own `control_port` from `stack.json`, shows its status, and sends its existing
-   named stop/restart verbs. Console asks the running world for its registrations and calls those same
-   registrations through `/v1/operations`, with the world retaining all validation and execution. A
+   named stop/restart verbs. Console asks the running world for its `commands` answer and sends a
+   command line through `/v1/commands`, with the world retaining all validation and execution. A
    missing supervisor cannot be started from the manager because no existing supervisor start protocol
    exists; that remains a protocol/design addition, not a manager substitute.
 6. **Monitoring, configuration, assets, and acceptance.** Remain ordered exactly as `Agreed scope and
@@ -702,10 +705,10 @@ blocking the API and settings manager on playback or a map renderer.
 - Administrator credentials: the identity is a file (`0013`), and its hash algorithm and crate,
   bootstrap detail, password change, recovery and audit detail remain to be designed; initial
   `admin` / `admin` and full operator access are the owner's direction. Finer privileges are future work.
-- **Console and standalone CLI: landed** (`eb66d88`): the embedded console over the one registry, the
-  standalone `kryta-cli` with `help`/`list`/`<operation> [--arg name=value]`, the supervisor's control
-  channel, and the exit-code contract. Still open: target selection for operations on players, maps,
-  districts and instances.
+- **Console and standalone CLI: landed**: the embedded console over the one command tree (`0011`),
+  the standalone `kryta-cli <command line>` with `--help` for its usage, the supervisor's control
+  channel, and the exit-code contract. Still open: account security levels (every account is
+  `SEC_PLAYER`), and target selection for commands on players, maps, districts and instances.
 - Configuration Manager monitoring is next: service failures and the existing service logs need a
   read-only view. Server-settings editing, generic JSON asset management, and their acceptance workflow
   follow. Remote browser hosting and access remain a separate design question; the existing portal is

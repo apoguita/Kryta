@@ -111,13 +111,10 @@ impl MapEntry {
 pub struct World {
     realm: u32,
     maps: Vec<MapEntry>,
-    /// The chat command surface: the names a player may type and the operation each runs, read from
-    /// `config/flavors/Vanilla/Server/commands.json` (`docs/decisions/0011-the-command-surface-is-content.md`).
-    commands: crate::chat::commands::Table,
-    /// The operations every surface reaches (`game/src/Chat/Operations.rs`). The program builds the
-    /// registry before the rows are read, so a row naming an operation this world does not have is
-    /// refused at start-up rather than at a player's expense.
-    operations: std::sync::Arc<crate::chat::operations::Registry>,
+    /// The command tree every surface runs a line through: the command scripts' tables with the
+    /// flavor's command table laid over them (AzerothCore's `COMMAND_MAP`, `ChatCommand.cpp:69`;
+    /// `docs/decisions/0011-the-command-surface-is-content.md`).
+    commands: crate::chat::chat_commands::CommandMap,
     /// The bags, items and profession sets a character-creation screen is built from.
     creation: crate::creation::Tables,
     /// Captured vanilla title metadata read from this world's pack.
@@ -272,8 +269,7 @@ impl World {
         Self {
             realm,
             maps: Vec::new(),
-            commands: crate::chat::commands::Table::empty(),
-            operations: std::sync::Arc::new(crate::chat::operations::Registry::new()),
+            commands: crate::chat::chat_commands::CommandMap::empty(),
             creation: crate::creation::Tables::default(),
             titles: crate::characters::titles::VanillaTitles::default(),
             body_rules: crate::globals::object_mgr::BodyRules::default(),
@@ -333,56 +329,49 @@ impl World {
         &self.maps
     }
 
-    /// The chat command surface: the names a player may type, and the operation each one runs.
-    ///
-    /// Read from `config/flavors/Vanilla/Server/commands.json` at start-up (`docs/decisions/0011-the-command-surface-is-content.md`);
-    /// a world with no such file answers no command and said so when it started.
-    pub fn commands(&self) -> &crate::chat::commands::Table {
+    /// The command tree: what chat, the console and the control endpoint run a line through.
+    pub fn commands(&self) -> &crate::chat::chat_commands::CommandMap {
         &self.commands
     }
 
-    /// The operations every surface reaches: the registry the rows bind their names to.
-    pub fn operations(&self) -> &std::sync::Arc<crate::chat::operations::Registry> {
-        &self.operations
-    }
-
-    /// Give the world its registrations. The program builds them, names the same `Arc` for the console
-    /// and the control endpoint, and the rows are then read against them.
-    pub fn set_operations(&mut self, operations: std::sync::Arc<crate::chat::operations::Registry>) {
-        self.operations = operations;
-    }
-
-    /// Read the chat command table.
+    /// Build the command tree: every command script's table, then the flavor's command table file
+    /// laid over it.
     ///
-    /// A file that is present but wrong is an error - an operation this world does not register, a name
-    /// stated twice, a parameter list the operation does not declare - because a command that cannot
-    /// work is worse than one that does not exist. A file that is missing leaves the table empty and is
-    /// reported once.
+    /// AzerothCore: `ChatCommandNode::LoadCommandMap` (`ChatCommand.cpp:82-138`), called once from
+    /// `World::SetInitialWorldSettings` (`World.cpp:899-900`) after the scripts are loaded. The file is
+    /// AzerothCore's `command` table; it is read once and the world stops if it is missing or broken
+    /// (AGENTS.md rule 7).
     pub fn load_commands(
         &mut self,
         path: impl AsRef<std::path::Path>,
         log: &Log,
     ) -> Result<usize, String> {
-        self.commands = crate::chat::commands::Table::load(path, log, &self.operations)?;
+        let path = path.as_ref();
+        let rows = crate::chat::chat_commands::chat_command::read_command_rows(path)?;
+        let tables = self
+            .scripts
+            .lock()
+            .map_err(|_| "the script manager is poisoned".to_string())?
+            .get_chat_commands();
+        self.commands = crate::chat::chat_commands::CommandMap::load(&tables, &rows, log)?;
+        let names = self.commands.names();
         log.out(
             LogLevel::Info,
             "server.worldserver",
             format!(
-                "Chat commands: {} name(s) read: {}.",
-                self.commands.len(),
-                self.commands
-                    .rows()
-                    .iter()
-                    .map(|row| row.names().collect::<Vec<_>>().join("/"))
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                "Commands: {} command(s) from {} command script(s), with {} row(s) of {}: {}.",
+                names.len(),
+                tables.len(),
+                rows.len(),
+                path.display(),
+                names.join(", ")
             ),
         );
-        Ok(self.commands.len())
+        Ok(names.len())
     }
 
-    /// Give the world its command table directly: what a test does.
-    pub fn set_commands(&mut self, commands: crate::chat::commands::Table) {
+    /// Give the world its command tree directly: what a test does.
+    pub fn set_commands(&mut self, commands: crate::chat::chat_commands::CommandMap) {
         self.commands = commands;
     }
     /// The item templates this world runs with.

@@ -48,7 +48,7 @@ clone.
 | `tools/capture/read.py` | reads a capture back in the layer it declares - `--describe`, `--header`, `--limit`, `--assume-layer`, `--self-test` - and refuses a file that states no layer | nothing; it is Python 3 and standard library only | ASURA `tools/capture-read.py` |
 | `tools/capture/diff.py` | compares two captures message by message: agreement count, then the first divergences with both payloads; refuses a struct-layer file against a wire-layer one, because the two widen fields differently | nothing; standard library only | new; the comparison workflow `0012-chat-text-is-sent.md` used by hand |
 | `tools/capture/capture_file.py` | the one implementation of the layer rules both of the above use | nothing | ASURA `tools/capture-read.py`'s layer half |
-| `worldserver --bin kryta-cli` | the standalone operator client: `list` asks the world which operations it registers, `<operation> [--arg name=value]...` calls one, `help` prints the usage, and `init-credential <file>` creates and restricts the service credential. The port and credential come from `Control.Port`/`Control.CredentialFile` in the world program's settings - its file in the flavor `config/flavor.json` names, with `config/machine.json` over it (another file with `-c`), or from `--port` and `--credential-file`, so no plumbing is typed per call | a running world with `Control.Enable` and a credential file | new; the client ASURA's supervisor verbs are the precedent for |
+| `worldserver --bin kryta-cli` | the standalone operator client, AzerothCore's SOAP caller: `kryta-cli <command line>` sends one line to the world's `POST /v1/commands` and prints what the command printed (`kryta-cli server info`, `kryta-cli commands`, `kryta-cli help server info`), `--help` prints the usage, and `init-credential <file>` creates and restricts the service credential. It holds no command of its own: the line runs through the world's command tree as the console runs it. The port and credential come from `Control.Port`/`Control.CredentialFile` in the world program's settings - its file in the flavor `config/flavor.json` names, with `config/machine.json` over it (another file with `-c`), or from `--port` and `--credential-file`, so no plumbing is typed per call | a running world with `Control.Enable` and a credential file | new; the client ASURA's supervisor verbs are the precedent for |
 
 ## Capturing the server
 
@@ -93,11 +93,12 @@ kryta-supervisor` is the command.
 
 Both exit codes of the reference's contract (`Main.cpp:434-439`) were observed on this machine:
 
-- **`2` restarts the service.** `kryta-cli ... world.restart` answered "Restarting: this process stops
+- **`2` restarts the service.** `kryta-cli ... world.restart` (the operation that is now the command
+  `server restart`) answered "Restarting: this process stops
   and the supervisor starts it again"; the supervisor logged `asked to restart (exit 2), request 1 of 5`,
   the world's process id changed, the stack stayed up with one world in it, and the new world answered
-  `world.status` again.
-- **`0` stops the stack.** `kryta-cli ... world.exit` answered "Stopping the world"; the supervisor
+  its status again.
+- **`0` stops the stack.** `kryta-cli ... world.exit` (now `server exit`) answered "Stopping the world"; the supervisor
   logged `world | exited with exit code: 0; stopping the rest`, stopped `auth` and `manage`, and left no
   process behind. That is the rule this file states: a service that ends on its own stops the rest.
   The first service that makes that terminal decision supplies the stack's exit code. Remaining children
@@ -107,23 +108,22 @@ Both exit codes of the reference's contract (`Main.cpp:434-439`) were observed o
 The clients' own codes were checked too: `kryta-supervisor status` answers 1 when nothing is listening,
 `--help` answers 0, and `kryta-cli` answers 1 with the reason when the world is not there.
 
-## One command surface, one registry
+## One command tree, every caller
 
-`config/flavors/Vanilla/Server/commands.json` is the whole command surface: every row names a registered operation and the values
-it takes, and there is no enum of commands in Rust and no match on one. `game/src/Chat/Operations.rs`
-holds the registry, `chat.transfer`, `chat.maps` and `chat.stuck` are registrations like `world.status`,
-and a row whose operation the world does not register - or whose parameter count the operation does not
-declare - is refused when the file is read. The chat line, the console and the control endpoint all
-resolve the same rows and call the same function; a function answers with `Text`, `Frames` or a
-`Transfer` and the surface performs it, so one implementation serves every door.
+Commands are AzerothCore's `ChatCommands` system (`docs/decisions/0011-the-command-surface-is-content.md`):
+each is declared by a command script in `scripts/src/Commands/` (`cs_misc`, `cs_modify`, `cs_server`,
+`cs_tele`), the tree (`game/src/Chat/ChatCommands/ChatCommand.rs`) is built once at start-up, and
+`config/flavors/Vanilla/Server/commands.json` gives each command its help text and, where it differs,
+its security level. The chat line after `/`, the console and the control endpoint all run a command line
+through that one tree with a `ChatHandler` (`game/src/Chat/Chat.rs`), on the world's update thread; a
+token may be any unique prefix, an ambiguous one lists the candidates, and a line no command matches
+answers "Command '...' does not exist".
 
-Proved on this machine: the same end-to-end session was captured before and after the chat line moved
-onto the registry, and `python tools/capture/read.py <capture> --header 0x005D` plus `--header 0x0061`
-answers the identical two records both times (`5d00 0800 0108 0107 hello 0001`, then `6100 0100 03`).
-The console still answers `server info`, and the API refuses `chat.stuck` with "needs a player session",
-which is the outcome mapping working over the wire.
+Proved on this machine: the running world answered `kryta-cli server info`, `kryta-cli commands`,
+`kryta-cli help server info` and `kryta-cli ser inf` (the prefix form). **Not yet seen on a client:** a
+`/` command in game since the tree replaced the earlier operation registry.
 
-**Accepted on a live client after that move**: the owner connected `Gw.custom.exe` to this tree's world,
+**Accepted on a live client before the tree** (the earlier operation registry): the owner connected `Gw.custom.exe` to this tree's world,
 typed a line in chat and saw it rendered, and typed `/maps` and saw a list of maps. The line's frames are
 `5d 00 08 00 08 01 07 01 h e l l o 01 00` and `61 00 01 00 03` in the capture, which is what
 `docs/decisions/0012-chat-text-is-sent.md` records as measured - the body's count is eight because it
@@ -153,7 +153,7 @@ The panel is layered, and each layer knows only the one below it. `web/` holds t
 drawn into, the panel's stylesheet and the components a page is built from; `view.rs` holds the game's own
 names for the numbers a row stores and the row shapes a page lists; `pages/` holds one module per
 destination; and `lib.rs` holds one routing table plus the two owners the panel asks - the supervisor for
-process lifecycle, the running world for operations. Its destinations follow the game's ownership, not
+process lifecycle, the running world for commands. Its destinations follow the game's ownership, not
 the database layout: the server hosts Accounts; an account owns its Players (the characters); and a
 player's page owns its own data - campaign and professions, level and stored experience, carried gold,
 position, inventory and equipment (the item rows), titles, and the maps it has unlocked. Accounts and
@@ -161,7 +161,7 @@ Players are separate rail categories because account-owned state and player-owne
 owners; the account page lists the players it owns and its Players tab opens them.
 
 Three rules keep the surface trustworthy. A page is served before any other process is asked: the
-supervisor's status, the world's registered operations and the world's own status are probed by the page
+supervisor's status, the world's list of commands and the world's own status are probed by the page
 after it has answered, so a missing or slow owner never delays a page. A destination that does not work
 is not in the rail - there is no placeholder page pretending to be a roadmap step. And every write
 answers a `303` whose `Location` header the browser follows, so a form's outcome is the page it names.
@@ -238,7 +238,7 @@ addresses the panel had before - `/accounts`, `/players/{uuid}`, `/status`, `/st
 |---|---|---|
 | `#/overview` | the counts, the services, the running world's own answer, and what needs attention | done - unreachable data is named, not shown as zero |
 | `#/services` | the running supervisor's state and its restart, stop and stop-all controls | done against the existing loopback channel: `SupervisorStackFile` supplies its `control_port`; the panel cannot start a missing supervisor because it has no start protocol and must not become one |
-| `#/console` | the live operation registry, with a form built from each operation's own argument names | done against the existing world endpoint: it lists `world.operations`, submits named arguments to `/v1/operations`, and shows the world's result or refusal; it does not dispatch commands itself |
+| `#/console` | the commands the console may run, and a command line to run one | done against the existing world endpoint: it lists the world's `commands` answer, sends a command line to `/v1/commands`, and shows what the command printed or its error; it does not dispatch commands itself |
 | `#/accounts`, `#/accounts/{id}` | the login identities; one account's identity, EULA state, activation, removal and players | done - the portal token is masked until asked for |
 | `#/players`, `#/players/{uuid}` | every character with the account that owns it and a data check; one character's identity, position, item rows and unlocked maps (R12); create, rename, level (1 to 20, R48), remove | done - a character is created from the creation record lists and the pack's campaign spawn data, by the panel's own copy of the creation; removal deletes the row with its own items and unlocks |
 | `#/content` | the world pack's maps with their entry points and arrivals (R13/R21), the creation items and sets, the title and metric sheets, the copies the world has open, and the world list | done - read only: content is the pack (`docs/decisions/0014-the-world-content-is-a-pack.md`), read through the same reader the world uses |
@@ -252,7 +252,7 @@ The routes, what was proved on 2026-11-23 and how, and what is not built are in
 `docs/port/23-control-panel.md`, "What is rebuilt".
 
 The world's status was proved against a live world on this machine, three ways, with the panel as it was before the rebuild. With the world running and
-`Control.Enable` on, `kryta-cli --port 7878 --credential-file worldserver/control.credential world.status` answered
+`Control.Enable` on, `kryta-cli --port 7878 --credential-file worldserver/control.credential world.status` (the operation that is now the command `server info`) answered
 `World 2: 265 map(s) loaded.` and the same operation through `kryta-cli` with a wrong 32-character
 credential answered `authentication failed` with exit 1; the manager's status page of that day rendered
 `World 2: 265 map(s) loaded.` from the world's own queue; and with the world stopped the same page
@@ -261,22 +261,19 @@ answered "The running world did not answer. This is not an empty result" naming 
 `the stack is up: auth on 6112, world on 6113, manage on 6602`, so the manager is a stack service and
 not a program started by hand.
 
-`kryta-cli` was proved against a live world with the settings doing the plumbing: `kryta-cli list` printed
-all eight registrations with their help and their values (`ListTargets`, `chat.maps`, `chat.stuck`,
-`chat.transfer destination`, `world.exit`, `world.operations`, `world.restart`, `world.status`);
-`kryta-cli world.status` answered `World 2: 265 map(s) loaded.`; `kryta-cli chat.stuck` refused with
-`needs a player session ... (refused)`; and `kryta-cli world.status --arg x=y` refused with
-`argument "x" is not one this operation takes (invalid_arguments)`. All four read the port and the
-credential from the world program's settings (its file in the flavor `config/flavor.json` names, with `config/machine.json` over it), and the client names no command of its own - `list` asks
-the world for `world.operations`, whose answer is the registry itself.
-The endpoint's contract was then exercised live, one raw request per case: `world.status` answered
-`{"ok":true,"result":"World 2: 265 map(s) loaded."}`; an unregistered name answered 404 with
-`"code":"unknown_operation"`; an argument the operation does not take answered 400 with
-`"code":"invalid_arguments"` and the message naming the argument; and a request with no credential
-answered 401 with `"code":"authentication_failed"`. `cargo test -p worldserver` pins the same cases
-plus a full queue answering `unavailable` and a world that never answers answering `unknown_completion`,
-and `cargo test -p game` pins the registry: a duplicate name refused, an unregistered name refused by
-code, a value count checked against the declaration, and the caller reaching the operation.
+`kryta-cli` was proved against a live world with the settings doing the plumbing, on 2026-12-03: the
+world answered `kryta-cli server info`, `kryta-cli commands`, `kryta-cli help server info` and
+`kryta-cli ser inf`, each reading the port and the credential from the world program's settings (its
+file in the flavor `config/flavor.json` names, with `config/machine.json` over it). The client names no
+command of its own - `commands` is the world's own list.
+The endpoint's contract, `POST /v1/commands` with `{request_id, command}`, is pinned by
+`cargo test -p worldserver`: a command answers 200 with `{"ok":true,"result":...}`; a command that
+answered an error answers 400 with `"code":"command_failed"` and what it printed; an empty line answers
+400 with `"code":"empty_command"` and is never queued; a request with no or a wrong credential answers
+401 with `"code":"authentication_failed"`; another path answers 404 with `"code":"unknown_endpoint"`; a
+full queue answers `unavailable` and a world that never answers `unknown_completion`.
+`cargo test -p game` pins the tree: prefixes, ambiguity, levels, the flavor's override and help on
+failure.
 
 The EULA itself is a column now (`data/sql/base/db_auth/account_eula.sql`): the version an account
 accepted, or 0 for none. The auth program's answer reports it, so a client that has accepted stops asking.

@@ -1,39 +1,58 @@
 //! Console input queues commands for the world update.
 //!
 //! Reference: `src/server/apps/worldserver/CommandLine/CliRunnable.cpp:110-231` (the thread reads a
-//! line and queues it), `src/server/game/Chat/Chat.cpp:909` (`CliHandler::ParseCommands`) and
-//! `src/server/game/World/World.cpp:1721-1736` (the world update runs the queue) at 30a36ec4d.
+//! line and queues it as a `CliCommandHolder`), `src/server/game/World/World.cpp:1721-1737`
+//! (`World::ProcessCliCommands`: the world update runs each queued line with a `CliHandler` and calls
+//! back with `!HasSentErrorMessage()`) at 30a36ec4d.
 //!
-//! **The console names no command.** What an operator may type is `config/flavors/Vanilla/Server/commands.json` read as rows
-//! (`game::chat::commands`), and what a row runs is a registered operation
-//! (`game::chat::operations`). This module turns a typed line into a call and prints the answer; it
-//! holds no command and no operation of its own.
+//! **The console names no command.** A line is run through the world's command tree
+//! (`game::chat::chat_commands`, the command scripts in `scripts/src/Commands/`) as AzerothCore's
+//! console does; this module reads lines and prints answers. The control endpoint queues its lines on
+//! the same queue, as AzerothCore's RA and SOAP queue theirs.
+//!
+//! **Ported thin, and said so:** AzerothCore offers tab completion with `readline` on non-Windows
+//! systems (`CliRunnable.cpp:61-66, 204-211`); this console reads plain lines. The tree answers the
+//! completions (`CommandMap::auto_completions_for`) for the day it has a line editor.
 
 use std::io::{BufRead, IsTerminal, Write};
 use std::sync::mpsc::{self, Receiver, Sender, SyncSender};
-use std::sync::Arc;
 
-use game::chat::commands::{Surface, Table};
-use game::chat::operations::{Arguments, Caller, Invocation, Refusal, Registry, UNKNOWN_OPERATION};
+use game::chat::chat_handler::ChatHandler;
 
-/// A call waiting for the world update, and where its answer goes.
+/// A line waiting for the world update, and where its answer goes (`CliCommandHolder`,
+/// `IWorld.h:35-51`).
 pub struct Request {
-    /// The call: the operation, its values, and that the console asked.
-    pub invocation: Invocation,
-    /// The world's answer, or the refusal.
-    pub reply: Sender<Result<String, Refusal>>,
+    /// The command line, as typed.
+    pub line: String,
+    /// What the command printed: `Ok` when it succeeded, `Err` when it answered an error
+    /// (`CommandFinished(callbackArg, success)`).
+    pub reply: Sender<Result<String, String>>,
 }
 
-/// Run pending calls from the world update thread.
-pub fn process(receiver: &Receiver<Request>, registry: &Registry, world: &game::world::World) {
+/// Run pending lines from the world update thread (`World::ProcessCliCommands`).
+pub fn process(receiver: &Receiver<Request>, world: &game::world::World) {
     while let Ok(request) = receiver.try_recv() {
-        let answer = registry.invoke_text(&request.invocation, world);
-        let _ = request.reply.send(answer);
+        let (success, text) = execute(world, &request.line);
+        let _ = request.reply.send(if success { Ok(text) } else { Err(text) });
     }
 }
 
-/// Start only for an interactive terminal, leaving supervised input to its owner.
-pub fn start(sender: SyncSender<Request>, table: Arc<Table>, registry: Arc<Registry>) -> bool {
+/// Run one line as the console, on the caller's thread, and answer whether it succeeded and what it
+/// printed: `CliHandler(callbackArg, print).ParseCommands(command)` and `!HasSentErrorMessage()`.
+pub fn execute(world: &game::world::World, line: &str) -> (bool, String) {
+    let mut printed = String::new();
+    let failed = {
+        let mut print = |text: &str| printed.push_str(text);
+        let mut handler = ChatHandler::console(world, &mut print);
+        handler.parse_commands_cli(line.trim());
+        handler.has_sent_error_message()
+    };
+    (!failed, printed.replace("\r\n", "\n").trim_end().to_string())
+}
+
+/// Start only for an interactive terminal, leaving supervised input to its owner (`CliThread`,
+/// started when `Console.Enable` is set, `Main.cpp:401-408`).
+pub fn start(sender: SyncSender<Request>) -> bool {
     if !std::io::stdin().is_terminal() {
         return false;
     }
@@ -53,24 +72,12 @@ pub fn start(sender: SyncSender<Request>, table: Arc<Table>, registry: Arc<Regis
                 if line.is_empty() {
                     continue;
                 }
-                if line == "help" {
-                    println!("{}", help(&table, &registry));
-                    continue;
-                }
-                let invocation = match parse(&table, &registry, line) {
-                    Ok(invocation) => invocation,
-                    Err(refusal) => {
-                        println!("{}", refusal.message);
-                        continue;
-                    }
-                };
                 let (reply, answer) = mpsc::channel();
-                if sender.send(Request { invocation, reply }).is_err() {
+                if sender.send(Request { line: line.to_string(), reply }).is_err() {
                     break;
                 }
                 match answer.recv() {
-                    Ok(Ok(text)) => println!("{text}"),
-                    Ok(Err(refusal)) => println!("{}", refusal.message),
+                    Ok(Ok(text)) | Ok(Err(text)) => println!("{text}"),
                     Err(_) => break,
                 }
             }
@@ -78,213 +85,88 @@ pub fn start(sender: SyncSender<Request>, table: Arc<Table>, registry: Arc<Regis
         .is_ok()
 }
 
-/// Resolve a typed line to a call, without running it.
-///
-/// `help` and the empty line are the console's own answers, not commands, so they are handled by the
-/// caller. A line no row grants is `Unknown command`, the reference's own answer for a name it does
-/// not know (`GmChat.c:130-140`).
-pub fn parse(table: &Table, registry: &Registry, line: &str) -> Result<Invocation, Refusal> {
-    let line = line.trim();
-    let Some((row, values)) = table.resolve_console(line) else {
-        return Err(Refusal::new(UNKNOWN_OPERATION, "Unknown command"));
-    };
-    registry.invocation(&row.operation, Arguments::of(values), Caller::console())
-}
-
-/// What an operator may type at the console, and what each one does.
-pub fn help(table: &Table, registry: &Registry) -> String {
-    let mut lines = vec!["help - what this console answers".to_string()];
-    for row in table.rows().iter().filter(|row| row.serves(Surface::Console)) {
-        let Some(registration) = registry.get(&row.operation) else {
-            continue;
-        };
-        lines.push(format!(
-            "{} - {} [{}]",
-            row.names().collect::<Vec<_>>().join(", "),
-            registration.help,
-            row.operation
-        ));
-    }
-    lines.join("\n")
-}
-
-/// Run one line synchronously, for a caller that has the world in hand (the tests, and the panel's
-/// own checks): parse, invoke, and answer the text a person reads.
-pub fn execute(table: &Table, registry: &Registry, world: &game::world::World, line: &str) -> String {
-    let line = line.trim();
-    if line.is_empty() {
-        return String::new();
-    }
-    if line == "help" {
-        return help(table, registry);
-    }
-    match parse(table, registry, line).and_then(|invocation| registry.invoke_text(&invocation, world)) {
-        Ok(answer) => answer,
-        Err(refusal) => refusal.message,
-    }
-}
-
-/// The operations this world registers, one a line: what `kryta-cli list` asks for.
-///
-/// The registry is the world's, so the answer cannot disagree with what the world would accept - the
-/// list is not a second table kept beside it.
-pub fn list_operations(
-    _invocation: &Invocation,
-    world: &game::world::World,
-    _agent: Option<&game::agents::Agent>,
-) -> Result<game::chat::operations::Outcome, Refusal> {
-    let mut rows: Vec<String> = world
-        .operations()
-        .rows()
-        .map(|row| {
-            let values = if row.arguments.is_empty() {
-                "no values".to_string()
-            } else {
-                row.arguments.join(", ")
-            };
-            format!("{:<18} {:<44} {values}", row.name, row.help)
-        })
-        .collect();
-    rows.sort();
-    Ok(game::chat::operations::Outcome::text(rows.join("\n")))
-}
-
-/// Ask the world to stop normally: the reference's `server exit` (`cs_server.cpp:89`,
-/// `HandleServerExitCommand`), which stops the world and leaves the exit code `0`.
-pub fn world_exit(
-    _invocation: &Invocation,
-    world: &game::world::World,
-    _agent: Option<&game::agents::Agent>,
-) -> Result<game::chat::operations::Outcome, Refusal> {
-    world.request_stop(game::world::ExitCode::Normal);
-    Ok(game::chat::operations::Outcome::text("Stopping the world."))
-}
-
-/// Ask the world to stop so that a supervisor starts it again: the reference's `server restart`
-/// (`cs_server.cpp:68`), whose exit code `2` its own `main` documents for "restarter"
-/// (`Main.cpp:434-439`). The world does not restart itself; the supervisor reads the code.
-pub fn world_restart(
-    _invocation: &Invocation,
-    world: &game::world::World,
-    _agent: Option<&game::agents::Agent>,
-) -> Result<game::chat::operations::Outcome, Refusal> {
-    world.request_stop(game::world::ExitCode::Restart);
-    Ok(game::chat::operations::Outcome::text(
-        "Restarting: this process stops and the supervisor starts it again.",
-    ))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// The registry a world builds: the chat operations the file's rows name, plus the world's own.
-    fn registry() -> Registry {
-        let mut registry = Registry::new();
-        game::chat::operations::register_chat(&mut registry).unwrap();
-        registry
-            .register(
-                game::chat::operations::Registration {
-                    name: "world.status",
-                    help: "what this world is running",
-                    arguments: &[],
-                },
-                game::chat::operations::world_status,
-            )
+    /// A world with the command scripts loaded and Vanilla's command table laid over them, as the
+    /// program builds it.
+    fn world() -> game::world::World {
+        let mut scripts = game::scripting::ScriptMgr::new();
+        scripts.set_script_loader(scripts::add_scripts);
+        scripts.initialize().unwrap();
+        let mut world = game::world::World::new(7);
+        world.set_scripts(scripts);
+        world
+            .load_commands("../config/flavors/Vanilla/Server/commands.json", &common::logging::Log::new())
             .unwrap();
-        registry
-            .register(
-                game::chat::operations::Registration {
-                    name: "ListTargets",
-                    help: "the alias table",
-                    arguments: &[],
-                },
-                game::chat::operations::list_targets,
-            )
-            .unwrap();
-        registry
-            .register(
-                game::chat::operations::Registration {
-                    name: "world.exit",
-                    help: "stop this world",
-                    arguments: &[],
-                },
-                world_exit,
-            )
-            .unwrap();
-        registry
-            .register(
-                game::chat::operations::Registration {
-                    name: "world.restart",
-                    help: "stop this world and exit 2",
-                    arguments: &[],
-                },
-                world_restart,
-            )
-            .unwrap();
-        registry
-    }
-
-    fn table() -> Table {
-        Table::load("../config/flavors/Vanilla/Server/commands.json", &common::logging::Log::new(), &registry()).unwrap()
+        world
     }
 
     #[test]
-    fn the_console_answers_the_row_the_file_grants() {
-        let world = game::world::World::new(7);
-        assert_eq!(
-            execute(&table(), &registry(), &world, "server info"),
-            "World 7: 0 map(s) loaded."
-        );
+    fn the_console_runs_a_line_through_the_tree() {
+        let world = world();
+        assert_eq!(execute(&world, "server info"), (true, "World 7: 0 map(s) loaded.".into()));
+        // With or without AzerothCore's markers, and with this client's.
+        assert_eq!(execute(&world, ".server info").1, "World 7: 0 map(s) loaded.");
+        assert_eq!(execute(&world, "/server info").1, "World 7: 0 map(s) loaded.");
+        // A unique prefix is the command (`TryExecuteCommand`).
+        assert_eq!(execute(&world, "ser inf").1, "World 7: 0 map(s) loaded.");
     }
 
     #[test]
-    fn a_name_no_row_grants_is_the_references_unknown_command() {
-        let world = game::world::World::new(7);
-        assert_eq!(execute(&table(), &registry(), &world, "nope"), "Unknown command");
-        // A registered operation with no row is not reachable: rows grant names, not the registry.
-        assert_eq!(execute(&table(), &registry(), &world, "@world.status"), "Unknown command");
+    fn a_name_the_tree_does_not_have_is_azerothcores_error() {
+        let world = world();
+        assert_eq!(execute(&world, "nope"), (false, "Command 'nope' does not exist".into()));
     }
 
     #[test]
-    fn a_chat_row_is_not_console_visible() {
-        let error = parse(&table(), &registry(), "tp ascalon").unwrap_err();
-        assert_eq!(error.code, UNKNOWN_OPERATION);
-        assert_eq!(error.message, "Unknown command");
+    fn a_command_the_console_may_not_run_is_not_there() {
+        let world = world();
+        // `tp` and `modify hp` are `Console::No`.
+        assert_eq!(execute(&world, "tp ascalon"), (false, "Command 'tp ascalon' does not exist".into()));
+        assert!(!execute(&world, "modify hp 500").0);
     }
 
     #[test]
-    fn a_row_takes_exactly_the_values_it_declares() {
-        let table = table();
-        let registry = registry();
-        assert!(parse(&table, &registry, "server info now").is_err());
-        let invocation = parse(&table, &registry, "server info").unwrap();
-        assert_eq!(invocation.operation, "world.status");
-        assert!(invocation.arguments.is_empty());
-        assert_eq!(invocation.caller.kind, game::chat::operations::CallerKind::Console);
+    fn a_line_that_does_not_fit_the_handler_answers_its_help() {
+        let world = world();
+        let (success, text) = execute(&world, "server info now");
+        assert!(!success);
+        assert!(text.starts_with("Syntax: /server info"), "{text}");
     }
 
     #[test]
-    fn help_lists_the_console_rows_and_nothing_else() {
-        let text = help(&table(), &registry());
-        assert!(text.contains("server info"), "{text}");
-        assert!(text.contains("world.status"), "{text}");
-        assert!(!text.contains("maps"), "a chat row is not a console command: {text}");
-        assert!(!text.contains("stuck"), "{text}");
+    fn help_and_commands_list_what_the_console_can_run() {
+        let world = world();
+        let (success, text) = execute(&world, "commands");
+        assert!(success);
+        assert!(text.starts_with("Commands available to you:"), "{text}");
+        assert!(text.contains("|- server ..."), "{text}");
+        assert!(text.contains("|- maps"), "{text}");
+        assert!(!text.contains("modify"), "a console cannot see modify: {text}");
+        assert!(!text.contains("|- tp"), "{text}");
+        let (_, text) = execute(&world, "help server");
+        assert!(text.contains("Possible subcommands:"), "{text}");
+        // A list entry is the full name (`SendCommandHelp` prints `_name`, `ChatCommand.cpp:226`).
+        assert!(text.contains("|- server info"), "{text}");
     }
 
     #[test]
-    fn a_queued_call_is_run_on_the_world_thread_and_answers_the_caller() {
-        let world = game::world::World::new(7);
-        let registry = registry();
-        let invocation = registry
-            .invocation("world.status", Arguments::none(), Caller::console())
-            .unwrap();
+    fn a_queued_line_is_run_on_the_world_thread_and_answers_the_caller() {
+        let world = world();
         let (sender, receiver) = mpsc::sync_channel(1);
         let (reply, answer) = mpsc::channel();
-        sender.send(Request { invocation, reply }).unwrap();
+        sender.send(Request { line: "server info".into(), reply }).unwrap();
         assert!(answer.try_recv().is_err());
-        process(&receiver, &registry, &world);
-        assert_eq!(answer.recv().unwrap().unwrap(), "World 7: 0 map(s) loaded.");
+        process(&receiver, &world);
+        assert_eq!(answer.recv().unwrap(), Ok("World 7: 0 map(s) loaded.".into()));
+    }
+
+    #[test]
+    fn server_exit_asks_the_world_to_stop() {
+        let world = world();
+        assert!(execute(&world, "server exit").0);
+        assert!(world.stop_requested());
     }
 }

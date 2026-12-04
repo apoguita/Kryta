@@ -1,23 +1,21 @@
 //! Local authenticated control for the world command queue.
 //!
-//! Reference: `src/server/apps/worldserver/ACSoap/ACSoap.cpp:81-140` at 30a36ec4d: authenticate the
-//! caller, queue the command, and wait for world-thread completion. This endpoint keeps the reference's
-//! ownership - the world owns execution and a listener never runs an operation itself - and speaks JSON
-//! instead of SOAP's XML (`docs/port/14-operator-surfaces.md`).
+//! Reference: `src/server/apps/worldserver/ACSoap/ACSoap.cpp:81-140` at 30a36ec4d
+//! (`ns1__executeCommand`): authenticate the caller, refuse an empty command, queue the command line,
+//! wait for the world thread, and answer what it printed - as the result when it succeeded, as a fault
+//! when it answered an error. This endpoint keeps that ownership - the world runs the line through its
+//! command tree as the console (`CliHandler`), and a listener never runs a command itself - and speaks
+//! JSON instead of SOAP's XML (`docs/port/14-operator-surfaces.md`).
 //!
-//! A request names a registered operation and supplies the values its registration declares. The
-//! endpoint checks the credential, checks the contract, and queues the call; the world update runs it
-//! and answers with the operation's text or a refusal code.
+//! **Ported thin, and said so:** SOAP authenticates an account and needs `SEC_ADMINISTRATOR`
+//! (`ACSoap.cpp:84-107`); this endpoint authenticates the one service credential, because accounts
+//! have no security level yet.
 
 use std::io::{Read, Write};
 use std::net::{Ipv4Addr, SocketAddrV4, TcpListener, TcpStream};
 use std::path::Path;
 use std::sync::{atomic::{AtomicBool, Ordering}, mpsc, Arc};
 use std::time::Duration;
-
-use game::chat::operations::{
-    Arguments, Caller, Invocation, Registry, INVALID_ARGUMENTS, REFUSED, UNKNOWN_OPERATION,
-};
 
 use crate::command_line::Request;
 
@@ -33,7 +31,7 @@ pub struct Server {
 impl Server {
     /// Bind on loopback and begin accepting authenticated requests.
     pub fn start(port: u16, credential_file: &Path, timeout: Duration,
-                 sender: mpsc::SyncSender<Request>, registry: Arc<Registry>) -> Result<Self, String> {
+                 sender: mpsc::SyncSender<Request>) -> Result<Self, String> {
         let credential = read_credential(credential_file)?;
         let listener = TcpListener::bind(SocketAddrV4::new(Ipv4Addr::LOCALHOST, port))
             .map_err(|error| format!("control listener cannot bind: {error}"))?;
@@ -44,7 +42,7 @@ impl Server {
         let thread = std::thread::Builder::new().name("world-control".into()).spawn(move || {
             while !stopping.load(Ordering::Relaxed) {
                 match listener.accept() {
-                    Ok((stream, _)) => serve(stream, &credential, timeout, &sender, &registry),
+                    Ok((stream, _)) => serve(stream, &credential, timeout, &sender),
                     Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
                         std::thread::sleep(Duration::from_millis(25));
                     }
@@ -100,16 +98,6 @@ fn verify_permissions(_: &Path) -> Result<(), String> {
     Err("control credential permission verification is not implemented on this platform".into())
 }
 
-/// The HTTP status for a refusal code.
-fn status_of(code: &str) -> u16 {
-    match code {
-        UNKNOWN_OPERATION => 404,
-        INVALID_ARGUMENTS => 400,
-        REFUSED => 400,
-        _ => 400,
-    }
-}
-
 /// One error body: what a machine reads, in the contract's shape.
 fn error(code: &str, message: &str) -> serde_json::Value {
     serde_json::json!({"ok": false, "error": {"code": code, "message": message}})
@@ -121,21 +109,25 @@ const UNKNOWN_ENDPOINT: &str = "unknown_endpoint";
 const REQUEST_FAILED: &str = "request_failed";
 const UNAVAILABLE: &str = "unavailable";
 const UNKNOWN_COMPLETION: &str = "unknown_completion";
+/// The command answered an error: SOAP's `soap_sender_fault` with the print buffer.
+const COMMAND_FAILED: &str = "command_failed";
+/// The command was empty: SOAP's "Command can not be empty".
+const EMPTY_COMMAND: &str = "empty_command";
 
-fn serve(mut stream: TcpStream, credential: &str, timeout: Duration, sender: &mpsc::SyncSender<Request>, registry: &Registry) {
+fn serve(mut stream: TcpStream, credential: &str, timeout: Duration, sender: &mpsc::SyncSender<Request>) {
     let _ = stream.set_read_timeout(Some(timeout));
     let _ = stream.set_write_timeout(Some(timeout));
-    let result = read_request(&mut stream, credential, registry).and_then(|(id, invocation)| {
+    let result = read_request(&mut stream, credential).and_then(|(id, line)| {
         let (reply, answer) = mpsc::channel();
-        sender.try_send(Request { invocation, reply })
+        sender.try_send(Request { line, reply })
             .map_err(|_| (503, UNAVAILABLE, "world queue unavailable".to_string()))?;
         match answer.recv_timeout(timeout) {
             Ok(Ok(text)) => Ok((200, serde_json::json!({"request_id": id, "ok": true, "result": text}))),
-            Ok(Err(refusal)) => Ok((
-                status_of(refusal.code),
-                serde_json::json!({"request_id": id, "ok": false, "error": {"code": refusal.code, "message": refusal.message}}),
+            Ok(Err(text)) => Ok((
+                400,
+                serde_json::json!({"request_id": id, "ok": false, "error": {"code": COMMAND_FAILED, "message": text}}),
             )),
-            // A timeout is an unknown completion, not proof that the operation was refused.
+            // A timeout is an unknown completion, not proof that the command failed.
             Err(_) => Ok((
                 503,
                 serde_json::json!({"request_id": id, "ok": false, "error": {"code": UNKNOWN_COMPLETION, "message": "world response timed out; completion is unknown"}}),
@@ -169,53 +161,10 @@ fn drain(mut stream: TcpStream) {
     }
 }
 
-/// The values a registration declares, taken from the request's `arguments` object in its order.
-///
-/// The contract is the registration's, not the caller's: an object with the declared names and string
-/// values, and nothing else. A caller cannot introduce an argument an operation does not take.
-fn arguments_for(
-    registration: game::chat::operations::Registration,
-    value: Option<&serde_json::Value>,
-) -> Result<Arguments, (u16, &'static str, String)> {
-    let object = match value {
-        Some(serde_json::Value::Object(object)) => object,
-        Some(_) => return Err((400, INVALID_ARGUMENTS, "arguments must be an object".into())),
-        None if registration.arguments.is_empty() => return Ok(Arguments::none()),
-        None => return Err((400, INVALID_ARGUMENTS, "arguments are required".into())),
-    };
-    if object.is_empty() {
-        return if registration.arguments.is_empty() {
-            Ok(Arguments::none())
-        } else {
-            Err((400, INVALID_ARGUMENTS, "arguments are required".into()))
-        };
-    }
-    let mut values = Vec::with_capacity(registration.arguments.len());
-    for name in registration.arguments {
-        let Some(value) = object.get(*name) else {
-            return Err((400, INVALID_ARGUMENTS, format!("argument {name:?} is required")));
-        };
-        let Some(text) = value.as_str() else {
-            return Err((400, INVALID_ARGUMENTS, format!("argument {name:?} must be a string")));
-        };
-        values.push(text.to_string());
-    }
-    let mut unknown: Vec<&String> = object
-        .keys()
-        .filter(|key| !registration.arguments.contains(&key.as_str()))
-        .collect();
-    if !unknown.is_empty() {
-        unknown.sort();
-        return Err((400, INVALID_ARGUMENTS, format!("argument {:?} is not one this operation takes", unknown[0])));
-    }
-    Ok(Arguments::of(values))
-}
-
 fn read_request(
     stream: &mut TcpStream,
     credential: &str,
-    registry: &Registry,
-) -> Result<(String, Invocation), (u16, &'static str, String)> {
+) -> Result<(String, String), (u16, &'static str, String)> {
     let mut data = Vec::new();
     let mut byte = [0u8; 1];
     while !data.ends_with(b"\r\n\r\n") && data.len() < MAX_REQUEST as usize {
@@ -224,7 +173,7 @@ fn read_request(
     }
     let header = std::str::from_utf8(&data).map_err(|_| (400, REQUEST_FAILED, "invalid headers".into()))?;
     let mut lines = header.split("\r\n");
-    if lines.next() != Some("POST /v1/operations HTTP/1.1") {
+    if lines.next() != Some("POST /v1/commands HTTP/1.1") {
         return Err((404, UNKNOWN_ENDPOINT, "unknown endpoint".into()));
     }
     let mut length = None;
@@ -254,19 +203,12 @@ fn read_request(
     let id = value.get("request_id").and_then(|v| v.as_str()).filter(|s| !s.is_empty())
         .ok_or_else(|| (400, REQUEST_FAILED, "request_id is required".into()))?
         .to_owned();
-    let operation = value.get("operation").and_then(|v| v.as_str()).filter(|s| !s.is_empty())
-        .ok_or_else(|| (400, REQUEST_FAILED, "operation is required".into()))?
-        .to_owned();
-    let Some(registration) = registry.get(&operation) else {
-        return Err((404, UNKNOWN_OPERATION, format!("unknown operation: {operation}")));
-    };
-    let arguments = arguments_for(registration, value.get("arguments"))?;
-    // The caller is the service credential's machine, vouched for by the adapter - never a name the
-    // body supplies.
-    let invocation = registry
-        .invocation(&operation, arguments, Caller::api("local-control"))
-        .map_err(|refusal| (status_of(refusal.code), refusal.code, refusal.message))?;
-    Ok((id, invocation))
+    // `if (!command || !*command)`: an empty line is a fault, never queued.
+    let command = value.get("command").and_then(|v| v.as_str()).map(str::trim).unwrap_or_default();
+    if command.is_empty() {
+        return Err((400, EMPTY_COMMAND, "Command can not be empty".into()));
+    }
+    Ok((id, command.to_owned()))
 }
 
 #[cfg(test)]
@@ -276,34 +218,10 @@ mod tests {
     //! credential check, the contract and the queue without a database.
 
     use super::*;
-    use game::chat::operations::{Refusal, Registration};
     use std::net::TcpListener;
     use std::sync::mpsc::Receiver;
 
     const CREDENTIAL: &str = "0123456789abcdef0123456789abcdef";
-
-    fn registry() -> Registry {
-        let mut registry = Registry::new();
-        registry
-            .register(
-                Registration { name: "world.status", help: "what this world is running", arguments: &[] },
-                game::chat::operations::world_status,
-            )
-            .unwrap();
-        registry
-            .register(
-                Registration { name: "echo", help: "answers its value", arguments: &["text"] },
-                |invocation: &Invocation,
-                 _world: &game::world::World,
-                 _agent: Option<&game::agents::Agent>| {
-                    Ok(game::chat::operations::Outcome::text(
-                        invocation.arguments.get(0).unwrap_or_default(),
-                    ))
-                },
-            )
-            .unwrap();
-        registry
-    }
 
     /// A connected pair: the side `serve` answers on, and the side the caller writes on.
     fn pair() -> (TcpStream, TcpStream) {
@@ -320,9 +238,8 @@ mod tests {
     {
         let (server, mut client) = pair();
         let (sender, receiver) = mpsc::sync_channel::<Request>(capacity);
-        let registry = Arc::new(registry());
         let world = std::thread::spawn(move || world(receiver));
-        let serving = std::thread::spawn(move || serve(server, CREDENTIAL, Duration::from_millis(200), &sender, &registry));
+        let serving = std::thread::spawn(move || serve(server, CREDENTIAL, Duration::from_millis(200), &sender));
         client.write_all(request.as_bytes()).unwrap();
         let mut response = String::new();
         client.read_to_string(&mut response).unwrap();
@@ -338,24 +255,26 @@ mod tests {
         (status, serde_json::from_str(body).unwrap())
     }
 
-    /// A request body, well formed unless the caller says otherwise.
-    fn body(operation: &str) -> String {
-        serde_json::json!({"request_id": "t1", "operation": operation, "arguments": {}}).to_string()
+    /// A request body naming one command line.
+    fn body(command: &str) -> String {
+        serde_json::json!({"request_id": "t1", "command": command}).to_string()
     }
 
     /// A complete HTTP request with an optional bearer token.
     fn request(token: Option<&str>, body: &str) -> String {
         let auth = token.map(|token| format!("Authorization: Bearer {token}\r\n")).unwrap_or_default();
-        format!("POST /v1/operations HTTP/1.1\r\nHost: localhost\r\n{auth}Content-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len())
+        format!("POST /v1/commands HTTP/1.1\r\nHost: localhost\r\n{auth}Content-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len())
+    }
+
+    fn not_queued(receiver: Receiver<Request>) {
+        assert!(receiver.recv_timeout(Duration::from_millis(300)).is_err(), "this request must not be queued");
     }
 
     #[test]
-    fn a_registered_operation_answers_its_result_and_the_world_sees_the_call() {
-        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("world.status")), 4, |receiver| {
+    fn a_command_answers_what_it_printed_and_the_world_sees_the_line() {
+        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("server info")), 4, |receiver| {
             let request = receiver.recv().unwrap();
-            assert_eq!(request.invocation.operation, "world.status");
-            assert_eq!(request.invocation.caller.kind, game::chat::operations::CallerKind::Api);
-            assert_eq!(request.invocation.caller.name, "local-control");
+            assert_eq!(request.line, "server info");
             request.reply.send(Ok("World 7: 0 map(s) loaded.".into())).unwrap();
         });
         assert_eq!(status, 200, "{body}");
@@ -365,79 +284,42 @@ mod tests {
     }
 
     #[test]
-    fn the_declared_arguments_are_taken_in_order_and_an_extra_one_is_refused() {
-        let with_value = serde_json::json!({"request_id": "t1", "operation": "echo", "arguments": {"text": "hi"}}).to_string();
-        let (status, body) = exchange(&request(Some(CREDENTIAL), &with_value), 4, |receiver| {
-            let request = receiver.recv().unwrap();
-            assert_eq!(request.invocation.arguments.get(0), Some("hi"));
-            request.reply.send(Ok("hi".into())).unwrap();
-        });
-        assert_eq!(status, 200, "{body}");
-        assert_eq!(body["result"], "hi");
-
-        let extra = serde_json::json!({"request_id": "t1", "operation": "echo", "arguments": {"text": "hi", "other": "no"}}).to_string();
-        let not_queued = |receiver: Receiver<Request>| {
-            assert!(receiver.recv_timeout(Duration::from_millis(300)).is_err(), "an extra argument must not be queued");
-        };
-        let (status, body) = exchange(&request(Some(CREDENTIAL), &extra), 4, not_queued);
-        assert_eq!(status, 400, "{body}");
-        assert_eq!(body["error"]["code"], "invalid_arguments");
-
-        let missing = serde_json::json!({"request_id": "t1", "operation": "echo", "arguments": {}}).to_string();
-        let (status, _) = exchange(&request(Some(CREDENTIAL), &missing), 4, not_queued);
-        assert_eq!(status, 400);
-
-        let wrong_type = serde_json::json!({"request_id": "t1", "operation": "echo", "arguments": {"text": 7}}).to_string();
-        let (status, _) = exchange(&request(Some(CREDENTIAL), &wrong_type), 4, not_queued);
-        assert_eq!(status, 400);
-    }
-
-    #[test]
-    fn an_unknown_operation_is_not_found_with_its_own_code() {
+    fn a_command_that_answered_an_error_is_a_fault_with_what_it_printed() {
         let (status, body) = exchange(&request(Some(CREDENTIAL), &body("nope")), 4, |receiver| {
-            assert!(receiver.recv_timeout(Duration::from_millis(300)).is_err(), "an unknown operation is not queued");
-        });
-        assert_eq!(status, 404, "{body}");
-        assert_eq!(body["error"]["code"], "unknown_operation");
-        assert!(body["error"]["message"].as_str().unwrap().contains("unknown operation: nope"), "{body}");
-    }
-
-    #[test]
-    fn an_operation_that_refuses_answers_its_code_and_status() {
-        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("world.status")), 4, |receiver| {
             let request = receiver.recv().unwrap();
-            request.reply.send(Err(Refusal::new(REFUSED, "you are already here"))).unwrap();
+            request.reply.send(Err("Command 'nope' does not exist".into())).unwrap();
         });
         assert_eq!(status, 400, "{body}");
         assert_eq!(body["ok"], false);
-        assert_eq!(body["error"]["code"], REFUSED);
-        assert_eq!(body["error"]["message"], "you are already here");
+        assert_eq!(body["error"]["code"], "command_failed");
+        assert_eq!(body["error"]["message"], "Command 'nope' does not exist");
         assert_eq!(body["request_id"], "t1");
     }
 
     #[test]
+    fn an_empty_command_is_refused_and_never_queued() {
+        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("   ")), 4, not_queued);
+        assert_eq!(status, 400, "{body}");
+        assert_eq!(body["error"]["code"], "empty_command");
+        assert_eq!(body["error"]["message"], "Command can not be empty");
+    }
+
+    #[test]
     fn a_request_without_the_credential_is_refused_and_never_reaches_the_world() {
-        let (status, body) = exchange(&request(None, &body("world.status")), 4, |receiver| {
-            assert!(receiver.recv_timeout(Duration::from_millis(300)).is_err(), "an unauthenticated request must not be queued");
-        });
+        let (status, body) = exchange(&request(None, &body("server info")), 4, not_queued);
         assert_eq!(status, 401, "{body}");
         assert_eq!(body["error"]["code"], "authentication_failed");
     }
 
     #[test]
     fn a_request_with_the_wrong_credential_is_refused() {
-        let (status, _) = exchange(&request(Some("ffffffffffffffffffffffffffffffff"), &body("world.status")), 4, |receiver| {
-            assert!(receiver.recv_timeout(Duration::from_millis(300)).is_err(), "a wrongly authenticated request must not be queued");
-        });
+        let (status, _) = exchange(&request(Some("ffffffffffffffffffffffffffffffff"), &body("server info")), 4, not_queued);
         assert_eq!(status, 401);
     }
 
     #[test]
     fn a_body_that_is_not_the_contract_is_rejected() {
-        let not_queued = |receiver: Receiver<Request>| {
-            assert!(receiver.recv_timeout(Duration::from_millis(300)).is_err(), "an invalid body must not be queued");
-        };
-        let (status, body) = exchange(&request(Some(CREDENTIAL), "{\"operation\":\"world.status\"}"), 4, not_queued);
+        let (status, body) = exchange(&request(Some(CREDENTIAL), "{\"command\":\"server info\"}"), 4, not_queued);
         assert_eq!(status, 400, "{body}");
         let (status, _) = exchange(&request(Some(CREDENTIAL), "not json"), 4, not_queued);
         assert_eq!(status, 400);
@@ -446,7 +328,7 @@ mod tests {
     #[test]
     fn a_full_queue_is_reported_as_unavailable() {
         // A rendezvous channel with no receiver blocked in `recv` cannot accept, which is a full queue.
-        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("world.status")), 0, |_receiver| {
+        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("server info")), 0, |_receiver| {
             std::thread::sleep(Duration::from_millis(50));
         });
         assert_eq!(status, 503, "{body}");
@@ -456,7 +338,7 @@ mod tests {
 
     #[test]
     fn a_world_that_does_not_answer_is_a_timeout_naming_unknown_completion() {
-        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("world.status")), 1, |receiver| {
+        let (status, body) = exchange(&request(Some(CREDENTIAL), &body("server info")), 1, |receiver| {
             let request = receiver.recv().unwrap();
             drop(request.reply);
         });
@@ -468,7 +350,7 @@ mod tests {
     #[test]
     fn a_missing_credential_file_is_refused_before_anything_listens() {
         let (sender, _receiver) = mpsc::sync_channel(1);
-        let error = Server::start(0, Path::new("no-such-credential"), Duration::from_secs(1), sender, Arc::new(Registry::new()))
+        let error = Server::start(0, Path::new("no-such-credential"), Duration::from_secs(1), sender)
             .err()
             .expect("a missing credential file must refuse the listener");
         assert!(error.contains("credential file is unavailable"), "{error}");

@@ -109,62 +109,20 @@ impl WorldSession {
                 );
             }
             '/' => {
-                // The command surface is a file (`config/flavors/Vanilla/Server/commands.json`): the names, whether a name takes
-                // an argument, and the operation it runs are data, and Rust keeps the operations
-                // (`docs/decisions/0011-the-command-surface-is-content.md`). GWPS's two
-                // dispatch points are that file's rows - `GmCommands.c` for `/tp`, `/teleport` and
-                // `/maps`, `GmChat.c` for `/stuck` - and every one of them names a registration in the
-                // world's own registry. There is no match on a command here.
-                let spoken = spoken.trim();
-                let Some((row, values)) = self.world.commands().resolve_chat(spoken) else {
-                    // `GameSrv_SendInvalidCommand`: GWPS's text is "Unknown command"
-                    // (`GmChat.c:130-140`). A command asked with the wrong shape is this answer too:
-                    // GWPS checks `argument.is_empty()` per command (`GmCommand_ToAscii`).
-                    self.answer_line(state, peer, "Unknown command");
-                    return;
-                };
-                let Some(tag) = self.player_tag(state, peer) else {
-                    return;
-                };
-                let registry = self.world.operations();
-                let invocation = match registry.invocation(
-                    &row.operation,
-                    crate::chat::operations::Arguments::of(values),
-                    crate::chat::operations::Caller::chat(tag),
-                ) {
-                    Ok(invocation) => invocation,
-                    Err(refusal) => {
-                        self.answer_line(state, peer, &refusal.message);
-                        return;
-                    }
-                };
-                // The agent this connection holds, taken through `with_agent` so the standing it
-                // records stays recorded, and handed to the operation as the caller's own.
-                let agent = self.with_agent(state, |agent| (*agent).clone());
-                let outcome = match registry.invoke(&invocation, &self.world, agent.as_ref()) {
-                    Ok(outcome) => outcome,
-                    Err(refusal) => {
-                        self.answer_line(state, peer, &refusal.message);
-                        return;
-                    }
-                };
-                match outcome {
-                    // Text: the wire half is answered, the log half is logged - GWPS's two
-                    // outputs for `/maps` (`chat.rs:288-324`).
-                    crate::chat::operations::Outcome::Text { wire, log } => {
-                        for line in &wire {
-                            self.answer_line(state, peer, line);
-                        }
-                        for line in &log {
-                            self.say(LogLevel::Debug, format!("Gameplay connection from {peer}: {line}"));
-                        }
-                    }
-                    crate::chat::operations::Outcome::Frames(frames) => {
-                        self.send(peer, &frames, "an operation's frames");
-                    }
-                    crate::chat::operations::Outcome::Transfer { argument } => {
-                        self.answer_teleport_command(state, peer, sheet, &argument);
-                    }
+                // A command: AzerothCore's `ChatHandler(session).ParseCommands(msg)`
+                // (`Handlers/ChatHandler.cpp:302-308`), with `/` - this client's marker, read above as
+                // the channel - in place of AzerothCore's `.` and `!`. The commands are the command
+                // scripts' (`scripts/src/Commands/`), with the flavor's help and levels laid over them
+                // (`docs/decisions/0011-the-command-surface-is-content.md`). There is no match on a
+                // command here.
+                let world = std::sync::Arc::clone(&self.world);
+                let mut line = ChatLine { session: self, state, peer, sheet };
+                let mut handler = crate::chat::chat_handler::ChatHandler::new(&world, &mut line);
+                if !handler.parse_commands(&spoken) {
+                    self.say(
+                        LogLevel::Debug,
+                        format!("Gameplay connection from {peer}: {spoken:?} is not a command line; nothing is answered."),
+                    );
                 }
             }
             other => {
@@ -214,6 +172,61 @@ impl WorldSession {
         self.say(LogLevel::Debug, format!("Gameplay connection from {peer}: {text}"));
     }
 
+}
+
+/// One command line's session: what AzerothCore's `ChatHandler` reaches through `m_session`, for the
+/// connection the line arrived on.
+struct ChatLine<'s> {
+    session: &'s WorldSession,
+    state: &'s mut Connection,
+    peer: &'s str,
+    sheet: &'s CharacterSheet,
+}
+
+impl crate::chat::chat_handler::ChatSession for ChatLine<'_> {
+    /// Every account is `SEC_PLAYER`: the account has no security level yet, and `SEC_PLAYER` is
+    /// AzerothCore's level for an account with no `account_access` row (`AccountMgr::GetSecurity`).
+    fn security(&self) -> common::common::AccountTypes {
+        common::common::AccountTypes::Player
+    }
+
+    fn player_name(&self) -> String {
+        self.sheet.name.clone()
+    }
+
+    /// One `CHAT_MSG_SYSTEM` line is this client's server-composed line (`answer_line`).
+    fn send_sys_line(&mut self, line: &str) {
+        self.session.answer_line(self.state, self.peer, line);
+    }
+
+    fn with_player(&mut self, work: &mut dyn FnMut(&mut crate::agents::Agent)) -> bool {
+        self.session.with_agent(self.state, |agent| work(agent)).is_some()
+    }
+
+    fn send_frames(&mut self, frames: Vec<Vec<u8>>, what: &str) {
+        self.session.send(self.peer, &frames, what);
+    }
+
+    fn teleport(&mut self, destination: &str) {
+        self.session.answer_teleport_command(self.state, self.peer, self.sheet, destination);
+    }
+
+    fn log(&mut self, line: &str) {
+        self.session.say(LogLevel::Debug, format!("Gameplay connection from {}: {line}", self.peer));
+    }
+
+    fn usage_context(&mut self) -> String {
+        format!(
+            "Player: {} (Connection: {}) Map: {} Player id: {}",
+            self.sheet.name,
+            self.peer,
+            self.state.map_id(),
+            self.state.player_id()
+        )
+    }
+}
+
+impl WorldSession {
     /// This connection's player id as the chat tag carries it: `0x0061` and `0x005E` hold a `u16`
     /// (`research/OpenTyria/code/OpenTyria/GameMsg.h:591-595`, `msgdefs.info` `GAME_SMSG_0097`), and the
     /// ids this world allocates start at one and climb per map (`Districts/Peers.rs`, `allocate`), so the

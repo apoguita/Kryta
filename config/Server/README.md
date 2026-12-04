@@ -8,7 +8,7 @@ What one machine chooses for itself and does not share, as opposed to what a fla
 |---|---|---|
 | `admin.json` | the first game account: the login name and the portal token. Not the administrator identity of `docs/decisions/0013-the-admin-identity-is-a-file.md`, which is a file of its own and is not built | `authserver` at every start, `AdminAccountFile` (default `config/Server/admin.json`); it writes an `account` row only when the account table is empty (`authserver/src/main.rs`) |
 
-The chat command surface, `commands.json`, was here until 2026-11-27. It is what a server setup
+The command table, `commands.json`, was here until 2026-11-27. It is what a server setup
 defines, so it is in the flavor: `config/flavors/Vanilla/Server/commands.json`
 (`docs/decisions/0016-a-server-is-a-flavor.md`).
 

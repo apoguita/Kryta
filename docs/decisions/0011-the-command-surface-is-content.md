@@ -1,45 +1,57 @@
-# 0011 - Command names map to server API functions
+# 0011 - Commands are AzerothCore's command tree
 
-Status: accepted; corrected to reflect the owner's clarification. The command rows and the shared
-operation registry exist; a command permission model and the Lua caller remain planned.
+Status: accepted, 2026-12-03, replacing the earlier decision that command names were JSON rows mapped
+to a registry of operations. The owner asked for a proper command system built on AzerothCore's
+("we have the chat commands so far that are hacked together, we need a proper system, we can also
+use azerothcore systems").
 
 ## Decision
 
-`config/Server/commands.json` holds command names, aliases and their mapping to an operation. The `operation`
-value names the registered Rust API function: for example, `tp` maps to the teleport function. The
-same function executes when called from a GM command, console, management tool or another authorized
-caller. Adding an alias to an existing mapping needs a data change, not another implementation.
+Commands are AzerothCore's `ChatCommands` system (`src/server/game/Chat/ChatCommands/`,
+`src/server/scripts/Commands/` at `30a36ec4d`), ported:
 
-The command reader (`game/src/Chat/Commands.rs`) resolves each row's `operation` through the
-`Registry` in `game/src/Chat/Operations.rs` when the file is read; there is no enum of commands, and a
-row naming an unregistered operation or undeclared parameters is refused at start-up. The world
-program builds one registry (`worldserver/src/main.rs`) and three callers invoke it: a chat line
-(`game/src/Handlers/ChatHandler.rs`), the embedded console (`worldserver/src/CommandLine/`) and the
-loopback control endpoint (`worldserver/src/RemoteAccess/`), which the management panel's console
-page calls from another process. The contract is `docs/port/14-operator-surfaces.md`.
+- **A command is declared in code by a command script**, as AzerothCore's `cs_*.cpp` declare theirs:
+  a name, a handler with typed arguments, the security level it needs and whether the console may run
+  it (`ChatCommandBuilder`). The scripts are `scripts/src/Commands/`, registered on the script manager
+  as `CommandScript`s (`game/src/Scripting/mod.rs`).
+- **The flavor's command table gives each command its help text and, where it differs, its level**:
+  `config/flavors/<flavor>/Server/commands.json`, AzerothCore's `command` table (`name`, `security`,
+  `help`). A row naming no command is logged and skipped; a level that differs from the script's
+  overrides it with a warning (`LoadCommandMap`, `ChatCommand.cpp:82-138`).
+- **One tree, every caller.** The tree (`game/src/Chat/ChatCommands/ChatCommand.rs`) is built once at
+  start-up and held by the world. A chat line after `/` (`game/src/Handlers/ChatHandler.rs`), the
+  embedded console (`worldserver/src/CommandLine/`) and the loopback control endpoint
+  (`worldserver/src/RemoteAccess/`, AzerothCore's SOAP) all run a line through it with a
+  `ChatHandler` (`game/src/Chat/Chat.rs`); the console and the endpoint run as AzerothCore's
+  `CliHandler`, on the world's update thread. `kryta-cli` and the panel's Console page send a command
+  line to the endpoint. A token may be any unique prefix; an ambiguous one lists the candidates; a
+  handler that fails without a message is answered with its help.
+- **Who may run what is a security level**, AzerothCore's `AccountTypes` (`common/src/Common.rs`). The
+  console sees `Console::Yes` commands only, whatever their level.
 
-Lua remains the planned authoring surface for world behaviour and can call server operations. Its
-runtime, bindings and any script-defined commands remain to be designed in
-`docs/port/11-content-and-behaviour.md`. Lua is not a required intermediate step for a JSON command
-mapped to a Rust function.
+## What this tree does differently, and why
 
-## Constraints and status
-
-- Command names and aliases are content; the function owns the operation. The same execution must
-  not be duplicated for each caller.
-- Rule 0 governs client-visible behaviour, including existing command arguments,
-  refusals, order and frames; the parity audit applies to any change to them.
-- The existing travel target alias table and `/maps` text remain in Rust. Their relocation is not
-  complete. Client-facing changes require comparison with their source and the audit.
-- Current account rows provide no command permission model, and no per-account authorization is
-  implemented. The control endpoint is authenticated only by its service credential, and the `Lua`
-  caller kind waits for the Lua runtime.
-- `docs/decisions/0012-chat-text-is-sent.md` records the chat output and its live-client evidence.
+- The command marker in game is `/`, the Guild Wars client's, not AzerothCore's `.` or `!`; the
+  console takes a line with or without any of them. The help texts say `/`.
+- Accounts have no security level yet, so every player is `SEC_PLAYER` (AzerothCore's level for an
+  account with no `account_access` row). Commands at level 2 and above (`modify hp`, `modify energy`)
+  are not visible in game until accounts carry a level; that is the next subject.
+- No target is recorded, so a command's selected player is the speaker - AzerothCore's own answer when
+  nothing is selected.
+- No RBAC, no command hooks, no `.reload command`, no `readline` completion on the console (the tree
+  answers completions for the day it has a line editor). The control endpoint authenticates the one
+  service credential, not an administrator account as SOAP does.
+- The texts are AzerothCore's `acore_string` rows (`game/src/Chat/Language.rs`), in code until a
+  flavor's strings file is placed (`docs/port/20-open-issues.md`). A line no command matches answers
+  AzerothCore's "Command '...' does not exist" (`LANG_CMD_INVALID`) where GWPS answered "Unknown
+  command", and `/tp` with no name answers its help.
+- GWPS's commands (`tp`, `teleport`, `maps`, `stuck`) keep GWPS's behaviour inside command scripts
+  (`cs_tele`, `cs_misc`), at level 0.
 
 ## What proves it
 
-A JSON alias resolves to the same registered function as its primary name; invalid mappings are
-reported; and each supported caller obtains the result of the same operation. Existing chat commands
-retain their ported behaviour and client-visible frames, checked against evidence and a real client.
-The tests and the live runs that show each of these are in `docs/port/05-tooling.md`, "One command
-surface, one registry".
+The tree's own tests (`game/src/Chat/ChatCommands/ChatCommand.rs`: prefixes, ambiguity, levels, the
+flavor's override, help on failure, a game master's `modify hp` changing a body), the console's
+(`worldserver/src/CommandLine/mod.rs`) and the endpoint's (`worldserver/src/RemoteAccess/mod.rs`), and
+the running world answering `kryta-cli server info`, `commands`, `help server info` and `ser inf`.
+**Not yet seen on a client:** a `/` command in game since this change.

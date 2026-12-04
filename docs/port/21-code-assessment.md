@@ -32,8 +32,11 @@ title code, and what was left behind when one implementation replaced another.
 - **The small game rules**: `Maps/Placement.rs`, the geometry in `Maps/Portals.rs`, `Maps/InstanceTable.rs`,
   `Maps/Cartography.rs`, `Districts` (`enter`, `leave`, `sweep`), `Characters/Equipping.rs`,
   `Agents/mod.rs` and `Agents/Entry.rs`. Pure logic, real tests.
-- **The command registry** (`game/src/Chat/Operations.rs`, `Commands.rs`): operations return an outcome
-  and never send; chat, console and the control endpoint share one implementation.
+- **One command path for chat, console and the control endpoint.** The registry read here
+  (`game/src/Chat/Operations.rs`, `Commands.rs`) was replaced on 2026-12-03 by AzerothCore's command
+  tree (`game/src/Chat/ChatCommands/`, `scripts/src/Commands/`;
+  `docs/decisions/0011-the-command-surface-is-content.md`), which keeps the one path; the tree has not
+  been assessed.
 - **The portal** (`game/src/Portal/`), **the script manager** (`game/src/Scripting/`) and
   **`Accounts/mod.rs`**, which is the shape the other repositories should have.
 - **Terrain and Pack**: function-for-function ports of ASURA's pathfinder and archive reader, with

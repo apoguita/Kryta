@@ -79,7 +79,8 @@ Binding on the design work:
       (`game/src/Globals/ObjectMgr.rs`; AzerothCore's `SetInitialWorldSettings` loading
       `player_class_stats` and `creature_classlevelstats`). The world's log says what it read;
       nothing uses the rules during play yet;
-   2. the body holds health and energy: current and maximum each, changed only through AzerothCore's
+   2. **done:** the body holds health and energy (`game/src/Agents/Unit.rs`, `Agent::unit`): current
+      and maximum each, changed only through AzerothCore's
       `Unit::SetHealth`, `SetMaxHealth`, `ModifyHealth` (`Unit.cpp:11953`, `:12003`, `:10725`) and
       `Unit::SetPower`, `SetMaxPower`, `ModifyPower` (`Unit.cpp:12041`, `:12092`, `:10783`), with the
       Guild Wars rules where they differ (current follows a change of maximum; maximum health never
@@ -94,6 +95,11 @@ Binding on the design work:
    6. hard mode as the difficulty of a party and of the copy it plays in (AzerothCore's
       `Group::SetDungeonDifficulty`, instances kept per map and difficulty); the switch waits for a
       retail recording of it.
+   Beside them, the way to operate them: AzerothCore's command tree, ported
+   (`docs/decisions/0011-the-command-surface-is-content.md`). Chat, the console and the control
+   endpoint run one tree; `modify hp` and `modify energy` (`scripts/src/Commands/cs_modify.rs`) set a
+   body's numbers through the functions of step 2. They are level 2, and every account is a player
+   until accounts carry a security level - the next piece of the command system.
 3. Then, each on its own: whatever the owner names next. The research for later subjects is already
    gathered and is read, not adopted: `docs/port/29-mechanics-inventory.md`,
    `docs/port/32-world-inventory.md`, `docs/port/30-skill-census.md`, `docs/port/28-skill-system.md`,

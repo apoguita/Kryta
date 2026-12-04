@@ -86,11 +86,7 @@ fn run(args: &[String]) -> Result<game::world::ExitCode, String> {
     let databases = open_databases(&mut config, &log, repair)?;
 
     // Stage 7. Reference: `sWorld->SetInitialWorldSettings()`.
-    let LoadedWorld {
-        world,
-        operations,
-        realm,
-    } = load_world(&config, &log, scripts, &databases)?;
+    let LoadedWorld { world, realm } = load_world(&config, &log, scripts, &databases)?;
 
     // Stage 8. Reference: `sWorldSocketMgr.StartWorldNetwork(*ioContext, worldListener, worldPort,
     // networkThreads)`.
@@ -101,14 +97,13 @@ fn run(args: &[String]) -> Result<game::world::ExitCode, String> {
     world.on_startup();
 
     // Reference: Main.cpp:400-408 and CliRunnable.cpp:231: submit to the world update.
-    let (control, command_receiver) = start_console_and_control(&config, &log, &world, &operations)?;
+    let (control, command_receiver) = start_console_and_control(&config, &log)?;
 
     // The world's loop: `WorldUpdateLoop` (`Main.cpp:584-620`).
     let world_loop = start_world_loop(
         &log,
         &world,
         &sockets,
-        operations,
         command_receiver,
         &listener,
         bound,
@@ -159,8 +154,6 @@ struct Databases {
 struct LoadedWorld {
     /// The world, shared from here on.
     world: Arc<game::world::World>,
-    /// The operations this world answers.
-    operations: Arc<game::chat::operations::Registry>,
     /// `RealmID`: which world this is.
     realm: u32,
 }
@@ -442,7 +435,7 @@ fn open_database(
 /// Stage 7: build the world and load everything the game is made of, before the listener opens.
 ///
 /// Reference: `sWorld->SetInitialWorldSettings()`. Each step below is one function, in the order
-/// the content is read: the maps and titles, the operations and the command surface, the wire
+/// the content is read: the maps and titles, the command tree, the wire
 /// capture, the world's numbers, the path graphs, the creation screen, the doorways, the instance
 /// table and the item definitions.
 fn load_world(
@@ -461,7 +454,7 @@ fn load_world(
 
     let (pack, hostable) = load_maps(config, log, &mut world)?;
     let files = read_content_files(config)?;
-    let operations = load_operations_and_commands(&files, log, &mut world)?;
+    load_commands(&files, log, &mut world)?;
     start_wire_capture(config, log)?;
     load_world_settings(config, log, &mut world)?;
     load_graphs(config, log, &hostable, &pack, &mut world)?;
@@ -472,7 +465,6 @@ fn load_world(
 
     Ok(LoadedWorld {
         world: Arc::new(world),
-        operations,
         realm,
     })
 }
@@ -564,62 +556,14 @@ fn read_content_files(config: &Config) -> Result<ContentFiles, String> {
     })
 }
 
-/// Register the operations this world answers, then read the command rows that name them.
+/// Build the command tree: the command scripts registered at stage 5, with the flavor's command
+/// table laid over them.
 ///
-/// The operations come before the rows: a row names one of them, and a name the registry does not
-/// have is refused at start-up (`docs/port/14-operator-surfaces.md`). The chat operations live in
-/// the game library and are registered here beside the world's own.
-fn load_operations_and_commands(
-    files: &ContentFiles,
-    log: &Log,
-    world: &mut game::world::World,
-) -> Result<Arc<game::chat::operations::Registry>, String> {
-    let mut operations = game::chat::operations::Registry::new();
-    game::chat::operations::register_chat(&mut operations)?;
-    operations.register(
-        game::chat::operations::Registration {
-            name: "world.status",
-            help: "what this world is running",
-            arguments: &[],
-        },
-        game::chat::operations::world_status,
-    )?;
-    operations.register(
-        game::chat::operations::Registration {
-            name: "ListTargets",
-            help: "the alias table this world answers",
-            arguments: &[],
-        },
-        game::chat::operations::list_targets,
-    )?;
-    operations.register(
-        game::chat::operations::Registration {
-            name: "world.operations",
-            help: "the operations this world registers, one a line",
-            arguments: &[],
-        },
-        command_line::list_operations,
-    )?;
-    operations.register(
-        game::chat::operations::Registration {
-            name: "world.exit",
-            help: "stop this world; the process exits 0",
-            arguments: &[],
-        },
-        command_line::world_exit,
-    )?;
-    operations.register(
-        game::chat::operations::Registration {
-            name: "world.restart",
-            help: "stop this world and exit 2, so a supervisor starts it again",
-            arguments: &[],
-        },
-        command_line::world_restart,
-    )?;
-    let operations = Arc::new(operations);
-    world.set_operations(Arc::clone(&operations));
+/// AzerothCore: `Acore::ChatCommands::LoadCommandMap()` in `World::SetInitialWorldSettings`
+/// (`World.cpp:899-900`), after the scripts are loaded.
+fn load_commands(files: &ContentFiles, log: &Log, world: &mut game::world::World) -> Result<(), String> {
     world.load_commands(&files.commands, log)?;
-    Ok(operations)
+    Ok(())
 }
 
 /// Start the server-side wire capture, when `CaptureFile` names a file.
@@ -930,27 +874,19 @@ fn announce_ready(log: &Log, listener: &ListenerSettings, bound: u16, realm: u32
 fn start_console_and_control(
     config: &Config,
     log: &Log,
-    world: &game::world::World,
-    operations: &Arc<game::chat::operations::Registry>,
 ) -> Result<(Option<remote_access::Server>, Receiver<command_line::Request>), String> {
     let console_enabled = read_bool(config, "Console.Enable", true)?;
     let queue_capacity = read::<usize>(config, "Console.QueueCapacity", 64)?;
     if queue_capacity == 0 { return Err("Console.QueueCapacity must be greater than zero".into()); }
     let (command_sender, command_receiver) = std::sync::mpsc::sync_channel(queue_capacity);
-    let console_table = Arc::new(world.commands().clone());
-    let console = console_enabled
-        && command_line::start(
-            command_sender.clone(),
-            Arc::clone(&console_table),
-            Arc::clone(operations),
-        );
+    let console = console_enabled && command_line::start(command_sender.clone());
     let (control_enabled, _) = config.value_bool("Control.Enable", false).map_err(|error| error.to_string())?;
     let control = if control_enabled {
         let (port, _) = config.value::<u16>("Control.Port", 7878).map_err(|error| error.to_string())?;
         let (path, _) = config.value_string("Control.CredentialFile", "").map_err(|error| error.to_string())?;
         let (timeout, _) = config.value::<u64>("Control.TimeoutSeconds", 5).map_err(|error| error.to_string())?;
         if path.is_empty() || timeout == 0 { return Err("Control requires a credential file and positive timeout".into()); }
-        let server = remote_access::Server::start(port, std::path::Path::new(&path), std::time::Duration::from_secs(timeout), command_sender.clone(), Arc::clone(operations))?;
+        let server = remote_access::Server::start(port, std::path::Path::new(&path), std::time::Duration::from_secs(timeout), command_sender.clone())?;
         log.out(LogLevel::Info, "server.worldserver", format!("Local world control listening on 127.0.0.1:{port}."));
         Some(server)
     } else { None };
@@ -976,7 +912,6 @@ fn start_world_loop(
     log: &Log,
     world: &Arc<game::world::World>,
     sockets: &game::server::WorldSocketMgr,
-    operations: Arc<game::chat::operations::Registry>,
     command_receiver: Receiver<command_line::Request>,
     listener: &ListenerSettings,
     bound: u16,
@@ -1007,7 +942,7 @@ fn start_world_loop(
                         continue;
                     }
                     previous = now;
-                    command_line::process(&command_receiver, &operations, &update_world);
+                    command_line::process(&command_receiver, &update_world);
                     // A console operation may have asked the world to stop (`World::StopNow`); the
                     // program's own loop is what notices, and the exit code it answers with is the
                     // world's (`Main.cpp:434-439`).
