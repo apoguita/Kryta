@@ -117,6 +117,156 @@ Rules for every test:
   4. Type `/modify health 50`. Note whether anything changes.
   5. Walk back into the outpost. Wait ten seconds. Note whether the bars show.
 
+## Experience, levels and attributes
+
+What they are for: `docs/port/35-experience-levels-attributes.md`, section 6. All on the **live game**,
+with the sniffer as in "How to make one recording". Before each, write down on paper: the character's
+level, professions, each attribute's rank, and the runes and headgear worn.
+
+- [ ] **Test 38 - experience from kills, up to a level-up.** Shows the message each kill sends, the
+  75-experience tick, and a level-up reached by a kill.
+  Where: a new level-1 character, alone, in pre-Searing Ascalon City.
+  File: `recordings/client/feature/experience/kills-to-level-2.jsonl`
+  1. Walk out into Lakeside County.
+  2. Click a single foe so its level shows, write the level down, and kill it. Wait five seconds.
+  3. Repeat step 2, one foe at a time, until the level-up message shows (2,000 experience).
+  4. Open the Hero panel (H) on the Attributes tab and write down the points shown.
+
+- [ ] **Test 39 - a party's share.** Shows how a kill's experience is divided and who counts.
+  Where: a character after the Searing, in an outpost, with three henchmen in its party.
+  File: `recordings/client/feature/experience/party-share.jsonl`
+  1. Walk into the explorable with the henchmen. Kill one foe with everyone close.
+  2. Leave the henchmen behind (flag them, or walk far ahead) and kill one foe alone.
+  3. Kill one foe while one henchman is dead.
+
+- [ ] **Test 40 - the skill point after level 20.** Shows what crossing 15,000 experience sends.
+  Where: a level-20 character a few hundred experience before its next skill point (the Hero panel
+  shows the bar), with heroes in its party.
+  File: `recordings/client/feature/experience/level-20-skill-point.jsonl`
+  1. Kill foes until the skill point arrives. Write down the skill points shown before and after.
+
+- [ ] **Test 41 - several levels in one reward.** Shows whether one reward that crosses more than one
+  level sends one level-up or several.
+  Where: a level-1 or level-2 character in pre-Searing with a quest ready to hand in worth at least
+  4,000 experience.
+  File: `recordings/client/feature/experience/multi-level-reward.jsonl`
+  1. Hand the quest in. Write down the level before and after.
+
+- [ ] **Test 42 - a boss, and hard mode.** Shows the boss and hard-mode multipliers on the wire.
+  Where: a level-20 character with hard mode unlocked.
+  File: `recordings/client/feature/experience/boss-and-hard-mode.jsonl`
+  1. In normal mode, kill a boss whose level you wrote down.
+  2. Return to the outpost, switch to hard mode, go out, and kill one ordinary foe whose level you
+     wrote down.
+
+- [ ] **Test 43 - death penalty paid back by experience.** Shows the 75-experience tick with a
+  penalty to pay back.
+  Where: a character after the Searing, in an explorable.
+  File: `recordings/client/feature/experience/death-penalty-recovery.jsonl`
+  1. Die once and be resurrected (or resurrect at the shrine).
+  2. Kill foes until the penalty shown on the health bar drops by at least two steps.
+
+- [ ] **Test 44 - spending attribute points.** Shows a spend and its answer, a fast spend, a refusal
+  and a spend outside a town.
+  Where: a character with unspent attribute points, in an outpost.
+  File: `recordings/client/feature/attributes/spend.jsonl`
+  1. Open the Hero panel (H), Attributes tab. Press + on one attribute once. Press - once.
+  2. Press + on one attribute five times as fast as possible, then - five times as fast as possible.
+  3. Spend all points, then press + on an attribute whose next rank costs more than what is left.
+  4. Walk into the explorable. Press + once, then - once.
+
+- [ ] **Test 45 - a template and a secondary profession.** Shows a template load and a change of
+  secondary profession.
+  Where: a character with two secondary professions unlocked and two saved templates, in an outpost.
+  File: `recordings/client/feature/attributes/template-and-secondary.jsonl`
+  1. Open the Skills and Attributes window (K). Load a template with the same secondary profession
+     but different ranks.
+  2. Load a template with a different secondary profession.
+  3. With points in the secondary's attributes, pick another secondary in the window's list.
+
+- [ ] **Test 46 - runes and headgear.** Shows how a bonus rank is told.
+  Where: a character in an outpost with a piece of armor carrying a minor rune, and a headgear with +1.
+  File: `recordings/client/feature/attributes/runes-and-headgear.jsonl`
+  1. Put on the armor piece with the rune. Take it off.
+  2. Put on the headgear. Take it off.
+
+- [ ] **Test 47 - an attribute quest's +15.** Shows what a quest's attribute points send.
+  Where: a character that has not done its campaign's attribute quests (for example "Forgotten Wisdom"
+  in Prophecies), ready to hand one in.
+  File: `recordings/client/feature/attributes/quest-points.jsonl`
+  1. Hand the quest in. Write down the points shown before and after.
+
+- [ ] **Test 48 - a hero's attributes.** Shows whether a hero's spend uses the same messages.
+  Where: an outpost, a hero in the party with unspent points.
+  File: `recordings/client/feature/attributes/hero-spend.jsonl`
+  1. Open the hero's panel, press + on one attribute once, then - once.
+
+## Skills: the bar and the skills window
+
+What they are for: `docs/port/36-skill-assignment.md`, section 6. All on the **live game**, with the
+sniffer as in "How to make one recording". Before each, write down the skills on the bar, slot by slot.
+
+- [ ] **Test 50 - changing the bar.** Shows each kind of edit and what the server answers.
+  Where: an outpost, with the Skills window open (K).
+  File: `recordings/client/feature/skills/bar-edits.jsonl`
+  1. Drag a skill from the list into an empty bar slot.
+  2. Drag a different skill from the list onto an occupied slot.
+  3. Drag a skill off the bar to clear its slot.
+  4. Drag one bar skill onto another bar skill.
+  5. Drag a bar skill into an empty slot.
+  6. Try to place a second elite while one is on the bar.
+
+- [ ] **Test 51 - a template, and the bar outside a town.** Shows a template load and whether the
+  client asks anything in an explorable.
+  Where: an outpost; a character with two saved templates, one with a different secondary profession.
+  File: `recordings/client/feature/skills/template-and-explorable.jsonl`
+  1. Save the bar as a template. Change two slots. Load the template.
+  2. Load the template with the other secondary profession.
+  3. Walk into the explorable. Open K and try to drag a skill onto the bar. Try to swap two bar skills.
+
+- [ ] **Test 52 - a secondary change with its skills on the bar.** Shows whether the old secondary's
+  skills leave the bar, and how.
+  Where: an outpost; two secondary-profession skills on the bar, points in its attributes, a second
+  secondary unlocked.
+  File: `recordings/client/feature/skills/secondary-change.jsonl`
+  1. Pick the other secondary profession in the K window.
+
+- [ ] **Test 53 - buying a skill from a trainer.** Shows the trainer's list and a purchase.
+  Where: an outpost with a skill trainer; a character with a free skill point and gold.
+  File: `recordings/client/feature/skills/trainer-buy.jsonl`
+  1. Talk to the trainer and open the skill list.
+  2. Buy a skill nobody on the account has.
+  3. Buy a skill another character on the account already has.
+
+- [ ] **Test 54 - a skill gained in a map.** Shows the new-skill messages outside a trainer.
+  Where: a character with a quest ready to hand in whose reward is a skill (or a Signet of Capture on
+  the bar and a boss of its profession nearby).
+  File: `recordings/client/feature/skills/skill-gained.jsonl`
+  1. Hand the quest in (or capture the elite). Note where the new skill appears.
+
+- [ ] **Test 55 - a hero's bar.** Shows a hero's bar edits and its load.
+  Where: an outpost with a hero in the party.
+  File: `recordings/client/feature/skills/hero-bar.jsonl`
+  1. Open the hero's panel. Set a skill in an empty slot. Swap two skills.
+  2. Turn one of the hero's skills off (the slot's toggle).
+  3. Load a template on the hero.
+  4. Travel to another outpost.
+
+- [ ] **Test 56 - unlocks, and when the account's list is sent.** Shows a Balthazar unlock, a tome,
+  and whether the account's list comes once a session.
+  Where: start at the character list.
+  File: `recordings/client/feature/skills/unlocks.jsonl`
+  1. Enter a character in an outpost. Travel to another outpost, and once more.
+  2. Go to the character list without logging out, and enter a different character.
+  3. In a PvP outpost, unlock one skill with Balthazar faction at the Priest of Balthazar.
+  4. Use a skill tome from the inventory and pick a skill.
+
+- [ ] **Test 57 - the bar's second list.** Shows what the bar message's second list holds.
+  Where: a guild hall, with a skill that has a PvP version (for example 817) on the bar, and two
+  Signets of Capture.
+  File: `recordings/client/feature/skills/bar-second-list.jsonl`
+  1. Enter the guild hall with that bar. Travel to a PvE outpost.
+
 ## Logging out
 
 - [ ] **Test 15 - going back to the character list and picking another character.**
@@ -186,9 +336,18 @@ standing next to each other and able to see each other. Only the watcher's clien
   1. The actor drops an item on the ground.
   2. The watcher picks it up.
 
+- [ ] **Test 49 - another player's level-up and spend, seen from outside.** Shows what the others in
+  a map are told when one player levels up or spends a point.
+  Where: the two accounts in the same pre-Searing explorable; the actor is one kill short of a level.
+  File: `recordings/client/feature/experience/seen-by-others.jsonl` (recorded on the watcher)
+  1. The actor kills a foe and levels up.
+  2. Both return to the outpost. The actor spends one attribute point.
+
 ## Still to record, in the order that unblocks the most
 
 1. Test 37, then test 36, then test 35: health and energy.
 2. Test 16.
 3. Test 2 again, once the capture tool keeps the whisper answer.
 4. Test 15 and tests 17 to 21.
+5. Tests 38, 44 and 41: experience, levels and attributes; then 39, 40, 42, 43, 45 to 49.
+6. Tests 50, 53 and 51: the skill bar; then 52, 54 to 57.
