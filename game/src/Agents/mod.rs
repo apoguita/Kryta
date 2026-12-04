@@ -2,7 +2,8 @@
 //!
 //! Renamed: the reference calls this directory `Entities/`.
 //!
-//! What is here: a player's own agent - where it stands, which way it faces, and the walk it is in.
+//! What is here: a player's own agent - where it stands, which way it faces, and the walk it is in -
+//! and its health and energy (`Unit.rs`, AzerothCore's `Entities/Unit/Unit`).
 //! It is the working implementation's `AgentState`, ported whole: `ASURA/crates/asura-world/src/agent.rs:89`
 //! for the state, `:111` for the walk, `:339` for the position report, `:390` for a correction, and
 //! `:293` for a tick. Every field and every branch is that file's; the citations are above each one.
@@ -18,6 +19,10 @@ pub use entry::{entry_point, Entering, Landing};
 #[path = "Player.rs"]
 pub mod player;
 pub(crate) use player::Player;
+
+#[path = "Unit.rs"]
+pub mod unit;
+pub use unit::Unit;
 
 use std::time::{Duration, Instant};
 
@@ -69,6 +74,8 @@ pub struct Agent {
     pub move_speed: f32,
     /// Last announced manual direction, for suppressing unchanged direction replies.
     pub move_direction: (f32, f32),
+    /// Its health and energy (`Agents/Unit.rs`, AzerothCore's `Unit`).
+    pub unit: Unit,
 }
 
 /// The walk an agent is in: one segment being walked, and the waypoints after it.
@@ -111,6 +118,7 @@ impl Agent {
             move_type: 1,
             move_speed: 1.0,
             move_direction: (0.0, 0.0),
+            unit: Unit::default(),
         }
     }
 

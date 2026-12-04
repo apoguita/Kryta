@@ -446,6 +446,7 @@ mod tests {
             move_type: 0,
             move_speed: 0.0,
             move_direction: (1.0, 0.0),
+            unit: Default::default(),
         }
     }
 

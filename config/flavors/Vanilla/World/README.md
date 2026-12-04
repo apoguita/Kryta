@@ -8,10 +8,10 @@ Vanilla/
   vanilla-title-wire.json   captured vanilla title packet records
   character_spawn.json      the map a new character is created in, per campaign
   health-rules.json   the health rules every body runs by: base maximum health by level, the pip
-                      and its caps, natural regeneration (docs/decisions/0020; not read yet)
+                      and its caps, natural regeneration (docs/decisions/0020; read at start-up)
   energy-rules.json   the energy rules every body runs by: base energy and regeneration, the pip
-                      and its caps, overcast recovery (docs/decisions/0020; not read yet)
-  hard-mode-rules.json  what hard mode changes while a party is in it (docs/decisions/0020; not read yet)
+                      and its caps, overcast recovery (docs/decisions/0020; read at start-up)
+  hard-mode-rules.json  what hard mode changes while a party is in it (docs/decisions/0020; read at start-up)
   chat.json           the chat throttle and the emotes a slash command performs (game/src/Chat/Rules.rs)
   items.json          the numbers items run by: where a dropped item lands and how long a pickup
                       holds the character (game/src/Items/Settings.rs)

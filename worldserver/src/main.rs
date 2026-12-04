@@ -477,7 +477,7 @@ fn load_world(
     })
 }
 
-/// Read the map pack into the world, then the titles, and answer the pack and the maps this world
+/// Read the map pack into the world, then the titles and the body rules, and answer the pack and the maps this world
 /// can put a client in.
 ///
 /// The maps are the pack's (`config/flavors/Vanilla/World/maps/...`): what a world *is* is a file, and a row
@@ -495,6 +495,10 @@ fn load_maps(
     let pack = game::maps::pack::Pack::load(&world_pack, log)?;
     let maps = world.load_maps(&pack, &format!("the map pack at {world_pack}"), log)?;
     world.load_titles(std::path::Path::new(&world_pack).join("titles.json"), log)?;
+    // The rules every body's health and energy run by, and what hard mode changes: one file per
+    // feature in the pack (`docs/decisions/0020-mechanic-rules-are-the-flavors.md`). AzerothCore loads
+    // its base stats in the same pass (`ObjectMgr::LoadPlayerInfo`, `LoadCreatureClassLevelStats`).
+    world.load_body_rules(&world_pack, log)?;
     // The maps this world can put a client in: a record the pack states no type or no blob for is a
     // destination the client can resolve and this world cannot load, so it is not asked for a graph
     // (`ASURA/crates/asura-world/src/catalogue.rs:54-63`).

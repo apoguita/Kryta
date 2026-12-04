@@ -73,12 +73,12 @@ Binding on the design work:
    `<feature>-rules.json` per feature in `config/flavors/<flavor>/World/` - `health-rules.json`,
    `energy-rules.json`, `hard-mode-rules.json` - one ruleset for every body, a body that differs
    states its own, and a system never decides who may use it
-   (`docs/decisions/0020-mechanic-rules-are-the-flavors.md`). Vanilla's files hold the wiki's values;
-   nothing reads them yet. Hard mode's research: `docs/evidence/hard-mode/research.md`. The order, each
+   (`docs/decisions/0020-mechanic-rules-are-the-flavors.md`). Vanilla's files hold the wiki's values. Hard mode's research: `docs/evidence/hard-mode/research.md`. The order, each
    piece agreed with the owner before it is built:
-   1. the world reads the three files at start-up and stops if one is missing or broken
-      (AzerothCore's `SetInitialWorldSettings` loading `player_class_stats` and
-      `creature_classlevelstats`) - infrastructure, its own commit;
+   1. **done:** the world reads the three files at start-up and stops if one is missing or broken
+      (`game/src/Globals/ObjectMgr.rs`; AzerothCore's `SetInitialWorldSettings` loading
+      `player_class_stats` and `creature_classlevelstats`). The world's log says what it read;
+      nothing uses the rules during play yet;
    2. the body holds health and energy: current and maximum each, changed only through AzerothCore's
       `Unit::SetHealth`, `SetMaxHealth`, `ModifyHealth` (`Unit.cpp:11953`, `:12003`, `:10725`) and
       `Unit::SetPower`, `SetMaxPower`, `ModifyPower` (`Unit.cpp:12041`, `:12092`, `:10783`), with the

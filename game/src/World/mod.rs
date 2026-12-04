@@ -122,6 +122,9 @@ pub struct World {
     creation: crate::creation::Tables,
     /// Captured vanilla title metadata read from this world's pack.
     titles: crate::characters::titles::VanillaTitles,
+    /// The health, energy and hard mode rules every body runs by, read from the world pack
+    /// (`game/Globals/ObjectMgr.rs`, `docs/decisions/0020-mechanic-rules-are-the-flavors.md`).
+    body_rules: crate::globals::object_mgr::BodyRules,
     /// Where a character may stand on entry, per map (R13).
     spawns: Vec<crate::maps::MapSpawn>,
     /// Where a portal crossing puts a character, per destination and source map (R21).
@@ -227,6 +230,38 @@ impl World {
         Ok(())
     }
 
+    /// Read the health, energy and hard mode rules from the world pack, and report what came from them.
+    ///
+    /// AzerothCore: the same `SetInitialWorldSettings` pass, where `ObjectMgr` loads
+    /// `player_class_stats` and `creature_classlevelstats` (`ObjectMgr.cpp:4791`, `:10686`). A file that
+    /// is missing or broken stops the world.
+    pub fn load_body_rules(&mut self, world_pack: impl AsRef<std::path::Path>, log: &Log) -> Result<(), String> {
+        let world_pack = world_pack.as_ref();
+        self.body_rules = crate::globals::object_mgr::BodyRules::load(world_pack)
+            .inspect_err(|error| log.out(LogLevel::Error, "server.worldserver", error))?;
+        let rules = &self.body_rules;
+        log.out(
+            LogLevel::Info,
+            "server.worldserver",
+            format!(
+                "Loaded the body rules from {}: health for {} level(s), base energy {} with {} pip(s), hard mode level tables of {}, {} and {} row(s).",
+                world_pack.display(),
+                rules.health.levels.len(),
+                rules.energy.base_maximum_energy,
+                rules.energy.base_regeneration_pips,
+                rules.hard_mode.allies.len(),
+                rules.hard_mode.foes.len(),
+                rules.hard_mode.bosses.len(),
+            ),
+        );
+        Ok(())
+    }
+
+    /// The health, energy and hard mode rules every body runs by.
+    pub fn body_rules(&self) -> &crate::globals::object_mgr::BodyRules {
+        &self.body_rules
+    }
+
     /// Vanilla titles available to each load in this world.
     pub fn titles(&self) -> &crate::characters::titles::VanillaTitles {
         &self.titles
@@ -241,6 +276,7 @@ impl World {
             operations: std::sync::Arc::new(crate::chat::operations::Registry::new()),
             creation: crate::creation::Tables::default(),
             titles: crate::characters::titles::VanillaTitles::default(),
+            body_rules: crate::globals::object_mgr::BodyRules::default(),
             spawns: Vec::new(),
             arrivals: Vec::new(),
             settings: world_config::WorldConfig::default(),
