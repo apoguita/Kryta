@@ -1,0 +1,59 @@
+{
+  "note": "The health rules this flavor runs every body by - players, heroes, henchmen and foes alike. A body that needs a different rule states its own on itself; nothing here splits players from other bodies. The values are the Guild Wars wiki's, recorded with their pages in docs/evidence/mechanics-inventory/body-values.md (entries 2, 3, 4 and 12). The server does not read this file yet.",
+  "information": {
+    "levels": "A body's base maximum health at its level: the wiki's Level table, 'Base health' column (Level.html). Level 0 is in the wiki's table with no base health ('-') and is not listed here. Levels 35, 37, 39 and 41 are not in the wiki's table: 'There are no NPCs in the game with an odd level higher than 33.' The Hard mode bonus health is hard mode's, in hard-mode-rules.json.",
+    "regeneration": "Health regeneration and degeneration are one signed rate in pips. 'Each pip denotes 2 Health gained or lost each second (maximum 10 pips)' (Pip.html). 'Regeneration caps at +10 and degeneration at -10 ... the cap is applied after all calculations are made' (Health_regeneration.html).",
+    "natural_regeneration": "A body not in active combat, below full health, gains pips by itself. Health.html's table: 5, 7, 9, 11, 13, 15, 17 seconds give +1 ... +7. It adds to any other regeneration, and the cap above applies to the sum."
+  },
+  "levels": [
+    { "level": 1, "health": 100 },
+    { "level": 2, "health": 120 },
+    { "level": 3, "health": 140 },
+    { "level": 4, "health": 160 },
+    { "level": 5, "health": 180 },
+    { "level": 6, "health": 200 },
+    { "level": 7, "health": 220 },
+    { "level": 8, "health": 240 },
+    { "level": 9, "health": 260 },
+    { "level": 10, "health": 280 },
+    { "level": 11, "health": 300 },
+    { "level": 12, "health": 320 },
+    { "level": 13, "health": 340 },
+    { "level": 14, "health": 360 },
+    { "level": 15, "health": 380 },
+    { "level": 16, "health": 400 },
+    { "level": 17, "health": 420 },
+    { "level": 18, "health": 440 },
+    { "level": 19, "health": 460 },
+    { "level": 20, "health": 480 },
+    { "level": 21, "health": 500 },
+    { "level": 22, "health": 520 },
+    { "level": 23, "health": 540 },
+    { "level": 24, "health": 560 },
+    { "level": 25, "health": 580 },
+    { "level": 26, "health": 600 },
+    { "level": 27, "health": 620 },
+    { "level": 28, "health": 640 },
+    { "level": 29, "health": 660 },
+    { "level": 30, "health": 680 },
+    { "level": 31, "health": 700 },
+    { "level": 32, "health": 720 },
+    { "level": 33, "health": 740 },
+    { "level": 34, "health": 760 },
+    { "level": 36, "health": 800 },
+    { "level": 38, "health": 840 },
+    { "level": 40, "health": 880 },
+    { "level": 42, "health": 920 }
+  ],
+  "regeneration": {
+    "health_per_pip_per_second": 2,
+    "regeneration_cap_pips": 10,
+    "degeneration_cap_pips": 10
+  },
+  "natural_regeneration": {
+    "starts_after_seconds": 5,
+    "step_every_seconds": 2,
+    "pips_per_step": 1,
+    "maximum_pips": 7
+  }
+}

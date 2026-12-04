@@ -67,10 +67,33 @@ Binding on the design work:
 1. **See the last two commits on a client.** One client: enter a map, walk, log out and back in - it
    should come back where it stood (`3682c4d9`). Two clients in the same outpost district: one enters
    while the other is there, then leaves; neither crashes (`0a20e9d7`).
-2. **Health on the body - the first mechanic.** Designed with the owner one fact at a time, starting
-   from what a body's health is made of (mechanism), then the amounts and where their JSON lives. Only
-   facts with a source: the wiki pages in `docs/evidence/mechanics-inventory/`, the recordings, the
-   research projects.
+2. **Health and energy on the body, then hard mode - the first mechanics.** Built on AzerothCore's
+   shape; the wiki gives the Guild Wars numbers and the recordings what the client is told; the research
+   projects only supply details. **Agreed so far:** every amount is the flavor's, one
+   `<feature>-rules.json` per feature in `config/flavors/<flavor>/World/` - `health-rules.json`,
+   `energy-rules.json`, `hard-mode-rules.json` - one ruleset for every body, a body that differs
+   states its own, and a system never decides who may use it
+   (`docs/decisions/0020-mechanic-rules-are-the-flavors.md`). Vanilla's files hold the wiki's values;
+   nothing reads them yet. Hard mode's research: `docs/evidence/hard-mode/research.md`. The order, each
+   piece agreed with the owner before it is built:
+   1. the world reads the three files at start-up and stops if one is missing or broken
+      (AzerothCore's `SetInitialWorldSettings` loading `player_class_stats` and
+      `creature_classlevelstats`) - infrastructure, its own commit;
+   2. the body holds health and energy: current and maximum each, changed only through AzerothCore's
+      `Unit::SetHealth`, `SetMaxHealth`, `ModifyHealth` (`Unit.cpp:11953`, `:12003`, `:10725`) and
+      `Unit::SetPower`, `SetMaxPower`, `ModifyPower` (`Unit.cpp:12041`, `:12092`, `:10783`), with the
+      Guild Wars rules where they differ (current follows a change of maximum; maximum health never
+      below 1; energy may go below 0);
+   3. the maxima from the rules: health from level (`Creature::SelectLevel`, `Creature.cpp:1512`),
+      energy from the base, with what a body states on itself added;
+   4. regeneration in each body's update, as AzerothCore's `Player::RegenerateAll` runs
+      `Regenerate(power)` and `RegenerateHealth` (`Player.cpp:1801`, `:1884`, `:2031`): pips summed,
+      capped, applied over the time passed; natural health regeneration's clock;
+   5. what the client is told, from the recordings: maximum health `0x9F` 42, maximum energy `0x9F`
+      41, health rate `0xA2` 44, energy rate `0xA2` 43;
+   6. hard mode as the difficulty of a party and of the copy it plays in (AzerothCore's
+      `Group::SetDungeonDifficulty`, instances kept per map and difficulty); the switch waits for a
+      retail recording of it.
 3. Then, each on its own: whatever the owner names next. The research for later subjects is already
    gathered and is read, not adopted: `docs/port/29-mechanics-inventory.md`,
    `docs/port/32-world-inventory.md`, `docs/port/30-skill-census.md`, `docs/port/28-skill-system.md`,

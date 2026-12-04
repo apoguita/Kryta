@@ -1,0 +1,69 @@
+{
+  "note": "What hard mode changes, for every body it applies to, while a party is in hard mode. These are the feature's generalities; a foe that needs something different states its own in its declaration. Who may play hard mode and when it unlocks are not here: they are game rules of other features and state the server keeps. The values are the Guild Wars wiki's, recorded with their pages in docs/evidence/hard-mode/research.md, section 2. The server does not read this file yet.",
+  "information": {
+    "levels": "'NPC levels in hard mode generally conform to the pattern below; however, there are a number of exceptions. Charmable animal levels are not affected by hard mode.' (Hard_mode.html). Each row is normal-mode levels from..to becoming hard-mode level (or hard_from..hard_to). The rows are as the wiki prints them, overlaps and gaps included: non-boss 0 appears twice, 3-4 and 26 overlap, 25, 27 and 32-33 have no row; boss rows overlap at 14-15 and 0-4, 23, 29, 31-33 and 35-37 have no row. Allies at 20..30 have no change.",
+    "health": "'Have 20 more maximum health for every level above 20, in addition to the health bonus mentioned above' (Hard_mode.html); Level.html's 'NPC Hard mode bonus health' column: +20 at level 21 up to +440 at level 42. The level gained also raises health by the health-rules.json table.",
+    "armor": "'Foes that are below level 20 in normal mode will have a base armor of 60 in hard mode. Foes that are above level 20 in normal mode will have the same armor in both modes.' Hostile spirits (100 armour, 41 energy, Spirit.html) and charmable animals (100-101 armour, Charmable_animal.html) state theirs on their own declarations.",
+    "speed": "'Move about 33% faster' (Hard_mode.html) - Movement_speed.html says '33-50% faster': the wiki disagrees with itself; 33 is the main page's. 'Have about 25% attack speed boost, resulting in 33% more hits in the same time frame.'",
+    "activation": "'Have halved activation times for skills that normally take more than 2 seconds to activate.'",
+    "experience": "'Party members are automatically granted a buff that boosts earned experience by 50%.' Experience.html: 'Hard mode kills grant 1.5 times the experience.'",
+    "death": "'Resurrection Shrines will not work if every party member has 60% Death Penalty; a wipe will return your party to the last town or outpost.'",
+    "rewards": "Hard_mode.html: 'rewards from chests at the end of dungeons and elite missions are doubled'. Dungeon.html: 'Completing a dungeon in Hard mode gives 50% more reputation points than in Normal mode.' Cooperative_mission.html: 'With the exception of skill points, the rewards are doubled in hard mode' - the same page's numbers are not all double (research.md, section 4). Eye of the North mission reputation: '1.5 times'. Rewards particular to one quest, area, bounty or book are stated on that quest, area, bounty or book."
+  },
+  "levels": {
+    "allies": [
+      { "from": 0, "to": 20, "hard": 20 }
+    ],
+    "foes": [
+      { "from": 0, "to": 0, "hard": 20 },
+      { "from": 0, "to": 4, "hard": 22 },
+      { "from": 3, "to": 9, "hard": 23 },
+      { "from": 10, "to": 14, "hard": 24 },
+      { "from": 15, "to": 19, "hard": 25 },
+      { "from": 20, "to": 24, "hard": 26 },
+      { "from": 26, "to": 26, "hard": 29 },
+      { "from": 26, "to": 28, "hard": 30 },
+      { "from": 29, "to": 30, "hard": 32 },
+      { "from": 31, "to": 31, "hard": 33 },
+      { "from": 34, "to": 34, "hard_from": 36, "hard_to": 40 }
+    ],
+    "bosses": [
+      { "from": 5, "to": 8, "hard": 26 },
+      { "from": 9, "to": 15, "hard": 27 },
+      { "from": 14, "to": 18, "hard": 28 },
+      { "from": 19, "to": 22, "hard": 29 },
+      { "from": 24, "to": 28, "hard": 30 },
+      { "from": 30, "to": 30, "hard": 32 },
+      { "from": 34, "to": 34, "hard": 36 },
+      { "from": 38, "to": 38, "hard": 40 }
+    ]
+  },
+  "health": {
+    "extra_health_per_level_above": 20,
+    "above_level": 20
+  },
+  "armor": {
+    "base_armor_below_level": 20,
+    "base_armor": 60
+  },
+  "speed": {
+    "movement_speed_increase_percent": 33,
+    "attack_speed_increase_percent": 25
+  },
+  "activation": {
+    "halved_above_seconds": 2,
+    "activation_multiplier": 0.5
+  },
+  "experience": {
+    "multiplier": 1.5
+  },
+  "death": {
+    "shrines_stop_at_party_death_penalty_percent": 60
+  },
+  "rewards": {
+    "dungeon_and_elite_end_chest_multiplier": 2,
+    "dungeon_reputation_multiplier": 1.5,
+    "mission_reward_multiplier_except_skill_points": 2,
+    "eye_of_the_north_mission_reputation_multiplier": 1.5
+  }
+}

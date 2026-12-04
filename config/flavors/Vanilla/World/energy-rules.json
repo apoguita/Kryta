@@ -1,0 +1,24 @@
+{
+  "note": "The energy rules this flavor runs every body by - players, heroes, henchmen and foes alike. A body that needs a different rule states its own on itself: a foe its own energy, an armor piece or a weapon what it adds, an attribute what it gives. The values are the Guild Wars wiki's, recorded with their pages in docs/evidence/mechanics-inventory/body-values.md (entries 6, 7, 8 and 9). The server does not read this file yet.",
+  "information": {
+    "base": "'All professions, regardless of level, have an innate capacity of 20 energy, and 2 pips of energy regeneration. This can be increased using armor, weapons, or in the case of elementalists, attributes.' (Energy.html). Energy does not grow with level.",
+    "regeneration": "'Each pip of Energy regeneration generates 1 Energy every 3 seconds.' (Energy.html). 'there is a regeneration/degeneration cap of 10 for energy' (Energy.html); 'Health or energy regeneration: +10 / -10. These caps also apply to single effects (not just multiple sources).' (Effect_stacking.html). Retail tells the client the rate as 0.33 per pip per second over maximum energy (0.0314286 = 0.66 / 21, recordings-2026-12-02/isle-conditions-torches-death.md seq 402), not 1/3: what the server sends is the server's work, not this file's.",
+    "overcast": "'reducing your maximum energy by a fixed amount (3, 5 or 10), and is cumulative with prior overcast'; it 'dissipates over time at the rate of 1 maximum energy regained every 3 seconds'; 'it persists even after death. It can be removed entirely by zoning.' (Exhaustion.html). The amount a skill overcasts is the skill's.",
+    "what_bodies_state_themselves": "Not here, because a body or an item states it: profession basic armor (Warrior +0 energy +0 regeneration; Ranger +5, +1; Dervish and Assassin +5, +2; Paragon +10, +0; Elementalist, Monk, Mesmer, Necromancer and Ritualist +10, +2 - Basic_armor.html); weapons and focus items (Energy.html weapons table); Energy Storage '+3 per attribute rank'; foes' energy by profession 'usually' Warrior 20, Ranger 30, Monk 40, Necromancer 40, Mesmer 40, Elementalist 40, Assassin 30, Ritualist 40, Paragon 30, Dervish 30 (Creature.html), and 'Monsters also generally have one additional pip of energy regeneration'.",
+    "later_subjects": "Upkeep ('Each upkeep requires 1 pip of energy regeneration'; maintained enchantments limited to regeneration + 10, Upkeep.html), death ('the loss of all energy and adrenaline ... prevents energy regeneration', Death.html) and morale and death penalty (on base energy) are designed with their own subjects and read these rules."
+  },
+  "base": {
+    "maximum_energy": 20,
+    "regeneration_pips": 2
+  },
+  "regeneration": {
+    "energy_per_pip": 1,
+    "every_seconds": 3,
+    "regeneration_cap_pips": 10,
+    "degeneration_cap_pips": 10
+  },
+  "overcast": {
+    "recovers_maximum_energy": 1,
+    "every_seconds": 3
+  }
+}
