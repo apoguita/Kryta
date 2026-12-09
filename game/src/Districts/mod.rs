@@ -25,6 +25,10 @@ pub mod peers;
 #[path = "Running.rs"]
 pub mod running;
 
+/// TEMPORARY - the isle's NPCs as a proof of work (`docs/port/34-world-simulation.md`).
+#[path = "Sight.rs"]
+pub mod sight;
+
 pub use instances::{DatabaseInstances, InstanceRow};
 pub use peers::{PeerView, Standing, farewell, introduction};
 pub use running::RunningCopy;
@@ -58,6 +62,8 @@ pub struct Districts {
     copies: Vec<Copy>,
     store: Option<Arc<DatabaseInstances>>,
     log: Option<Log>,
+    /// TEMPORARY - the maps' populations, a proof of work (`docs/port/34-world-simulation.md`).
+    populations: Vec<Arc<crate::maps::population::Population>>,
 }
 
 impl Default for Districts {
@@ -73,6 +79,7 @@ impl Districts {
             copies: Vec::new(),
             store: None,
             log: None,
+            populations: Vec::new(),
         }
     }
 
@@ -236,6 +243,11 @@ impl Districts {
             .collect()
     }
 
+    /// TEMPORARY - give the maps their populations (`docs/port/34-world-simulation.md`).
+    pub fn set_populations(&mut self, populations: Vec<Arc<crate::maps::population::Population>>) {
+        self.populations = populations;
+    }
+
     /// Open a copy, and write the row that records it.
     fn open_copy(&mut self, map: &MapEntry, district: u32, language: u32) {
         let db_id = match self.store.as_ref() {
@@ -251,13 +263,19 @@ impl Districts {
             },
             None => None,
         };
+        let mut running = RunningCopy::new(map.id, district);
+        // TEMPORARY - a proof of work (`docs/port/34-world-simulation.md`): the map's own agents take
+        // the copy's first agent ids.
+        if let Some(population) = self.populations.iter().find(|population| population.map_id == map.id) {
+            running.populate(Arc::clone(population));
+        }
         self.copies.push(Copy {
             map_id: map.id,
             district,
             members: 1,
             db_id,
             empty_since: None,
-            running: Arc::new(Mutex::new(RunningCopy::new(map.id, district))),
+            running: Arc::new(Mutex::new(running)),
         });
     }
 

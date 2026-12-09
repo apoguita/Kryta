@@ -220,16 +220,19 @@ impl WorldSession {
         // The player enters the running copy of the map it loaded with its body (`Map::AddPlayerToMap`):
         // it is answered with everyone already inside, which is who it has to be told about, and from
         // here the copy holds its body and its movement is handled by that copy's update.
-        let others = match self.my_copy(state) {
+        // TEMPORARY - a proof of work (`docs/port/34-world-simulation.md`, "A temporary
+        // demonstration"): every agent of the map's population, created at the load.
+        let (others, (content_before, content_after)) = match self.my_copy(state) {
             Some(copy) => match copy.lock() {
                 Ok(mut copy) => {
                     let body = state.take_agent();
                     state.in_world = true;
-                    copy.join(me.clone(), std::sync::Arc::clone(&self.queues), body)
+                    let others = copy.join(me.clone(), std::sync::Arc::clone(&self.queues), body);
+                    (others, copy.population_load_frames())
                 }
-                Err(_) => Vec::new(),
+                Err(_) => (Vec::new(), (Vec::new(), Vec::new())),
             },
-            None => Vec::new(),
+            None => (Vec::new(), (Vec::new(), Vec::new())),
         };
         let mut frames = Vec::with_capacity(40);
         for peer in &others {
@@ -268,6 +271,7 @@ impl WorldSession {
             self.world.titles(),
             preferences.as_deref(),
             &vitals,
+            &content_before,
         ));
         // Send peer selections after this load has defined the corresponding ranks.
         frames.extend(
@@ -281,6 +285,9 @@ impl WorldSession {
                     )
                 }),
         );
+        // TEMPORARY: the map's NPCs follow the load's last message, as retail's isle sends them
+        // (`arrive-and-tour.jsonl` seq 1155-1375; `Districts/Sight.rs`).
+        frames.extend(content_after);
         let count = frames.len();
         self.send(peer, &frames, "the players and the load's last message");
         self.say(

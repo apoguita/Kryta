@@ -31,6 +31,26 @@ numbers are per map (`recordings/client/feature/vitals/retail-map-change.jsonl` 
 2252). The world finds a player's session by the queue its copy holds, never by the number. It broadcasts to its own players only. It holds nothing else:
 no NPCs, no objects, no health, no effects.
 
+## A temporary demonstration
+
+The isle's NPCs stand on map 280 again as a **proof of work, not a design**, to show people: the
+owner asked for it on 2026-12-08 with nothing settled and no engine decision taken. Nothing in it is a
+decision - not the file's place, not its shape, not how or when a client is told - and it is to be
+replaced when the simulation reaches NPCs.
+
+- `config/flavors/Vanilla/World/maps/unplaced/280/agents.json`, copied from `fea20919`: 99 NPCs, 15
+  gadgets, 9 map objects and 2 ground items of the owner's 2026-12-02 tour, read at start-up
+  (`game/src/Maps/Population.rs`, `Maps/Pack.rs`).
+- A copy of the map is opened with them (`Districts::open_copy`, `RunningCopy::populate`); they take
+  its first agent ids.
+- Every one of them is created on a client at its load, in retail's order and messages - map objects
+  and gadgets before the player's `0x0059`, NPCs after `0x018E` (`game/src/Districts/Sight.rs`,
+  `Server/Packets/NpcPackets.rs`, from `fea20919`). No range: nothing is created or removed while the
+  player walks. Nothing moves, fights, talks or has health.
+
+Every file and code path of it is marked TEMPORARY. Proven by the game crate's tests and the world's
+start-up log (`Map 280 has a temporary population: 125 agent(s) ...`). **Not yet seen on a client.**
+
 ## The reference's contract, and how ours matches it
 
 From `Maps/MapMgr.cpp`, `Maps/MapInstanced.cpp`, `Maps/Map.cpp`, `Maps/MapUpdater.cpp`,

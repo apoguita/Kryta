@@ -55,6 +55,9 @@ pub struct RunningCopy {
     last_player: u32,
     /// The last agent id this copy handed out.
     last_agent: u32,
+    /// TEMPORARY - the map's population and the agents it was given here, a proof of work
+    /// (`docs/port/34-world-simulation.md`, "A temporary demonstration").
+    population: Option<(Arc<crate::maps::population::Population>, Vec<super::sight::Spawned>)>,
 }
 
 impl RunningCopy {
@@ -67,6 +70,23 @@ impl RunningCopy {
             elapsed: Duration::ZERO,
             last_player: 0,
             last_agent: 0,
+            population: None,
+        }
+    }
+
+    /// TEMPORARY - put the map's population in the copy, each agent with the next agent id
+    /// (`docs/port/34-world-simulation.md`, "A temporary demonstration").
+    pub fn populate(&mut self, population: Arc<crate::maps::population::Population>) {
+        let spawned = super::sight::spawn_all(&population, || self.allocate_agent());
+        self.population = Some((population, spawned));
+    }
+
+    /// TEMPORARY - every agent of the population, as a load creates them: the frames before the
+    /// player's own `0x0059` and the ones after the load's `0x018E` (`Sight.rs`).
+    pub fn population_load_frames(&self) -> (Vec<Vec<u8>>, Vec<Vec<u8>>) {
+        match self.population.as_ref() {
+            Some((population, spawned)) => super::sight::load_frames(population, spawned),
+            None => (Vec::new(), Vec::new()),
         }
     }
 

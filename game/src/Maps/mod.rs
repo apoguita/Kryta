@@ -29,6 +29,10 @@ pub mod portals;
 #[path = "Pack.rs"]
 pub mod pack;
 
+/// TEMPORARY - the isle's NPCs as a proof of work (`docs/port/34-world-simulation.md`).
+#[path = "Population.rs"]
+pub mod population;
+
 pub use portals::{Arch, Crossed, Portals};
 
 pub use travel_targets::{TRAVEL_TARGETS, TravelTarget};

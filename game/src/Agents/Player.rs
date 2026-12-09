@@ -102,6 +102,8 @@ impl Player {
     /// session's to do: it is the district that knows who else is there. So is the bitmap of
     /// reached instances - it is the character's rows, read with the arrival's own R12 write, and
     /// handed here as the list the block names.
+    // TEMPORARY: `map_content` is the eighth, for the isle's proof of work (`docs/port/34-world-simulation.md`).
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn load_block(
         &self,
         settings: &crate::world::world_config::WorldConfig,
@@ -110,6 +112,7 @@ impl Player {
         titles: &crate::characters::titles::VanillaTitles,
         preferences: Option<&[u8]>,
         vitals: &[Vec<u8>],
+        map_content: &[Vec<u8>],
     ) -> Vec<Vec<u8>> {
         let agent = self.agent;
         let player = self.player;
@@ -221,6 +224,10 @@ impl Player {
         // before `0x001F`).
         frames.extend(vitals.iter().cloned());
         frames.push(misc_packets::world_update_load_time(load_ms));
+        // TEMPORARY - a proof of work (`docs/port/34-world-simulation.md`): the map's own map objects
+        // and gadgets come here, after `0x001F` and before the player's `0x0059` - retail's isle, seq
+        // 1087-1117 (`recordings/client/feature/isle/arrive-and-tour.jsonl`; `Districts/Sight.rs`).
+        frames.extend(map_content.iter().cloned());
         frames.push(instance_packets::player_create(
             player, agent, appearance, &self.name,
         ));
@@ -318,7 +325,7 @@ mod tests {
         )
         .expect("the titles file");
         let blob = [0x05u8, 0x00, 0x66, 0x11];
-        let with = player().load_block(&settings, 0, &[], &titles, Some(&blob), &[]);
+        let with = player().load_block(&settings, 0, &[], &titles, Some(&blob), &[], &[]);
         let sent = headers(&with);
         let at = sent
             .iter()
@@ -328,7 +335,7 @@ mod tests {
         assert_eq!(with[at], character_packets::preferences_blob(&blob));
 
         // A character that never uploaded is sent the block without it, and nothing else moves.
-        let without = player().load_block(&settings, 0, &[], &titles, None, &[]);
+        let without = player().load_block(&settings, 0, &[], &titles, None, &[], &[]);
         assert!(!headers(&without).contains(&character_packets::PREFERENCES_BLOB));
         let mut expected = with.clone();
         expected.remove(at);

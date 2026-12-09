@@ -48,6 +48,9 @@ pub struct Pack {
     map_files: Vec<MapFiles>,
     /// What the pack states of its maps' rows in the client.
     client_rows: Vec<ClientRow>,
+    /// TEMPORARY - the maps' populations, a proof of work (`docs/port/34-world-simulation.md`, "A
+    /// temporary demonstration").
+    populations: Vec<crate::maps::population::Population>,
 }
 
 /// What one map's record states of the row the client itself holds for the map: its name, kind,
@@ -175,6 +178,11 @@ impl Pack {
         &self.map_files
     }
 
+    /// TEMPORARY - the maps' populations (`docs/port/34-world-simulation.md`).
+    pub fn populations(&self) -> &[crate::maps::population::Population] {
+        &self.populations
+    }
+
     /// What the pack states of its maps' rows in the client: one entry for each map whose record
     /// has a `client_row`.
     pub fn client_rows(&self) -> &[ClientRow] {
@@ -286,6 +294,28 @@ impl Pack {
                     "Map {id} has no spawns.json: it has no measured entry point, and a character cannot be placed in it before one is measured."
                 ),
             );
+        }
+
+        // TEMPORARY - a proof of work (`docs/port/34-world-simulation.md`, "A temporary
+        // demonstration"): the map's own agents, when its folder holds them.
+        let population = folder.join(crate::maps::population::POPULATION_FILE);
+        if population.exists() {
+            let text = std::fs::read_to_string(&population)
+                .map_err(|error| format!("{}: {error}", population.display()))?;
+            let read = crate::maps::population::Population::from_json(&text, id)
+                .map_err(|error| format!("{}: {error}", population.display()))?;
+            log.out(
+                LogLevel::Info,
+                "server.worldserver",
+                format!(
+                    "Map {id} has a temporary population: {} agent(s) of {} definition(s) and {} gadget model(s), from {}.",
+                    read.agents.len(),
+                    read.definitions.len(),
+                    read.gadget_models.len(),
+                    population.display()
+                ),
+            );
+            self.populations.push(read);
         }
 
         let portals = folder.join("portals.json");

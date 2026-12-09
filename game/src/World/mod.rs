@@ -638,6 +638,11 @@ impl World {
         self.maps = records;
         self.spawns = spawns;
         self.arrivals = maps.arrivals()?;
+        // TEMPORARY - a proof of work (`docs/port/34-world-simulation.md`, "A temporary
+        // demonstration"): a copy of a map with a population is opened with its agents.
+        if let Ok(mut districts) = self.districts.lock() {
+            districts.set_populations(maps.populations().iter().cloned().map(Arc::new).collect());
+        }
         log.out(
             LogLevel::Info,
             "server.worldserver",
