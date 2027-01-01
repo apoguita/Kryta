@@ -446,16 +446,16 @@ mod tests {
         // The game's own maps. The ones made outside it start at 10000 and come and go.
         let maps: Vec<_> = maps.iter().filter(|map| map.id < 10_000).collect();
         let spawns: Vec<_> = spawns.iter().filter(|spawn| spawn.map_id < 10_000).collect();
-        assert_eq!(maps.len(), 265, "every map record of the game's own");
+        assert_eq!(maps.len(), 283, "every map record of the game's own");
         // The count is the pack's own statement of what it states; map 148 states three of them.
-        assert_eq!(spawns.len(), 466, "and every entry point the pack states");
+        assert_eq!(spawns.len(), 488, "and every entry point the pack states");
         assert_eq!(pack.arches().expect("the arches").len(), 28);
         assert_eq!(pack.arrivals().expect("the arrivals").len(), 28);
 
         // A record that states a kind and a blob is a map this world can host; one that states only
         // an instance value is a destination the client can name and this world cannot load.
         let hostable = maps.iter().filter(|map| map.kind.is_some()).count();
-        assert_eq!(hostable, 145, "the hostable records");
+        assert_eq!(hostable, 163, "the hostable records");
     }
 
     /// An arrival names the map it comes from, under the file's own key (`from`, ASURA's
