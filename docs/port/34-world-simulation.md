@@ -51,6 +51,10 @@ replaced when the simulation reaches NPCs.
 Every file and code path of it is marked TEMPORARY. Proven by the game crate's tests and the world's
 start-up log (`Map 280 has a temporary population: 125 agent(s) ...`). **Not yet seen on a client.**
 
+The Factions outposts have recorded NPCs the same temporary way: 47 maps, 1176 NPCs standing where live recordings
+first showed them (apoguita/Kryta-Recordings issue #1). Nothing about their place or shape is decided either.
+**Not yet seen on a client in this tree.**
+
 ## The reference's contract, and how ours matches it
 
 From `Maps/MapMgr.cpp`, `Maps/MapInstanced.cpp`, `Maps/Map.cpp`, `Maps/MapUpdater.cpp`,
