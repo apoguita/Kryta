@@ -28,7 +28,7 @@ use shared::cryptography::AuthCrypt;
 use shared::network::socket::{Session, SessionFuture, SessionIo};
 
 use crate::authentication::{ConnectionKind, PORTAL_ACCOUNT_LOGIN};
-use crate::server::file_check::FileCheck;
+use crate::server::file_check::{self, FileCheck};
 use crate::server::handshake::{
     self, CLIENT_SEED_HEADER, CLIENT_SEED_LEN, MASTER_SECRET_LEN, SERVER_SEED_LEN,
 };
@@ -368,6 +368,9 @@ impl AuthSession {
             .map(|address| address.to_string())
             .unwrap_or_else(|| "an unknown address".to_string());
 
+        // Set once this connection has asked the file check: it is then the client's file
+        // connection, which it keeps open.
+        let mut file_connection = false;
         loop {
             let mut first_four = [0u8; 4];
             if let Err(error) = read_exactly(io, &mut first_four).await {
@@ -387,6 +390,26 @@ impl AuthSession {
                     return;
                 }
                 // The client may repeat the check, and its version message follows it.
+                file_connection = true;
+                continue;
+            }
+
+            // Closing this connection sends the client to reconnect, no sooner than ten seconds
+            // later, and a map load that falls in that gap waits for it.
+            if file_connection && let Some(rest) = file_check::housekeeping_rest(first_four) {
+                let mut body = [0u8; 8];
+                if let Err(error) = read_exactly(io, &mut body[..rest]).await {
+                    self.say(
+                        LogLevel::Warn,
+                        format!("Connection from {peer} ended inside a file connection's packet: {error}"),
+                    );
+                    let _ = io.close().await;
+                    return;
+                }
+                self.say(
+                    LogLevel::Debug,
+                    format!("Connection from {peer}: file connection kept, action {}.", first_four[1]),
+                );
                 continue;
             }
 

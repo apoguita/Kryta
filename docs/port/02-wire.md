@@ -322,6 +322,13 @@ fatal.
 
 A socket that does not answer this leaves the client at "Connecting" with nothing to report, which
 is exactly what this server did to the client before the check existed.
+
+The connection stays the client's file connection after the answer. It sends the download window
+(`F1 10 0C 00`, then a dword of 4 and the window: `0x4000` at a map load, `0x200` after it) and a
+keepalive (`F1 08 04 00`) when idle. Both are read and the connection is kept
+(`authserver/src/Server/file_check.rs`). Closed instead, the client reconnects no sooner than ten
+seconds later, and a map load that falls in that gap waits for it. No file request (action 3) has been
+seen from this client's maps; one would be refused.
 ## The portal, before the login message
 
 The client is launched with `-portal 127.0.0.1`, speaks plain HTTP to `localhost:6601`, and takes the

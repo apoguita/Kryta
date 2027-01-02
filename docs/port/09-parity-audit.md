@@ -65,6 +65,7 @@ string my comparison script cannot read as fields (`0x0026`, `0x0035`, `0x003C`,
 | a nested struct: a `u8` count and that many repeats | `frame.rs` `Shape::Nested` | same | ported |
 | `MsgHeaderGame`: four bytes on the wire | `frame.rs` | same | ported |
 | the 21-byte file check and its 32-byte answer | `client/filecheck.rs`, `config/Server/file_check.json` | `authserver/src/Server/file_check.rs`, constants | ported |
+| the file connection after the file check: the window (action 16) and keepalive (action 8) packets | gw-nav `docs/fileserver-protocol.md` section 2; build 39167 seen on this server's port | `authserver/src/Server/file_check.rs` `housekeeping_rest`, `session.rs` | ported thin: read and kept; file requests (action 3) are refused, there being no files to serve |
 | the seed exchange and the key derivation | `client/handshake.rs` (20 KB) | `shared/src/Cryptography/Handshake.rs` (15 KB) | ported thin: one derivation path only |
 | the cipher | `client/arc4.rs` | `shared/src/Cryptography/AuthCrypt.rs` | ported |
 | the 64-byte version message | `client/game_version.rs` (8.9 KB) | `game/src/Server/Protocol/mod.rs` | ported |

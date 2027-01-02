@@ -103,6 +103,26 @@ impl FileCheck {
     }
 }
 
+/// The two packets this client sends on a file connection it has accepted that ask for nothing back:
+/// how many bytes more follow a packet's first four, or `None` for any other packet.
+///
+/// A packet is `u8 seq, u8 action, u16 size`, the size counting the header. Action 16 (12 bytes: a
+/// dword of 4 and the download window) is sent once the server is chosen, and again as the window
+/// changes; action 8 (the header alone) is a keepalive after 300 s of silence. Source: gw-nav
+/// `docs/fileserver-protocol.md` section 2 (`Gw.exe` build 38974: `FcSrv_UpdateWindowSize`,
+/// `FcSrv_Update`), and both seen from build 39167 on this server's port: 8 bytes `04 00 00 00 00 40
+/// 00 00` after `F1 10 0C 00` at a map load, `.. 00 02 00 00` after it, and `F1 08 04 00`.
+///
+/// A file request (action 3) is not one of them: this server has no files to answer it with, so it
+/// is refused as before.
+pub fn housekeeping_rest(header: [u8; 4]) -> Option<usize> {
+    match (header[1], u16::from_le_bytes([header[2], header[3]])) {
+        (8, 4) => Some(0),
+        (16, 12) => Some(8),
+        _ => None,
+    }
+}
+
 /// One of the two payloads, decoded, with its own name in a complaint.
 fn payload(key: &str, value: &str) -> Result<Vec<u8>, FileCheckError> {
     common::utilities::hex_bytes(value).map_err(|reason| FileCheckError::BadValue {
@@ -131,6 +151,14 @@ mod tests {
         let check = shipped();
         assert_eq!(&check.answer()[..2], &[0xF1, 0x02], "header 0x02F1");
         assert_eq!(&check.answer()[2..4], &[0x20, 0x00], "length 0x0020");
+    }
+
+    #[test]
+    fn a_file_connections_window_and_keepalive_are_read_and_nothing_else_is() {
+        assert_eq!(housekeeping_rest([0xF1, 0x10, 0x0C, 0x00]), Some(8), "the window");
+        assert_eq!(housekeeping_rest([0xF1, 0x08, 0x04, 0x00]), Some(0), "the keepalive");
+        assert_eq!(housekeeping_rest([0xF2, 0x03, 0x0C, 0x00]), None, "a file request");
+        assert_eq!(housekeeping_rest([0xF1, 0x10, 0x04, 0x00]), None, "the wrong size");
     }
 
     #[test]
