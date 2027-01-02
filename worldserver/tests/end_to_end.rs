@@ -224,6 +224,28 @@ fn next_answer(stream: &mut TcpStream, reading: &mut common::cryptography::Arc4)
     }
 }
 
+/// Read a load's last answer up to the first clock tick, one frame at a time, and answer the load's own
+/// messages, through `0x018E`. The map's recorded population, where it has one, follows them; it and
+/// the tick are consumed and not returned, and nothing past the tick is read.
+fn read_load_to_tick(
+    stream: &mut TcpStream,
+    reading: &mut common::cryptography::Arc4,
+) -> Vec<(u16, Vec<u8>)> {
+    let mut frames = Vec::new();
+    loop {
+        let (header, bytes) = next_frame(stream, reading);
+        if header == 0x001E {
+            let last = frames
+                .iter()
+                .position(|(header, _)| *header == 0x018E)
+                .expect("the load's last message comes before the first tick");
+            frames.truncate(last + 1);
+            return frames;
+        }
+        frames.push((header, bytes));
+    }
+}
+
 /// Read complete frames until the header `terminal` has been seen `count` times, answering every
 /// complete frame read, decrypted. The walker is the server table's own: it knows where each message
 /// ends, so a counted field is followed to its own length rather than to a guessed number.
@@ -832,8 +854,14 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
         ask[1] = 0x80;
         sending.apply(&mut ask);
         stream.write_all(&ask).expect("the players ask");
-        let players = read_frames(&mut stream, &mut reading, 0x018E, 1);
+        let players = read_load_to_tick(&mut stream, &mut reading);
         assert_eq!(&players[0].1[..2], &[0x1D, 0x00], "no unlocked PvP skills");
+        // The character's own agent: the one the load creates. A populated map has used ids before it.
+        let own: [u8; 4] = players
+            .iter()
+            .rfind(|(header, _)| *header == 0x0020)
+            .map(|(_, bytes)| [bytes[2], bytes[3], bytes[4], bytes[5]])
+            .expect("the agent is created");
         // The heroes half is the one a load sends: eight dwords, every bit set.
         assert_eq!(players[1].0, 0x0018, "the unlocked-hero bitmap: {players:?}");
         assert_eq!(
@@ -844,11 +872,6 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
         assert!(
             players[1].1[4..].iter().all(|byte| *byte == 0xFF),
             "the unlocked-hero bitmap: eight dwords of ones"
-        );
-        assert_eq!(
-            players.last().unwrap().0,
-            0x018E,
-            "the load's last message: {players:?}"
         );
         // The party, in the reference's own order: created, the player added, the member stream ended,
         // and only then which party the character is in. A client given `0x01B3` alone asserts
@@ -863,11 +886,6 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
             &[0x01D3, 0x01CC, 0x01D4, 0x01B3],
             "the party comes before the character's own party word: {headers:04X?}"
         );
-
-        // From here the world ticks the connection: one `0x001E` arrives on the interval.
-        let mut tick = read_exact(&mut stream, 6);
-        reading.apply(&mut tick);
-        assert_eq!(&tick[..2], &[0x1E, 0x00], "the simulation tick");
 
         // 8. A click in the outpost (`GAME_CMSG_MOVE_TO_COORD`, `0x803E`: the point and its plane).
         // The world answers from map 148's own path graph, which it loads from the shipped cache at
@@ -1201,7 +1219,7 @@ fn an_end_to_end_creation_and_load_against_the_live_program() {
         assert_eq!(&stood[..2], &[0x2C, 0x00], "the agent's position");
         assert_eq!(
             &stood[2..6],
-            &1u32.to_le_bytes(),
+            &own,
             "the agent that stood still"
         );
 
@@ -1863,12 +1881,7 @@ fn a_step_through_ascalon_citys_arch_crosses_to_lakeside_county() {
         ask.extend_from_slice(&[0u8; 17]);
         sending.apply(&mut ask);
         stream.write_all(&ask).expect("the players ask");
-        let players = read_frames(&mut stream, &mut reading, 0x018E, 1);
-        assert_eq!(
-            players.last().map(|(header, _)| *header),
-            Some(0x018E),
-            "the load is over"
-        );
+        let players = read_load_to_tick(&mut stream, &mut reading);
         assert_load_vitals(&players);
 
         // A position report is 26 bytes: the header, the point, the plane, the offset and the movement

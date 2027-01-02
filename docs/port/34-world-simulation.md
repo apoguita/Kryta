@@ -93,6 +93,10 @@ replaced when the simulation reaches NPCs.
 Every file and code path of it is marked TEMPORARY. Proven by the game crate's tests and the world's
 start-up log (`Map 280 has a temporary population: 125 agent(s) ...`). **Not yet seen on a client.**
 
+The pre-Searing outposts have recorded NPCs the same temporary way: 5 maps, 80 NPCs standing where live recordings
+first showed them. Nothing about their place or shape is decided either.
+All five load with their NPCs on a client of build 39167.
+
 ## The reference's contract, and how ours matches it
 
 From `Maps/MapMgr.cpp`, `Maps/MapInstanced.cpp`, `Maps/Map.cpp`, `Maps/MapUpdater.cpp`,
